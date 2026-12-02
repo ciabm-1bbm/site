@@ -1043,6 +1043,8 @@ function processarCSVMes(txt, refMes){
         const ano = md[3].length === 2 ? 2000 + +md[3] : +md[3];
         data = new Date(ano, +md[2] - 1, +md[1]);
         if (data > limite) continue;   // lançamento adiantado não infla o painel
+        // Arquivo de outro mês (ex.: PAINEL_MES_ATUAL ainda com novembro) não entra como mês corrente.
+        if (data.getMonth() !== refMes.getMonth() || data.getFullYear() !== refMes.getFullYear()) continue;
       }
       const mh = String(r[colData]).match(/(\d{1,2}):(\d{2})/);
       if (mh) hora = mh[1].padStart(2,"0") + ":" + mh[2];
