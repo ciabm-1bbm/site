@@ -545,7 +545,7 @@ async function comBotao(btn, fn) {
   const html = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Salvando…';
   try { return await fn(); } finally { btn.disabled = false; btn.innerHTML = html; }
 }
-const pinCampo = () => S.pin ? `<div class="f"><label>PIN do adjunto <i>*</i></label><input name="pin" type="password" inputmode="numeric" autocomplete="off" value="${esc(store.get('enc_pin', ''))}" required>
+const pinCampo = () => S.pin ? `<div class="f"><label>PIN do adjunto <i>*</i></label><input name="pin" type="password" autocomplete="off" autocapitalize="off" value="${esc(store.get('enc_pin', ''))}" required>
   <label class="chk" style="text-transform:none;letter-spacing:0;font-weight:500"><input type="checkbox" name="lembrarPin" ${store.get('enc_pin', '') ? 'checked' : ''}> lembrar neste computador</label></div>` : '';
 function guardaPin(fd) { if (!S.pin) return; store.set('enc_pin', fd.get('lembrarPin') ? fd.get('pin') : ''); }
 
