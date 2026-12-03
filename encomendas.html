@@ -161,6 +161,29 @@ mark{background:rgba(240,199,94,.35);color:inherit;border-radius:3px;padding:0 1
 .chk input{width:17px;height:17px;accent-color:var(--gold)}
 .pre{background:rgba(5,12,28,.6);border:1px solid var(--line2);border-radius:10px;padding:12px;font-size:13.5px;white-space:pre-wrap;max-height:46vh;overflow:auto;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.45}
 
+
+.brasao{width:52px;height:auto;flex:none;filter:drop-shadow(0 3px 10px rgba(0,0,0,.45))}
+.fbrasao{width:56px;opacity:.85;margin-bottom:6px}
+footer .autor{margin-top:10px;font-family:'Oswald';letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-size:13px}
+.quem{font-size:14px;color:var(--mut);background:rgba(5,12,28,.4);border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
+.quem b{color:var(--txt)}
+.lnk{background:none;border:0;color:var(--gold2);font-weight:700;cursor:pointer;text-decoration:underline;padding:0 2px}
+details.mais{border:1px dashed var(--line2);border-radius:10px;padding:8px 12px}
+details.mais summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--gold2);list-style:none}
+details.mais summary::-webkit-details-marker{display:none}
+details.mais summary::before{content:'＋ '}
+details.mais[open] summary::before{content:'－ '}
+details.mais summary span{color:var(--mut);font-weight:500}
+details.mais[open]{display:grid;gap:12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(5,12,28,.5);border:1px solid var(--line2);border-radius:12px;padding:4px;gap:4px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:9px 4px;border-radius:9px;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer}
+.seg input:checked+span{background:var(--card2);color:var(--gold2);box-shadow:inset 0 0 0 1px var(--gold)}
+.seg input:focus-visible+span{outline:2px solid var(--gold)}
+.btn.big{width:100%;padding:14px;font-size:17px}
+#fRet .btn.ghost{width:100%}
+
 /* toast */
 .toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,460px)}
 .toast{background:#0f2244;border:1px solid var(--line);border-left:4px solid var(--gold);padding:11px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:14.5px;animation:up .2s ease;width:100%}
@@ -196,12 +219,14 @@ footer{margin-top:34px;text-align:center;color:var(--mut);font-size:12.5px}
   .stat.main .v{font-size:50px}
   .ttl h1{font-size:18px}
   .ttl p{display:none}
-  .badge{width:40px;height:40px}
+  .brasao{width:42px}
   .demo{font-size:12px}
   .conn .lbl{display:none}
   .two,.opts{grid-template-columns:1fr}
   .acts .btn{flex:1}
   .acts .btn.pri{flex-basis:100%}
+  .mf .btn{flex:1}
+  .mf .sp{display:none}
 }
 </style>
 </head>
@@ -209,9 +234,7 @@ footer{margin-top:34px;text-align:center;color:var(--mut);font-size:12.5px}
 
 <header>
   <div class="wrap hd">
-    <div class="badge" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/><path d="M7.5 5.5l9 5"/></svg>
-    </div>
+    <img class="brasao" src="images/brasao-1bbm-sm.png" alt="Brasão do 1º BBM">
     <div class="ttl">
       <h1>Controle de <span>Encomendas</span></h1>
       <p>Adjunto de Serviço · 1º BBM · CBMRS</p>
@@ -299,7 +322,7 @@ footer{margin-top:34px;text-align:center;color:var(--mut);font-size:12.5px}
     <div id="hBody"></div>
   </section>
 
-  <footer>Controle de Encomendas · Adjunto de Serviço · 1º Batalhão de Bombeiros Militar — CBMRS<br>A lista atualiza sozinha a cada 30 segundos.</footer>
+  <footer><img src="images/brasao-1bbm-sm.png" alt="" class="fbrasao"><br>Controle de Encomendas · Adjunto de Serviço · 1º Batalhão de Bombeiros Militar — CBMRS<br>A lista atualiza sozinha a cada 30 segundos.<div class="autor">Criado por Sd Medeiros</div></footer>
 </main>
 
 <!-- MODAL -->
@@ -316,11 +339,12 @@ footer{margin-top:34px;text-align:center;color:var(--mut);font-size:12.5px}
 
 <!-- CARTAZ (impressão) -->
 <div id="cartaz">
-  <div class="t1">📦 ENCOMENDAS</div>
+  <img src="images/brasao-1bbm-sm.png" alt="" style="width:34mm;margin-bottom:5mm"><div class="t1">ENCOMENDAS</div>
   <div class="t2">Adjunto de Serviço · 1º BBM</div>
   <div id="qrc"></div>
   <div class="t3"><b>Aponte a câmera do celular.</b><br>Veja se há encomenda no seu nome (ou do seu cônjuge) e registre a retirada.</div>
   <div class="t4" id="cartazUrl"></div>
+  <div class="t4">Criado por Sd Medeiros</div>
 </div>
 
 <script>
@@ -462,7 +486,7 @@ function preencheListas() {
 /* ------------------------------------------------ render */
 function render() {
   const ini = turnoInicio(), fim = new Date(ini.getTime() + 864e5);
-  $('#turnoTxt').innerHTML = `desde <b>${pad(ini.getDate())}/${pad(ini.getMonth() + 1)} 08:00</b> até <b>${pad(fim.getDate())}/${pad(fim.getMonth() + 1)} 08:00</b> <span style="opacity:.7">· turnos 08h–20h ou 08h–08h</span>`;
+  $('#turnoTxt').innerHTML = `desde <b>${pad(ini.getDate())}/${pad(ini.getMonth() + 1)} 08:00</b> até <b>${pad(fim.getDate())}/${pad(fim.getMonth() + 1)} 08:00</b>`;
 
   const todos = [...S.pend, ...S.rec];
   const recTurno = todos.filter(x => new Date(x.recebidaEm) >= ini);
@@ -545,39 +569,45 @@ async function comBotao(btn, fn) {
   const html = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Salvando…';
   try { return await fn(); } finally { btn.disabled = false; btn.innerHTML = html; }
 }
-const pinCampo = () => S.pin ? `<div class="f"><label>PIN do adjunto <i>*</i></label><input name="pin" type="password" autocomplete="off" autocapitalize="off" value="${esc(store.get('enc_pin', ''))}" required>
-  <label class="chk" style="text-transform:none;letter-spacing:0;font-weight:500"><input type="checkbox" name="lembrarPin" ${store.get('enc_pin', '') ? 'checked' : ''}> lembrar neste computador</label></div>` : '';
-function guardaPin(fd) { if (!S.pin) return; store.set('enc_pin', fd.get('lembrarPin') ? fd.get('pin') : ''); }
+function guardaPin(v) { if (S.pin && v) store.set('enc_pin', v); }
 
 /* ---------- registrar / editar ---------- */
 function abrirForm(id) {
   const x = id ? S.pend.find(p => p.id === id) : null;
   const adj = x ? x.adjunto : store.get('enc_adjunto', '');
+  const pinSalvo = store.get('enc_pin', '');
+  const precisaIdent = !!x || !adj || (S.pin && !pinSalvo);
   abrirModal(`
-    <h2>${x ? `Editar encomenda <span class="num">Nº ${x.id}</span>` : 'Registrar encomenda recebida'}</h2>
-    <p class="sub">${x ? 'Correção de dados (uso do adjunto).' : 'Preencha ao receber do entregador. Depois escreva o <b>nº gerado</b> na caixa.'}</p>
+    <h2>${x ? `Editar <span class="num">Nº ${x.id}</span>` : 'Nova encomenda'}</h2>
     <form id="fEnc" autocomplete="off">
-      <div class="f"><label>Nome que está na etiqueta <i>*</i></label>
-        <input name="nome" required maxlength="120" value="${esc(x?.nome || '')}" placeholder="Ex.: MARIA DA SILVA SOUZA" style="text-transform:uppercase"></div>
-      <div class="f"><label>Militar destinatário</label>
-        <input name="militar" list="dlEfetivo" maxlength="80" value="${esc(x?.militar || '')}" placeholder="P/G + nome de guerra (se souber)" style="text-transform:uppercase">
-        <span class="hint">Preencha quando a encomenda estiver no nome do marido, esposa ou familiar.</span></div>
-      <div class="two">
-        <div class="f"><label>Remetente / loja</label><input name="remetente" list="dlLojas" maxlength="60" value="${esc(x?.remetente || '')}" placeholder="Correios, Shopee…"></div>
-        <div class="f"><label>Volumes</label><input name="volumes" type="number" min="1" max="50" value="${x?.volumes || 1}"></div>
+      <div class="f"><label>Nome na etiqueta <i>*</i></label>
+        <input name="nome" required maxlength="120" value="${esc(x?.nome || '')}" placeholder="Como está escrito na caixa" style="text-transform:uppercase" enterkeyhint="done"></div>
+      <div class="f"><label>Para qual militar? <span style="text-transform:none;letter-spacing:0;font-weight:500">(se estiver no nome do cônjuge)</span></label>
+        <input name="militar" list="dlEfetivo" maxlength="80" value="${esc(x?.militar || '')}" placeholder="Opcional" style="text-transform:uppercase"></div>
+      <div class="quem" id="quemTxt" ${precisaIdent ? 'hidden' : ''}>Recebida por <b>${esc(adj)}</b> · agora <button type="button" class="lnk" onclick="document.getElementById('quemTxt').hidden=true;document.getElementById('ident').hidden=false">alterar</button></div>
+      <div id="ident" ${precisaIdent ? '' : 'hidden'}>
+        <div class="${S.pin ? 'two' : ''}">
+          <div class="f"><label>Adjunto <i>*</i></label><input name="adjunto" list="dlAdjuntos" required maxlength="80" value="${esc(adj)}" placeholder="P/G + nome de guerra" style="text-transform:uppercase"></div>
+          ${S.pin ? `<div class="f"><label>PIN <i>*</i></label><input name="pin" type="password" autocomplete="off" autocapitalize="off" value="${esc(pinSalvo)}" required></div>` : ''}
+        </div>
       </div>
-      <div class="two">
-        <div class="f"><label>Data e hora do recebimento <i>*</i></label><input name="recebidaEm" type="datetime-local" required value="${localInput(x ? x.recebidaEm : new Date())}"></div>
-        <div class="f"><label>Adjunto que recebeu <i>*</i></label><input name="adjunto" list="dlAdjuntos" required maxlength="80" value="${esc(adj)}" placeholder="P/G + nome de guerra" style="text-transform:uppercase"></div>
-      </div>
-      <div class="f"><label>Observação</label><input name="obs" maxlength="200" value="${esc(x?.obs || '')}" placeholder="Ex.: caixa grande, frágil, refrigerado…"></div>
-      ${pinCampo()}
+      <details class="mais" ${x && (x.remetente || x.obs || x.volumes > 1) ? 'open' : ''}>
+        <summary>Mais detalhes <span>(loja, volumes, horário, observação)</span></summary>
+        <div class="two">
+          <div class="f"><label>Loja / remetente</label><input name="remetente" list="dlLojas" maxlength="60" value="${esc(x?.remetente || '')}"></div>
+          <div class="f"><label>Volumes</label><input name="volumes" type="number" min="1" max="50" value="${x?.volumes || 1}"></div>
+        </div>
+        <div class="two">
+          <div class="f"><label>Recebida em</label><input name="recebidaEm" type="datetime-local" value="${localInput(x ? x.recebidaEm : new Date())}"></div>
+          <div class="f"><label>Observação</label><input name="obs" maxlength="200" value="${esc(x?.obs || '')}" placeholder="Ex.: caixa grande"></div>
+        </div>
+      </details>
       <div class="err"></div>
       <div class="mf">
         ${x ? `<button type="button" class="btn sm danger" onclick="excluir(${x.id})">Excluir</button><span class="sp"></span>` : ''}
         <button type="button" class="btn ghost" onclick="fecharModal()">Cancelar</button>
-        ${x ? '' : '<button type="submit" class="btn" name="mais" value="1">Salvar e registrar outra</button>'}
-        <button type="submit" class="btn pri">${x ? 'Salvar alterações' : 'Salvar'}</button>
+        ${x ? '' : '<button type="submit" class="btn" name="mais" value="1">Salvar e próxima</button>'}
+        <button type="submit" class="btn pri">${x ? 'Salvar' : 'Salvar'}</button>
       </div>
     </form>`);
   const f = $('#fEnc');
@@ -587,9 +617,11 @@ function abrirForm(id) {
     const btn = ev.submitter || f.querySelector('.btn.pri');
     const mais = btn && btn.name === 'mais';
     const fd = new FormData(f);
+    const quando = fd.get('recebidaEm');
     const dados = {
       nome: fd.get('nome'), militar: fd.get('militar'), remetente: fd.get('remetente'), volumes: fd.get('volumes'),
-      recebidaEm: new Date(fd.get('recebidaEm')).toISOString(), adjunto: String(fd.get('adjunto')).toUpperCase(), obs: fd.get('obs'), pin: fd.get('pin') || ''
+      recebidaEm: quando ? new Date(quando).toISOString() : new Date().toISOString(),
+      adjunto: String(fd.get('adjunto')).toUpperCase(), obs: fd.get('obs'), pin: fd.get('pin') || ''
     };
     try {
       await comBotao(btn, async () => {
@@ -597,15 +629,22 @@ function abrirForm(id) {
         else {
           const r = await api('add', dados);
           S.novos.add(r.id);
-          toast(`✅ Registrada como <b>Nº ${r.id}</b> — escreva este número na caixa.`, 'ok');
+          toast(`✅ <b>Nº ${r.id}</b> registrada — escreva o número na caixa.`, 'ok');
         }
       });
-      store.set('enc_adjunto', dados.adjunto); guardaPin(fd);
+      store.set('enc_adjunto', dados.adjunto); guardaPin(dados.pin);
       if (x) toast('Alterações salvas.', 'ok');
-      if (mais) { f.reset(); f.adjunto.value = dados.adjunto; f.recebidaEm.value = localInput(new Date()); if (f.pin) f.pin.value = fd.get('pin'); f.volumes.value = 1; $('#md .err').classList.remove('show'); f.nome.focus(); }
-      else fecharModal();
+      if (mais) {
+        f.nome.value = ''; f.militar.value = ''; f.remetente.value = ''; f.obs.value = ''; f.volumes.value = 1;
+        f.recebidaEm.value = localInput(new Date());
+        $('#ident').hidden = true; $('#quemTxt').hidden = false; $('#quemTxt b').textContent = dados.adjunto;
+        $('#md .err').classList.remove('show'); f.nome.focus();
+      } else fecharModal();
       carregar(true);
-    } catch (e) { erroModal(e.message); }
+    } catch (e) {
+      erroModal(e.message);
+      if (/PIN|adjunto/i.test(e.message)) { $('#ident').hidden = false; $('#quemTxt').hidden = true; }
+    }
   });
 }
 
@@ -613,28 +652,24 @@ function abrirForm(id) {
 function abrirRetirada(id) {
   const x = S.pend.find(p => p.id === id); if (!x) return;
   abrirModal(`
-    <h2>Retirada <span class="num">Nº ${x.id}</span></h2>
-    <p class="sub"><b style="color:var(--txt)">${esc(x.nome)}</b>${x.militar ? ` · p/ ${esc(x.militar)}` : ''}<br>Recebida ${dtf(x.recebidaEm)}${x.remetente ? ' · ' + esc(x.remetente) : ''}</p>
+    <h2>Retirar <span class="num">Nº ${x.id}</span></h2>
+    <p class="sub"><b style="color:var(--txt)">${esc(x.nome)}</b>${x.militar ? ` · p/ ${esc(x.militar)}` : ''}</p>
     <form id="fRet" autocomplete="off">
-      <div class="f"><label>Como saiu do armário? <i>*</i></label>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="forma" value="PROPRIO" checked><span>🙋 Retirei / retirada pelo destinatário</span></label>
-          <label class="opt"><input type="radio" name="forma" value="ADJUNTO"><span>🤝 Entregue pelo adjunto</span></label>
-          <label class="opt"><input type="radio" name="forma" value="SECAO"><span>🏢 Levada para a seção</span></label>
-          <label class="opt"><input type="radio" name="forma" value="TERCEIRO"><span>👥 Retirada por terceiro</span></label>
-        </div></div>
-      <div class="f"><label>Quem retirou / recebeu <i>*</i></label>
+      <div class="f"><label>Quem está retirando? <i>*</i></label>
         <input name="retiradoPor" list="dlEfetivo" required maxlength="80" value="${esc(x.militar || store.get('enc_eu', ''))}" placeholder="P/G + nome de guerra" style="text-transform:uppercase"></div>
-      <div class="f" id="fSecao" hidden><label>Seção / destino <i>*</i></label>
-        <input name="secao" maxlength="60" list="dlSecoes" placeholder="Ex.: SLOG, SADM, S-COR, Pelotão Açorianos" style="text-transform:uppercase">
+      <div class="seg" role="radiogroup">
+        <label><input type="radio" name="forma" value="PROPRIO" checked><span>No armário</span></label>
+        <label><input type="radio" name="forma" value="ADJUNTO"><span>Pelo adjunto</span></label>
+        <label><input type="radio" name="forma" value="SECAO"><span>Para a seção</span></label>
+      </div>
+      <div class="f" id="fSecao" hidden><label>Qual seção? <i>*</i></label>
+        <input name="secao" maxlength="60" list="dlSecoes" placeholder="SLOG, SADM, S-COR…" style="text-transform:uppercase">
         <datalist id="dlSecoes"><option>SADM</option><option>SLOG</option><option>S-COR</option><option>SODC</option><option>1ª CIA</option><option>2ª CIA</option><option>CIOSP</option></datalist></div>
       <div class="f" id="fAdj" hidden><label>Adjunto que entregou <i>*</i></label>
         <input name="adjuntoEntrega" list="dlAdjuntos" maxlength="80" value="${esc(store.get('enc_adjunto', ''))}" style="text-transform:uppercase"></div>
       <div class="err"></div>
-      <div class="mf">
-        <button type="button" class="btn ghost" onclick="fecharModal()">Cancelar</button>
-        <button type="submit" class="btn ok">✓ Confirmar retirada</button>
-      </div>
+      <button type="submit" class="btn ok big">✓ Confirmar retirada</button>
+      <button type="button" class="btn ghost" onclick="fecharModal()">Cancelar</button>
     </form>`);
   const f = $('#fRet');
   const sync = () => {
@@ -651,7 +686,7 @@ function abrirRetirada(id) {
       await comBotao(f.querySelector('.btn.ok'), () => api('retirar', dados));
       if (forma === 'PROPRIO') store.set('enc_eu', String(dados.retiradoPor).toUpperCase());
       if (forma === 'ADJUNTO') store.set('enc_adjunto', String(dados.adjuntoEntrega).toUpperCase());
-      fecharModal(); toast(`📦 Nº ${id} arquivada como retirada.`, 'ok');
+      fecharModal(); toast(`📦 Nº ${id} retirada.`, 'ok');
       $('#q').value = ''; carregar(true);
     } catch (e) { erroModal(e.message); carregar(true); }
   });
@@ -665,7 +700,7 @@ async function desfazer(id) {
   catch (e) { toast(esc(e.message), 'bad'); }
 }
 async function excluir(id) {
-  const f = $('#fEnc'); const pin = f?.pin ? f.pin.value : '';
+  const f = $('#fEnc'); const pin = (f?.pin && f.pin.value) || store.get('enc_pin', '');
   if (S.pin && !pin) return erroModal('Informe o PIN para excluir.');
   const motivo = prompt(`Excluir a encomenda Nº ${id}? Ela sai da lista mas fica registrada na planilha.\n\nMotivo (ex.: lançada em duplicidade):`);
   if (motivo === null) return;
