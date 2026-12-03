@@ -266,7 +266,7 @@ function cfg_() {
 
 function checaPin_(d) {
   const pin = cfg_().pin;
-  if (pin && String(d.pin || '').trim() !== pin) throw new Error('PIN do adjunto incorreto.');
+  if (pin && String(d.pin || '').trim().toLowerCase() !== pin.toLowerCase()) throw new Error('PIN do adjunto incorreto.');
 }
 
 function log_(acao, id, det) {
