@@ -1,0 +1,284 @@
+/**
+ * ============================================================
+ *  CONTROLE DE ENCOMENDAS — Adjunto de Serviço — 1º BBM / CBMRS
+ *  Backend em Google Apps Script (planilha da CIA)
+ * ============================================================
+ *  1) Crie uma planilha no Drive da CIA: "Controle de Encomendas - Adjunto 1º BBM"
+ *  2) Extensões > Apps Script > cole este arquivo inteiro no Code.gs
+ *  3) Execute a função  setup  uma vez (autorize a conta da CIA)
+ *  4) Implantar > Nova implantação > Tipo "App da Web"
+ *       Executar como: Eu (conta da CIA)
+ *       Quem pode acessar: Qualquer pessoa
+ *  5) Copie a URL que termina em /exec e cole em API_URL no encomendas.html
+ *
+ *  Ao alterar este código depois: Implantar > Gerenciar implantações >
+ *  editar (lápis) > Versão: "Nova versão" — assim a URL continua a mesma.
+ * ============================================================
+ */
+
+const TZ = 'America/Sao_Paulo';
+const ABA_ENC = 'Encomendas';
+const ABA_LOG = 'Log';
+const ABA_CFG = 'Config';
+const DIAS_RECENTES = 45;      // retiradas devolvidas na carga inicial da página
+const HORAS_DESFAZER_LIVRE = 24; // depois disso, "desfazer retirada" exige PIN (se houver)
+
+const CAB = ['Nº', 'Recebida em', 'Adjunto (recebeu)', 'Nome na etiqueta', 'Militar destinatário',
+  'Remetente / Loja', 'Volumes', 'Observação', 'Status', 'Retirada em', 'Retirado por',
+  'Forma de entrega', 'Adjunto (entregou)', 'Seção / Destino', 'Atualizado em'];
+const C = { ID: 0, REC: 1, ADJ: 2, NOME: 3, MIL: 4, REM: 5, VOL: 6, OBS: 7, ST: 8,
+  RET: 9, RETPOR: 10, FORMA: 11, ADJENT: 12, SECAO: 13, UPD: 14 };
+
+const FORMAS = {
+  PROPRIO: 'Retirada pelo destinatário',
+  ADJUNTO: 'Entregue pelo adjunto',
+  SECAO: 'Levada para a seção',
+  TERCEIRO: 'Retirada por terceiro'
+};
+
+/* ---------------------------------------------------------- SETUP */
+function setup() {
+  const ss = SpreadsheetApp.getActive();
+  ss.setSpreadsheetTimeZone(TZ);
+
+  let sh = ss.getSheetByName(ABA_ENC) || ss.insertSheet(ABA_ENC);
+  sh.getRange(1, 1, 1, CAB.length).setValues([CAB])
+    .setFontWeight('bold').setBackground('#0b1a33').setFontColor('#d4a537');
+  sh.setFrozenRows(1);
+  ['B:B', 'J:J', 'O:O'].forEach(a => sh.getRange(a).setNumberFormat('dd/MM/yyyy HH:mm'));
+  sh.setColumnWidths(1, CAB.length, 140);
+  sh.setColumnWidth(1, 60);
+
+  let lg = ss.getSheetByName(ABA_LOG) || ss.insertSheet(ABA_LOG);
+  lg.getRange(1, 1, 1, 4).setValues([['Data/hora', 'Ação', 'Nº', 'Detalhes']])
+    .setFontWeight('bold').setBackground('#0b1a33').setFontColor('#d4a537');
+  lg.setFrozenRows(1);
+  lg.getRange('A:A').setNumberFormat('dd/MM/yyyy HH:mm:ss');
+  lg.setColumnWidth(4, 520);
+
+  let cf = ss.getSheetByName(ABA_CFG);
+  if (!cf) {
+    cf = ss.insertSheet(ABA_CFG);
+    cf.getRange('A1:D1').setValues([['Adjuntos (lista de seleção)', 'Efetivo (sugestões de nome)', '', 'PIN do adjunto (vazio = sem PIN)']])
+      .setFontWeight('bold').setBackground('#0b1a33').setFontColor('#d4a537');
+    cf.getRange('A2:A3').setValues([['SGT EXEMPLO'], ['SGT EXEMPLO 2']]);
+    cf.getRange('B2:B3').setValues([['SD EXEMPLO'], ['CB EXEMPLO']]);
+    cf.getRange('F2').setValue('Cole na coluna A os adjuntos da escala e na coluna B o efetivo (P/G + nome de guerra). O PIN em D2 protege cadastro, edição e exclusão. Retirada é livre para todos.');
+    cf.setColumnWidths(1, 4, 230);
+    cf.setFrozenRows(1);
+  }
+
+  const p = ss.getSheetByName('Página1') || ss.getSheetByName('Sheet1');
+  if (p && p.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(p);
+  ss.setActiveSheet(sh);
+}
+
+/* ---------------------------------------------------------- HTTP */
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  try {
+    if (p.action === 'history') return out_(historico_(p));
+    return out_(listar_());
+  } catch (err) {
+    return out_({ ok: false, erro: String(err.message || err) });
+  }
+}
+
+function doPost(e) {
+  let d = {};
+  try { d = JSON.parse((e && e.postData && e.postData.contents) || '{}'); }
+  catch (x) { return out_({ ok: false, erro: 'Requisição inválida.' }); }
+
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+    switch (d.action) {
+      case 'add': return out_(adicionar_(d));
+      case 'retirar': return out_(retirar_(d));
+      case 'desfazer': return out_(desfazer_(d));
+      case 'editar': return out_(editar_(d));
+      case 'excluir': return out_(excluir_(d));
+      case 'checkPin': checaPin_(d); return out_({ ok: true });
+      default: return out_({ ok: false, erro: 'Ação desconhecida.' });
+    }
+  } catch (err) {
+    return out_({ ok: false, erro: String(err.message || err) });
+  } finally {
+    try { lock.releaseLock(); } catch (x) {}
+  }
+}
+
+function out_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ---------------------------------------------------------- LEITURA */
+function listar_() {
+  const { rows } = linhas_();
+  const limite = Date.now() - DIAS_RECENTES * 864e5;
+  const pendentes = [], recentes = [];
+  rows.forEach(r => {
+    if (!r[C.ID]) return;
+    const st = String(r[C.ST]);
+    if (st === 'AGUARDANDO') pendentes.push(obj_(r));
+    else if (st === 'RETIRADA' && r[C.RET] instanceof Date && r[C.RET].getTime() >= limite) recentes.push(obj_(r));
+  });
+  const c = cfg_();
+  return {
+    ok: true, agora: new Date().toISOString(), pendentes, recentes,
+    adjuntos: c.adjuntos, efetivo: c.efetivo, pinObrigatorio: !!c.pin
+  };
+}
+
+function historico_(p) {
+  const q = norm_(p.q || '');
+  const de = p.de ? new Date(p.de + 'T00:00:00-03:00').getTime() : 0;
+  const ate = p.ate ? new Date(p.ate + 'T23:59:59-03:00').getTime() : Infinity;
+  const { rows } = linhas_();
+  const res = [];
+  rows.forEach(r => {
+    if (!r[C.ID] || String(r[C.ST]) !== 'RETIRADA') return;
+    const t = r[C.REC] instanceof Date ? r[C.REC].getTime() : 0;
+    if (t < de || t > ate) return;
+    if (q) {
+      const alvo = norm_([r[C.ID], r[C.NOME], r[C.MIL], r[C.RETPOR], r[C.REM], r[C.SECAO], r[C.ADJ], r[C.ADJENT]].join(' '));
+      if (alvo.indexOf(q) < 0) return;
+    }
+    res.push(obj_(r));
+  });
+  res.sort((a, b) => b.id - a.id);
+  return { ok: true, total: res.length, itens: res.slice(0, 500) };
+}
+
+/* ---------------------------------------------------------- ESCRITA */
+function adicionar_(d) {
+  checaPin_(d);
+  const nome = up_(d.nome);
+  if (!nome) throw new Error('Informe o nome que está na etiqueta.');
+  const adj = txt_(d.adjunto);
+  if (!adj) throw new Error('Informe o adjunto que recebeu.');
+  let rec = d.recebidaEm ? new Date(d.recebidaEm) : new Date();
+  if (isNaN(rec.getTime())) rec = new Date();
+
+  const { sh, rows } = linhas_();
+  const id = rows.reduce((m, r) => Math.max(m, Number(r[C.ID]) || 0), 0) + 1;
+  const vol = Math.max(1, parseInt(d.volumes, 10) || 1);
+  sh.appendRow([id, rec, adj, nome, up_(d.militar), txt_(d.remetente), vol, txt_(d.obs),
+    'AGUARDANDO', '', '', '', '', '', new Date()]);
+  log_('RECEBIDA', id, `${nome}${d.militar ? ' (p/ ' + up_(d.militar) + ')' : ''} — por ${adj}`);
+  return { ok: true, id };
+}
+
+function retirar_(d) {
+  const { sh, rows } = linhas_();
+  const i = acha_(rows, d.id);
+  const r = rows[i];
+  if (String(r[C.ST]) !== 'AGUARDANDO') {
+    throw new Error(`A encomenda nº ${r[C.ID]} já consta como retirada${r[C.RETPOR] ? ' por ' + r[C.RETPOR] : ''}.`);
+  }
+  const por = up_(d.retiradoPor);
+  if (!por) throw new Error('Informe quem retirou.');
+  const forma = FORMAS[d.forma] || FORMAS.PROPRIO;
+  sh.getRange(i + 2, C.ST + 1, 1, 7).setValues([[
+    'RETIRADA', new Date(), por, forma, up_(d.adjuntoEntrega), up_(d.secao), new Date()]]);
+  log_('RETIRADA', r[C.ID], `${forma} — ${por}${d.secao ? ' — seção ' + up_(d.secao) : ''}${d.adjuntoEntrega ? ' — adj. ' + up_(d.adjuntoEntrega) : ''}`);
+  return { ok: true };
+}
+
+function desfazer_(d) {
+  const { sh, rows } = linhas_();
+  const i = acha_(rows, d.id);
+  const r = rows[i];
+  if (String(r[C.ST]) !== 'RETIRADA') throw new Error('Esta encomenda não está como retirada.');
+  const t = r[C.RET] instanceof Date ? r[C.RET].getTime() : 0;
+  if (Date.now() - t > HORAS_DESFAZER_LIVRE * 36e5) checaPin_(d);
+  sh.getRange(i + 2, C.ST + 1, 1, 7).setValues([['AGUARDANDO', '', '', '', '', '', new Date()]]);
+  log_('RETIRADA DESFEITA', r[C.ID], `Antes: ${r[C.FORMA]} — ${r[C.RETPOR]}. Motivo: ${txt_(d.motivo) || '-'}`);
+  return { ok: true };
+}
+
+function editar_(d) {
+  checaPin_(d);
+  const { sh, rows } = linhas_();
+  const i = acha_(rows, d.id);
+  const nome = up_(d.nome);
+  if (!nome) throw new Error('Informe o nome que está na etiqueta.');
+  let rec = d.recebidaEm ? new Date(d.recebidaEm) : rows[i][C.REC];
+  if (!(rec instanceof Date) || isNaN(rec.getTime())) rec = rows[i][C.REC];
+  sh.getRange(i + 2, C.REC + 1, 1, 7).setValues([[rec, txt_(d.adjunto) || rows[i][C.ADJ], nome,
+    up_(d.militar), txt_(d.remetente), Math.max(1, parseInt(d.volumes, 10) || 1), txt_(d.obs)]]);
+  sh.getRange(i + 2, C.UPD + 1).setValue(new Date());
+  log_('EDITADA', rows[i][C.ID], `${rows[i][C.NOME]} → ${nome}`);
+  return { ok: true };
+}
+
+function excluir_(d) {
+  checaPin_(d);
+  const { sh, rows } = linhas_();
+  const i = acha_(rows, d.id);
+  sh.getRange(i + 2, C.ST + 1).setValue('EXCLUÍDA');
+  sh.getRange(i + 2, C.UPD + 1).setValue(new Date());
+  log_('EXCLUÍDA', rows[i][C.ID], `${rows[i][C.NOME]} — motivo: ${txt_(d.motivo) || '-'}`);
+  return { ok: true };
+}
+
+/* ---------------------------------------------------------- AUXILIARES */
+function aba_(nome) {
+  const sh = SpreadsheetApp.getActive().getSheetByName(nome);
+  if (!sh) throw new Error(`Aba "${nome}" não encontrada. Execute a função setup.`);
+  return sh;
+}
+
+function linhas_() {
+  const sh = aba_(ABA_ENC);
+  const n = sh.getLastRow() - 1;
+  return { sh, rows: n > 0 ? sh.getRange(2, 1, n, CAB.length).getValues() : [] };
+}
+
+function acha_(rows, id) {
+  const i = rows.findIndex(r => Number(r[C.ID]) === Number(id));
+  if (i < 0) throw new Error('Encomenda não encontrada. Atualize a página.');
+  return i;
+}
+
+function obj_(r) {
+  const iso = v => (v instanceof Date ? v.toISOString() : '');
+  return {
+    id: Number(r[C.ID]), recebidaEm: iso(r[C.REC]), adjunto: String(r[C.ADJ]),
+    nome: String(r[C.NOME]), militar: String(r[C.MIL]), remetente: String(r[C.REM]),
+    volumes: Number(r[C.VOL]) || 1, obs: String(r[C.OBS]), status: String(r[C.ST]),
+    retiradaEm: iso(r[C.RET]), retiradoPor: String(r[C.RETPOR]), forma: String(r[C.FORMA]),
+    adjuntoEntrega: String(r[C.ADJENT]), secao: String(r[C.SECAO])
+  };
+}
+
+function cfg_() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(ABA_CFG);
+  if (!sh) return { adjuntos: [], efetivo: [], pin: '' };
+  const last = sh.getLastRow();
+  const v = last > 1 ? sh.getRange(2, 1, last - 1, 2).getDisplayValues() : [];
+  return {
+    adjuntos: v.map(x => x[0].trim()).filter(String),
+    efetivo: v.map(x => x[1].trim()).filter(String),
+    pin: String(sh.getRange('D2').getDisplayValue()).trim()
+  };
+}
+
+function checaPin_(d) {
+  const pin = cfg_().pin;
+  if (pin && String(d.pin || '').trim() !== pin) throw new Error('PIN do adjunto incorreto.');
+}
+
+function log_(acao, id, det) {
+  aba_(ABA_LOG).appendRow([new Date(), acao, id, txt_(det)]);
+}
+
+// texto seguro (evita que algo digitado vire fórmula na planilha)
+function txt_(s) {
+  s = String(s == null ? '' : s).trim().slice(0, 300);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+function up_(s) { return txt_(s).toUpperCase(); }
+function norm_(s) {
+  return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().trim();
+}
