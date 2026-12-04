@@ -113,7 +113,10 @@
 <body class="hero-background min-h-screen font-sans">
     
     <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbxAgOHre5RZuHE1REAW3wkBRGybgQi9X9Ha8qBiFJCuF9Si2VQZbT8d2cF_cF8n-vvr6w/exec"; 
+        // Desde dez/2026 o oc.php exige login: quem lê é o coletor do GitHub
+        // (repositório guarnicao, monitor-aodc.js), que publica este JSON a cada ~30 s.
+        const API_URL = "https://raw.githubusercontent.com/ciabm-1bbm/site/ao-vivo/dados/AODC_ATIVAS.json";
+        let LIDO_EM = null; 
         
         const frotaMap = {
             "ATM-1828": "PELOTÃO AÇORIANOS", "AT-270": "PELOTÃO AÇORIANOS", "ABT-0595": "PELOTÃO AÇORIANOS", 
@@ -213,14 +216,24 @@
                 if (frotaMap[prefixo]) {
                     return frotaMap[prefixo];
                 }
+                // O oc.php escreve "ABT-0594" onde o mapa tem "ABT-594" (e vice-versa).
+                const semZero = prefixo.replace(/-0+(\d)/, '-$1');
+                for (const [k, nome] of Object.entries(frotaMap)) {
+                    if (k.replace(/-0+(\d)/, '-$1') === semZero) return nome;
+                }
             }
+            // Fora do mapa: usa a unidade que o próprio oc.php informa.
+            if (viaturasArray[0] && viaturasArray[0].unidade) return viaturasArray[0].unidade;
             return "PELOTÃO NÃO IDENTIFICADO";
         }
 
         async function carregar() {
             try {
-                const req = await fetch(API_URL);
-                const dadosRaw = await req.json();
+                const req = await fetch(API_URL + '?t=' + Date.now(), { cache: 'no-store' });
+                if (!req.ok) throw new Error('HTTP ' + req.status);
+                const json = await req.json();
+                LIDO_EM = json.lido_em ? new Date(json.lido_em) : null;
+                const dadosRaw = (json.ocorrencias || []).filter(oc => oc.cidade === 'PORTO ALEGRE');
                 renderizar(dadosRaw);
             } catch(e) {
                 console.error(e);
@@ -328,13 +341,18 @@
                 });
             }
             
-            const agora = new Date();
-            const horaString = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            statusDiv.innerHTML = `<i class="fas fa-satellite-dish mr-1 animate-pulse text-green-500"></i> Atualizado às ${horaString}`;
+            // Mostra quando o E193 foi lido de fato (não a hora do navegador):
+            // se o coletor parar, o aviso fica vermelho em vez de enganar.
+            const lido = LIDO_EM || new Date();
+            const horaString = lido.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const atrasoMin = Math.round((Date.now() - lido) / 60000);  // até ~6 min é normal (cache do GitHub)
+            statusDiv.innerHTML = atrasoMin >= 10
+              ? `<span class="text-red-400"><i class="fas fa-exclamation-triangle mr-1"></i> E193 lido às ${horaString} — há ${atrasoMin} min sem atualização</span>`
+              : `<i class="fas fa-satellite-dish mr-1 animate-pulse text-green-500"></i> E193 lido às ${horaString}`;
         }
 
         carregar();
-        setInterval(carregar, 60000); 
+        setInterval(carregar, 30000); 
     </script>
 </body>
 </html>
