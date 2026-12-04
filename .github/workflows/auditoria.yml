@@ -24,6 +24,7 @@ jobs:
     timeout-minutes: 20
     env:
       RELATORIO_SENHA: ${{ secrets.RELATORIO_SENHA }}
+      DRIVE_BRIDGE_URL: ${{ secrets.DRIVE_BRIDGE_URL }}
     steps:
       - uses: actions/checkout@v4
 
@@ -52,7 +53,10 @@ jobs:
           APP_TOKEN:  ${{ secrets.APP_TOKEN }}
         run: node coleta-e193.js
 
-      - name: Rodar auditoria (documentos do Drive + guarnição coletada)
+      # O sistema do Apps Script (auditoria.html) já lê o Drive e a guarnição enviada acima;
+      # este passo só roda se existir uma ponte de Drive própria (secret DRIVE_BRIDGE_URL).
+      - name: Rodar auditoria no GitHub (opcional)
+        if: ${{ env.DRIVE_BRIDGE_URL != '' }}
         working-directory: auditoria
         env:
           DRIVE_BRIDGE_URL:   ${{ secrets.DRIVE_BRIDGE_URL }}
@@ -65,7 +69,7 @@ jobs:
       # O repositório é PÚBLICO: o relatório tem nomes e Id Func, então por padrão
       # ele NÃO vai para o site. Só publica se a variável PUBLICAR_SITE = 1.
       - name: Publicar relatório no site da CIA (opcional)
-        if: ${{ vars.PUBLICAR_SITE == '1' }}
+        if: ${{ vars.PUBLICAR_SITE == '1' && env.DRIVE_BRIDGE_URL != '' }}
         run: |
           mkdir -p auditorias
           MES=$(date +%Y-%m)
@@ -80,11 +84,11 @@ jobs:
       # Artefato criptografado: em repositório público qualquer conta do GitHub baixa artefatos.
       # Defina o secret RELATORIO_SENHA; sem ele o artefato não é gerado.
       - name: Empacotar resultado com senha
-        if: ${{ env.RELATORIO_SENHA != '' }}
+        if: ${{ env.RELATORIO_SENHA != '' && env.DRIVE_BRIDGE_URL != '' }}
         run: 7z a -p"$RELATORIO_SENHA" -mhe=on auditoria-resultado.7z ./auditoria/saida/*
 
       - name: Guardar resultado (protegido por senha)
-        if: ${{ env.RELATORIO_SENHA != '' }}
+        if: ${{ env.RELATORIO_SENHA != '' && env.DRIVE_BRIDGE_URL != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: auditoria-${{ github.run_number }}

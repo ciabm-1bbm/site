@@ -3,10 +3,13 @@
    FILES = { e193, escala, mapas, trocas, indisp, ferias, afast, fc, mestre, ccvte : [{name, wb}],
              partes : [{name, text} | {name, buf}]   (Partes de Folga Compensatória em .docx/.txt) }
    wb = XLSX.read(buffer,{cellDates:true, cellStyles:true})   — cellStyles para enxergar linhas ocultas
+        ou, no Apps Script, { SheetNames:[...], Sheets:{aba:[[valores]]}, Hidden:{aba:true} }
+   O MESMO arquivo roda no Node (GitHub Actions) e no Apps Script (gerado por gerar-gs.js).
    Regras ajustáveis em regras.json (carga, limites, siglas).                                         */
-const XLSX = require('xlsx');
-let REGRAS_ARQ = {};
-try { REGRAS_ARQ = require('./regras.json'); } catch (e) { /* usa padrões */ }
+const XLSX = (typeof require === 'function') ? require('xlsx') : null;
+const REGRAS_PADRAO = {"cargaPorDiasDoMes": {"28": 160, "29": 165, "30": 171, "31": 177}, "abateHorasPorDia": 5.7, "limiteHE": 40, "jornadaMaxima": 24, "fcMaxPorDia": 6, "siglasNaoAbatem": ["F", "FE", "INST", "INVIA", "OP", "VIA", "CA", "RR", "C", "FN", "FJ"], "siglasSemOperacional": ["VIA", "INVIA", "INST", "EDT", "CV", "CA", "OS", "SSCI"], "siglasFerias": ["FER"], "toleranciaHorasDia": 3, "minHorasServico": 4, "funcoesCOV": ["COV / OPERADOR / CONDUTOR"], "viaturasAEM": ["AEM"], "viaturasPelotaoAEM": ["AEM", "AT"], "abasEscalaIgnorar": ["ADJUNTO", "ADM", "TENENTES", "TROCAS", "SUGESTAO", "ALFA", "PAGINA", "AUTO RESGATE", "SILVA SO"], "heAcimaLimite": "A", "heAMenorGraveAcimaDe": 3};
+let REGRAS_ARQ = REGRAS_PADRAO;
+try { if (typeof require === 'function') REGRAS_ARQ = Object.assign({}, REGRAS_PADRAO, require('./regras.json')); } catch (e) { /* usa padrões */ }
 
 /* ================= util ================= */
 const U = s => String(s ?? '').toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -25,7 +28,7 @@ const num = v => typeof v === 'number' && Number.isFinite(v) ? v : (typeof v ===
 /* data de célula: Date (corrige o deslocamento de fuso do SheetJS), serial do Excel ou dd/mm/aaaa */
 const excelDate = v => {
   if (v instanceof Date && !isNaN(v)) { const t = new Date(v.getTime() + 12 * 36e5); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
-  if (typeof v === 'number' && v > 20000 && v < 80000) { const d = XLSX.SSF.parse_date_code(v); return new Date(d.y, d.m - 1, d.d); }
+  if (typeof v === 'number' && v > 20000 && v < 80000) { const d = new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 864e5); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
   if (typeof v === 'string') { const m = v.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (m) return new Date(+m[3], +m[2] - 1, +m[1]); }
   return null;
 };
@@ -39,12 +42,13 @@ const MESES = ['JANEIRO', 'FEVEREIRO', 'MARCO', 'ABRIL', 'MAIO', 'JUNHO', 'JULHO
 
 /* linhas da planilha sempre a partir de A1 (índice = linha-1, coluna-1) + linhas ocultas */
 function sheetRows(ws) {
-  if (!ws || !ws['!ref']) return [];
+  if (Array.isArray(ws)) return ws;                 // Apps Script: matriz de valores
+  if (!ws || !ws['!ref'] || !XLSX) return [];
   const e = XLSX.utils.decode_range(ws['!ref']).e;
   return XLSX.utils.sheet_to_json(ws, { header: 1, defval: null, blankrows: true, range: { s: { r: 0, c: 0 }, e } });
 }
-const linhaOculta = (ws, i) => !!(ws['!rows'] && ws['!rows'][i] && ws['!rows'][i].hidden);
-const abaOculta = (wb, nome) => { const s = (wb.Workbook?.Sheets || []).find(x => x.name === nome); return !!(s && s.Hidden); };
+const linhaOculta = (ws, i) => Array.isArray(ws) ? !!(ws.hiddenRows && ws.hiddenRows[i]) : !!(ws['!rows'] && ws['!rows'][i] && ws['!rows'][i].hidden);
+const abaOculta = (wb, nome) => { if (wb.Hidden) return !!wb.Hidden[nome]; const s = (wb.Workbook?.Sheets || []).find(x => x.name === nome); return !!(s && s.Hidden); };
 
 /* ================= pelotões ================= */
 const DISPLAY = { 'PASSO DAREIA': "Passo D'Areia", 'AEM + AT': 'AEM + AT', 'TERESOPOLIS': 'Teresópolis', 'BELEM NOVO': 'Belém Novo',
@@ -168,9 +172,10 @@ function parseMapa(wb, fname) {
   const colR = re => { const k = Object.keys(resumo).find(x => re.test(x)); return k ? resumo[k] : null; };
   const cTrab = colR(/^TOTAL HORAS TRAB/), cCarga = colR(/^CARGA/), cHE = colR(/^TOTAL HORAS EXTRA/), cHE3 = colR(/^HE\s*3/);
   for (let i = hi + 1; i < rows.length; i++) {
-    if (res.mil.length && linhaOculta(ws, i)) break;          // fim da área impressa (abaixo há blocos auxiliares ocultos)
     const r = rows[i] || [];
+    if (NC(r[1]) === 'NOME' && NC(r[4]) === 'ESCALA') break; // 2º cabeçalho = início dos blocos auxiliares
     if (NC(r[4]) !== 'ORD/EFE') continue;
+    if (linhaOculta(ws, i)) { i += 2; continue; }             // linha oculta = fora da área impressa (não entra no mapa)
     const nome = String(r[1] ?? '').trim();
     if (!nome || /^NOME\s*\d*$/.test(NC(nome))) continue;
     const id = parseInt(String(r[3] ?? '').replace(/\D/g, ''), 10) || null;
@@ -199,8 +204,8 @@ function parseMapa(wb, fname) {
 
 function parseTrocas(wbs, mes, ano) {
   const porPel = {}, avisos = [];
-  for (const { wb, name } of wbs) {
-    const pel = canonPel(name.replace(/TROCAS?/i, ''));
+  for (const { wb, name, pel: pelArq } of wbs) {
+    const pel = canonPel(pelArq || name.replace(/TROCAS?/i, ''));   // no Apps Script o pelotão vem da pasta
     let n = 0;
     for (const nm of wb.SheetNames) {
       const rows = sheetRows(wb.Sheets[nm]);
@@ -311,6 +316,7 @@ function parseFCPlanilha(wbs) {
 }
 /* Partes de FC em texto (.docx convertido) — cada parágrafo com Id Func + horas vira um registro */
 function textoDocx(buf) {
+  if (!XLSX) return '';
   const cfb = XLSX.CFB.read(buf, { type: 'buffer' });
   const i = cfb.FullPaths.findIndex(p => /word\/document\.xml$/.test(p)); if (i < 0) return '';
   return Buffer.from(cfb.FileIndex[i].content).toString('utf8').replace(/<\/w:p>/g, '\n').replace(/<w:tab\/>/g, ' ').replace(/<[^>]+>/g, '')
@@ -378,8 +384,10 @@ function auditar(FILES, log = () => {}, opts = {}) {
   const RG = Object.assign({}, REGRAS_ARQ, FILES.regras || {});
   const AP = [], HE = [], CH = [], PELSTATS = {};
   const st = pel => (PELSTATS[pel] = PELSTATS[pel] || { R: 0, A: 0, B: 0, ok: 0 });
+  const uidOf = s => { let x = 5381; for (let i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) >>> 0; return x.toString(36); };
   const push = (sev, pel, mil, ver, txt, orient) => {
-    pel = canonPel(pel); AP.push({ sev, pel: pel || '—', mil: mil || '—', ver, txt, orient: orient || '' }); st(pel || '—')[sev]++;
+    pel = canonPel(pel) || '—'; mil = mil || '—';
+    AP.push({ sev, pel, mil, ver, txt, orient: orient || '', uid: uidOf(pel + '|' + mil + '|' + ver + '|' + txt) }); st(pel)[sev]++;
   };
   const W = k => (FILES[k] || []).filter(a => a && (a.wb || a.buf || a.text));
 
@@ -418,6 +426,12 @@ function auditar(FILES, log = () => {}, opts = {}) {
     }
   }
   e193.forEach(r => { if (r.ini.getFullYear() === ANO && r.ini.getMonth() + 1 === MES) { const d = r.ini.getDate(); ((EREG[r.id] = EREG[r.id] || {})[d] = EREG[r.id][d] || []).push(r); } });
+  /* mês em andamento: o E-193 é lançado dia a dia — cruza só até o dia anterior ao último lançado */
+  const diasE = Object.values(EREG).flatMap(o => Object.keys(o).map(Number));
+  const ultE = diasE.length ? Math.max(...diasE) : 0;
+  const LIM = opts.ateDia || (temE193 && ultE < ND ? Math.max(ultE - 1, 1) : ND);
+  const COMPLETO = LIM >= ND;
+  if (!COMPLETO) log(`Mês em andamento: cruzamentos até o dia ${p2(LIM)} (fechamento de carga/HE fica para o mês completo)`);
   const guerraE = {}; e193.forEach(r => { (guerraE[r.id] = guerraE[r.id] || new Set()).add(r.gN); });
   const pelDoReg = r => (RG.viaturasPelotaoAEM || ['AEM', 'AT']).some(p => new RegExp('^' + p + '-', 'i').test(r.viat)) ? 'AEM + AT' : canonPel(obmCurta(r.obm));
 
@@ -477,7 +491,7 @@ function auditar(FILES, log = () => {}, opts = {}) {
       /* siglas, dias em branco, jornada > 24h */
       const inval = DIAS.filter(d => D[d].inval.length).map(d => `${p2(d)} "${D[d].inval.join(' ')}"`);
       if (inval.length) push('A', pel, nome, 'Sigla', `Sigla fora da tabela oficial do mapa: ${inval.join('; ')}`, 'Corrigir conforme as abas Siglas_Ord / Siglas_Comp / Siglas_HE');
-      const brancos = DIAS.filter(d => !D[d].o && !D[d].c && !D[d].h);
+      const brancos = DIAS.filter(d => d <= LIM && !D[d].o && !D[d].c && !D[d].h);
       if (brancos.length) push('A', pel, nome, 'Dias em branco', `${brancos.length} dia(s) sem lançamento: ${listaDias(brancos)}`, 'Lançar F (folga) ou a sigla correta — não deixar dia vazio');
       const mais24 = DIAS.filter(d => D[d].ho + D[d].hc + D[d].hh > (RG.jornadaMaxima || 24));
       if (mais24.length) push('R', pel, nome, 'Jornada > 24h', mais24.map(d => `${p2(d)}: ${D[d].ho + D[d].hc + D[d].hh}h (${[D[d].o, D[d].c, D[d].h].filter(Boolean).join(' ')})`).join('; '), 'Nenhum dia pode passar de 24h (IR 003)');
@@ -490,7 +504,8 @@ function auditar(FILES, log = () => {}, opts = {}) {
 
       /* tira-teima: HE 3ª (excedente real) × Total Horas Extras (linha HE) */
       const { he3, heLin, trab } = m, cg = m.carga ?? carga;
-      if (he3 != null && he3 < -1 && !(heLin > 0))
+      if (!COMPLETO) { /* carga e HE só se fecham com o mês completo */ }
+      else if (he3 != null && he3 < -1 && !(heLin > 0))
         push('R', pel, nome, 'Carga não fechada', `Fechou ${trab ?? '?'}h de ${cg}h devidas — faltam ${(-he3).toFixed(0)}h`, 'Completar com EXP/serviço; se for afastamento, lançar a sigla do período');
       else if (he3 != null && heLin != null && Math.abs(Math.max(he3, 0) - heLin) >= 1) {
         const dif = Math.max(he3, 0) - heLin;
@@ -503,7 +518,7 @@ function auditar(FILES, log = () => {}, opts = {}) {
         } else push('R', pel, nome, 'HE a maior', `Linha HE soma ${heLin.toFixed(0)}h, mas o excedente real é ${he3.toFixed(0)}h (total ${trab ?? '?'}h − carga ${cg}h): ${(-dif).toFixed(0)}h de HE sem carga cumprida`,
           'HE só depois de completar a carga ordinária — rever turnos/CM/afastamentos do mês');
       }
-      if (depois.length) {
+      if (depois.length && COMPLETO) {
         const txt = `HE começa em ${p2(he1)}, mas há turno/CM depois: ${depois.map(d => p2(d) + ' (' + [D[d].turno, D[d].tc === 'CM' ? D[d].c : ''].filter(Boolean).join(' ') + ')').join(', ')}`;
         if (hPartes) push('B', pel, nome, 'Ordem HE × carga', txt + ' — coberto por Parte de FC', 'Correto quando o excedente vira FC');
         else push('R', pel, nome, 'Ordem HE × carga', txt, 'Após o início da HE, todo serviço vai na linha HE — senão horas extras viram ordinárias e não são pagas');
@@ -538,6 +553,7 @@ function auditar(FILES, log = () => {}, opts = {}) {
         const minH = RG.minHorasServico || 4, tol = RG.toleranciaHorasDia || 3;
         const soE = [], soM = [], dif = [], emAfast = [];
         for (const d of DIAS) {
+          if (d > LIM) break;
           const a = Hm[d] || 0, b = He[d] || 0;
           if (D[d].ab && (EREG[m.id]?.[d] || []).length) emAfast.push(d);
           else if (D[d].ab) continue;
@@ -548,7 +564,7 @@ function auditar(FILES, log = () => {}, opts = {}) {
         let idTrocado = false;
         if (!EH[m.id] && Object.values(Hm).some(v => v)) {
           const sob = N(m.nome).split(' ').slice(1);
-          const alt = []; for (const [i, gs] of Object.entries(guerraE)) if (!IDS_MAPA.has(+i)) for (const g of gs) { const ult = g.split(' ').pop(); if (ult && ult.length >= 3 && sob.includes(ult)) alt.push(`${g} (Id ${i})`); }
+          const alt = []; for (const [i, gs] of Object.entries(guerraE)) if (!IDS_MAPA.has(+i) && !(M.lista.length && M.porId[i] && N(M.porId[i].guerra) && !sob.includes(N(M.porId[i].guerra).split(' ').pop()))) for (const g of gs) { const ult = g.split(' ').pop(); if (ult && ult.length >= 3 && sob.includes(ult)) alt.push(`${g} (Id ${i})`); }
           if (alt.length) { idTrocado = true; push('R', pel, nome, 'Cadastro Id Func', `Id Func ${m.id} do mapa não aparece no E-193 do mês; no E-193 há ${[...new Set(alt)].join('; ')}`, 'Conferir o Id Func correto no RHE e corrigir no mapa (aba EFETIVO) ou no cadastro do E-193'); }
         }
         if (!idTrocado) {
@@ -663,6 +679,7 @@ function auditar(FILES, log = () => {}, opts = {}) {
     };
     const naoId = {}, falta = {}, escDia = {};
     for (const x of exp) {
+      if (x.dia > LIM) continue;
       const id = resolve(x.pel, x);
       if (!id) { (naoId[x.pel] = naoId[x.pel] || new Set()).add(x.bruto); continue; }
       (escDia[x.pel + '|' + x.dia] = escDia[x.pel + '|' + x.dia] || new Set()).add(id);
@@ -692,7 +709,7 @@ function auditar(FILES, log = () => {}, opts = {}) {
   for (let i = AP.length - 1; i >= 0; i--) if (AP[i].ver === 'Cadastro' && idTroc.has(AP[i].pel + '|' + AP[i].mil)) { st(AP[i].pel)[AP[i].sev]--; AP.splice(i, 1); }
   const ordem = { R: 0, A: 1, B: 2 };
   AP.sort((a, b) => ordem[a.sev] - ordem[b.sev] || a.pel.localeCompare(b.pel) || a.mil.localeCompare(b.mil));
-  return { AP, HE, CH, PELSTATS, MES, ANO, ultDia: ND, nDiasMes: ND, mapaAte: ND, carga };
+  return { AP, HE, CH, PELSTATS, MES, ANO, ultDia: LIM, nDiasMes: ND, mapaAte: ND, carga, completo: COMPLETO };
 }
 
-module.exports = { auditar, rint, fmtBRL, canonPel, parseMapa, parseE193, textoDocx };
+if (typeof module !== 'undefined' && module.exports) module.exports = { auditar, rint, fmtBRL, canonPel, parseMapa, parseE193, textoDocx };
