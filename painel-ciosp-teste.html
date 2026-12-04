@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel COBOM — 1º BBM</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PAINEL COBOM — 1º BBM
+   Alvo: TV 55" 1920x1080 via HDMI, modo quiosque, sem interação.
+   Palco fixo de 1920x1080 escalado por transform: nunca há scroll.
+   ============================================================ */
+
+:root{
+  --bg:        #0b1120;
+  --bg-card:   rgba(30, 41, 59, .82);
+  --linha:     rgba(255,255,255,.10);
+  --txt:       #e8eef7;
+  --txt-fraco: #8fa3bd;
+  --laranja:   #FF8C00;
+  --ouro:      #FFD700;
+  --vermelho:  #B91C1C;
+  --amarelo:   #EAB308;
+  --verde:     #2E7D32;
+  --ok:        #4ade80;
+  --alerta:    #f87171;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden}
+body{font-family:'Inter',sans-serif;color:var(--txt)}
+
+/* A folha fica presa no canto (0,0) e o script a escala e centraliza com
+   translate + scale. Antes ela era centralizada pela grade: quando passava da
+   largura da janela, o navegador a encostava à esquerda, a escala era feita
+   pelo meio dela e o painel ficava deslocado e cortado à direita no PC. */
+#viewport{position:fixed;inset:0;background:var(--bg);overflow:hidden}
+#palco{
+  /* A altura é definida pelo script: a folha acompanha a proporção da janela
+     em vez de assumir 1080 fixos. Sem isso, fora do modo tela cheia sobra
+     faixa preta ou falta espaço, porque a janela do navegador é mais baixa
+     que a tela. */
+  /* min-width:0 e max-width são obrigatórios: item de grade tem min-width
+     automático, então um conteúdo interno mais largo empurrava a folha para
+     além dos 1920 e o excesso saía pela direita da tela. */
+  width:1920px;min-width:0;max-width:1920px;height:1080px;overflow:hidden;
+  transform-origin:0 0;position:absolute;left:0;top:0;
+  padding:18px 24px 0;display:flex;flex-direction:column;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(30,41,59,.55) 0%, rgba(11,17,32,.97) 70%),
+    var(--bg);
+}
+#palco::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:url('https://github.com/ciabm-1bbm/site/blob/main/images/brasao_1BBM_PARA_site.png?raw=true') center/620px no-repeat;
+  opacity:.05;filter:grayscale(100%);
+}
+#palco > *{position:relative;z-index:1}
+
+/* ---------- Cabeçalho ---------- */
+header{display:flex;align-items:center;gap:26px;padding-bottom:14px;border-bottom:2px solid var(--linha)}
+header img{height:64px}
+.titulo{flex:1}
+.titulo h1{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:700;letter-spacing:3px;line-height:1}
+.titulo h1 b{color:var(--laranja)}
+.titulo p{font-size:15px;color:var(--txt-fraco);letter-spacing:4px;text-transform:uppercase;margin-top:4px}
+
+.relogio{text-align:right;line-height:1}
+.relogio .hora{font-family:'Barlow Condensed',sans-serif;font-size:72px;font-weight:700;letter-spacing:2px;font-variant-numeric:tabular-nums}
+.relogio .data{font-size:15px;color:var(--txt-fraco);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+
+/* Anel de atualização: a assinatura do painel. Fecha a volta a cada ciclo
+   e some por um instante quando os dados chegam. */
+.pulso{display:flex;flex-direction:column;align-items:center;gap:6px;width:96px}
+.anel{width:64px;height:64px;transform:rotate(-90deg)}
+.anel circle{fill:none;stroke-width:5;stroke-linecap:round}
+.anel .trilho{stroke:rgba(255,255,255,.10)}
+.anel .barra{stroke:var(--laranja);transition:stroke-dashoffset .95s linear,stroke .3s}
+.pulso.erro .anel .barra{stroke:var(--alerta)}
+.pulso .rotulo{font-size:11px;letter-spacing:2px;color:var(--txt-fraco);text-transform:uppercase;text-align:center}
+.pulso.erro .rotulo{color:var(--alerta)}
+
+/* ---------- Telas ---------- */
+main{flex:1;min-height:0;padding:12px 0 6px;display:flex}
+
+/* Tela única em 16:9. Linha de cima com os três painéis de situação, meio com
+   as estatísticas e base com as guarnições. As alturas são fracionárias, então
+   a grade se acomoda sozinha se a faixa de ocorrência ao vivo aparecer. */
+#grade-painel > *{min-width:0;min-height:0}
+#grade-painel{
+  flex:1;min-height:0;min-width:0;display:grid;gap:11px;
+  grid-template-columns:300px 330px minmax(0,1fr);
+  /* A primeira linha tem altura mínima garantida: o conteúdo dela é fixo
+     (números e etiquetas) e não tem como encolher. As outras duas dividem o
+     que sobrar. */
+  grid-template-rows:minmax(200px,0.5fr) minmax(0,0.92fr) minmax(0,1.24fr);
+}
+#p-efetivo    {grid-area:1/1/2/2}
+#p-viaturas   {grid-area:1/2/2/3}
+#p-aneis      {grid-area:1/3/2/4}
+#painel-oco   {grid-area:2/1/3/4}
+#p-guarnicoes {grid-area:3/1/4/4}
+
+/* Faixa de ocorrência ao vivo. Fica fora da grade e some quando não há nada —
+   estatística é o normal do painel, ocorrência correndo é a exceção. */
+#faixa-oco{display:flex;align-items:stretch;gap:14px;margin-top:10px;
+  border:1px solid rgba(239,68,68,.5);border-left:6px solid #ef4444;border-radius:10px;
+  background:linear-gradient(90deg,rgba(239,68,68,.16),rgba(239,68,68,.04));
+  padding:7px 14px;animation:respira 2.6s ease-in-out infinite}
+#faixa-oco[hidden]{display:none}
+.faixa-n{display:flex;align-items:center;gap:9px;flex:none;padding-right:14px;
+  border-right:1px solid rgba(255,255,255,.12)}
+.faixa-n b{font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:700;
+  line-height:.85;color:#ff5a4d;font-variant-numeric:tabular-nums}
+.faixa-n span{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;line-height:1.05}
+.faixa-lista{flex:1;min-width:0;display:flex;gap:20px;align-items:center;overflow:hidden}
+.faixa-item{display:flex;align-items:baseline;gap:7px;white-space:nowrap;min-width:0}
+.faixa-item .h{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;
+  font-variant-numeric:tabular-nums}
+.faixa-item .n{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:600;
+  letter-spacing:.5px}
+.faixa-item .e{font-size:12px;color:var(--txt-fraco);overflow:hidden;text-overflow:ellipsis}
+
+
+.painel{
+  background:var(--bg-card);border:1px solid var(--linha);border-radius:10px;
+  border-left:5px solid var(--cor,var(--laranja));
+  padding:9px 14px 11px;display:flex;flex-direction:column;overflow:hidden;
+}
+.painel > h2{
+  font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;letter-spacing:2px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-bottom:5px;margin-bottom:7px;border-bottom:1px solid var(--linha);flex:none;
+}
+.painel > h2 .selo{
+  font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;
+  color:var(--cor);background:color-mix(in srgb,var(--cor) 18%,transparent);
+  border:1px solid color-mix(in srgb,var(--cor) 45%,transparent);
+  padding:3px 10px;border-radius:99px;
+}
+.corpo{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column}
+
+/* Número grande e composição lado a lado. */
+.linha-topo{display:flex;align-items:center;gap:14px;flex:none}
+.postos{list-style:none;display:flex;flex-direction:column;gap:1px}
+.postos li{display:flex;align-items:baseline;gap:7px}
+.postos b{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:700;
+  line-height:1.15;font-variant-numeric:tabular-nums;min-width:26px;text-align:right;color:var(--cor)}
+.postos span{font-size:9.5px;letter-spacing:1.4px;color:var(--txt-fraco);text-transform:uppercase}
+
+/* Estado da frota: verde quando tudo está em casa, âmbar quando há viatura
+   fora. É a linha que o comando lê de relance. */
+.estado-frota{flex:none;margin-top:9px;padding:5px 9px;border-radius:6px;
+  font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;
+  text-align:center;background:rgba(74,222,128,.13);border:1px solid rgba(74,222,128,.32);
+  color:var(--ok)}
+.estado-frota.ocupada{background:rgba(234,179,8,.14);border-color:rgba(234,179,8,.35);color:var(--amarelo)}
+#vtr-empenhadas{margin-top:7px}
+
+/* Q1 — viaturas */
+.numerao{display:flex;align-items:baseline;gap:14px;margin-bottom:4px}
+.numerao .n{font-family:'Barlow Condensed',sans-serif;font-size:50px;font-weight:700;line-height:.85;font-variant-numeric:tabular-nums;color:var(--cor)}
+.numerao .rot{font-size:11px;color:var(--txt-fraco);letter-spacing:2px;text-transform:uppercase;line-height:1.3}
+.numerao .rot b{display:block;font-size:13px;color:var(--txt);letter-spacing:.5px}
+/* Empenhada continua na lista, só apagada — sumir com ela esconderia metade
+   do quadro operacional. */
+.chip.ocupada{opacity:.45;border-bottom-style:dashed}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0;margin-top:8px}
+.split section{display:flex;flex-direction:column;min-height:0}
+.split h3{font-size:12px;letter-spacing:3px;color:var(--txt-fraco);text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between}
+.split h3 span{color:var(--txt);font-weight:900;font-size:16px}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;overflow:hidden}
+.chip{
+  font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:600;letter-spacing:.5px;
+  background:rgba(255,255,255,.06);border:1px solid var(--linha);border-radius:5px;padding:1px 6px;
+  border-bottom:3px solid var(--c,var(--laranja));
+}
+/* Passando o mouse na viatura, o painel diz de qual pelotão ela é. */
+#vtr-combate .chip, #vtr-apoio .chip, .empenhadas .chip{cursor:pointer}
+#vtr-combate .chip:hover, #vtr-apoio .chip:hover, .empenhadas .chip:hover{
+  background:rgba(255,255,255,.14)}
+
+/* Q2 — efetivo por pelotão */
+.pelotoes{flex:1;min-height:0;display:grid;grid-template-rows:repeat(auto-fit,minmax(0,1fr));gap:5px;align-content:start}
+.linha-pel{display:grid;grid-template-columns:168px 1fr 46px;align-items:center;gap:12px}
+.linha-pel .nome{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:600;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.linha-pel .barra{height:16px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden}
+.linha-pel .barra i{display:block;height:100%;background:var(--c);border-radius:4px;transition:width .6s ease}
+.linha-pel .qtd{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+
+/* Q3 — tropa */
+.grade-tropa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none}
+.bloco{background:rgba(255,255,255,.04);border:1px solid var(--linha);border-radius:7px;padding:4px 6px;text-align:center}
+.bloco .v{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;line-height:.9;font-variant-numeric:tabular-nums}
+.bloco .k{font-size:10px;letter-spacing:2px;color:var(--txt-fraco);text-transform:uppercase;margin-top:2px}
+
+/* Diurno e noturno numa linha só. Antes eram duas caixas altas com ícone,
+   número e legenda empilhados — ocupavam metade do quadro para dizer dois
+   números, e a nota das 24 h acabava por cima delas. */
+.turnos{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px;flex:none}
+.turno{border-radius:7px;padding:5px 9px;display:flex;align-items:baseline;gap:7px;
+  border:1px solid var(--linha)}
+.turno .i{font-size:14px;line-height:1}
+.turno b{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;
+  line-height:1;font-variant-numeric:tabular-nums}
+.turno .k{font-size:10px;letter-spacing:1.5px;color:var(--txt-fraco);text-transform:uppercase}
+.turno.dia{background:rgba(234,179,8,.13);border-color:rgba(234,179,8,.32)}
+.turno.noite{background:rgba(56,189,248,.13);border-color:rgba(56,189,248,.32)}
+
+.nota-turno{flex:none;margin-top:5px;font-size:9.5px;color:var(--txt-fraco);text-align:center;line-height:1.3}
+.nota-turno b{color:var(--txt)}
+
+/* Efetivo por pelotão em etiquetas, no mesmo formato das viaturas: o detalhe
+   de quem é quem está logo abaixo, nas fotos das guarnições. */
+.chips-pel{align-content:flex-start;gap:5px}
+.chip-pel{display:flex;align-items:center;gap:6px;padding:2px 8px 3px;border-radius:5px;
+  background:rgba(255,255,255,.05);border:1px solid var(--linha);
+  border-left:4px solid var(--c);cursor:pointer}
+.chip-pel:hover{background:rgba(255,255,255,.13)}
+.chip-pel .p{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;
+  letter-spacing:.5px;color:var(--txt);white-space:nowrap}
+.chip-pel .q{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;
+  font-variant-numeric:tabular-nums;color:var(--c);line-height:1}
+.chip-pel .v{font-size:9.5px;letter-spacing:.5px;color:var(--txt-fraco);white-space:nowrap}
+.chip-pel.zerado{opacity:.35}
+
+.selo-turno{font-family:'Inter',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;
+  padding:3px 10px;border-radius:99px}
+
+/* Cursor: sumido enquanto ninguém mexe (é um telão), reaparece ao primeiro
+   movimento do mouse e some de novo depois de três segundos parado. */
+html,body{cursor:default}
+body.parado{cursor:none}
+
+/* Tooltip da guarnição. Fica pendurado no palco, não dentro do quadrante:
+   o quadrante tem overflow:hidden e cortaria a caixa pela metade. */
+#tooltip{
+  /* Sem transform: a posição é calculada no script, que mede a caixa e a
+     encaixa dentro do palco. Assim ela nunca vaza pela borda da TV. */
+  position:absolute;z-index:50;pointer-events:none;opacity:0;
+  transition:opacity .14s ease;
+  background:rgba(10,16,28,.97);border:1px solid var(--c,var(--linha));
+  border-top:4px solid var(--c,var(--laranja));border-radius:10px;
+  padding:10px 13px 11px;min-width:215px;max-width:360px;
+  box-shadow:0 12px 40px rgba(0,0,0,.7)}
+#tooltip.on{opacity:1}
+#tooltip h4{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;
+  letter-spacing:1.5px;color:var(--c);margin-bottom:2px}
+#tooltip .sub{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--txt-fraco);margin-bottom:8px}
+#tooltip .vtr-bloco{margin-top:9px}
+#tooltip .vtr-bloco:first-of-type{margin-top:0}
+#tooltip .vtr-cab{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;
+  letter-spacing:1px;color:var(--txt);padding-bottom:3px;margin-bottom:5px;
+  border-bottom:1px solid var(--linha);display:flex;justify-content:space-between;gap:14px}
+#tooltip .vtr-cab span{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:1px;color:var(--txt-fraco)}
+#tooltip ul{list-style:none;display:flex;flex-direction:column;gap:3px}
+#tooltip li{display:flex;justify-content:space-between;gap:14px;font-size:12.5px;line-height:1.25}
+#tooltip li b{font-weight:600;color:var(--txt)}
+#tooltip li i{font-style:normal;font-size:11px;letter-spacing:1px;text-transform:uppercase;
+  color:var(--txt-fraco);white-space:nowrap;padding-top:2px}
+#tooltip li.repetido i{color:var(--laranja)}
+#tooltip .rodape-tip{margin-top:8px;padding-top:6px;border-top:1px solid var(--linha);
+  font-size:11px;color:var(--txt-fraco)}
+
+/* Consolidado do mês. Ocupa o quadrante quando não há ocorrência correndo —
+   ou quando o AODC não responde, que é o caso fora da rede do e193. */
+.mes-cab{flex:none;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding-bottom:7px;margin-bottom:7px;border-bottom:1px solid var(--linha)}
+.mes-total{font-family:'Barlow Condensed',sans-serif;font-size:54px;font-weight:700;
+  line-height:.82;font-variant-numeric:tabular-nums;color:var(--laranja)}
+.mes-txt{font-size:14px;color:var(--txt-fraco);line-height:1.35}
+.mes-txt b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:19px;
+  font-weight:700;letter-spacing:2px;color:var(--txt);text-transform:uppercase}
+.mes-hoje{margin-left:auto;display:flex;align-items:center;gap:10px;
+  padding:6px 14px 7px;border-radius:10px;border:1px solid rgba(74,222,128,.35);
+  background:rgba(74,222,128,.10)}
+.mes-hoje.sem{border-color:var(--linha);background:rgba(255,255,255,.03)}
+.mes-hoje-n{font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:700;
+  line-height:.85;font-variant-numeric:tabular-nums;color:var(--ok)}
+.mes-hoje.sem .mes-hoje-n{color:var(--txt-fraco)}
+.mes-hoje-t{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;
+  letter-spacing:2px;line-height:1.05;color:var(--txt)}
+.mes-hoje-t span{font-family:'Inter',sans-serif;font-size:11px;font-weight:400;
+  letter-spacing:.5px;color:var(--txt-fraco);text-transform:none}
+.mes-aviso{flex-basis:100%;font-size:12px;color:var(--ouro);letter-spacing:.5px}
+
+/* Duas colunas: mês à esquerda, dia à direita. Cada natureza é uma linha
+   onde a própria barra é o fundo — sem coluna separada para o gráfico, o
+   rótulo ganha a largura toda e para de ser cortado. */
+/* Dois blocos de tempo (mês e dia), cada um repartido em natureza e pelotão. */
+.barras-mes{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bloco-tempo{display:flex;flex-direction:column;min-height:0}
+.bloco-tempo + .bloco-tempo{border-left:2px solid var(--linha);padding-left:16px}
+/* Divisória e folga entre natureza e pelotão: sem elas a barra de uma lista
+   encostava no rótulo da outra e o quadro virava um borrão. */
+.duplo{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.duplo .col-nat + .col-nat{border-left:1px solid var(--linha);padding-left:20px}
+.col-nat{display:flex;flex-direction:column;min-height:0}
+.sub-cab{flex:none;font-size:9.5px;font-weight:700;letter-spacing:1.6px;
+  text-transform:uppercase;color:var(--txt-fraco);padding-bottom:3px;margin-bottom:3px;
+  border-bottom:1px solid var(--linha)}
+.col-nat{display:flex;flex-direction:column;min-height:0}
+.col-cab{flex:none;display:flex;align-items:baseline;gap:9px;padding-bottom:5px;
+  margin-bottom:5px;border-bottom:2px solid var(--c)}
+.col-cab b{font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:700;
+  line-height:.85;font-variant-numeric:tabular-nums;color:var(--c)}
+.col-cab span{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;
+  letter-spacing:2px;color:var(--txt);line-height:1.1;text-transform:uppercase}
+.col-cab span i{display:block;font-style:normal;font-family:'Inter',sans-serif;
+  font-size:10px;font-weight:400;letter-spacing:.5px;color:var(--txt-fraco);text-transform:none}
+/* align-content:stretch + grid-auto-rows:1fr faz as linhas se distribuírem
+   pela altura que houver: cabem as 10 sem corte, seja qual for o quadrante. */
+/* Piso de 17px por linha. Com minmax(0,1fr) a grade espremia as linhas abaixo
+   da altura do texto quando faltava espaço, e os rótulos se sobrepunham —
+   pior que cortar, porque fica ilegível sem parecer defeito. */
+.lista-nat{flex:1;min-height:0;display:grid;gap:2px;align-content:stretch;
+  grid-auto-rows:minmax(17px,1fr)}
+/* Rótulo, barra e número em colunas próprias: o nome da natureza tem espaço
+   garantido e nunca é cortado. A barra é a cor cheia; o trilho atrás é que
+   fica fraco — a cor forte é o dado, não o fundo. */
+.linha-nat{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(24px,.55fr) 26px;
+  align-items:center;gap:7px}
+.linha-nat .rot{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.2px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.linha-nat .trilha{height:7px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.linha-nat .trilha i{display:block;height:100%;border-radius:3px;background:var(--c);
+  box-shadow:0 0 7px color-mix(in srgb, var(--c) 60%, transparent);transition:width .6s ease}
+.linha-nat .val{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;
+  text-align:right;font-variant-numeric:tabular-nums;color:var(--c);line-height:1.2}
+/* Só as do dia abrem detalhe: para o mês, listar guarnição de 700 ocorrências
+   não diria nada útil. */
+.linha-nat.detalhavel{cursor:pointer;border-radius:3px}
+.linha-nat.detalhavel:hover{background:rgba(255,255,255,.06)}
+.linha-nat.detalhavel:hover .rot{color:var(--c)}
+.rodape-pel{flex:none;font-size:9.5px;color:var(--txt-fraco);text-align:right;
+  padding-top:3px;margin-top:2px;border-top:1px solid var(--linha)}
+.bloco-tempo .vazio-dia,
+.col-nat .vazio-dia{flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;color:var(--txt-fraco);font-size:12px;
+  border:2px dashed var(--linha);border-radius:8px;padding:10px;line-height:1.5}
+
+/* ─── Tela de PC ───────────────────────────────────────────────────────
+   Na TV o palco é uma folha fixa de 1920x1080 encolhida para caber, e isso
+   funciona bem em qualquer monitor deitado. O problema é a janela estreita
+   ou em pé — num notebook com o navegador pela metade, tudo vira letra de
+   formiga. Abaixo de 1100px de largura, ou quando a janela fica mais alta
+   que larga, o palco deixa de ser folha fixa: os quadrantes empilham numa
+   coluna só e a página rola normalmente. */
+@media (max-width:1100px), (max-aspect-ratio:1/1){
+  html,body{overflow:auto}
+  #viewport{position:static;display:block;min-height:100vh}
+  #palco{position:relative;width:100%!important;max-width:none;height:auto;min-height:100vh;transform:none!important;padding:14px}
+  #palco::before{background-size:340px}
+
+  header{flex-wrap:wrap;gap:14px}
+  .titulo h1{font-size:26px;letter-spacing:1px}
+  .relogio .hora{font-size:46px}
+
+  main{flex:none;display:block}
+  #grade-painel{grid-template-columns:1fr;grid-template-rows:none;gap:12px}
+  #p-viaturas,#p-tropa,#p-aneis,#painel-oco,#p-guarnicoes{grid-area:auto}
+  .painel{min-height:280px}
+  #faixa-oco{flex-wrap:wrap}
+  .faixa-lista{flex-wrap:wrap;gap:10px}
+
+  .aneis{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+  .barras-mes{grid-template-columns:1fr;gap:12px}
+  .bloco-tempo + .bloco-tempo{border-left:0;padding-left:0;
+    border-top:2px solid var(--linha);padding-top:12px}
+  .grade-guarnicoes{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .linha-nat{grid-template-columns:minmax(0,1.3fr) minmax(40px,1fr) 28px}
+  .barras-mes .lista-nat{grid-auto-rows:22px}
+
+  /* Com a página rolando, o balão preso ao palco ficaria fora de lugar. */
+  #tooltip{display:none}
+  body.parado{cursor:default}
+}
+
+/* ─── Guarnições com foto ──────────────────────────────────────────────
+   Este bloco havia se perdido numa edição anterior; as classes existiam no
+   script mas não tinham estilo. Refeito com as fotos menores, para a segunda
+   fileira de cada guarnição caber sem corte. */
+#tela-guarnicoes{flex:1;min-height:0;display:flex;flex-direction:column}
+/* Estado vazio, usado quando não há guarnição montada nem estatística. */
+.vazio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;color:var(--txt-fraco);text-align:center;border:2px dashed var(--linha);
+  border-radius:9px;padding:12px}
+.vazio .icone{font-size:38px;opacity:.4}
+.vazio strong{font-family:'Barlow Condensed',sans-serif;font-size:20px;letter-spacing:1.5px;color:var(--txt)}
+.vazio span{font-size:12px;max-width:420px;line-height:1.5}
+.grade-guarnicoes{flex:1;min-height:0;display:grid;
+  grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+
+.card-guarnicao{background:var(--bg-card);border:1px solid var(--linha);
+  border-left:4px solid var(--cor);border-radius:8px;padding:7px 8px;
+  display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.card-guarnicao h3{font-family:'Barlow Condensed',sans-serif;font-size:17px;
+  font-weight:700;letter-spacing:1.5px;line-height:1.05}
+.card-guarnicao .vtr{font-size:9px;letter-spacing:.6px;color:var(--cor);
+  font-weight:700;margin-bottom:5px;line-height:1.35}
+
+.fotos{flex:1;min-height:0;display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(41px,1fr));
+  gap:4px;align-content:start;justify-items:center}
+.militar{width:100%;max-width:48px;min-width:0}
+.retrato{position:relative;width:100%;aspect-ratio:3/4;border-radius:5px;
+  overflow:hidden;background:rgba(255,255,255,.05);border:1px solid var(--linha);
+  display:grid;place-items:center}
+.retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+/* Silhueta de bombeiro enquanto a foto não é enviada. */
+.retrato .silhueta{width:62%;height:auto;opacity:.32;color:var(--txt-fraco)}
+/* O nome quebra em até duas linhas em vez de virar reticências. "SD TEMP
+   RHODEN" cabia pela metade; agora aparece inteiro, com a fonte um ponto
+   menor. */
+.militar .nm{font-size:7.5px;font-weight:700;margin-top:3px;line-height:1.12;
+  text-align:center;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.militar .fn{font-size:6.5px;letter-spacing:.3px;color:var(--txt-fraco);
+  text-transform:uppercase;text-align:center;line-height:1.1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Rodapé de assinatura: uma linha, discreta, encostada à direita. Não é
+   informação operacional — é procedência, e não deve competir com o painel. */
+footer{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:7px;
+  padding:3px 2px 4px;border-top:1px solid var(--linha);
+  font-size:9px;letter-spacing:.5px;color:#7d8896;white-space:nowrap}
+footer .sep{opacity:.45}
+/* Leitura velha fica âmbar: num painel de situação, dado parado precisa
+   aparecer, senão o comando lê a escala de três horas atrás como se fosse a
+   de agora. */
+footer .velha{color:var(--ouro)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div id="viewport"><div id="palco">
+
+  <header>
+    <img src="https://github.com/ciabm-1bbm/site/blob/main/images/brasao_1BBM_PARA_site.png?raw=true" alt="">
+    <div class="titulo">
+      <h1>COBOM · <b>1º BATALHÃO</b> DE BOMBEIROS MILITARES</h1>
+      <p>Panorama operacional do dia</p>
+    </div>
+    <div class="pulso" id="pulso">
+      <svg class="anel" viewBox="0 0 64 64">
+        <circle class="trilho" cx="32" cy="32" r="27"></circle>
+        <circle class="barra" id="anel-barra" cx="32" cy="32" r="27" stroke-dasharray="169.6" stroke-dashoffset="0"></circle>
+      </svg>
+      <div class="rotulo" id="pulso-rotulo">Atualizando</div>
+    </div>
+    <div class="relogio">
+      <div class="hora" id="hora">--:--:--</div>
+      <div class="data" id="data">—</div>
+    </div>
+  </header>
+
+  <!-- Faixa de ocorrência ao vivo: só aparece quando há alguma correndo. -->
+  <div id="faixa-oco" hidden>
+    <div class="faixa-n"><b id="faixa-num">0</b><span>em<br>andamento</span></div>
+    <div class="faixa-lista" id="faixa-lista"></div>
+  </div>
+
+  <main>
+    <div id="grade-painel">
+
+      <!-- Três quadros sem repetição: gente, frota e frações. Cada número
+           aparece num lugar só. -->
+      <!-- Efetivo: número grande à esquerda, composição à direita. Empilhar
+           tudo era o que estourava a altura do quadro. -->
+      <div class="painel" id="p-efetivo" style="--cor:var(--verde)">
+        <h2>Efetivo de serviço <span class="selo" id="ef-turno">—</span></h2>
+        <div class="corpo">
+          <div class="linha-topo">
+            <div class="numerao">
+              <div class="n" id="ef-total">0</div>
+              <div class="rot">militares<br><b>turno corrente</b></div>
+            </div>
+            <ul class="postos">
+              <li><b id="t-of">0</b><span>Oficiais</span></li>
+              <li><b id="t-sgt">0</b><span>Sargentos</span></li>
+              <li><b id="t-pr">0</b><span>Praças</span></li>
+            </ul>
+          </div>
+          <div class="turnos">
+            <div class="turno dia"><span class="i">☀</span><b id="t-dia">0</b><span class="k">diurno</span></div>
+            <div class="turno noite"><span class="i">☾</span><b id="t-noite">0</b><span class="k">noturno</span></div>
+          </div>
+          <div class="nota-turno" id="nota-24h">—</div>
+        </div>
+      </div>
+
+      <!-- Viaturas: só o quantitativo. Os prefixos de cada fração já aparecem
+           no quadro ao lado, e repeti-los aqui era o que transbordava. -->
+      <div class="painel" id="p-viaturas" style="--cor:var(--laranja)">
+        <h2>Viaturas <span class="selo" id="selo-vtr">—</span></h2>
+        <div class="corpo">
+          <div class="linha-topo">
+            <div class="numerao">
+              <div class="n" id="vtr-total">0</div>
+              <div class="rot">viaturas<br><b>na escala do dia</b></div>
+            </div>
+            <ul class="postos">
+              <li><b id="vtr-combate-n">0</b><span>Combate</span></li>
+              <li><b id="vtr-apoio-n">0</b><span>Apoio</span></li>
+            </ul>
+          </div>
+          <div class="estado-frota" id="vtr-estado">—</div>
+          <div class="chips" id="vtr-empenhadas"></div>
+        </div>
+      </div>
+
+      <div class="painel" id="p-aneis" style="--cor:var(--amarelo)">
+        <h2>Frações de serviço <span class="selo" id="selo-pel">—</span></h2>
+        <div class="corpo"><div class="chips chips-pel" id="lista-pelotoes"></div></div>
+      </div>
+
+      <div class="painel" id="painel-oco" style="--cor:var(--laranja)">
+        <h2>Estatísticas de ocorrências atendidas <span class="selo" id="selo-oco">—</span></h2>
+        <div class="corpo">
+          <div class="mes-cab" id="mes-cab"></div>
+          <div class="barras-mes" id="barras-mes"></div>
+        </div>
+      </div>
+
+      <div class="painel" id="p-guarnicoes" style="--cor:var(--verde)">
+        <h2>Guarnições de serviço <span class="selo" id="selo-guarnicoes">1ª e 2ª Cia</span></h2>
+        <div class="corpo"><div id="tela-guarnicoes"></div></div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="tooltip"></div>
+
+  <footer>
+    <span id="rodape-fonte">Fonte: Sistema E-193 · CBMRS</span>
+    <span class="sep">·</span>
+    <span id="rodape-atualizacao">aguardando primeira leitura</span>
+  </footer>
+
+</div></div>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO — é aqui que se mexe no dia a dia
+   ============================================================ */
+const CONFIG = {
+  // Mesma fonte já usada pelo guarnicoes.html (Apps Script do scraper E-193)
+  urlGuarnicoes: "https://script.google.com/macros/s/AKfycbyJtHsY61b2wj8ZATEAZGoYeNx4-3G2GqDCds1RA8nF8JBHR2FVXRuEEzoq9MmyMONF/exec",
+
+  // Ocorrências ativas — mesma fonte do painel do AODC. O oc.php devolve HTML,
+  // não JSON, e é lido pelo mesmo interpretador do painel oficial.
+  // Os caminhos são tentados em ordem até um responder:
+  //   "/aodc/oc.php"  → funciona hospedado dentro do e193, e também sob o servidor.py
+  //   "proxy.php"     → quando o painel estiver num servidor com PHP
+  fontesOcorrencias: ["/aodc/oc.php", "proxy.php"],
+
+  // Espelho publicado no repositório pelo coletor. É o caminho que funciona
+  // fora da rede do e193: o navegador não lê o oc.php de outro domínio, mas
+  // lê o JSON de casa sem problema. Fica alguns minutos atrás do tempo real,
+  // que é a cadência do GitHub Actions.
+  // Desde dez/2026 o oc.php exige login; o coletor monitor-aodc.js (repositório
+  // guarnicao) lê a página a cada ~30 s e publica este JSON no branch "ao-vivo".
+  // Lido pelo raw.githubusercontent.com para não depender do GitHub Pages.
+  espelhoOcorrencias: "https://raw.githubusercontent.com/ciabm-1bbm/site/ao-vivo/dados/AODC_ATIVAS.json",
+
+  // Consolidado mensal de ocorrências — mesmo repositório da página de estatísticas
+  repoDados: "https://raw.githubusercontent.com/ciabm-1bbm/site/main",
+  // Exportação CSV do E193 › Relatórios › Mapa › Calor BBM, filtrada no 1º BBM,
+  // do dia 1 até hoje. É a fonte preferida: já vem filtrada e alcança o dia.
+  arquivoMesAtual: "dados/PAINEL_MES_ATUAL.csv",
+
+  // Pasta com os 3x4. Nome do arquivo = ID funcional (7 dígitos) + .jpg
+  // Pasta das fotos 3x4. O painel tenta dois nomes de arquivo, nesta ordem:
+  //   1) nomedeguerra_idfuncional.jpg   (ex.: medeiros_2822130.jpg)
+  //   2) idfuncional.jpg                (ex.: 2822130.jpg)
+  // Assim vale o nome que for mais prático de organizar, e a matrícula
+  // sozinha continua funcionando como rede de segurança.
+  urlFotos: "https://raw.githubusercontent.com/ciabm-1bbm/site/main/images/fotos-ciosp/",
+
+  intervaloDados: 15000,   // releitura das ocorrências (muda o tempo todo)
+  // Releitura da escala. A ponte do Apps Script é gratuita e leve, então
+  // consultar de minuto em minuto não custa nada — o painel passa a mostrar
+  // a escala nova assim que o coletor a deposita, sem esperar cinco minutos.
+  // ATENÇÃO: isto não deixa o dado mais novo, só encurta o atraso entre o
+  // coletor gravar e o painel exibir. A idade do dado depende do coletor.
+  intervaloEscala: 60000
+};
+
+/* Só o 1º BBM. O BBS é outra unidade e fica fora de tudo.
+   Cores escolhidas para ler a três metros num fundo escuro: o verde
+   institucional (#2E7D32) some na TV, então vai um tom mais aberto. */
+const GRUPOS = [
+  { nome:"1ª CIA",      cor:"#EAB308", pelotoes:["AÇORIANOS","ASSUNÇÃO","BELÉM NOVO","RESTINGA"] },
+  { nome:"2ª CIA",      cor:"#22C55E", pelotoes:["TERESÓPOLIS","FLORESTA","PASSO D'AREIA","PARTENON"] },
+  { nome:"COORDENAÇÃO", cor:"#EF4444", pelotoes:["OFICIAL DE DIA","COBOM","CCOB"] }
+];
+const COR_PELOTAO = {};
+GRUPOS.forEach(g => g.pelotoes.forEach(p => COR_PELOTAO[p] = g.cor));
+
+/* ============================================================
+   PARSING — portado do guarnicoes.html para manter o mesmo
+   comportamento de separação função × nome de guerra
+   ============================================================ */
+const ABREV = {
+  "COMANDANTE DE GUARNIÇÃO":"CG", "COV / OPERADOR / CONDUTOR":"COV",
+  "CHEFE DE LINHA ESQUERDA":"LINHA", "CHEFE DE LINHA DIREITA":"LINHA",
+  "AUXILIAR DE LINHA ESQUERDA":"LINHA", "AUXILIAR DE LINHA DIREITA":"LINHA",
+  "CONDUTOR NAVAL":"C. NAVAL", "AUXILIAR DE CONDUTOR NAVAL":"AUX. NAVAL",
+  "OPERADOR COBOM":"OP. COBOM", "OPERADOR CCOB":"OP. CCOB", "MOTORISTA DE DIA":"MOT. OFICIAL"
+};
+const TERMOS_FUNCAO = [
+  "COMANDANTE DE GUARNIÇÃO","AUXILIAR DE CONDUTOR NAVAL","COV OPERADOR CONDUTOR",
+  "CHEFE DE LINHA DIREITA","CHEFE DE LINHA ESQUERDA","AUXILIAR DE LINHA DIREITA",
+  "AUXILIAR DE LINHA ESQUERDA","OPERADOR CONDUTOR","CONDUTOR NAVAL","OPERADOR COBOM",
+  "OPERADOR CCOB","MOTORISTA DE DIA","OFICIAL SUPERVISOR","OFICIAL DE SV",
+  "DE GUARNIÇÃO","LINHA DIREITA","LINHA ESQUERDA","DE LINHA","CHEFE DE","AUXILIAR DE",
+  "COMANDANTE","RESGATISTA","MERGULHADOR","CINOTÉCNICO","CINOTECNICO","SOCORRISTA",
+  "MOTORISTA","OPERADOR","CONDUTOR","GUARNIÇÃO","NAVAL","SUPERVISOR","OFICIAL",
+  "LINHA","DIREITA","ESQUERDA","COBOM","CCOB","COV"
+];
+
+function detectarFuncao(t){
+  const s = " " + t + " ", has = re => re.test(s);
+  if (has(/LINHA DIREITA/))  return has(/AUXILIAR/) ? "AUXILIAR DE LINHA DIREITA"  : "CHEFE DE LINHA DIREITA";
+  if (has(/LINHA ESQUERDA/)) return has(/AUXILIAR/) ? "AUXILIAR DE LINHA ESQUERDA" : "CHEFE DE LINHA ESQUERDA";
+  if (has(/AUXILIAR/) && has(/CONDUTOR NAVAL/)) return "AUXILIAR DE CONDUTOR NAVAL";
+  if (has(/CONDUTOR NAVAL/)) return "CONDUTOR NAVAL";
+  if (has(/MERGULHADOR/))    return "MERGULHADOR";
+  if (has(/CINOT[ÉE]CNICO/)) return "CINOTÉCNICO";
+  if (has(/RESGATISTA/))     return "RESGATISTA";
+  if (has(/SOCORRISTA/))     return "SOCORRISTA";
+  if (has(/OPERADOR COBOM/)) return "OPERADOR COBOM";
+  if (has(/OPERADOR CCOB/))  return "OPERADOR CCOB";
+  if (has(/COMANDANTE|GUARNIÇÃO/)) return "COMANDANTE DE GUARNIÇÃO";
+  if (has(/\bCOV\b/) || has(/OPERADOR CONDUTOR/) || has(/\bCONDUTOR\b/)) return "COV / OPERADOR / CONDUTOR";
+  if (has(/OFICIAL SUPERVISOR/)) return "OFICIAL SUPERVISOR";
+  if (has(/MOTORISTA/)) return "MOTORISTA DE DIA";
+  if (has(/OFICIAL/))   return "OFICIAL DE SV";
+  if (has(/\bOPERADOR\b/)) return "OPERADOR";
+  return "";
+}
+function removerTermosFuncao(t){
+  let s = " " + t + " ";
+  for (const termo of TERMOS_FUNCAO){
+    const esc = termo.replace(/[-\/\\^$*+?.()|[\]{}]/g,'\\$&').replace(/\s+/g,"\\s+");
+    const re = new RegExp("\\s" + esc + "(?=\\s)","g");
+    let prev; do { prev = s; s = s.replace(re," "); } while (s !== prev);
+  }
+  return s.replace(/\s+/g," ").trim();
+}
+const abreviar = f => ABREV[f] || f || "";
+const extrairID = n => (String(n).match(/(\d{7})/) || [])[1] || null;
+const limparNome = n => n.replace(/\d{7}\s+/,'').replace(/\bND\b/g,'').replace(/\d+º\s*\d+/g,'').replace(/\b\d+\b/g,'').trim();
+
+/* Turno. Diurno é 08:00–20:00; noturno, 20:00–08:00. Quem faz 24 h assume às
+   08:00 e só sai às 08:00 do dia seguinte, então atravessa as duas janelas e
+   conta nas duas — por isso a função devolve uma lista, não um valor só.
+   O E-193 escreve "08:00 às 08:00" (24 h), "20:00 às 08:00" (12 h noturnas),
+   às vezes só a hora de início. Percorre o intervalo de meia em meia hora e
+   marca as janelas tocadas: resolve qualquer carga, inclusive as de 6 h. */
+function turnosDoHorario(raw){
+  const horas = String(raw||"").match(/\b\d{1,2}:\d{2}\b/g) || [];
+  if (!horas.length) return [];
+  const emMin = h => { const [a,b] = h.split(":").map(Number); return a*60 + b; };
+  const inicio = emMin(horas[0]);
+  let dur;
+  if (horas.length >= 2){
+    dur = emMin(horas[1]) - inicio;
+    if (dur <= 0) dur += 1440;          // virada de dia
+  } else {
+    dur = horas[0] === "20:00" ? 720 : 1440;
+  }
+  const janelas = new Set();
+  for (let m = 0; m < dur; m += 30){
+    const h = Math.floor(((inicio + m) % 1440) / 60);
+    janelas.add(h >= 8 && h < 20 ? "dia" : "noite");
+    if (janelas.size === 2) break;
+  }
+  return [...janelas];
+}
+
+/* Turno que está correndo neste instante. É o que separa "escalado hoje" de
+   "de serviço agora" — um pelotão com 7 no dia inteiro tem 3 na guarnição
+   do momento, e é esse o número que interessa numa sala de operações. */
+function turnoAgora(){
+  const h = new Date().getHours();
+  return (h >= 8 && h < 20) ? "dia" : "noite";
+}
+const deServicoAgora = m => !m.turnos || m.turnos.includes(turnoAgora());
+
+/* Prefixo de viatura numa forma comparável: o AODC escreve ABT-656 e a escala,
+   ABT-0656. Sem isso, viatura empenhada não casaria com a da escala. */
+const chaveVtr = v => String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"")
+  .replace(/^([A-Z]+)0*(\d+)$/, "$1$2");
+// Devolve o pelotão do 1º BBM ou null. Null significa "não é nosso" e a linha
+// inteira é descartada — não entra em efetivo, viatura, foto nem ocorrência.
+function normalizarPelotao(obmRaw){
+  const o = (obmRaw||"").toUpperCase();
+  for (const g of GRUPOS) for (const p of g.pelotoes) if (o === p) return p;
+  if (o.includes("ESTADO MAIOR")) return "OFICIAL DE DIA";
+  if (o.includes("PASSO D"))      return "PASSO D'AREIA";
+  for (const g of GRUPOS) for (const p of g.pelotoes) if (o.includes(p)) return p;
+  return null;
+}
+
+/* ============================================================
+   ESTADO
+   ============================================================ */
+/* Declarados junto do estado, antes de qualquer função que os leia. Ficavam
+   depois de renderPanorama, que usa atrasoOco — funcionava só pela ordem em
+   que o navegador chamava as coisas, e quebrava se essa ordem mudasse. */
+let atrasoOco = null;      // minutos de atraso quando a leitura veio do espelho
+let fonteOcOk = null;      // caminho do AODC que respondeu por último
+let ultimaEscala = 0, ultimoMes = 0;
+
+let estado = { pelotoes:{}, vtrCombate:new Set(), vtrApoio:new Set(),
+               oficiais:new Map(), sargentos:new Map(), pracas:new Map(),
+               dia:new Set(), noite:new Set(), vinteQuatro:new Set(),
+             ocorrencias:[], mes:null, carimbo:null };
+
+function processarGuarnicoes(bruto){
+  const dados = Array.isArray(bruto) ? bruto : (bruto.dados || []);
+  const e = { pelotoes:{}, vtrCombate:new Set(), vtrApoio:new Set(),
+              oficiais:new Map(), sargentos:new Map(), pracas:new Map(),
+              dia:new Set(), noite:new Set(), vinteQuatro:new Set(),
+              ocorrencias:estado.ocorrencias, mes:estado.mes,
+              carimbo: bruto.timestamp_extracao || new Date().toISOString() };
+
+  for (const d of dados){
+    const pel = normalizarPelotao(d.obm);
+    if (!pel) continue;   // fração de outra unidade (BBS etc.) — descartada
+
+    const vtr = (d.vtr || "").replace(/\(.*\)/,"").trim();
+    const texto = ((d.nome||"") + " " + (d.func||"")).toUpperCase()
+      .replace(/\bND\b/g,' ').replace(/\d{7}/g,' ').replace(/\d+º\s*\d+/g,' ')
+      .replace(/[0-9]/g,' ').replace(/[\/\-]/g,' ').replace(/\s+/g,' ').trim();
+
+    const funcao   = detectarFuncao(texto);
+    const nomeBase = removerTermosFuncao(texto);
+    const nome     = limparNome(nomeBase);
+    if (!nome || nome === "ND" || nome.includes("A CONFIRMAR")) { registrarVtr(e, vtr); continue; }
+
+    const id = extrairID(d.nome || "") || nome;
+
+    // O turno acompanha o militar: é o que permite contar depois só quem
+    // está de serviço na hora em que a TV está sendo olhada.
+    const turnos = turnosDoHorario(d.horario);
+
+    (e.pelotoes[pel] ||= []);
+    let g = e.pelotoes[pel].find(x => x.vtr === vtr);
+    if (!g) { g = { vtr, guarnicao: [] }; e.pelotoes[pel].push(g); }
+    if (!g.guarnicao.some(m => m.id === id)) g.guarnicao.push({ id, nome, funcao: abreviar(funcao), turnos });
+
+    const reg = { nome, funcao, turnos };
+    if (/\bSD\b|SOLDADO/.test(nomeBase))                 e.pracas.set(id, reg);
+    else if (/\bSGT\b|SARGENTO/.test(nomeBase))          e.sargentos.set(id, reg);
+    else if (/\b(CAP|TEN|MAJ|TC|CEL|ASP)\b/.test(nomeBase)) e.oficiais.set(id, reg);
+    else                                                  e.pracas.set(id, reg);
+
+    if (turnos.includes("dia"))   e.dia.add(id);
+    if (turnos.includes("noite")) e.noite.add(id);
+    if (turnos.length === 2)      e.vinteQuatro.add(id);
+
+    registrarVtr(e, vtr);
+  }
+  estado = e;
+}
+function registrarVtr(e, vtr){
+  if (!vtr) return;
+  if (vtr.includes("ABT")) e.vtrCombate.add(vtr);
+  else if (/\b(AR|AEM|AT|ATP|EMN)\b/.test(vtr)) e.vtrApoio.add(vtr);
+}
+
+/* ============================================================
+   OCORRÊNCIAS — leitura do AODC
+   O oc.php devolve HTML, não JSON. O interpretador abaixo é o
+   mesmo do painel oficial (e193/painel/painel.html): trabalha
+   sobre o texto puro da página, não sobre a marcação, para
+   sobreviver a mudanças de desenho.
+   ============================================================ */
+const SITUACOES = {
+  SemVtr: { cor:"#c2551f", curto:"Sem viatura", sinal:"!" },
+  Desl:   { cor:"#EAB308", curto:"Deslocando",  sinal:"▲" },
+  Cheg:   { cor:"#4ade80", curto:"No local",    sinal:"●" },
+  Retor:  { cor:"#8fa3bd", curto:"Retornando",  sinal:"▼" }
+};
+
+const RE_OC   = /^(\d{5,7})\s+(\d{2}-\d{2}-\d{4})\s+(\d{1,2}:\d{2})$/;
+const RE_NUM  = /^(\d{5,7})$/;
+const RE_DT   = /^(\d{2}-\d{2}-\d{4})\s+(\d{1,2}:\d{2})$/;
+const RE_PREF = /^([A-Z]{1,5}-?\d{2,6})$/;
+const RE_SIT  = /^(Desl|Cheg|Retor)\w*\.?:?\s*(\d{1,2}:\d{2})$/i;
+const RE_VTR1 = /^([A-Z]{1,5}-?\d{2,6})\s+(.+?)\s+(Desl|Cheg|Retor)\w*\.?:?\s*(\d{1,2}:\d{2})$/i;
+const sitNome = s => ({ d:"Desl", c:"Cheg", r:"Retor" })[s[0].toLowerCase()];
+
+// Compara nomes de fração ignorando acento, ponto e apóstrofo: o AODC escreve
+// "PASSO D`AREIA" e a nossa lista, "PASSO D'AREIA".
+const chaveFracao = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .toUpperCase().replace(/[^A-Z0-9]/g,"");
+const FRACOES_NOSSAS = new Set(GRUPOS.flatMap(g => g.pelotoes).map(chaveFracao));
+
+function leViaturas(linhas){
+  const vtr = [];
+  let sitPend = null, horaPend = null;
+  for (const l of linhas){
+    const um = l.match(RE_VTR1);
+    if (um){ vtr.push({ prefixo:um[1].toUpperCase(), guarnicao:um[2].trim(), sit:sitNome(um[3]), hora:um[4] }); continue; }
+    const st = l.match(RE_SIT);
+    if (st){
+      sitPend = sitNome(st[1]); horaPend = st[2];
+      const ult = vtr[vtr.length-1];
+      if (ult && !ult.sit){ ult.sit = sitPend; ult.hora = horaPend; sitPend = null; }
+      continue;
+    }
+    const pf = l.match(RE_PREF);
+    if (pf){ vtr.push({ prefixo:pf[1].toUpperCase(), guarnicao:"", sit:sitPend, hora:horaPend }); sitPend = null; horaPend = null; continue; }
+    const ult = vtr[vtr.length-1];
+    if (ult && !ult.guarnicao && l.length <= 34 && !/\d{2}:\d{2}/.test(l)) ult.guarnicao = l.trim();
+  }
+  return vtr.filter(v => v.prefixo).map(v => ({
+    ...v, sit: v.sit || "Cheg", hora: v.hora || "—", guarnicao: v.guarnicao || "—"
+  }));
+}
+
+function acharOcorrencias(linhas){
+  const achadas = [];
+  for (let i = 0; i < linhas.length; i++){
+    const junto = linhas[i].match(RE_OC);
+    if (junto){ achadas.push({ ini:i, fimCab:i, id:junto[1], dh:junto[2]+" "+junto[3] }); continue; }
+    const num = linhas[i].match(RE_NUM);
+    if (!num) continue;
+    for (let k = i+1; k <= Math.min(i+2, linhas.length-1); k++){
+      if (RE_NUM.test(linhas[k])) break;
+      const dt = linhas[k].match(RE_DT);
+      if (dt){ achadas.push({ ini:i, fimCab:k, id:num[1], dh:dt[1]+" "+dt[2] }); i = k; break; }
+    }
+  }
+  return achadas;
+}
+
+// Situação da ocorrência = a da viatura mais adiantada. Sem viatura tem estado
+// próprio: é ocorrência aberta sem ninguém empenhado, e isso precisa aparecer.
+const sitOcorrencia = o => !o.vtrs.length ? "SemVtr"
+  : o.vtrs.some(v => v.sit === "Desl") ? "Desl"
+  : o.vtrs.some(v => v.sit === "Cheg") ? "Cheg" : "Retor";
+
+// Aceita tanto o HTML cru do oc.php quanto o JSON já interpretado pelo
+// coletor. O filtro do 1º BBM roda igual nos dois casos, num lugar só.
+function filtrar1BBM(todas){
+  const naEscala = new Set([...estado.vtrCombate, ...estado.vtrApoio].map(v => chaveVtr(v)));
+  const nossas = todas.filter(o => o.vtrs.some(v =>
+    FRACOES_NOSSAS.has(chaveFracao(v.guarnicao)) || naEscala.has(chaveVtr(v.prefixo))
+  ));
+  const ordem = { SemVtr:0, Desl:1, Cheg:2, Retor:3 };
+  nossas.sort((a, b) =>
+    ordem[a.situacao.chave] - ordem[b.situacao.chave] ||
+    b.vtrs.length - a.vtrs.length ||
+    String(b.hora).localeCompare(String(a.hora))
+  );
+  return Object.assign(nossas, { totalEstado: todas.length });
+}
+
+function lerEspelho(json){
+  // Formato do coletor monitor-aodc.js → formato interno do painel.
+  const conv = o => o.vtrs ? o : ({
+    numero: o.id, hora: o.hora, natureza: (o.tipo || "DIVERSOS").toUpperCase(),
+    municipio: (o.cidade || "").toUpperCase(),
+    endereco: [o.bairro, o.endereco].filter(x => x && x !== "0").join(" — "),
+    vtrs: (o.viaturas || []).map(v => ({ prefixo: v.prefixo, guarnicao: v.unidade || "", sit: v.sit || null, hora: v.hora || null }))
+  });
+  const todas = (json.ocorrencias || []).map(conv).map(o => {
+    const chave = sitOcorrencia(o);
+    return { ...o, situacao: { chave, ...SITUACOES[chave] } };
+  });
+  return filtrar1BBM(todas);
+}
+
+function lerAODC(html){
+  const linhas = String(html)
+    .replace(/<[^>]+>/g,"\n").replace(/&nbsp;/g," ")
+    .split(/\r?\n/).map(l => l.replace(/\s+/g," ").trim()).filter(Boolean);
+
+  const achadas = acharOcorrencias(linhas);
+  const todas = achadas.map((oc, n) => {
+    const fim = n+1 < achadas.length ? achadas[n+1].ini - 1 : linhas.length;
+    const natureza = (linhas[oc.ini-1] || "DIVERSOS").toUpperCase();
+    const municipio = (linhas[oc.fimCab+1] || "").toUpperCase();
+    const loc = linhas[oc.fimCab+2] || "";
+    const p = loc.split(" - ");
+    const bairro = p.length > 1 ? p.shift().trim() : "";
+    const rua = p.join(" - ").trim();
+    let j = oc.fimCab+3;
+    if (/^\d{1,2}$/.test(linhas[j] || "")) j++;   // grau de prioridade
+    const vtrs = leViaturas(linhas.slice(j, fim));
+    const o = {
+      numero: oc.id, hora: oc.dh.slice(11), natureza, municipio,
+      endereco: [bairro, rua].filter(x => x && x !== "—" && x !== "0").join(" — "),
+      vtrs
+    };
+    o.situacao = { chave: sitOcorrencia(o), ...SITUACOES[sitOcorrencia(o)] };
+    return o;
+  });
+
+  return filtrar1BBM(todas);
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const $ = id => document.getElementById(id);
+
+
+/* ============================================================
+   OCORRÊNCIAS DO MÊS — CSV compilado no repositório
+   Mesma fonte da página de estatísticas. Diferente do AODC, isto
+   é acumulado: do dia 1 até hoje. Serve de lastro para o quadrante
+   quando não há ocorrência correndo — ou quando o AODC não responde,
+   que é o caso de qualquer máquina fora da rede do e193.
+   ============================================================ */
+const MESES_CSV = ["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
+const MES_EXTENSO = ["janeiro","fevereiro","março","abril","maio","junho",
+                     "julho","agosto","setembro","outubro","novembro","dezembro"];
+
+// Cores das naturezas, iguais às da página de estatísticas, para o comando
+// não ter de reaprender a legenda ao trocar de tela.
+const COR_NATUREZA = {
+  "INCÊNDIO":"#FFD700", "MANEJO DE INSETOS":"#B8860B", "BUSCA E RESGATE":"#F97316",
+  "AVERIGUAÇÃO DE ÁRVORE":"#4ADE80", "AÇÕES PREVENTIVAS":"#87CEEB",
+  "VISTORIA DE SEGURANÇA CONTRA INCÊNDIO":"#60A5FA", "PRÉ-HOSPITALAR":"#EF4444",
+  "PRODUTOS PERIGOSOS":"#E2E8F0", "TROTE":"#A78BFA", "OUTROS":"#64748B"
+};
+const CURTO_NATUREZA = {
+  "VISTORIA DE SEGURANÇA CONTRA INCÊNDIO":"VISTORIA",
+  "AÇÕES PREVENTIVAS":"PREVENTIVAS",
+  "BUSCA E RESGATE":"BUSCA/RESGATE",
+  "PRÉ-HOSPITALAR":"PRÉ-HOSPITALAR"
+};
+
+// Os oito pelotões operacionais do 1º BBM, na ordem da 1ª e da 2ª Cia.
+const PELOTOES_OPERACIONAIS = GRUPOS
+  .filter(g => g.nome === "1ª CIA" || g.nome === "2ª CIA")
+  .flatMap(g => g.pelotoes);
+
+function normalizarNatureza(bruta){
+  const n = (bruta || "").toUpperCase().trim();
+  if (n.includes("INCÊNDIO") || n.includes("INCENDIO")) return "INCÊNDIO";
+  if (n.includes("INSETO")) return "MANEJO DE INSETOS";
+  if (n.includes("SALVAMENTO") || n.includes("BUSCA") || n.includes("RESGATE")) return "BUSCA E RESGATE";
+  if (n.includes("APH") || n.includes("PRÉ-HOSPITALAR") || n.includes("PRE-HOSPITALAR")) return "PRÉ-HOSPITALAR";
+  if (n.includes("VISTORIA")) return "VISTORIA DE SEGURANÇA CONTRA INCÊNDIO";
+  if (n.includes("ÁRVORE") || n.includes("ARVORE")) return "AVERIGUAÇÃO DE ÁRVORE";
+  if (n.includes("PREVENTIVA")) return "AÇÕES PREVENTIVAS";
+  if (n.includes("PRODUTO") && n.includes("PERIGOSO")) return "PRODUTOS PERIGOSOS";
+  if (n.includes("TROTE")) return "TROTE";
+  return n || "OUTROS";
+}
+
+// CSV com aspas, vírgula dentro de célula e quebra de linha protegida.
+function lerCSV(txt){
+  const linhas = []; let l = [], c = "", asp = false;
+  for (let i = 0; i < txt.length; i++){
+    const ch = txt[i];
+    if (asp){
+      if (ch === '"'){ if (txt[i+1] === '"'){ c += '"'; i++; } else asp = false; }
+      else c += ch;
+    }
+    else if (ch === '"') asp = true;
+    else if (ch === ","){ l.push(c); c = ""; }
+    else if (ch === "\n"){ l.push(c); linhas.push(l); l = []; c = ""; }
+    else if (ch !== "\r") c += ch;
+  }
+  if (c !== "" || l.length){ l.push(c); linhas.push(l); }
+  if (!linhas.length) return [];
+  const cab = linhas[0].map(x => x.trim());
+  return linhas.slice(1).filter(x => x.some(v => v && v.trim()))
+    .map(x => Object.fromEntries(cab.map((k, i) => [k, (x[i] || "").trim()])));
+}
+
+// Acha a coluna pelo que o cabeçalho contém, sem exigir nome exato — é o
+// mesmo critério da página de estatísticas, e sobrevive a renomeação.
+// Chave compacta do cabeçalho: "Nº Oc." → "noc". Serve para casar nomes de
+// coluna que têm pontuação no meio e que o casamento por trecho erraria.
+const chaveCol = k => (k||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .toLowerCase().replace(/[^a-z0-9]/g,"");
+function acharColunaExata(linha, chaves){
+  for (const k of Object.keys(linha)) if (chaves.includes(chaveCol(k))) return k;
+  return null;
+}
+
+function acharColuna(linha, padroes){
+  const chaves = Object.keys(linha);
+  const limpas = chaves.map(k => k.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""));
+  for (const p of padroes){ const i = limpas.findIndex(k => k.includes(p)); if (i !== -1) return chaves[i]; }
+  return null;
+}
+
+const chaveNome = s => (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .toUpperCase().replace(/[^A-Z0-9]/g,"");
+const PELOTOES_1BBM = GRUPOS.flatMap(g => g.pelotoes).map(chaveNome);
+
+function processarCSVMes(txt, refMes){
+  const linhas = lerCSV(txt);
+  if (!linhas.length) return null;
+  const c0 = linhas[0];
+  const colNat  = acharColuna(c0, ["nat","emerg","tipo"]);
+  const colPel  = acharColuna(c0, ["obm","guarni","pelotao","pel "]);
+  const colVtr  = acharColuna(c0, ["viatura","prefixo","vtr"]);
+  const colData = acharColuna(c0, ["data","date"]);
+  const colNum  = acharColunaExata(c0, ["noc","nooc","numerooc","numoc","nocorrencia","ocorrencia"]);
+  if (!colNat) return null;
+
+  // O relatório "Mapa de Calor — Filtro BBM" já sai filtrado pelo 1º BBM e
+  // não traz coluna de OBM. Sem essa coluna, filtrar por nome de pelotão
+  // descartaria quase tudo — então o arquivo é aceito inteiro.
+  const jaFiltrado = !colPel;
+
+  const agora = new Date();
+  const limite = new Date(agora); limite.setHours(23,59,59,999);
+  const chaveDia = d => d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate();
+  const hojeChave = chaveDia(agora);
+
+  // Uma ocorrência com duas viaturas vem em duas linhas. O E193 mostra isso no
+  // rodapé: "735 registros - Total 722 OCs". Contar linha por linha inflaria o
+  // número na TV, então cada ocorrência entra uma vez só.
+  const vistas = new Set(), vistasHoje = new Set();
+  const porNatureza = {};
+  const detalheHoje = {};   // natureza → { ocs, vtrs } do dia de hoje
+  // viatura → ocorrências que ela atendeu. O vínculo com o pelotão é feito só
+  // na hora de desenhar, usando a escala corrente — assim ele acompanha a
+  // escala do dia em vez de depender de uma tabela fixa de prefixos.
+  const vtrsMes = {}, vtrsDia = {};
+  let linhasLidas = 0, ultimaData = null, horaMaisTarde = null;
+
+  for (const r of linhas){
+    if (!r[colNat]) continue;
+
+    if (!jaFiltrado){
+      const pel = chaveNome(r[colPel] || "");
+      const vtr = (r[colVtr] || "").toUpperCase();
+      if (!PELOTOES_1BBM.some(p => pel.includes(p)) && !/\bAR-?\d/.test(vtr)) continue;
+    }
+
+    // "01/08/2026 - 01:07" ou "01/08/2026"
+    let data = null, hora = null;
+    if (colData && r[colData]){
+      const md = String(r[colData]).match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+      if (md){
+        const ano = md[3].length === 2 ? 2000 + +md[3] : +md[3];
+        data = new Date(ano, +md[2] - 1, +md[1]);
+        if (data > limite) continue;   // lançamento adiantado não infla o painel
+        // Arquivo de outro mês (ex.: PAINEL_MES_ATUAL ainda com novembro) não entra como mês corrente.
+        if (data.getMonth() !== refMes.getMonth() || data.getFullYear() !== refMes.getFullYear()) continue;
+      }
+      const mh = String(r[colData]).match(/(\d{1,2}):(\d{2})/);
+      if (mh) hora = mh[1].padStart(2,"0") + ":" + mh[2];
+    }
+
+    // Sem número de OC, cada linha vale por uma — é o melhor que dá para fazer.
+    const id = colNum && r[colNum] ? String(r[colNum]).trim()
+             : "linha:" + (linhasLidas++);
+
+    // As viaturas são colhidas ANTES da deduplicação: uma ocorrência com duas
+    // viaturas vem em duas linhas, e a segunda seria descartada logo abaixo.
+    const prefixos = String(r[colVtr] || "").split(/[;,\/]+/)
+      .map(v => v.trim().toUpperCase()).filter(Boolean);
+    prefixos.forEach(v => (vtrsMes[v] = vtrsMes[v] || new Set()).add(id));
+
+    if (data && chaveDia(data) === hojeChave){
+      const nat = normalizarNatureza(r[colNat]);
+      const d = (detalheHoje[nat] = detalheHoje[nat] || { ocs: new Set(), vtrs: new Set() });
+      d.ocs.add(id);
+      prefixos.forEach(v => {
+        d.vtrs.add(v);
+        (vtrsDia[v] = vtrsDia[v] || new Set()).add(id);
+      });
+    }
+
+    if (vistas.has(id)) continue;
+    vistas.add(id);
+
+    if (data){
+      if (!ultimaData || data > ultimaData) ultimaData = data;
+      if (chaveDia(data) === hojeChave){
+        vistasHoje.add(id);
+        if (hora && (!horaMaisTarde || hora > horaMaisTarde)) horaMaisTarde = hora;
+      }
+    }
+    porNatureza[normalizarNatureza(r[colNat])] =
+      (porNatureza[normalizarNatureza(r[colNat])] || 0) + 1;
+  }
+
+  // "Cobre hoje" não é o mesmo que "hoje teve zero". Se a última data do
+  // arquivo for anterior a hoje, o consolidado não chegou até aqui — e
+  // escrever 0 nesse caso seria mentir para a sala.
+  const cobreHoje = ultimaData && chaveDia(ultimaData) === hojeChave;
+
+  return {
+    total: vistas.size, porNatureza, detalheHoje, vtrsMes, vtrsDia, refMes,
+    hoje: vistasHoje.size, cobreHoje, ultimaData, horaMaisTarde,
+    linhas: linhas.length, jaFiltrado,
+    tipos: Object.entries(porNatureza).sort((a, b) => b[1] - a[1]),
+    tiposHoje: Object.entries(detalheHoje)
+      .map(([nat, d]) => [nat, d.ocs.size]).sort((a, b) => b[1] - a[1]),
+    ultimoDia: ultimaData ? ultimaData.getDate() : null
+  };
+}
+
+async function buscarEstatisticasMes(){
+  const hoje = new Date();
+  // Tenta o mês corrente e, se ainda não foi compilado, recua um mês —
+  // dizendo na tela que o número é do mês fechado, não do atual.
+  for (let recuo = 0; recuo <= 1; recuo++){
+    const ref = new Date(hoje.getFullYear(), hoje.getMonth() - recuo, 1);
+    // Ordem: primeiro o arquivo do painel (exportação do Mapa de Calor por BBM,
+    // que já vem filtrada e vai até hoje); depois o consolidado mensal.
+    const arquivos = recuo === 0
+      ? [CONFIG.arquivoMesAtual, `dados/${MESES_CSV[ref.getMonth()]}_${ref.getFullYear()}.csv`]
+      : [`dados/${MESES_CSV[ref.getMonth()]}_${ref.getFullYear()}.csv`];
+    for (const arq of arquivos){
+      try {
+        const r = await fetch(`${CONFIG.repoDados}/${arq}?t=${Date.now()}`);
+        if (!r.ok) continue;
+        const dados = processarCSVMes(await r.text(), ref);
+        if (dados && dados.total){ dados.atrasado = recuo > 0; dados.arquivo = arq; return dados; }
+      } catch(e){ /* próximo arquivo */ }
+    }
+  }
+  return null;
+}
+
+/* Ocorrências por pelotão. O vínculo vem da escala corrente: a viatura que
+   está de serviço hoje diz de qual pelotão ela é. Uma ocorrência atendida por
+   duas viaturas de pelotões diferentes conta para os dois — é o número que
+   interessa ("quantas o Açorianos atendeu"), não uma divisão do total. */
+function contarPorPelotao(mapaVtr){
+  const porPel = new Map(), semPelotao = new Set();
+  for (const vtr in (mapaVtr || {})){
+    const pel = pelotaoDaVtr(vtr);
+    if (pel && PELOTOES_OPERACIONAIS.includes(pel)){
+      if (!porPel.has(pel)) porPel.set(pel, new Set());
+      mapaVtr[vtr].forEach(id => porPel.get(pel).add(id));
+    } else {
+      mapaVtr[vtr].forEach(id => semPelotao.add(id));
+    }
+  }
+  const lista = PELOTOES_OPERACIONAIS
+    .map(pel => [pel, porPel.has(pel) ? porPel.get(pel).size : 0])
+    .sort((a, b) => b[1] - a[1]);
+  return { lista, semPelotao: semPelotao.size };
+}
+
+function renderMes(){
+  const m = estado.mes;
+  if (!m){
+    $("mes-cab").innerHTML = "";
+    $("barras-mes").innerHTML = `<div class="vazio"><div class="icone">◌</div><strong>Estatística indisponível</strong>
+      <span>Não consegui ler o consolidado de ocorrências no repositório.</span></div>`;
+    return;
+  }
+  const agora = new Date();
+  const dias = m.atrasado
+    ? "mês fechado"
+    : (m.ultimoDia || agora.getDate()) + " dias de " + MES_EXTENSO[m.refMes.getMonth()];
+
+  $("mes-cab").innerHTML = m.atrasado
+    ? `<div class="mes-aviso">${MES_EXTENSO[m.refMes.getMonth()]} — o mês corrente ainda não foi compilado</div>`
+    : "";
+  $("mes-cab").style.display = m.atrasado ? "flex" : "none";
+
+  // Uma linha por item; a barra é a cor cheia, o trilho atrás é fraco.
+  const linhas = (itens, cores, tipo, doDia) => {
+    const max = Math.max(1, ...itens.map(t => t[1]));
+    return itens.slice(0, 10).map(([rot, n]) => `
+      <div class="linha-nat${doDia ? " detalhavel" : ""}"${doDia ? ` data-${tipo}="${rot.replace(/"/g, "&quot;")}"` : ""}
+           style="--c:${cores(rot)}">
+        <span class="rot">${tipo === "nat" ? (CURTO_NATUREZA[rot] || rot) : rot}</span>
+        <span class="trilha"><i style="width:${(n / max * 100).toFixed(0)}%"></i></span>
+        <span class="val">${n}</span>
+      </div>`).join("");
+  };
+  const corNat = nat => COR_NATUREZA[nat] || COR_NATUREZA["OUTROS"];
+  const corPel = pel => COR_PELOTAO[pel] || "#FF8C00";
+
+  const bloco = (cor, total, titulo, legenda, tipos, pelotoes, doDia, vazio) => `
+    <div class="bloco-tempo" style="--c:${cor}">
+      <div class="col-cab"><b>${total}</b><span>${titulo}<i>${legenda}</i></span></div>
+      ${vazio ? `<div class="vazio-dia">${vazio}</div>` : `
+      <div class="duplo">
+        <div class="col-nat">
+          <div class="sub-cab">Por natureza</div>
+          <div class="lista-nat">${linhas(tipos, corNat, "nat", doDia)}</div>
+        </div>
+        <div class="col-nat">
+          <div class="sub-cab">Por pelotão</div>
+          <div class="lista-nat">${linhas(pelotoes.lista, corPel, "pel", doDia)}</div>
+        </div>
+      </div>
+      ${pelotoes.semPelotao ? `<div class="rodape-pel">${pelotoes.semPelotao} sem pelotão identificado</div>` : ""}`}
+    </div>`;
+
+  const blocoMes = bloco("var(--laranja)", m.total, "No mês", dias,
+    m.tipos, contarPorPelotao(m.vtrsMes), false, null);
+
+  // "Sem cobertura" não é o mesmo que "zero hoje". Se o arquivo não alcança
+  // hoje, a coluna diz isso em vez de exibir um zero que seria lido como
+  // "nenhuma ocorrência até agora".
+  const hora = m.horaMaisTarde ? " · última " + m.horaMaisTarde : "";
+  const blocoDia = !m.cobreHoje
+    ? bloco("var(--txt-fraco)", "—", "Hoje",
+        "consolidado vai até " + (m.ultimaData
+          ? String(m.ultimaData.getDate()).padStart(2,"0") + "/" + String(m.ultimaData.getMonth()+1).padStart(2,"0")
+          : "data desconhecida"),
+        [], { lista: [], semPelotao: 0 }, false,
+        "A leitura ainda não alcança o dia de hoje.")
+    : bloco("var(--ok)", m.hoje, "Hoje", "desde 00:00" + hora,
+        m.tiposHoje, contarPorPelotao(m.vtrsDia), true,
+        m.tiposHoje.length ? null : "Nenhuma ocorrência atendida hoje até agora.");
+
+  $("barras-mes").innerHTML = blocoMes + blocoDia;
+}
+
+/* Guarnição de um pelotão no turno corrente, sem repetir gente.
+   O mesmo militar às vezes é lançado em duas viaturas — cobrindo a ABT e a AR
+   na mesma escala. Ele é UMA pessoa: conta uma vez só, e as viaturas dele
+   ficam juntas no registro para o tooltip poder mostrar isso. */
+const idFuncional = id => /^\d{7}$/.test(String(id || ""));
+
+/* Funde lançamentos do mesmo militar. Dedup só por ID não bastava: quando a
+   matrícula não é lida numa das linhas, o ID vira o próprio nome, e a mesma
+   pessoa aparecia duas vezes — foi o caso dos dois COV do ABT dos Açorianos.
+   Regra: duas matrículas válidas e diferentes são duas pessoas; fora isso,
+   mesmo nome de guerra é a mesma pessoa. */
+function fundirMilitares(entradas){
+  const saida = [];
+  for (const e of entradas){
+    const chave = chaveNome(e.nome);
+    const alvo = saida.find(x =>
+      (idFuncional(x.id) && idFuncional(e.id)) ? x.id === e.id : chaveNome(x.nome) === chave);
+    if (alvo){
+      e.vtrs.forEach(v => { if (!alvo.vtrs.includes(v)) alvo.vtrs.push(v); });
+      if (!idFuncional(alvo.id) && idFuncional(e.id)) alvo.id = e.id;
+      if (!alvo.funcao && e.funcao) alvo.funcao = e.funcao;
+    } else saida.push(e);
+  }
+  return saida;
+}
+
+function guarnicaoDoPelotao(nome, apenasAgora = true){
+  const grupos = estado.pelotoes[nome] || [];
+  const entradas = [];
+  const vtrs = [];
+  for (const g of grupos){
+    const naEscala = apenasAgora ? g.guarnicao.filter(deServicoAgora) : g.guarnicao;
+    if (g.vtr && naEscala.length && !vtrs.includes(g.vtr)) vtrs.push(g.vtr);
+    for (const m of naEscala) entradas.push({ ...m, vtrs: g.vtr ? [g.vtr] : [] });
+  }
+  return { nome, vtrs, militares: fundirMilitares(entradas) };
+}
+
+function renderPanorama(){
+  // ── Viaturas ──────────────────────────────────────────────────────────
+  // Só o quantitativo. Os prefixos de cada fração aparecem no quadro
+  // "Frações de serviço"; repeti-los aqui estourava a altura do painel.
+  // A lista de etiquetas só entra quando há viatura empenhada — que é a
+  // informação que exige olhar.
+  const oco = estado.ocorrencias;
+  const empenhadas = new Set();
+  oco.forEach(o => o.vtrs.forEach(v => empenhadas.add(chaveVtr(v.prefixo))));
+
+  const comb  = [...estado.vtrCombate].sort();
+  const apoio = [...estado.vtrApoio].sort();
+  const todasVtr = [...comb, ...apoio];
+  const fora = todasVtr.filter(v => empenhadas.has(chaveVtr(v)));
+
+  $("vtr-total").textContent     = todasVtr.length;
+  $("vtr-combate-n").textContent = comb.length;
+  $("vtr-apoio-n").textContent   = apoio.length;
+  $("selo-vtr").textContent      = (todasVtr.length - fora.length) + " disponíveis";
+
+  const est = $("vtr-estado");
+  est.textContent = fora.length
+    ? fora.length + (fora.length === 1 ? " viatura empenhada" : " viaturas empenhadas")
+    : "frota inteira disponível";
+  est.classList.toggle("ocupada", fora.length > 0);
+
+  $("vtr-empenhadas").innerHTML = fora.map(v =>
+    `<span class="chip" data-vtr="${v}" style="--c:${corDaVtr(v)}">${v}</span>`).join("");
+
+  // ── Efetivo de serviço AGORA, por pelotão ─────────────────────────────
+  // Só o quantitativo: quem é quem aparece nas fotos, logo abaixo. Antes eram
+  // dez roscas ocupando um terço da tela para dizer oito números.
+  const agora = turnoAgora();
+  const ordemPel = GRUPOS.flatMap(g => g.pelotoes);
+  const pel = Object.keys(estado.pelotoes)
+    .map(nome => guarnicaoDoPelotao(nome))
+    .filter(p => p.militares.length)
+    .sort((a, b) => ordemPel.indexOf(a.nome) - ordemPel.indexOf(b.nome));
+
+  // Total por ID, não pela soma dos pelotões: militar lançado em duas frações
+  // seria contado duas vezes na soma simples.
+  const idsUnicos = new Set();
+  pel.forEach(p => p.militares.forEach(m => idsUnicos.add(m.id)));
+
+  // Postos contados a partir do MESMO conjunto do total, para os três blocos
+  // sempre fecharem com o número grande. Antes o total vinha dos pelotões e os
+  // postos de outra lista, e a tela mostrava 45 em cima e 44 na soma abaixo.
+  const posto = { of:0, sgt:0, pr:0 };
+  idsUnicos.forEach(id => {
+    if (estado.oficiais.has(id)) posto.of++;
+    else if (estado.sargentos.has(id)) posto.sgt++;
+    else posto.pr++;
+  });
+
+  $("ef-total").textContent = idsUnicos.size;
+  $("ef-turno").innerHTML = agora === "dia" ? "☀ turno diurno" : "☾ turno noturno";
+  $("t-of").textContent  = posto.of;
+  $("t-sgt").textContent = posto.sgt;
+  $("t-pr").textContent  = posto.pr;
+
+  // Diurno e noturno são a escala do DIA inteiro, não do turno corrente —
+  // por isso ficam separados do número grande.
+  $("t-dia").textContent   = estado.dia.size;
+  $("t-noite").textContent = estado.noite.size;
+  const n24 = estado.vinteQuatro.size;
+  $("nota-24h").innerHTML = n24
+    ? `Escala do dia · <b>${n24}</b> em turno de 24 h contam nas duas faixas`
+    : "Escala do dia · ninguém em turno de 24 h";
+
+  $("selo-pel").textContent = pel.length + " frações";
+  $("lista-pelotoes").innerHTML = pel.map(p => `
+    <div class="chip-pel" data-pel="${p.nome}" style="--c:${COR_PELOTAO[p.nome] || "#FF8C00"}">
+      <span class="q">${p.militares.length}</span>
+      <span class="p">${p.nome}</span>
+      <span class="v">${p.vtrs.join(" · ") || "sem VTR"}</span>
+    </div>`).join("");
+
+  // ── Ocorrências ───────────────────────────────────────────────────────
+  // O painel agora é de estatística. Ocorrência correndo é exceção e aparece
+  // numa faixa acima da grade, que some quando não há nenhuma.
+  const faixa = $("faixa-oco");
+  faixa.hidden = oco.length === 0;
+  if (oco.length){
+    $("faixa-num").textContent = oco.length;
+    $("faixa-lista").innerHTML = oco.slice(0, 4).map(o => `
+      <div class="faixa-item">
+        <span class="h" style="color:${o.situacao.cor}">${o.situacao.sinal} ${o.hora}</span>
+        <span class="n">${CURTO_NATUREZA[normalizarNatureza(o.natureza)] || o.natureza}</span>
+        <span class="e">${o.municipio}${o.endereco ? " · " + o.endereco : ""}</span>
+        <span class="h" style="color:${o.situacao.cor}">${o.vtrs.map(v => v.prefixo).join(" ")}</span>
+      </div>`).join("")
+      + (oco.length > 4 ? `<div class="faixa-item"><span class="e">e mais ${oco.length - 4}</span></div>` : "");
+  }
+
+  $("selo-oco").textContent = estado.mes
+    ? "1º BBM · fonte E-193" + (atrasoOco != null ? " · AODC há " + atrasoOco + " min" : "")
+    : "aguardando leitura";
+  renderMes();
+}
+
+function corDaVtr(v){
+  for (const [pel, gs] of Object.entries(estado.pelotoes))
+    if (gs.some(g => g.vtr === v)) return COR_PELOTAO[pel] || "#FF8C00";
+  return "#FF8C00";
+}
+
+/* Tela das fotos: 1ª e 2ª Cia numa página só, sem paginação. Um card por
+   pelotão (não por viatura), porque um pelotão que sai com duas viaturas
+   viraria dois cards e estouraria a grade de oito. */
+const GRUPOS_COM_FOTO = ["1ª CIA", "2ª CIA"];
+
+function guarnicoesParaFoto(){
+  const cards = [];
+  for (const grupo of GRUPOS.filter(g => GRUPOS_COM_FOTO.includes(g.nome))){
+    for (const pel of grupo.pelotoes){
+      // apenasAgora = true: a tela mostra quem está de serviço neste turno,
+      // não a escala do dia inteiro. Sala de situação é sobre o momento.
+      const g = guarnicaoDoPelotao(pel);
+      if (g.militares.length) cards.push({ pelotao: pel, cor: grupo.cor, ...g });
+    }
+  }
+  return cards;
+}
+
+function renderGuarnicoes(){
+  const tela = $("tela-guarnicoes");
+  const cards = guarnicoesParaFoto();
+  if (!cards.length){
+    tela.innerHTML = `<div class="vazio"><div class="icone">◌</div><strong>Sem guarnições montadas</strong>
+      <span>Nenhum militar da 1ª ou 2ª Cia consta de serviço no turno corrente.</span></div>`;
+    return;
+  }
+  tela.innerHTML = `
+    <div class="grade-guarnicoes">
+      ${cards.map(c => `
+        <div class="card-guarnicao" style="--cor:${c.cor}">
+          <h3>${c.pelotao}</h3>
+          <div class="vtr">${c.vtrs.join(" · ") || "sem viatura"}</div>
+          <div class="fotos">
+            ${c.militares.slice(0, 10).map(m => `
+              <div class="militar">
+                <div class="retrato">
+                  ${SILHUETA}
+                  ${idFuncional(m.id) ? `<img src="${CONFIG.urlFotos}${nomeArquivo(m.nome)}_${m.id}.jpg" data-reserva="${CONFIG.urlFotos}${m.id}.jpg" alt="" loading="lazy" onerror="if(this.dataset.reserva){this.src=this.dataset.reserva;this.dataset.reserva='';}else{this.remove();}">` : ""}
+                </div>
+                <div class="nm">${m.nome}</div>
+                <div class="fn">${m.funcao}</div>
+              </div>`).join("")}
+          </div>
+        </div>`).join("")}
+    </div>`;
+}
+
+/* Nome de guerra em forma de arquivo: sem graduação, sem acento, minúsculo.
+   "SGT PEREIRA" → "pereira"; "SD DA SILVA" → "da-silva". */
+const GRADUACOES = /^(SD|CB|SGT|ST|SUB|ASP|TEN|CAP|MAJ|TC|CEL|AL|\d+º)$/;
+function nomeArquivo(nome){
+  const partes = String(nome || "").toUpperCase().split(/\s+/).filter(Boolean);
+  while (partes.length > 1 && GRADUACOES.test(partes[0])) partes.shift();
+  return partes.join("-").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/[^a-z0-9-]/g,"");
+}
+
+/* Silhueta de bombeiro: busto com capacete de aba larga. Vai embutida no
+   arquivo, sem depender de imagem externa que a rede possa bloquear. */
+const SILHUETA = `<svg class="silhueta" viewBox="0 0 48 56" fill="currentColor" aria-hidden="true">
+  <path d="M24 6c-6.2 0-11 4.3-11.6 10H9.4c-1.4 0-2.6 1-2.9 2.4L6 21.5h36l-.5-3.1c-.3-1.4-1.5-2.4-2.9-2.4h-3C35 10.3 30.2 6 24 6zm-2.4 4.6h4.8l.7 5.4h-6.2l.7-5.4z"/>
+  <path d="M13.6 23.5c.9 5.3 5.3 9.3 10.4 9.3s9.5-4 10.4-9.3H13.6z"/>
+  <path d="M24 35.4c-7.4 0-13.6 4.3-15.6 10.2-.6 1.8-.9 3.4-1 4.6-.1 1 .7 1.8 1.7 1.8h29.8c1 0 1.8-.8 1.7-1.8-.1-1.2-.4-2.8-1-4.6-2-5.9-8.2-10.2-15.6-10.2z"/>
+</svg>`;
+
+function iniciais(nome){
+  const p = nome.split(/\s+/).filter(w => w.length > 2);
+  return ((p[0]||"")[0] || "?") + ((p[p.length-1]||"")[0] || "");
+}
+
+
+/* ============================================================
+   TOOLTIP — a guarnição por trás de cada anel
+   ============================================================ */
+function montarTooltip(pel){
+  const g = guarnicaoDoPelotao(pel);
+  const cor = COR_PELOTAO[pel] || "#FF8C00";
+  if (!g.militares.length)
+    return `<h4>${pel}</h4><div class="sub">Ninguém de serviço neste turno</div>`;
+
+  // Agrupa por viatura para o tooltip ficar com a cara da guarnição real.
+  const porVtr = new Map();
+  for (const m of g.militares)
+    for (const v of (m.vtrs.length ? m.vtrs : ["sem viatura"])){
+      if (!porVtr.has(v)) porVtr.set(v, []);
+      const lista = porVtr.get(v);
+      // A fusão já garante uma entrada por pessoa; esta guarda evita repetir
+      // caso a mesma viatura apareça duas vezes na leitura.
+      if (!lista.some(x => chaveNome(x.nome) === chaveNome(m.nome))) lista.push(m);
+    }
+
+  const blocos = [...porVtr.entries()].map(([vtr, ms]) => `
+    <div class="vtr-bloco">
+      <div class="vtr-cab">${vtr}<span>${ms.length} ${ms.length === 1 ? "militar" : "militares"}</span></div>
+      <ul>${ms.map(m => `<li class="${m.vtrs.length > 1 ? "repetido" : ""}">
+        <b>${m.nome}</b><i>${m.funcao || "—"}${m.vtrs.length > 1 ? " · nas 2 VTR" : ""}</i></li>`).join("")}</ul>
+    </div>`).join("");
+
+  const emDuas = g.militares.filter(m => m.vtrs.length > 1).length;
+  return `<h4>${pel}</h4>
+    <div class="sub">${g.militares.length} de serviço · turno ${turnoAgora() === "dia" ? "diurno" : "noturno"}</div>
+    ${blocos}
+    ${emDuas ? `<div class="rodape-tip">${emDuas} ${emDuas === 1 ? "militar aparece" : "militares aparecem"} em duas viaturas e ${emDuas === 1 ? "conta" : "contam"} uma vez só.</div>` : ""}`;
+}
+
+/* Posicionamento do balão, usado pelos anéis e pelas barras do dia.
+   Mede a caixa já preenchida e a encaixa dentro do palco — sem isto, um alvo
+   perto da borda joga metade do balão para fora da TV. */
+function mostrarBalao(alvo, html, cor){
+  const tip = $("tooltip"), palco = $("palco");
+  tip.style.setProperty("--c", cor);
+  tip.innerHTML = html;
+
+  const r = alvo.getBoundingClientRect(), p = palco.getBoundingClientRect();
+  const W = palco.offsetWidth, H = palco.offsetHeight;
+  const k = p.width / W;
+  const centro = (r.left + r.width / 2 - p.left) / k;
+  const topo   = (r.top - p.top) / k;
+  const base   = (r.bottom - p.top) / k;
+
+  tip.style.left = "0px"; tip.style.top = "0px";
+  const larg = tip.offsetWidth, alt = tip.offsetHeight, M = 10;
+
+  let y = topo - alt - 12;              // acima por padrão
+  if (y < M) y = base + 12;             // não coube? vai para baixo
+  y = Math.max(M, Math.min(H - alt - M, y));
+  const x = Math.max(M, Math.min(W - larg - M, centro - larg / 2));
+
+  tip.style.left = x + "px";
+  tip.style.top  = y + "px";
+  tip.classList.add("on");
+}
+const esconderBalao = () => $("tooltip").classList.remove("on");
+
+/* De qual pelotão é uma viatura. A resposta vem da escala do dia, então vale
+   para as viaturas que estão de serviço; para as demais, fica o prefixo. */
+function pelotaoDaVtr(prefixo){
+  const k = chaveVtr(prefixo);
+  for (const pel in estado.pelotoes)
+    if ((estado.pelotoes[pel] || []).some(g => g.vtr && chaveVtr(g.vtr) === k)) return pel;
+  return null;
+}
+
+/* Quem atendeu as ocorrências de uma natureza hoje, agrupado por pelotão. */
+function montarBalaoNatureza(nat){
+  const d = (estado.mes && estado.mes.detalheHoje) ? estado.mes.detalheHoje[nat] : null;
+  const cor = COR_NATUREZA[nat] || COR_NATUREZA["OUTROS"];
+  if (!d) return { cor, html: `<h4>${nat}</h4><div class="sub">Sem detalhe para esta natureza</div>` };
+
+  const porPelotao = new Map(), semPelotao = [];
+  for (const v of d.vtrs){
+    const pel = pelotaoDaVtr(v);
+    if (pel){
+      if (!porPelotao.has(pel)) porPelotao.set(pel, []);
+      porPelotao.get(pel).push(v);
+    } else semPelotao.push(v);
+  }
+
+  const n = d.ocs.size;
+  const blocos = [...porPelotao.entries()].map(([pel, vtrs]) => `
+    <div class="vtr-bloco">
+      <div class="vtr-cab" style="color:${COR_PELOTAO[pel] || "#FF8C00"}">${pel}
+        <span>${vtrs.join(" · ")}</span></div>
+    </div>`).join("");
+
+  return { cor, html: `
+    <h4>${CURTO_NATUREZA[nat] || nat}</h4>
+    <div class="sub">${n} ${n === 1 ? "ocorrência atendida hoje" : "ocorrências atendidas hoje"}</div>
+    ${blocos || ""}
+    ${semPelotao.length ? `<div class="rodape-tip">Fora da escala de hoje: ${semPelotao.join(", ")}</div>` : ""}
+    ${!porPelotao.size && !semPelotao.length ? `<div class="rodape-tip">Nenhuma viatura registrada.</div>` : ""}` };
+}
+
+/* Quais naturezas um pelotão atendeu hoje. Espelho do balão da natureza. */
+function montarBalaoPelotao(pel){
+  const m = estado.mes, cor = COR_PELOTAO[pel] || "#FF8C00";
+  if (!m || !m.detalheHoje) return { cor, html: `<h4>${pel}</h4><div class="sub">Sem detalhe</div>` };
+
+  const linhas = [];
+  const ocs = new Set();
+  for (const nat in m.detalheHoje){
+    const d = m.detalheHoje[nat];
+    const minhas = [...d.vtrs].filter(v => pelotaoDaVtr(v) === pel);
+    if (!minhas.length) continue;
+    linhas.push(`<li><b>${CURTO_NATUREZA[nat] || nat}</b><i>${minhas.join(", ")}</i></li>`);
+    d.ocs.forEach(id => ocs.add(id));
+  }
+  const n = ocs.size;
+  return { cor, html: `
+    <h4>${pel}</h4>
+    <div class="sub">${n} ${n === 1 ? "ocorrência atendida hoje" : "ocorrências atendidas hoje"}</div>
+    ${linhas.length ? `<ul>${linhas.join("")}</ul>`
+                    : `<div class="rodape-tip">Nenhuma ocorrência hoje.</div>`}` };
+}
+
+/* De qual pelotão é a viatura, e se está livre ou empenhada. */
+function montarBalaoVtr(vtr){
+  const pel = pelotaoDaVtr(vtr);
+  const cor = pel ? (COR_PELOTAO[pel] || "#FF8C00") : "var(--txt-fraco)";
+  const combate = [...estado.vtrCombate].some(v => chaveVtr(v) === chaveVtr(vtr));
+  const emUso = (estado.ocorrencias || []).find(o =>
+    o.vtrs.some(v => chaveVtr(v.prefixo) === chaveVtr(vtr)));
+  const g = pel ? guarnicaoDoPelotao(pel) : null;
+  const naVtr = g ? g.militares.filter(m => m.vtrs.some(v => chaveVtr(v) === chaveVtr(vtr))) : [];
+
+  return { cor, html: `
+    <h4>${vtr}</h4>
+    <div class="sub">${pel || "pelotão não identificado"} · ${combate ? "combate" : "apoio e resgate"}</div>
+    <div class="vtr-bloco">
+      <div class="vtr-cab">${emUso ? "Empenhada" : "Disponível"}
+        <span>${emUso ? emUso.natureza + " · " + emUso.municipio : "pronta para empenho"}</span></div>
+      ${naVtr.length ? `<ul>${naVtr.map(m =>
+        `<li><b>${m.nome}</b><i>${m.funcao || "—"}</i></li>`).join("")}</ul>` : ""}
+    </div>` };
+}
+
+function ligarTooltip(){
+  // Anéis: a guarnição do pelotão
+  $("lista-pelotoes").addEventListener("mouseover", e => {
+    const alvo = e.target.closest(".chip-pel");
+    if (!alvo) return;
+    const pel = alvo.dataset.pel;
+    mostrarBalao(alvo, montarTooltip(pel), COR_PELOTAO[pel] || "#FF8C00");
+  });
+  $("lista-pelotoes").addEventListener("mouseout", e => {
+    if (!e.relatedTarget || !e.relatedTarget.closest(".chip-pel")) esconderBalao();
+  });
+
+  // Viaturas: de qual pelotão são
+  $("p-viaturas").addEventListener("mouseover", e => {
+    const alvo = e.target.closest(".chip[data-vtr]");
+    if (!alvo) return;
+    const { cor, html } = montarBalaoVtr(alvo.dataset.vtr);
+    mostrarBalao(alvo, html, cor);
+  });
+  $("p-viaturas").addEventListener("mouseout", e => {
+    if (!e.relatedTarget || !e.relatedTarget.closest(".chip[data-vtr]")) esconderBalao();
+  });
+
+  // Barras do dia: quais pelotões atenderam aquelas ocorrências
+  $("barras-mes").addEventListener("mouseover", e => {
+    const alvo = e.target.closest(".linha-nat.detalhavel");
+    if (!alvo) return;
+    const { cor, html } = alvo.dataset.nat
+      ? montarBalaoNatureza(alvo.dataset.nat)
+      : montarBalaoPelotao(alvo.dataset.pel);
+    mostrarBalao(alvo, html, cor);
+  });
+  $("barras-mes").addEventListener("mouseout", e => {
+    if (!e.relatedTarget || !e.relatedTarget.closest(".linha-nat.detalhavel")) esconderBalao();
+  });
+}
+
+/* Cursor some sozinho quando ninguém está mexendo — é um telão, não um
+   computador de mesa —, mas volta assim que alguém encosta no mouse. */
+let sumirCursor;
+addEventListener("mousemove", () => {
+  document.body.classList.remove("parado");
+  clearTimeout(sumirCursor);
+  sumirCursor = setTimeout(() => document.body.classList.add("parado"), 3000);
+});
+document.body.classList.add("parado");
+
+/* ============================================================
+   CICLO DE VIDA
+   ============================================================ */
+const CIRC = 2 * Math.PI * 27;
+
+async function buscarDados(){
+  const pulso = $("pulso"), falhas = [];
+
+  // ── Escala do dia (Apps Script) ───────────────────────────────────────
+  // Chamada idêntica à do guarnicoes.html: sem parâmetro anti-cache e sem
+  // cache:"no-store". O /exec responde com um redirecionamento, e qualquer
+  // enfeite a mais na requisição costuma derrubá-la.
+  if (!estado.carimbo || Date.now() - ultimaEscala > CONFIG.intervaloEscala){
+    try {
+      const req = await fetch(CONFIG.urlGuarnicoes);
+      if (!req.ok) throw new Error("HTTP " + req.status);
+      const dados = await req.json();
+      const linhas = Array.isArray(dados) ? dados : (dados.dados || []);
+      if (!linhas.length) throw new Error("a ponte respondeu, mas sem nenhuma linha de escala");
+      processarGuarnicoes(dados);
+      ultimaEscala = Date.now();
+    } catch(err){
+      falhas.push("escala: " + err.message);
+    }
+  }
+
+  // ── Ocorrências (AODC) ────────────────────────────────────────────────
+  // Em bloco próprio: se a escala falhar, as ocorrências ainda entram, e
+  // vice-versa. Antes uma falha derrubava as duas de uma vez.
+  // Consolidado do mês: relido de hora em hora, é número acumulado e não muda
+  // de minuto a minuto.
+  if (!estado.mes || Date.now() - ultimoMes > 3600000){
+    const m = await buscarEstatisticasMes();
+    if (m){ estado.mes = m; ultimoMes = Date.now(); }
+    else falhas.push("consolidado do mês: CSV não encontrado no repositório");
+  }
+
+  let leuOco = false;
+  for (const f of fonteOcOk ? [fonteOcOk] : CONFIG.fontesOcorrencias){
+    try {
+      const r2 = await fetch(f + (f.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+      if (!r2.ok) continue;
+      const lidas = lerAODC(await r2.text());
+      if (lidas.totalEstado){ estado.ocorrencias = lidas; fonteOcOk = f; leuOco = true; break; }
+    } catch(e){ /* tenta o próximo caminho */ }
+  }
+  // O AODC só responde dentro da rede do e193 ou pelo espelho do repositório.
+  // Fora disso é o esperado, não um defeito — fica no console, não no rodapé,
+  // que deve mostrar apenas o que exige providência.
+  // Fora da rede do e193 (GitHub Pages, TV do CIOSP) vale o espelho publicado
+  // pelo coletor: mesmo conteúdo do oc.php, já interpretado.
+  if (!leuOco && CONFIG.espelhoOcorrencias){
+    try {
+      const r3 = await fetch(CONFIG.espelhoOcorrencias + "?t=" + Date.now(), { cache: "no-store" });
+      if (r3.ok){
+        const j = await r3.json();
+        const lidas = lerEspelho(j);
+        estado.ocorrencias = lidas;
+        estado.ocorrenciasLidasEm = Date.parse(j.lido_em) || null;
+        leuOco = true;
+        const atraso = estado.ocorrenciasLidasEm ? Math.round((Date.now() - estado.ocorrenciasLidasEm) / 60000) : null;
+        if (atraso !== null && atraso >= 10) falhas.push("ocorrências ao vivo: última leitura do E193 há " + atraso + " min");
+      }
+    } catch(e){ /* espelho indisponível */ }
+  }
+  if (!leuOco) console.info("Ocorrências ao vivo indisponíveis (nem o AODC nem o espelho responderam).");
+
+  renderPanorama();
+  renderGuarnicoes();
+  ajustarConteudo();   // o conteúdo mudou de tamanho; refaz o encaixe
+
+  // ── Estado da leitura ─────────────────────────────────────────────────
+  // Dizer QUAL fonte falhou e por quê. "Sem sinal" sozinho não permite
+  // descobrir nada de dentro da sala de operações.
+  pulso.classList.toggle("erro", falhas.length >= 2);
+  $("pulso-rotulo").textContent = falhas.length === 0 ? "No ar"
+    : falhas.length === 1 ? "Parcial" : "Sem sinal";
+  // Idade da escala: é a hora em que o coletor rodou, não a de agora. Passando
+  // de 90 min o texto fica âmbar — escala parada num painel de situação é
+  // exatamente o tipo de coisa que passa despercebida.
+  const rod = $("rodape-atualizacao");
+  if (falhas.length){
+    rod.textContent = falhas.join(" · ");
+    rod.className = "velha";
+  } else {
+    const lida = new Date(estado.carimbo);
+    const min = Math.round((Date.now() - lida) / 60000);
+    // 45 min já é sinal de coletor parado: ele deveria rodar a cada 30.
+    rod.textContent = "escala lida às " + lida.toLocaleTimeString("pt-BR") +
+      (min >= 45 ? ` — há ${min >= 60 ? Math.floor(min / 60) + " h " : ""}${min % 60} min` : "");
+    rod.className = min >= 45 ? "velha" : "";
+  }
+  if (falhas.length) console.warn("Painel COBOM —", falhas.join(" | "));
+}
+
+function tickRelogio(){
+  const a = new Date();
+  $("hora").textContent = a.toLocaleTimeString("pt-BR");
+  $("data").textContent = a.toLocaleDateString("pt-BR", { weekday:"long", day:"2-digit", month:"long", year:"numeric" });
+}
+
+let restante = CONFIG.intervaloDados / 1000;
+function tickAnel(){
+  restante -= 1;
+  if (restante <= 0){ restante = CONFIG.intervaloDados / 1000; buscarDados(); }
+  $("anel-barra").style.strokeDashoffset = CIRC * (1 - restante / (CONFIG.intervaloDados / 1000));
+}
+
+/* Modo folha fixa (TV e monitor deitado) x modo empilhado (janela estreita ou
+   em pé). O limite tem de ser o mesmo da media query lá em cima, senão o palco
+   fica escalado e empilhado ao mesmo tempo. */
+const modoEmpilhado = () => innerWidth <= 1100 || innerHeight > innerWidth;
+
+/* A folha tem 1920 de largura fixa, mas a ALTURA acompanha a proporção da
+   janela. Numa TV 16:9 dá os 1080 de sempre; numa janela de navegador, que é
+   mais baixa por causa das abas, a folha encolhe na vertical e o conteúdo se
+   acomoda — em vez de a página inteira diminuir e sobrar tarja preta.
+   O piso de 860 evita que uma janela muito achatada esmague tudo; abaixo
+   disso volta a valer a redução proporcional. */
+/* Largura da folha: 1920 na TV e em monitor Full HD; em telas menores
+   (notebook 1366/1440/1536) a folha acompanha a largura da tela, até o piso de
+   1440 — assim o texto não encolhe à toa. Os limites de altura são
+   proporcionais à largura (860 e 1350 quando a folha tem 1920). */
+const LARGURA_MIN = 1440, LARGURA_MAX = 1920;
+const ALTURA_MIN_REL = 860 / 1920, ALTURA_MAX_REL = 1350 / 1920;
+
+/* Encolhe o conteúdo de cada quadro até caber, em vez de deixar transbordar.
+   Substitui o cálculo de altura no papel: o navegador mede o que realmente
+   foi desenhado, com a fonte que realmente carregou, e o painel se adapta.
+   O piso de 0,62 evita que um caso extremo torne tudo ilegível — abaixo
+   disso é melhor cortar e a gente investigar. */
+const ZOOM_MIN = 0.62;
+
+function ajustarConteudo(){
+  document.querySelectorAll("#grade-painel .corpo").forEach(corpo => {
+    corpo.style.zoom = "";
+    // Duas passadas: o zoom reflui o conteúdo, então a primeira estimativa
+    // muda a altura necessária e vale conferir de novo.
+    for (let passo = 0; passo < 2; passo++){
+      const sobra = corpo.clientHeight, preciso = corpo.scrollHeight;
+      if (preciso <= sobra + 1) break;
+      const atual = parseFloat(corpo.style.zoom) || 1;
+      const fator = Math.max(ZOOM_MIN, atual * (sobra / preciso) * 0.99);
+      corpo.style.zoom = fator.toFixed(3);
+    }
+  });
+}
+
+function ajustarEscala(){
+  const palco = $("palco");
+  if (modoEmpilhado()){
+    palco.style.transform = "";
+    palco.style.width = "";
+    palco.style.height = "auto";
+    ajustarConteudo();
+    return;
+  }
+  const larg = Math.min(LARGURA_MAX, Math.max(LARGURA_MIN, innerWidth));
+  const altMin = larg * ALTURA_MIN_REL, altMax = larg * ALTURA_MAX_REL;
+  let escala = innerWidth / larg;
+  let altura = innerHeight / escala;
+
+  if (altura < altMin){              // janela baixa demais: reduz mais
+    altura = altMin;
+    escala = Math.min(innerWidth / larg, innerHeight / altMin);
+  } else if (altura > altMax){       // janela muito alta: não estica sem limite
+    altura = altMax;
+    escala = Math.min(innerWidth / larg, innerHeight / altMax);
+  }
+
+  // Centraliza o que sobrar (faixa lateral ou inferior quando a proporção
+  // da janela foge dos limites).
+  const dx = Math.max(0, (innerWidth - larg * escala) / 2);
+  const dy = Math.max(0, (innerHeight - altura * escala) / 2);
+  palco.style.width = larg + "px";
+  palco.style.height = altura + "px";
+  palco.style.transform = `translate(${dx}px, ${dy}px) scale(${escala})`;
+  ajustarConteudo();
+}
+
+// Teclas úteis na sala: 1/2 força a tela, F entra em tela cheia, R relê agora.
+addEventListener("keydown", e => {
+  if (e.key.toLowerCase() === "f") document.documentElement.requestFullscreen?.();
+  if (e.key.toLowerCase() === "r") buscarDados();
+});
+addEventListener("resize", ajustarEscala);
+// As fontes do Google chegam depois do primeiro desenho e mudam a altura do
+// texto; sem este reajuste o painel fica medido pela fonte de reserva.
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarEscala);
+
+/* Se algo quebrar na partida, o painel escreve o erro no rodapé em vez de
+   ficar em branco. Numa sala de operações, tela vazia sem explicação é o
+   pior resultado possível: ninguém sabe se não há ocorrência ou se o painel
+   morreu. */
+function partir(){
+  try {
+    ajustarEscala();
+    ligarTooltip();
+    tickRelogio();
+    buscarDados();
+    setInterval(tickRelogio, 1000);
+    setInterval(tickAnel, 1000);
+  } catch (err){
+    console.error(err);
+    const r = $("rodape-atualizacao");
+    if (r) r.textContent = "ERRO NA PARTIDA: " + err.message;
+    const pr = $("pulso-rotulo");
+    if (pr) pr.textContent = "Falhou";
+    $("pulso").classList.add("erro");
+  }
+}
+partir();
+
+</script>
+</body>
+</html>
