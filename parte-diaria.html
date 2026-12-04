@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1730">
+<title>Parte Diária do Adjunto de Serviço · 1º BBM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1730; --card:#132a52; --line:rgba(212,165,55,.22); --line2:rgba(255,255,255,.08);
+  --gold:#d4a537; --gold2:#f0c75e; --txt:#e9eef7; --mut:#9fb0cc;
+  --ok:#3ccf8e; --warn:#f0a030; --bad:#ef5350; --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+body{font-family:'Barlow',system-ui,sans-serif;background:var(--navy);color:var(--txt);min-height:100vh;
+  background-image:radial-gradient(ellipse at top,rgba(212,165,55,.08),transparent 60%),linear-gradient(180deg,#0a1730,#081226);background-attachment:fixed}
+button,select,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1380px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(10,23,48,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;padding:12px 0}
+.hd img{height:46px;width:auto}
+.ttl h1{font-family:'Oswald',sans-serif;font-size:21px;font-weight:600;text-transform:uppercase;line-height:1.05;letter-spacing:.02em}
+.ttl h1 span{color:var(--gold)}
+.ttl p{font-size:13px;color:var(--mut)}
+.sp{flex:1}
+.back{color:var(--gold);text-decoration:none;font-size:13px;font-weight:600;border:1px solid var(--line);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:18px;margin:18px auto 10px;align-items:start}
+@media(max-width:1060px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--card),#10244a);border:1px solid var(--line2);border-radius:var(--r);padding:16px}
+.card h2{font-family:'Oswald',sans-serif;font-size:15px;text-transform:uppercase;color:var(--gold);margin:4px 0 10px;font-weight:500;letter-spacing:.03em}
+.card h2 small{color:var(--mut);font-family:'Barlow';text-transform:none;font-size:12px;letter-spacing:0}
+.bloco{border-top:1px solid var(--line2);padding-top:12px;margin-top:14px}
+label.lb{display:block;font-size:11.5px;color:var(--mut);margin:8px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+input.tx,select,textarea{width:100%;background:#0c1d3d;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:14.5px}
+textarea{resize:vertical;min-height:40px;line-height:1.35}
+.l2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.l3{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;border:1px solid var(--line);background:transparent;border-radius:10px;padding:8px 10px;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--mut)}
+.seg button.on{background:linear-gradient(145deg,var(--gold2),var(--gold));color:var(--navy);border-color:transparent}
+.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mut);flex:none}
+.dot.ok{background:var(--ok)} .dot.warn{background:var(--warn)} .dot.bad{background:var(--bad)}
+.aviso{margin-top:10px;font-size:13px;color:var(--warn);background:rgba(240,160,48,.08);border:1px solid rgba(240,160,48,.25);border-radius:10px;padding:8px 11px}
+.gu{display:grid;grid-template-columns:1fr 1fr 30px;gap:6px;margin-bottom:6px}
+.gu input{min-width:0;width:100%;background:#0c1d3d;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13.5px}
+.gu .x{border:1px solid var(--line2);background:transparent;border-radius:8px;cursor:pointer;color:var(--mut)}
+.gu .x:hover{color:var(--bad);border-color:var(--bad)}
+.alt{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:start}
+.mini{border:1px solid var(--line);background:transparent;border-radius:8px;padding:6px 9px;font-size:12px;cursor:pointer;color:var(--mut);white-space:nowrap;margin-top:0}
+.mini:hover{color:var(--gold2)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:11px;padding:10px 14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:14.5px}
+.btn.gold{background:linear-gradient(145deg,var(--gold2),var(--gold));color:var(--navy)}
+.btn.ok{background:var(--ok);color:#052}
+.btn.gov{background:#1351b4;color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn:disabled{opacity:.5;cursor:wait}
+.dica{font-size:12px;color:var(--mut);line-height:1.4}
+.salvas{max-height:220px;overflow:auto;margin-top:6px}
+.salvas a{display:flex;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:8px;color:var(--txt);text-decoration:none;font-size:13px;border-bottom:1px solid var(--line2);cursor:pointer}
+.salvas a:hover{background:rgba(255,255,255,.04)}
+.salvas small{color:var(--mut)}
+.prev{position:sticky;top:84px}
+.prevbar{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:var(--mut);font-size:13px}
+.papel-wrap{background:#56637a;border-radius:var(--r);padding:18px;overflow:auto;max-height:calc(100vh - 140px)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ok);color:#062;font-weight:700;padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
+.toast.on{opacity:1} .toast.bad{background:var(--bad);color:#fff}
+footer.cred{text-align:center;color:var(--mut);font-size:12px;padding:18px 0 26px}
+footer.cred b{color:var(--gold)}
+
+/* ---------- DOCUMENTO (A4) — o mesmo estilo vai para o PDF do Drive ---------- */
+#doc{background:#fff;color:#000;width:210mm;min-height:297mm;margin:0 auto;padding:12mm 16mm 12mm 20mm;box-shadow:0 6px 30px rgba(0,0,0,.45)}
+</style>
+<style id="docCss">
+.pd{font-family:'Times New Roman',Times,serif;font-size:11.5pt;line-height:1.3;color:#000}
+.pd .cab{width:100%;border-collapse:collapse}
+.pd .cab td{vertical-align:middle;text-align:center}
+.pd .cab .lado{width:24mm}
+.pd .selo{width:20mm;height:20mm;overflow:hidden;border-radius:50%;display:inline-block}
+.pd .selo img{height:20mm;width:auto;display:block}
+.pd .brasao{height:20mm;width:auto;display:block;margin:0 auto 1.5mm}
+.pd .org{font-weight:bold;font-size:10pt;line-height:1.25;text-transform:uppercase}
+.pd .org .u{font-size:11pt}
+.pd .titulo{text-align:center;font-weight:bold;font-size:13pt;margin:4mm 0 .5mm;text-transform:uppercase;letter-spacing:.3px}
+.pd .sub{text-align:center;font-size:10.5pt;margin-bottom:3mm}
+.pd .local{text-align:right;margin:0 0 2.5mm}
+.pd .ref{width:100%;border-collapse:collapse;margin-bottom:2mm}
+.pd .ref td{padding:.3mm 0;vertical-align:top}
+.pd .ref td.k{width:22mm;font-weight:bold}
+.pd h3{font-size:11.5pt;font-weight:bold;margin:3mm 0 1mm;text-transform:uppercase}
+.pd p{text-align:justify;margin:0 0 1.5mm}
+.pd .rec{text-indent:12mm}
+.pd table.tgu{width:100%;border-collapse:collapse;margin:1mm 0 1mm;font-size:10.5pt}
+.pd table.tgu th,.pd table.tgu td{border:1px solid #000;padding:.5mm 2.2mm;text-align:left;vertical-align:top}
+.pd table.tgu th{background:#e6e6e6;font-size:10pt;text-transform:uppercase}
+.pd table.tgu td.f{width:50%}
+.pd .alt td{padding:.1mm 0;vertical-align:top}
+.pd .alt td.k{width:46mm;font-weight:bold;padding-left:6mm}
+.pd .ass{width:100%;border-collapse:collapse;margin-top:10mm}
+.pd .fim{page-break-inside:avoid;break-inside:avoid}
+.pd .ass td{width:33%;text-align:center;vertical-align:top;padding:0 2mm;font-size:10.5pt}
+.pd .ass .linha{border-top:1px solid #000;padding-top:1.2mm;margin:0 2mm}
+.pd .ass small{font-size:9pt}
+.pd p.ln{margin:2.2mm 0 .8mm}
+.pd .rod{margin-top:3mm;border-top:1px solid #777;padding-top:1.5mm;font-size:8.5pt;color:#444;text-align:center}
+</style>
+<style>
+@media print{
+  @page{size:A4;margin:12mm 14mm 12mm 18mm}
+  body{background:#fff !important}
+  header,.grid>.card,.prevbar,footer.cred,.toast{display:none !important}
+  .wrap,.grid,.prev,.papel-wrap{display:block !important;margin:0 !important;padding:0 !important;max-width:none !important;background:none !important;max-height:none !important;overflow:visible !important;position:static !important}
+  #doc{box-shadow:none;margin:0;width:auto;min-height:auto;padding:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <img src="images/brasao_1BBM_PARA_site.png" alt="1º BBM">
+    <div class="ttl">
+      <h1>Parte Diária do <span>Adjunto de Serviço</span></h1>
+      <p>1º BBM · preenchida com a escala do E193 · salva no Drive da CIA</p>
+    </div>
+    <div class="sp"></div>
+    <a class="back" href="index.html">← Site da CIA</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="card" id="form">
+      <h2>1 · Serviço</h2>
+      <div class="l2">
+        <div><label class="lb" for="fData">Data do serviço</label><input class="tx" type="date" id="fData"></div>
+        <div><label class="lb" for="fPel">Pelotão (guarnição da parte)</label><select id="fPel"></select></div>
+      </div>
+      <label class="lb">Turno</label>
+      <div class="seg" id="fTurno">
+        <button data-t="24h" class="on">24h · 08h às 08h</button>
+        <button data-t="12h">12h · 08h às 20h</button>
+      </div>
+      <div class="status"><span class="dot" id="stDot"></span><span id="stTxt">Carregando…</span></div>
+      <div class="aviso" id="aviso" hidden></div>
+
+      <div class="bloco">
+        <h2>2 · Adjunto</h2>
+        <div class="l3">
+          <div><label class="lb" for="fAdj">Adjunto (P/G e nome)</label><input class="tx" id="fAdj" placeholder="1º Sgt Gilson da Costa Bitencourt"></div>
+          <div><label class="lb" for="fId">Id Funcional</label><input class="tx" id="fId" inputmode="numeric" placeholder="2695278"></div>
+        </div>
+        <label class="lb" for="fRec">Passou o serviço ao</label>
+        <input class="tx" id="fRec" placeholder="Sd Espinosa">
+        <p class="dica" style="margin-top:6px">Nome e Id do adjunto ficam lembrados neste aparelho.</p>
+      </div>
+
+      <div class="bloco">
+        <h2>3 · Guarnição de serviço <small>— da escala; dá para corrigir</small></h2>
+        <div id="guList"></div>
+        <div class="btns" style="margin-top:4px">
+          <button class="mini" id="guAdd">+ Linha</button>
+          <button class="mini" id="guEscala">↻ Refazer pela escala</button>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <h2>4 · Partes e alterações</h2>
+        <label class="lb" for="fExt">Parte do Oficial de Serviço Externo</label>
+        <div class="alt"><textarea id="fExt" rows="1"></textarea><button class="mini" data-sn="fExt">S/N</button></div>
+        <label class="lb" for="fInt">Parte do Oficial de Serviço Interno</label>
+        <div class="alt"><textarea id="fInt" rows="1"></textarea><button class="mini" data-sn="fInt">S/N</button></div>
+        <label class="lb" for="fAltS">Alteração de serviço</label>
+        <div class="alt"><textarea id="fAltS" rows="1"></textarea><button class="mini" data-sn="fAltS">S/N</button></div>
+        <label class="lb" for="fAltM">Alteração de material</label>
+        <div class="alt"><textarea id="fAltM" rows="1"></textarea><button class="mini" data-sn="fAltM">S/N</button></div>
+        <label class="lb" for="fTroca">Troca de serviço</label>
+        <div class="alt"><textarea id="fTroca" rows="1"></textarea><button class="mini" data-sn="fTroca">S/N</button></div>
+        <label class="lb" for="fObs">Observações</label>
+        <div class="alt"><textarea id="fObs" rows="1"></textarea><button class="mini" data-sn="fObs">S/N</button></div>
+        <div class="btns"><button class="mini" id="tudoSN">Tudo sem alteração (S/N)</button></div>
+      </div>
+
+      <div class="bloco">
+        <h2>5 · Salvar, imprimir e assinar</h2>
+        <div class="btns" style="margin-top:0">
+          <button class="btn ok" id="bSalvar">💾 Salvar no Drive</button>
+          <button class="btn gold" id="bImprimir">🖨️ Imprimir / PDF</button>
+          <button class="btn ghost" id="bPdfDrive">📄 PDF no Drive</button>
+          <a class="btn gov" href="https://assinador.iti.br/" target="_blank" rel="noopener" title="Assinatura eletrônica gov.br (ITI)">✍️ Assinar no gov.br</a>
+        </div>
+        <p class="dica" style="margin-top:9px">Para assinar com o gov.br: <b>Imprimir / PDF</b> › destino “Salvar como PDF” › abra <b>Assinar no gov.br</b>, envie o PDF, posicione a assinatura e baixe o documento assinado.</p>
+        <div class="status"><span class="dot" id="dbDot"></span><span id="dbTxt">Verificando o Drive…</span></div>
+      </div>
+
+      <div class="bloco">
+        <h2>Partes salvas <small id="salvasMes"></small></h2>
+        <div class="salvas" id="salvas"><p class="dica">Nenhuma ainda.</p></div>
+      </div>
+    </section>
+
+    <section class="prev">
+      <div class="prevbar">Prévia da impressão (A4) <span class="sp"></span><span id="prevInfo"></span></div>
+      <div class="papel-wrap"><div id="doc" class="pd"></div></div>
+    </section>
+  </div>
+</main>
+<footer class="cred">Parte Diária do Adjunto · Companhia de Bombeiro Militar · 1º BBM<br>Desenvolvido por <b>Sd Medeiros</b></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===========================================================================
+//  PARTE DIÁRIA DO ADJUNTO DE SERVIÇO — 1º BBM
+//  Escala: dados/escalas/AAAA-MM-DD.json (coletor "Escala por dia") e, para o
+//  serviço de hoje após 08h, a ponte ao vivo do E193.
+//  Banco: planilha da CIA no Drive (mesmo Apps Script das encomendas, aba
+//  "Partes Diárias"). Sem o Drive, salva neste aparelho.
+// ===========================================================================
+const API_URL = 'https://script.google.com/macros/s/AKfycbxb0W3yHmoSMO81a43A3SEKhqOyBMftCoNg6vRgheysXcor9x44e7P5x7CoZiUrqam7NQ/exec';
+const URL_ESCALA = 'https://script.google.com/macros/s/AKfycbyJtHsY61b2wj8ZATEAZGoYeNx4-3G2GqDCds1RA8nF8JBHR2FVXRuEEzoq9MmyMONF/exec';
+const BASE_SITE = 'https://ciabm-1bbm.github.io/site/';
+const IMG_1BBM = 'images/brasao_1BBM_PARA_site.png';
+const IMG_CBMRS = 'https://www.bombeiros.rs.gov.br/themes/sitecbmrs/images/logos/logo.png';
+
+const PELOTOES = [
+  ['ACORIANOS','Açorianos'],['FLORESTA','Floresta'],['PASSO D',"Passo D'Areia"],['ASSUNCAO','Assunção'],
+  ['PARTENON','Partenon'],['BELEM NOVO','Belém Novo'],['RESTINGA','Restinga'],['TERESOPOLIS','Teresópolis']
+];
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const $ = s => document.querySelector(s);
+const dd = n => String(n).padStart(2,'0');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const semAcento = s => (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[`´’']/g,"'").trim();
+const isoDia = d => `${d.getFullYear()}-${dd(d.getMonth()+1)}-${dd(d.getDate())}`;
+const deIso = iso => { const [y,m,d] = iso.split('-').map(Number); return new Date(y, m-1, d); };
+const addDias = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const br = d => `${dd(d.getDate())}/${dd(d.getMonth()+1)}/${d.getFullYear()}`;
+function agoraBR(){
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+    .formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return new Date(+p.year, +p.month-1, +p.day, +p.hour, +p.minute);
+}
+const servicoAtual = () => { const a = agoraBR(); return isoDia(a.getHours() < 8 ? addDias(a,-1) : a); };
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+function toast(msg, ruim){ const t = $('#toast'); t.textContent = msg; t.className = 'toast on' + (ruim ? ' bad' : ''); clearTimeout(t._t); t._t = setTimeout(() => t.className = 'toast', ruim ? 6000 : 2600); }
+
+/* ---------------- nomes e funções ---------------- */
+const POSTO = { SD:'Sd', CB:'Cb', SGT:'Sgt', SUBTEN:'SubTen', ST:'ST', ASP:'Asp', TEN:'Ten', CAP:'Cap', MAJ:'Maj', TC:'TC', CEL:'Cel', AL:'Al' };
+const capit = w => w.split('-').map(p => p ? p[0] + p.slice(1).toLowerCase() : p).join('-');
+function nomeMilitar(bruto){
+  const t = String(bruto).toUpperCase().replace(/\d{7}/g,' ').replace(/\s+/g,' ').trim().split(' ');
+  const out = [];
+  if (/^\d+º$/.test(t[0])) out.push(t.shift());
+  if (POSTO[t[0]]) out.push(POSTO[t.shift()]);
+  if (t[0] === 'TEMP'){ out.push('Temp'); t.shift(); }
+  if (['PME','QOEM','QOES','QTBM'].includes(t[0])) out.push(t.shift());
+  return (out.join(' ') + ' ' + t.map(w => /^(DE|DA|DO|DOS|DAS|E)$/.test(w) ? w.toLowerCase() : capit(w)).join(' ')).trim();
+}
+const vtrNum = v => (String(v).match(/(\d+)/) || ['',''])[1];
+const vtrTxt = v => String(v).replace(/\(.*\)/,'').trim().replace(/^([A-Z]+)-?(\d+)$/, '$1 $2');
+function turnoDoHorario(h){
+  const m = String(h||'').match(/(\d{1,2}):\d{2}\D+(\d{1,2}):\d{2}/);
+  if (!m) return { dia:true, noite:true, rot:'' };
+  const a = +m[1], b = +m[2];
+  if (a === b) return { dia:true, noite:true, rot:'' };
+  if (a === 8 && b === 20) return { dia:true, noite:false, rot:'08h às 20h' };
+  if (a === 20 && b === 8) return { dia:false, noite:true, rot:'20h às 08h' };
+  return { dia: a < 20 && a >= 8, noite: !(a < 20 && a >= 8) || b <= 8, rot:`${dd(a)}h às ${dd(b)}h` };
+}
+
+/* Monta a guarnição da parte, na ordem do livro:
+   Oficial Coordenador, COV Alfa 4, motoristas de AT e AEM, Adjunto interno,
+   guarnição do ABT (Cmt do Socorro, COV, linhas), demais viaturas, reforço. */
+function montarGuarnicao(linhas, pelK, turno){
+  const of = [], pel = [];
+  const vistos = new Set();
+  for (const l of linhas){
+    const obm = semAcento(l.obm);
+    if (/^(BBS|AODC)\b/.test(obm)) continue;
+    const [nomeB, funcB=''] = String(l.nome||'').split('\t');
+    if (!nomeB || /A CONFIRMAR|^ND$/.test(nomeB.trim().toUpperCase())) continue;
+    const t = turnoDoHorario(l.horario);
+    if (turno === '12h' && !t.dia) continue;            // 12h: só quem está das 08h às 20h
+    const vtr = String(l.vtr||'').replace(/\(.*\)/,'').trim();
+    const f = semAcento(funcB);
+    const reg = { nome:nomeMilitar(nomeB), f, vtr, rot: turno === '24h' ? t.rot : '' };
+    const chave = reg.nome + '|' + f + '|' + vtr;
+    if (vistos.has(chave)) continue; vistos.add(chave);
+    const ehOficial = /OFICIAL DE SV|OFICIAL SUPERVISOR/.test(f) || obm.includes('ESTADO MAIOR') || /^ATP-?0*640$/.test(vtr);
+    if (ehOficial){ if (!/OPERADOR COBOM|^FR$/.test(f)) of.push(reg); continue; }
+    if (obm.includes(pelK)) pel.push(reg);
+  }
+  const rows = [];
+  const add = (funcao, r) => rows.push([funcao, r.nome + (r.rot ? ` (${r.rot})` : ''), r.ordem ?? 50]);
+  for (const r of of){
+    if (/OFICIAL/.test(r.f)) add('Oficial Coordenador Operacional', {...r, ordem:1});
+    else add('COV Alfa 4' + (r.vtr ? ` (${vtrTxt(r.vtr)})` : ''), {...r, ordem:2});
+  }
+  rows.push(['Adjunto Interno', '{ADJUNTO}', 5]);
+  for (const r of pel){
+    const tipo = (r.vtr.match(/^[A-Z]+/)||[''])[0], n = vtrNum(r.vtr);
+    let fn, ordem;
+    if (/ALUNO/.test(r.f) || /^AL\b/.test(r.nome)) { fn = 'Reforço Operacional'; ordem = 90; }
+    else if (tipo === 'AT'){ fn = `Motorista Auto Tanque ${n}`; ordem = 3; }
+    else if (tipo === 'AEM'){ fn = /COMANDANTE/.test(r.f) ? `Comandante Auto Escada Mecânica ${n}` : `Motorista Auto Escada Mecânica ${n}`; ordem = /COMANDANTE/.test(r.f) ? 4.1 : 4; }
+    else {
+      const sufixo = ` – ${vtrTxt(r.vtr)}`;
+      if (/COMANDANTE/.test(r.f))      { fn = (tipo === 'ABT' ? 'Comandante do Socorro' : 'Comandante de Guarnição') + sufixo; ordem = tipo === 'ABT' ? 10 : 30; }
+      else if (/COV|CONDUTOR|MOTORISTA/.test(r.f)) { fn = 'COV' + sufixo; ordem = tipo === 'ABT' ? 11 : 31; }
+      else if (/LINHA/.test(r.f))      { fn = funcLinha(r.f); ordem = tipo === 'ABT' ? 12 : 32; }
+      else if (/RESGATISTA/.test(r.f)) { fn = 'Resgatista' + sufixo; ordem = 33; }
+      else { fn = capFrase(r.f) + sufixo; ordem = 40; }
+    }
+    add(fn, {...r, ordem});
+  }
+  rows.sort((a,b) => a[2]-b[2]);
+  return rows.map(r => [r[0], r[1]]);
+}
+const capFrase = s => s.toLowerCase().replace(/(^|\s)(\S)/g, (m,a,b) => a + b.toUpperCase()).replace(/\b(De|Da|Do|E)\b/g, s => s.toLowerCase());
+function funcLinha(f){
+  const aux = /AUXILIAR/.test(f), lado = /ESQUERDA/.test(f) ? 'Esquerda' : 'Direita';
+  return (aux ? 'Auxiliar' : 'Chefe') + ' de Linha ' + lado;
+}
+
+/* ---------------- escala ---------------- */
+async function lerArquivoDia(iso){
+  const r = await fetch(`dados/escalas/${iso}.json?t=${Date.now()}`, { cache:'no-store' });
+  if (!r.ok) throw new Error(r.status === 404 ? 'escala deste dia ainda não foi guardada' : 'HTTP ' + r.status);
+  const j = await r.json(); return { linhas:j.dados || [], quando:new Date(j.geradoEm), fonte:'arquivo' };
+}
+async function lerPonte(){
+  const r = await fetch(URL_ESCALA); if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json(); const linhas = Array.isArray(j) ? j : (j.dados || []);
+  if (!linhas.length) throw new Error('escala vazia');
+  return { linhas, quando:new Date(j.timestamp_extracao || Date.now()), fonte:'ponte' };
+}
+async function lerEscala(iso){
+  const ehHoje = iso === isoDia(agoraBR()) && agoraBR().getHours() >= 8;
+  const ordem = ehHoje ? [lerPonte, () => lerArquivoDia(iso)] : [() => lerArquivoDia(iso)];
+  const erros = [];
+  for (const f of ordem){ try { return await f(); } catch(e){ erros.push(e.message); } }
+  throw new Error(erros.join('; '));
+}
+
+/* ---------------- banco (Drive ou aparelho) ---------------- */
+let DRIVE = null;   // null = não testado; true = ativo; false = inativo/indisponível
+let DRIVE_INATIVO = false;   // o Apps Script respondeu, mas ainda sem a Parte Diária
+async function api(params, corpo){
+  const r = corpo
+    ? await fetch(API_URL, { method:'POST', body:JSON.stringify(corpo) })
+    : await fetch(API_URL + '?' + new URLSearchParams({ ...params, _:Date.now() }));
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.erro || 'erro no servidor');
+  if (!j.parteApi) { const e = new Error('drive-inativo'); e.inativo = true; throw e; }
+  return j;
+}
+function marcarDrive(ok, txt){
+  DRIVE = ok;
+  $('#dbDot').className = 'dot ' + (ok ? 'ok' : 'warn');
+  $('#dbTxt').textContent = txt || (ok ? 'Banco no Drive da CIA ativo (aba “Partes Diárias”).' : 'Drive ainda não ativado: as partes ficam salvas neste aparelho.');
+  $('#bPdfDrive').hidden = !ok;
+}
+async function buscarSalva(chave){
+  try {
+    const j = await api({ action:'parte_get', chave });
+    marcarDrive(true);
+    if (j.parte) return { ...j.parte, origem:'drive' };
+  } catch(e){ if (e.inativo) DRIVE_INATIVO = true; marcarDrive(false, e.inativo ? null : 'Drive indisponível agora (' + e.message + '): usando este aparelho.'); }
+  const loc = store.get('parte:' + chave, null);
+  return loc ? { ...loc, origem:'aparelho' } : null;
+}
+async function listarSalvas(){
+  const mes = $('#fData').value.slice(0,7);
+  $('#salvasMes').textContent = '— ' + MESES[+mes.slice(5,7)-1] + ' ' + mes.slice(0,4);
+  let itens = [];
+  if (DRIVE){ try { itens = (await api({ action:'parte_list', mes })).partes.map(p => ({...p, origem:'Drive'})); } catch(e){} }
+  const locais = Object.keys(localStorage).filter(k => k.startsWith('parte:' + mes)).map(k => {
+    const p = store.get(k, {}); return { chave:k.slice(6), adjunto:p.dados?.adjunto || '', recebeu:p.dados?.recebeu || '', origem:'aparelho' };
+  }).filter(l => !itens.some(i => i.chave === l.chave));
+  itens = itens.concat(locais).sort((a,b) => a.chave < b.chave ? 1 : -1);
+  $('#salvas').innerHTML = itens.length ? itens.map(i => {
+    const [d, t] = i.chave.split('_');
+    return `<a data-ch="${esc(i.chave)}"><span>${d.split('-').reverse().join('/')} · ${t === '24h' ? '24h' : '12h'} — ${esc(i.adjunto)}</span><small>${i.pdf ? 'PDF · ' : ''}${i.origem}</small></a>`;
+  }).join('') : '<p class="dica">Nenhuma parte salva neste mês.</p>';
+  $('#salvas').querySelectorAll('a').forEach(a => a.onclick = () => {
+    const [d, t] = a.dataset.ch.split('_'); $('#fData').value = d; setTurno(t); carregar();
+  });
+}
+
+/* ---------------- formulário ---------------- */
+const CAMPOS_TX = { fExt:'parteExterno', fInt:'parteInterno', fAltS:'altServico', fAltM:'altMaterial', fTroca:'troca', fObs:'obs' };
+let GU = [];          // [[função, militar]]
+let ESCALA = null;
+const turnoAtual = () => $('#fTurno .on').dataset.t;
+function setTurno(t){ document.querySelectorAll('#fTurno button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); }
+const chaveAtual = () => `${$('#fData').value}_${turnoAtual()}`;
+
+function desenharGu(){
+  $('#guList').innerHTML = GU.map((r,i) => `<div class="gu"><input value="${esc(r[0])}" data-i="${i}" data-c="0" placeholder="Função"><input value="${r[1] === '{ADJUNTO}' ? '' : esc(r[1])}" data-i="${i}" data-c="1" placeholder="${r[1] === '{ADJUNTO}' ? '= adjunto informado acima' : 'Militar'}"><button class="x" data-del="${i}" title="Remover">×</button></div>`).join('')
+    || '<p class="dica">Sem guarnição. Use “+ Linha” ou “Refazer pela escala”.</p>';
+  $('#guList').querySelectorAll('input').forEach(inp => inp.oninput = () => { GU[+inp.dataset.i][+inp.dataset.c] = (inp.dataset.c === '1' && !inp.value && /Adjunto Interno/i.test(GU[+inp.dataset.i][0])) ? '{ADJUNTO}' : inp.value; desenhar(); });
+  $('#guList').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { GU.splice(+b.dataset.del, 1); desenharGu(); desenhar(); });
+}
+function guDaEscala(){
+  const pelK = $('#fPel').value;
+  GU = ESCALA ? montarGuarnicao(ESCALA.linhas, pelK, turnoAtual()) : [['Oficial Coordenador Operacional',''],['COV Alfa 4',''],['Adjunto Interno','{ADJUNTO}']];
+  desenharGu();
+}
+function coletar(){
+  const iso = $('#fData').value, d0 = deIso(iso), t = turnoAtual();
+  const dados = {
+    data: iso, turno: t, pelotao: $('#fPel').value,
+    pelotaoNome: PELOTOES.find(p => p[0] === $('#fPel').value)[1],
+    adjunto: $('#fAdj').value.trim(), idFuncional: $('#fId').value.trim(), recebeu: $('#fRec').value.trim(),
+    guarnicao: GU.map(r => [r[0], r[1]]),
+    numero: numeroParte(d0),
+    dataTexto: br(d0),
+    turnoTexto: t === '24h' ? `08h de ${br(d0)} às 08h de ${br(addDias(d0,1))} (24h)` : `08h às 20h de ${br(d0)} (12h)`,
+    oficial: (GU.find(r => /Oficial Coordenador/i.test(r[0])) || ['',''])[1]
+  };
+  for (const [id, k] of Object.entries(CAMPOS_TX)) dados[k] = $('#' + id).value.trim();
+  return dados;
+}
+function numeroParte(d){
+  const ini = new Date(d.getFullYear(), 0, 1);
+  return `${String(Math.round((d - ini) / 864e5) + 1).padStart(3,'0')}/${d.getFullYear()}`;
+}
+function preencher(dados){
+  $('#fAdj').value = dados.adjunto || $('#fAdj').value; $('#fId').value = dados.idFuncional || $('#fId').value;
+  $('#fRec').value = dados.recebeu || '';
+  if (dados.pelotao) $('#fPel').value = dados.pelotao;
+  GU = (dados.guarnicao || []).map(r => [r[0], r[1]]); desenharGu();
+  for (const [id, k] of Object.entries(CAMPOS_TX)) $('#' + id).value = dados[k] || '';
+  autoAltura();
+}
+
+/* ---------------- documento ---------------- */
+function desenhar(){
+  const x = coletar();
+  const d0 = deIso(x.data), d1 = addDias(d0, 1);
+  const sn = v => esc(v || 'S/N').replace(/\n/g,'<br>');
+  const secao = (tit, v) => (!v || (v.length < 70 && !v.includes('\n')))
+    ? `<p class="ln"><b>${esc(tit).toUpperCase()}:</b> ${sn(v)}</p>`
+    : `<h3>${esc(tit)}</h3><p>${sn(v)}</p>`;
+  const adj = x.adjunto || '________________________';
+  const linhasGu = x.guarnicao.filter(r => r[0] || r[1]).map(r =>
+    `<tr><td class="f">${esc(r[0])}</td><td>${esc(r[1] === '{ADJUNTO}' ? (x.adjunto || '') : r[1])}</td></tr>`).join('');
+  const periodo = x.turno === '24h'
+    ? `Serviço do dia ${br(d0)} para o dia ${br(d1)}, das 08h às 08h (24 horas)`
+    : `Serviço do dia ${br(d0)}, das 08h às 20h (12 horas)`;
+  const oficial = x.oficial || 'Oficial de Serviço';
+  $('#doc').innerHTML = `
+  <table class="cab"><tr>
+    <td class="lado"><span class="selo"><img src="${IMG_CBMRS}" alt="CBMRS"></span></td>
+    <td><img class="brasao" src="${IMG_1BBM}" alt="Brasão do 1º BBM">
+      <div class="org">Estado do Rio Grande do Sul<br>Secretaria da Segurança Pública<br>Corpo de Bombeiros Militar<br><span class="u">1º Batalhão de Bombeiros Militar</span></div></td>
+    <td class="lado"></td>
+  </tr></table>
+  <div class="titulo">Parte Diária do Adjunto ao Oficial de Serviço</div>
+  <div class="sub">Livro do Oficial de Serviço · Parte nº ${esc(x.numero)}</div>
+  <div class="local">Porto Alegre, RS, ${x.turno === '24h' ? d1.getDate() : d0.getDate()} de ${MESES[(x.turno === '24h' ? d1 : d0).getMonth()]} de ${(x.turno === '24h' ? d1 : d0).getFullYear()}.</div>
+  <table class="ref">
+    <tr><td class="k">Do:</td><td>${esc(adj)} – Adjunto ao Oficial de Serviço</td></tr>
+    <tr><td class="k">Ao:</td><td>Sr. ${esc(oficial)} – Oficial Coordenador Operacional</td></tr>
+    <tr><td class="k">Assunto:</td><td>Parte diária do serviço – ${esc(periodo.replace('Serviço do dia','dia'))}</td></tr>
+  </table>
+  ${secao('1. Parte do Oficial de Serviço Externo', x.parteExterno)}
+  ${secao('2. Parte do Oficial de Serviço Interno', x.parteInterno)}
+  <h3>3. Guarnição de serviço do Pelotão ${esc(x.pelotaoNome)}</h3>
+  <table class="tgu"><tr><th>Função</th><th>Militar</th></tr>${linhasGu || '<tr><td colspan="2">—</td></tr>'}</table>
+  <h3>4. Alterações</h3>
+  <table class="alt">
+    <tr><td class="k">a. De serviço:</td><td>${sn(x.altServico)}</td></tr>
+    <tr><td class="k">b. De material:</td><td>${sn(x.altMaterial)}</td></tr>
+    <tr><td class="k">c. Troca de serviço:</td><td>${sn(x.troca)}</td></tr>
+    <tr><td class="k">d. Observações:</td><td>${sn(x.obs)}</td></tr>
+  </table>
+  <div class="fim"><h3>5. Passagem do serviço</h3>
+  <p class="rec">Eu, ${esc(adj)}${x.idFuncional ? `, Id. Funcional ${esc(x.idFuncional)}` : ''}, efetuei o serviço de Adjunto ao Oficial de Serviço e passei todas as alterações e ordens em vigor ao ${esc(x.recebeu || '________________________')}.</p>
+  <table class="ass"><tr>
+    <td><div class="linha">${esc(adj)}<br><small>Adjunto ao Oficial de Serviço${x.idFuncional ? '<br>Id. Funcional ' + esc(x.idFuncional) : ''}</small></div></td>
+    <td><div class="linha">${esc(x.recebeu || ' ')}<br><small>Adjunto que recebeu o serviço</small></div></td>
+    <td><div class="linha">Visto: ${esc(x.oficial || ' ')}<br><small>Oficial Coordenador Operacional</small></div></td>
+  </tr></table></div>
+  <div class="rod">Documento gerado pelo Sistema da CIA – 1º BBM · dados da escala do E193 · ${esc(br(new Date()))}</div>`;
+  $('#prevInfo').textContent = 'Parte nº ' + x.numero;
+}
+
+/* ---------------- fluxo ---------------- */
+let pedido = 0;
+async function carregar(){
+  const iso = $('#fData').value || servicoAtual();
+  const meu = ++pedido;
+  $('#stDot').className = 'dot'; $('#stTxt').textContent = 'Buscando parte salva e escala…';
+  const [salva, esc_] = await Promise.all([ buscarSalva(chaveAtual()), lerEscala(iso).then(r => r, e => ({ erro:e.message })) ]);
+  if (meu !== pedido) return;
+  ESCALA = esc_.erro ? null : esc_;
+  const avisos = [];
+  if (salva){
+    preencher(salva.dados || {});
+    $('#stDot').className = 'dot ok';
+    const q = salva.atualizadaEm ? new Date(salva.atualizadaEm).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
+    $('#stTxt').textContent = `Parte já salva (${salva.origem === 'drive' ? 'Drive' : 'neste aparelho'}${q ? ', ' + q : ''}). Edite e salve de novo se precisar.`;
+  } else {
+    for (const id of Object.keys(CAMPOS_TX)) $('#' + id).value = '';
+    $('#fRec').value = '';
+    guDaEscala();
+    if (ESCALA){
+      $('#stDot').className = 'dot ok';
+      $('#stTxt').textContent = (ESCALA.fonte === 'ponte' ? 'Escala de hoje, ao vivo do E193' : 'Escala guardada do dia') + ' · lida em ' +
+        ESCALA.quando.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+      if (!GU.some(r => /Oficial Coordenador/.test(r[0]))) avisos.push('Oficial de serviço não veio na escala — complete a linha do Oficial Coordenador.');
+    } else {
+      $('#stDot').className = 'dot bad';
+      $('#stTxt').textContent = 'Escala indisponível para esta data.';
+      avisos.push(esc_.erro + (iso > servicoAtual() ? ' — esse serviço ainda não começou.' : '. Preencha a guarnição à mão ou gere a escala em GitHub › guarnicao › Actions › “Escala por dia”.'));
+    }
+  }
+  $('#aviso').hidden = !avisos.length; $('#aviso').innerHTML = avisos.map(a => '• ' + esc(a)).join('<br>');
+  desenhar(); listarSalvas();
+}
+
+async function salvar(){
+  const dados = coletar();
+  if (!dados.adjunto){ toast('Informe o nome do adjunto.', true); $('#fAdj').focus(); return false; }
+  store.set('adjunto', { nome:dados.adjunto, id:dados.idFuncional });
+  const b = $('#bSalvar'); b.disabled = true;
+  try {
+    if (!DRIVE_INATIVO){
+      try { await api(null, { action:'parte_save', chave:chaveAtual(), dados }); marcarDrive(true); localStorage.removeItem('parte:' + chaveAtual()); toast('Parte salva no Drive da CIA.'); listarSalvas(); return true; }
+      catch(e){ if (!e.inativo) throw e; DRIVE_INATIVO = true; marcarDrive(false); }
+    }
+    store.set('parte:' + chaveAtual(), { dados, atualizadaEm:new Date().toISOString() });
+    toast('Parte salva neste aparelho (Drive ainda não ativado).'); listarSalvas(); return true;
+  } catch(e){
+    store.set('parte:' + chaveAtual(), { dados, atualizadaEm:new Date().toISOString() });
+    toast('Não consegui salvar no Drive (' + e.message + '). Ficou salva neste aparelho.', true); return true;
+  } finally { b.disabled = false; }
+}
+
+async function pdfDrive(){
+  if (!(await salvar())) return;
+  const b = $('#bPdfDrive'); b.disabled = true; toast('Gerando PDF no Drive…');
+  try {
+    const css = $('#docCss').textContent;
+    const corpo = $('#doc').innerHTML.replaceAll(`src="${IMG_1BBM}"`, `src="${BASE_SITE}${IMG_1BBM}"`);
+    const html = `<html><head><meta charset="utf-8"><style>@page{size:A4;margin:14mm 16mm 14mm 20mm}body{margin:0}${css}</style></head><body><div class="pd">${corpo}</div></body></html>`;
+    const j = await api(null, { action:'parte_pdf', chave:chaveAtual(), html });
+    toast('PDF salvo no Drive.'); window.open(j.url, '_blank', 'noopener'); listarSalvas();
+  } catch(e){ toast('Não consegui gerar o PDF no Drive (' + e.message + '). Use Imprimir / PDF.', true); }
+  finally { b.disabled = false; }
+}
+
+function autoAltura(){ document.querySelectorAll('#form textarea').forEach(t => { t.style.height = 'auto'; t.style.height = Math.max(40, t.scrollHeight + 2) + 'px'; }); }
+
+/* ---------------- início ---------------- */
+$('#fPel').innerHTML = PELOTOES.map(p => `<option value="${p[0]}">${p[1]}</option>`).join('');
+$('#fData').value = servicoAtual();
+const adjSalvo = store.get('adjunto', null);
+if (adjSalvo){ $('#fAdj').value = adjSalvo.nome || ''; $('#fId').value = adjSalvo.id || ''; }
+$('#fData').addEventListener('change', carregar);
+$('#fPel').addEventListener('change', () => { guDaEscala(); desenhar(); });
+document.querySelectorAll('#fTurno button').forEach(b => b.onclick = () => { setTurno(b.dataset.t); carregar(); });
+['#fAdj','#fId','#fRec'].forEach(s => $(s).addEventListener('input', desenhar));
+document.querySelectorAll('#form textarea').forEach(t => t.addEventListener('input', () => { autoAltura(); desenhar(); }));
+document.querySelectorAll('[data-sn]').forEach(b => b.onclick = () => { $('#' + b.dataset.sn).value = 'S/N'; desenhar(); });
+$('#tudoSN').onclick = () => { Object.keys(CAMPOS_TX).forEach(id => { if (!$('#' + id).value.trim()) $('#' + id).value = 'S/N'; }); desenhar(); };
+$('#guAdd').onclick = () => { GU.push(['', '']); desenharGu(); };
+$('#guEscala').onclick = () => { if (!ESCALA){ toast('Escala indisponível para esta data.', true); return; } guDaEscala(); desenhar(); toast('Guarnição refeita pela escala.'); };
+$('#bSalvar').onclick = salvar;
+$('#bImprimir').onclick = async () => { await salvar(); setTimeout(() => window.print(), 300); };
+$('#bPdfDrive').onclick = pdfDrive;
+$('#bPdfDrive').hidden = true;
+carregar();
+</script>
+</body>
+</html>
