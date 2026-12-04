@@ -379,7 +379,8 @@ body.parado{cursor:none}
   .titulo h1{font-size:22px;letter-spacing:1px;white-space:normal;line-height:1.05}
   .titulo p{font-size:11px;letter-spacing:2px}
   .relogio .hora{font-size:44px;line-height:1}
-  .relogio .data{font-size:11px;letter-spacing:1px}
+  .relogio{min-width:0}
+  .relogio .data{font-size:10.5px;letter-spacing:.5px;white-space:normal}
   .anel{width:46px;height:46px}
 
   main{flex:none;display:block}
@@ -393,7 +394,11 @@ body.parado{cursor:none}
   .barras-mes{grid-template-columns:1fr;gap:12px}
   .bloco-tempo + .bloco-tempo{border-left:0;padding-left:0;
     border-top:2px solid var(--linha);padding-top:12px}
-  .grade-guarnicoes{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  /* #tela-guarnicoes na frente: a regra geral de 8 colunas vem depois no
+     arquivo e, com o mesmo peso, ganhava desta — as 8 guarnições ficavam
+     espremidas lado a lado no celular. */
+  #tela-guarnicoes .grade-guarnicoes{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .card-guarnicao{min-height:0}
   .linha-nat{grid-template-columns:minmax(0,1.3fr) minmax(40px,1fr) 28px}
   .barras-mes .lista-nat{grid-auto-rows:22px}
 
