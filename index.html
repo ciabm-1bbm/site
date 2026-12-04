@@ -48,27 +48,65 @@
         }
         @keyframes pulse { 0% {transform: translateX(-50%) scale(1);} 50% {transform: translateX(-50%) scale(1.05);} 100% {transform: translateX(-50%) scale(1);} }
 
-        /* --- CARDS UNIFICADOS (Laranja Translúcido) --- */
+        /* --- CARDS POR SETOR ---------------------------------------------
+           Cada <section class="setor"> define --cor (hex) e --rgb (r,g,b);
+           os cards herdam e ficam com a cor do seu setor. */
         .shortcut-button { background-color: transparent; height: 100px; perspective: 1000px; text-decoration: none; display: block; }
-        .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; border-radius: 0.5rem; }
-        .shortcut-button:hover .flip-card-inner { transform: rotateX(180deg); }
-        
-        .flip-card-front, .flip-card-back { 
-            position: absolute; width: 100%; height: 100%; backface-visibility: hidden; 
-            display: flex; flex-direction: column; align-items: center; justify-content: center; 
-            padding: 8px; border-radius: 0.5rem; 
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; border-radius: 0.6rem; }
+        .shortcut-button:hover .flip-card-inner, .shortcut-button:focus-visible .flip-card-inner { transform: rotateX(180deg); }
+        .flip-card-front, .flip-card-back {
+            position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 8px; border-radius: 0.6rem;
+            border: 1px solid rgba(var(--rgb), .55); border-top: 3px solid var(--cor, #FF8C00);
+            box-shadow: 0 4px 10px rgba(0,0,0,.25);
         }
-
-        /* FRENTE E VERSO: LARANJA TRANSPARENTE */
-        .flip-card-front { background-color: rgba(255, 140, 0, 0.5); }
-        .flip-card-back { transform: rotateX(180deg); background-color: rgba(255, 140, 0, 0.5); backdrop-filter: blur(4px); padding: 12px; }
-
-        .button-text { font-size: 11px; font-weight: 700; color: #FFD700; line-height: 1.2; text-align: center; margin-top: 4px; hyphens: auto; word-break: break-word; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
-        .flip-card-back-text { font-size: 11px; color: #FFD700; text-align: center; line-height: 1.3; font-weight: 500; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
-        
+        .flip-card-front { background: linear-gradient(160deg, rgba(var(--rgb, 255,140,0), .62), rgba(var(--rgb, 255,140,0), .34)); }
+        .flip-card-back { transform: rotateX(180deg); background: rgba(15,23,42,.92); backdrop-filter: blur(4px); padding: 12px; }
+        .button-text { font-size: 11px; font-weight: 700; color: #fff; line-height: 1.2; text-align: center; margin-top: 4px; hyphens: auto; word-break: break-word; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
+        .flip-card-back-text { font-size: 11px; color: #f1f5f9; text-align: center; line-height: 1.3; font-weight: 500; }
         i { color: #FFD700 !important; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .setor .flip-card-front i { color: #fff !important; }
+
+        /* Os mais buscados (Escala e Mapas) ganham brilho e selo */
+        .destaque .flip-card-front { box-shadow: 0 0 0 2px rgba(255,215,0,.75), 0 6px 18px rgba(var(--rgb), .55); }
+        .badge-top { position: absolute; top: 4px; right: 5px; font-size: 8.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em;
+            background: #FFD700; color: #111827; border-radius: 999px; padding: 1px 6px; }
+        .badge-top i { color: #111827 !important; text-shadow: none; font-size: 8px; }
+
+        /* Seções */
+        .setor { margin-top: 30px; scroll-margin-top: 130px; }
+        .setor-cab { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 8px 12px;
+            border-left: 5px solid var(--cor); border-radius: 10px; text-align: left;
+            background: linear-gradient(90deg, rgba(var(--rgb), .28), rgba(0,0,0,.15) 70%, transparent); }
+        .setor-icone { width: 38px; height: 38px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--cor); }
+        .setor-icone i { color: #fff !important; font-size: 18px; }
+        .setor-tit h2 { font-size: 17px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #fff; line-height: 1.1; }
+        .setor-tit p { font-size: 12px; color: #cbd5e1; }
+        .setor-qtd { margin-left: auto; font-size: 12px; font-weight: 800; color: #fff; background: rgba(var(--rgb), .45);
+            border: 1px solid rgba(var(--rgb), .8); border-radius: 999px; padding: 2px 10px; }
+
+        /* Barra de navegação por setores (fica presa no topo ao rolar) */
+        .barra-setores { position: sticky; top: 0; z-index: 30; margin: 0 -1rem; padding: 10px 1rem;
+            background: rgba(17,24,39,.85); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,.08); }
+        .busca { position: relative; max-width: 520px; margin: 0 auto 10px; }
+        .busca i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #9ca3af !important; text-shadow: none; font-size: 13px; }
+        .busca input { width: 100%; background: rgba(0,0,0,.45); border: 1px solid rgba(255,215,0,.35); border-radius: 999px;
+            padding: 8px 14px 8px 34px; font-size: 14px; color: #fff; outline: none; }
+        .busca input:focus { border-color: #FFD700; box-shadow: 0 0 0 3px rgba(255,215,0,.15); }
+        .chips { display: flex; gap: 8px; overflow-x: auto; justify-content: center; flex-wrap: wrap; }
+        .chip-setor { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; font-weight: 700;
+            color: #fff; text-decoration: none; padding: 5px 12px; border-radius: 999px;
+            background: rgba(var(--rgb), .3); border: 1px solid rgba(var(--rgb), .85); transition: background .2s; }
+        .chip-setor:hover { background: rgba(var(--rgb), .6); }
+        .chip-setor i { color: #fff !important; text-shadow: none; font-size: 11px; }
+        @media (max-width: 640px) { .chips { flex-wrap: nowrap; justify-content: flex-start; padding-bottom: 2px; } }
+
+        /* Contador de acessos */
+        .contador { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #e5e7eb;
+            background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.15); border-radius: 999px; padding: 4px 12px; }
+        .contador i { color: #FFD700 !important; text-shadow: none; }
+        .contador b { color: #FFD700; font-variant-numeric: tabular-nums; }
 
         /* Balão dos aniversariantes */
         .niver-chip { position: relative; cursor: pointer; white-space: nowrap; transition: color .2s; outline: none; }
@@ -98,6 +136,9 @@
                 <div class="mt-3">
                     <h2 class="text-lg md:text-xl font-bold text-white drop-shadow-md">Bem-vindo, <span class="text-bombeiros-orange">Guerreiro do Fogo!</span></h2>
                     <p class="text-sm text-gray-300 max-w-2xl mx-auto mt-1 drop-shadow-sm">Aqui tu poderás acessar as principais ferramentas criadas pelos membros da CIA para facilitar o acesso às demandas administrativas, otimizando teu tempo e o nosso trabalho em prol da sociedade. Avante CBMRS!</p>
+                    <div id="contador-acessos" class="contador mt-3 hidden" title="Contagem de visitas ao portal (uma por sessão do navegador)">
+                        <i class="fas fa-eye"></i> <span><b id="acessos-total">—</b> acessos</span> <span class="opacity-50">·</span> <span><b id="acessos-hoje">—</b> hoje</span>
+                    </div>
                 </div>
                 
                 <div class="mt-4 max-w-4xl mx-auto flex flex-col md:flex-row gap-4 justify-center">
@@ -122,368 +163,425 @@
 
         <main class="py-6 flex-grow">
             <div class="container mx-auto px-4 text-center">
+
+                <!-- Navegação por setores + busca -->
+                <nav class="barra-setores" aria-label="Setores">
+                    <div class="busca">
+                        <i class="fas fa-search"></i>
+                        <input id="busca-atalho" type="search" placeholder="Buscar atalho… (ex.: férias, viaturas, BI)" autocomplete="off">
+                    </div>
+                    <div class="chips">
+                    <a href="#setor-rh" class="chip-setor" style="--cor:#3b82f6;--rgb:59,130,246"><i class="fas fa-id-badge"></i> Pessoal / RH</a>
+                    <a href="#setor-op" class="chip-setor" style="--cor:#ef4444;--rgb:239,68,68"><i class="fas fa-fire"></i> Operacional</a>
+                    <a href="#setor-log" class="chip-setor" style="--cor:#f59e0b;--rgb:245,158,11"><i class="fas fa-boxes"></i> Logística</a>
+                    <a href="#setor-sau" class="chip-setor" style="--cor:#22c55e;--rgb:34,197,94"><i class="fas fa-heartbeat"></i> Saúde</a>
+                    <a href="#setor-ins" class="chip-setor" style="--cor:#a855f7;--rgb:168,85,247"><i class="fas fa-graduation-cap"></i> Instrução e Certificações</a>
+                    <a href="#setor-sec" class="chip-setor" style="--cor:#14b8a6;--rgb:20,184,166"><i class="fas fa-folder-open"></i> Secretaria e Documentos</a>
+                    <a href="#setor-con" class="chip-setor" style="--cor:#94a3b8;--rgb:148,163,184"><i class="fas fa-address-book"></i> Contatos e Sistemas</a>
+                    </div>
+                </nav>
+                <p id="busca-vazia" class="hidden text-gray-300 text-sm mt-6">Nenhum atalho encontrado.</p>
+
+            <section id="setor-rh" class="setor" style="--cor:#3b82f6;--rgb:59,130,246">
+                <div class="setor-cab">
+                    <span class="setor-icone"><i class="fas fa-id-badge"></i></span>
+                    <div class="setor-tit"><h2>Pessoal / RH</h2><p>Escalas, mapas, férias e efetivo</p></div>
+                    <span class="setor-qtd">15</span>
+                </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4 justify-center">
-                    
-                    <a href="https://docs.google.com/spreadsheets/d/1Zfyc8-oTRuI43OYmxBbmK3zcZtD4jFi2fOO-K90jQ2Q/edit" target="_blank" class="shortcut-button">
+                    <a href="https://docs.google.com/spreadsheets/d/1Zfyc8-oTRuI43OYmxBbmK3zcZtD4jFi2fOO-K90jQ2Q/edit" target="_blank" rel="noopener" class="shortcut-button destaque" data-busca="escala de serviço acesse a escala de serviço unificada para o mês corrente.">
                         <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-calendar-alt text-2xl md:text-4xl"></i><span class="button-text">ESCALA de SERVIÇO</span></div>
+                            <div class="flip-card-front"><span class="badge-top"><i class="fas fa-star"></i> Mais acessado</span><i class="fas fa-calendar-alt text-2xl md:text-4xl"></i><span class="button-text">ESCALA de SERVIÇO</span></div>
                             <div class="flip-card-back"><p class="flip-card-back-text">Acesse a escala de serviço unificada para o mês corrente.</p></div>
                         </div>
                     </a>
 
-                    <a href="https://drive.google.com/drive/search?q=MAPA%20type:folder" target="_blank" class="shortcut-button">
+                    <a href="https://drive.google.com/drive/search?q=MAPA%20type:folder" target="_blank" rel="noopener" class="shortcut-button destaque" data-busca="mapas de etapa e he acesse o o mapa de etapa e horas extras do seu pelotão (a pasta ou o arquivo deve ter sido compartilhado ou criado por você.).">
                         <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-users text-2xl md:text-4xl"></i><span class="button-text">MAPAS de ETAPA e HE</span></div>
+                            <div class="flip-card-front"><span class="badge-top"><i class="fas fa-star"></i> Mais acessado</span><i class="fas fa-users text-2xl md:text-4xl"></i><span class="button-text">MAPAS de ETAPA e HE</span></div>
                             <div class="flip-card-back"><p class="flip-card-back-text">Acesse o o mapa de etapa e horas extras do seu Pelotão (a pasta ou o arquivo deve ter sido compartilhado ou criado por você.).</p></div>
                         </div>
                     </a>
 
-                    <a href="https://drive.google.com/drive/folders/19na5exdsCw863xLLIVTby6AbxWZ02Euq" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-calendar-times text-2xl md:text-4xl"></i><span class="button-text">INDISPONIBILIDADE MENSAL</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Sargenteante, atualize a planilha de indisponibilidade.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://docs.google.com/spreadsheets/d/1TX74kxfZ9UfjFfMzMFrUAG4MqntYeAiRyKcBnG57J1o/edit?gid=232710291#gid=232710291" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-calendar-check text-2xl md:text-4xl"></i><span class="button-text">CONFIRMAÇÃO de FÉRIAS</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse a planilha para confirmar e verificar o período de férias do mês subsequente.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://docs.google.com/spreadsheets/d/1NQ31i3W5QChjhg1g5AtjCW4Rx5dAL3r_d0Ayki92e3c/edit?gid=2047429802#gid=2047429802" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-hospital-alt text-2xl md:text-4xl"></i><span class="button-text">AFASTAMENTOS</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Verifique a planilha de controle de afastamentos médicos e licenças do HBM.</p></div>
-                        </div>
-                    </a>
-					
-
-                    <a href="https://docs.google.com/spreadsheets/d/1pzSKuhnJZe0B0IKhv8J2sTQmz9LgyOkG2dunrA65J1o/edit?gid=163975323#gid=163975323" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-user-tie text-2xl md:text-4xl"></i><span class="button-text">FUNÇÕES DO EFETIVO DA CIA</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Consulte a distribuição atualizada de funções e encargos dos militares da Seção de Comando da CIA.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://forms.gle/wb6Dmf63CJLbJnWE9" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-clipboard-list text-2xl md:text-4xl"></i><span class="button-text">INTENÇÃO DE MOVIMENTAÇÃO INTERNA 2026</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Pesquisa de Intenções de Movimentação do Efetivo, a ser preenchido até 13/Mar.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://drive.google.com/drive/folders/1_cu1Vqh78hmZ6okQ0wfo0-oOaljT-zPp" target="_blank" class="shortcut-button">
+                    <a href="https://drive.google.com/drive/folders/1_cu1Vqh78hmZ6okQ0wfo0-oOaljT-zPp" target="_blank" rel="noopener" class="shortcut-button" data-busca="previsão de escala e mapa confira a previsão de escala de serviço para o próximo mês.">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-clock text-2xl md:text-4xl"></i><span class="button-text">PREVISÃO de ESCALA e MAPA</span></div>
                             <div class="flip-card-back"><p class="flip-card-back-text">Confira a previsão de escala de serviço para o próximo mês.</p></div>
                         </div>
                     </a>
 
-                    <a href="https://docs.google.com/spreadsheets/d/1EKA3PJRVFwwPOyjOg_RNlm6aTQQRBZbaMWXPTmnQmxw/edit?gid=947043712#gid=947043712" target="_blank" class="shortcut-button">
+                    <a href="https://docs.google.com/document/d/1DRnUQCHcH__eoh_gcvJxhUUXp_nvavyguV-lyVkW20g/edit?usp=sharing" target="_blank" rel="noopener" class="shortcut-button" data-busca="checklist dos mapas verifique os itens corretos para o preenchimento e conferência de mapas.">
                         <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-users text-2xl md:text-4xl"></i><span class="button-text">EFETIVO 2026 (ATUALIZADO POR QUINZENA)</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Consulte a planilha atualizada com os dados do efetivo da CIA, organizado por quinzena.</p></div>
+                            <div class="flip-card-front"><i class="fas fa-list-check text-2xl md:text-4xl"></i><span class="button-text">CHECKLIST DOS MAPAS</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Verifique os itens corretos para o preenchimento e conferência de mapas.</p></div>
                         </div>
                     </a>
 
-                 <a href="https://script.google.com/macros/s/AKfycbxLqwrB5SIE-yL-Ru2kJGWN0B4OqssDsll8zgwhsgg5srmQsVNw7YWpdZGtIyENGGbR/exec" class="shortcut-button">
-    <div class="flip-card-inner">
-        <div class="flip-card-front"><i class="fas fa-clipboard-check text-2xl md:text-4xl"></i><span class="button-text">AUDITORIA ONLINE v.26</span></div>
-        <div class="flip-card-back"><p class="flip-card-back-text">Ferramenta para os responsáveis no Pelotão efetuarem uma auditoria prévia e online para corrigir possíveis erros de lançamento.</p></div>
-    </div>
-</a>
-
-                    <a href="encomendas.html" class="shortcut-button">
+                    <a href="https://drive.google.com/drive/folders/19na5exdsCw863xLLIVTby6AbxWZ02Euq" target="_blank" rel="noopener" class="shortcut-button" data-busca="indisponibilidade mensal sargenteante, atualize a planilha de indisponibilidade.">
                         <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-box-open text-2xl md:text-4xl"></i><span class="button-text">ENCOMENDAS (ADJUNTO)</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Veja se há encomenda no seu nome (ou do cônjuge) no armário do Adjunto e registre a retirada.</p></div>
+                            <div class="flip-card-front"><i class="fas fa-calendar-times text-2xl md:text-4xl"></i><span class="button-text">INDISPONIBILIDADE MENSAL</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Sargenteante, atualize a planilha de indisponibilidade.</p></div>
                         </div>
                     </a>
 
-                    <a href="relatorio-adjunto.html" class="shortcut-button">
+                    <a href="https://docs.google.com/spreadsheets/d/1TX74kxfZ9UfjFfMzMFrUAG4MqntYeAiRyKcBnG57J1o/edit?gid=232710291#gid=232710291" target="_blank" rel="noopener" class="shortcut-button" data-busca="confirmação de férias acesse a planilha para confirmar e verificar o período de férias do mês subsequente.">
                         <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-file-signature text-2xl md:text-4xl"></i><span class="button-text">RELATÓRIO OPERACIONAL (ADJUNTO)</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Contagem de ocorrências do turno por tipo e pelotão, lida do E193 e pronta para copiar no WhatsApp.</p></div>
+                            <div class="flip-card-front"><i class="fas fa-calendar-check text-2xl md:text-4xl"></i><span class="button-text">CONFIRMAÇÃO de FÉRIAS</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse a planilha para confirmar e verificar o período de férias do mês subsequente.</p></div>
                         </div>
                     </a>
-					
-                    <a href="https://docs.google.com/spreadsheets/d/1VugtkWyi2lzNAncGf49zw7qjKMeQ9HEsZv3pln--fMw/edit?gid=1128532433#gid=1128532433" target="_blank" class="shortcut-button">
+
+                    <a href="https://docs.google.com/spreadsheets/d/1VugtkWyi2lzNAncGf49zw7qjKMeQ9HEsZv3pln--fMw/edit?gid=1128532433#gid=1128532433" target="_blank" rel="noopener" class="shortcut-button" data-busca="plano de férias 2026 acesse e atualize se necessário o plano anual de férias previsto para o efetivo.">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-plane-departure text-2xl md:text-4xl"></i><span class="button-text">PLANO de FÉRIAS 2026</span></div>
                             <div class="flip-card-back"><p class="flip-card-back-text">Acesse e atualize se necessário o plano anual de férias previsto para o efetivo.</p></div>
                         </div>
                     </a>
 
-    <a href="https://docs.google.com/spreadsheets/d/1Peh80Dgd1_mE1Cy4MK9LGfd3sF1LUZ6y1NL648qguUM/edit?gid=1128532433#gid=1128532433" target="_blank" class="shortcut-button">
+                    <a href="https://docs.google.com/spreadsheets/d/1Peh80Dgd1_mE1Cy4MK9LGfd3sF1LUZ6y1NL648qguUM/edit?gid=1128532433#gid=1128532433" target="_blank" rel="noopener" class="shortcut-button" data-busca="plano de férias 2027 acesse e defina a previsão do plano de fèrias do seu pelotão para o ano que vem.">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-plane-departure text-2xl md:text-4xl"></i><span class="button-text">PLANO de FÉRIAS 2027</span></div>
                             <div class="flip-card-back"><p class="flip-card-back-text">Acesse e defina a PREVISÃO do PLANO de FÈRIAS do seu Pelotão para o ano que vem.</p></div>
                         </div>
                     </a>
-					
 
-					
-					                    <a href="https://drive.google.com/drive/folders/1W9Yj8dwGh1ihA31qHKW4rz6LfWctw9Gm" target="_blank" class="shortcut-button">
+                    <a href="https://docs.google.com/spreadsheets/d/1EKA3PJRVFwwPOyjOg_RNlm6aTQQRBZbaMWXPTmnQmxw/edit?gid=947043712#gid=947043712" target="_blank" rel="noopener" class="shortcut-button" data-busca="efetivo 2026 (atualizado por quinzena) consulte a planilha atualizada com os dados do efetivo da cia, organizado por quinzena.">
                         <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-hospital-alt text-2xl md:text-4xl"></i><span class="button-text">ATAS DE SAÚDE (IAS e IBS)</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Verifique se consta na pasta online sua ata de saúde atualizada.</p></div>
-                        </div>
-                    </a>
-		
-					
-                    <a href="https://docs.google.com/spreadsheets/d/11KSqhhZjiUnKAqxfADJ45PwTDfL9Em3K/edit?gid=2014955697#gid=2014955697" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-id-card-alt text-2xl md:text-4xl"></i><span class="button-text">VALIDADE CCVTE</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Consulte a validade dos Cursos de Condutor de Veículo de Transporte em Emergência.</p></div>
+                            <div class="flip-card-front"><i class="fas fa-users text-2xl md:text-4xl"></i><span class="button-text">EFETIVO 2026 (ATUALIZADO POR QUINZENA)</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Consulte a planilha atualizada com os dados do efetivo da CIA, organizado por quinzena.</p></div>
                         </div>
                     </a>
 
-                    <a href="https://docs.google.com/spreadsheets/d/1Uqcm1ATl_i7R5J9BMK6ZZay17bghB3ijXmuR599O0A0/edit?gid=2024029627#gid=2024029627" target="_blank" class="shortcut-button">
+                    <a href="https://docs.google.com/spreadsheets/d/1pzSKuhnJZe0B0IKhv8J2sTQmz9LgyOkG2dunrA65J1o/edit?gid=163975323#gid=163975323" target="_blank" rel="noopener" class="shortcut-button" data-busca="funções do efetivo da cia consulte a distribuição atualizada de funções e encargos dos militares da seção de comando da cia.">
                         <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-flask text-2xl md:text-4xl"></i><span class="button-text">TOXICOLÓGICO 1ºBBM</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse a planilha de controle de vencimento dos exames toxicológicos a nível de Batalhão.</p></div>
+                            <div class="flip-card-front"><i class="fas fa-user-tie text-2xl md:text-4xl"></i><span class="button-text">FUNÇÕES DO EFETIVO DA CIA</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Consulte a distribuição atualizada de funções e encargos dos militares da Seção de Comando da CIA.</p></div>
                         </div>
                     </a>
 
-					                    <a href="https://rsgovbr-my.sharepoint.com/:x:/g/personal/joelcio-sibulski_cbm_rs_gov_br/IQAwYHHOrIBMQoCzlTtGpRmaAWzYwK3wVqKL7ZGGWK8id0o?e=3fgGJT&CID=9007b26d-6a0d-a6cf-c4ba-19254e4ed460" target="_blank" class="shortcut-button">
+                    <a href="https://forms.gle/wb6Dmf63CJLbJnWE9" target="_blank" rel="noopener" class="shortcut-button" data-busca="intenção de movimentação interna 2026 pesquisa de intenções de movimentação do efetivo, a ser preenchido até 13/mar.">
                         <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-flask text-2xl md:text-4xl"></i><span class="button-text">TOXICOLÓGICO 1º CRBM</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse a planilha de controle de liberação de vouchers para exame, a nível de CRBM.</p></div>
+                            <div class="flip-card-front"><i class="fas fa-clipboard-list text-2xl md:text-4xl"></i><span class="button-text">INTENÇÃO DE MOVIMENTAÇÃO INTERNA 2026</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Pesquisa de Intenções de Movimentação do Efetivo, a ser preenchido até 13/Mar.</p></div>
                         </div>
                     </a>
 
-                    <a href="https://drive.google.com/drive/folders/1HR8JO24uWEWSOfeUuzphWUFweMeN0XRX" target="_blank" class="shortcut-button">
+                    <a href="https://drive.google.com/drive/folders/1HR8JO24uWEWSOfeUuzphWUFweMeN0XRX" target="_blank" rel="noopener" class="shortcut-button" data-busca="ficha de renovação acesse a pasta com as fichas para renovação anual do efetivo das turmas com menos de 5 anos, em período probatório.">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-file-medical text-2xl md:text-4xl"></i><span class="button-text">FICHA DE RENOVAÇÃO</span></div>
                             <div class="flip-card-back"><p class="flip-card-back-text">Acesse a pasta com as fichas para renovação ANUAL do efetivo das turmas com menos de 5 anos, em período probatório.</p></div>
                         </div>
                     </a>
 
-                    <a href="https://ciabm-1bbm.github.io/troca_fardamento/" target="_blank" class="shortcut-button">
+                    <a href="https://script.google.com/macros/s/AKfycbxLqwrB5SIE-yL-Ru2kJGWN0B4OqssDsll8zgwhsgg5srmQsVNw7YWpdZGtIyENGGbR/exec" class="shortcut-button" data-busca="auditoria online v.26 ferramenta para os responsáveis no pelotão efetuarem uma auditoria prévia e online para corrigir possíveis erros de lançamento.">
                         <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-shirt text-2xl md:text-4xl"></i><span class="button-text">PLATAFORMA PARA TROCA<br>DO NOVO FARDAMENTO</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse a plataforma para solicitar ou oferecer troca do novo fardamento aos colegas que também tem itens para troca.</p></div>
+                            <div class="flip-card-front"><i class="fas fa-clipboard-check text-2xl md:text-4xl"></i><span class="button-text">AUDITORIA ONLINE v.26</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Ferramenta para os responsáveis no Pelotão efetuarem uma auditoria prévia e online para corrigir possíveis erros de lançamento.</p></div>
                         </div>
                     </a>
 
-                    <a href="https://drive.google.com/drive/folders/1ykuBSdaPjFAkM0NKExloJZzzvQjc_c_Y" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-triangle-exclamation text-2xl md:text-4xl"></i><span class="button-text">AVISOS SETOR<br>DE LOGÍSTICA</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Confira os últimos avisos e informações do setor de logística.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://docs.google.com/spreadsheets/d/1TgsrZ-67BDQs6ruf4aB-T4o1gELk1PTINDH-pocM9_g/edit?gid=1206238668#gid=1206238668" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-clipboard-list text-2xl md:text-4xl"></i><span class="button-text">PARTES SLOG</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse a planilha de registro e acompanhamento das partes do SLOG.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://ciabm-1bbm.github.io/site/estatisticas.html" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-chart-bar text-2xl md:text-4xl"></i><span class="button-text">ESTATÍSTICAS</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Consulte as planilhas com as estatísticas de atendimento de ocorrências em Porto Alegre, pelos Pelotões da CIA.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://ciabm-1bbm.github.io/site/antiguidade_cbmrs.html" target="_blank" class="shortcut-button">
+                    <a href="https://ciabm-1bbm.github.io/site/antiguidade_cbmrs.html" target="_blank" rel="noopener" class="shortcut-button" data-busca="antiguidade plataforma criada pela cia para verificação rápida de antiguidade entre 2 militares.">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-chart-bar text-2xl md:text-4xl"></i><span class="button-text">ANTIGUIDADE</span></div>
                             <div class="flip-card-back"><p class="flip-card-back-text">Plataforma criada pela CIA para verificação rápida de Antiguidade entre 2 militares.</p></div>
                         </div>
                     </a>
 
-
-					
-                    <a href="https://docs.google.com/spreadsheets/d/1DbFURN7FxvMs_UeSWQkODaMRo1t06LA3Ww6t5B8l0RA/edit?gid=693248110#gid=693248110" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-comment-dots text-2xl md:text-4xl"></i><span class="button-text">Nº MSG EXPRESSAS</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Planilha com Controle de Numeração e situação das Mensagens Expressas enviadas pela CIA.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://drive.google.com/file/d/1QzmPk-RvWS5wl8sR3xPaWpmDAGU1cNET/view?usp=sharing" target="_blank" class="shortcut-button">
+                    <a href="https://drive.google.com/file/d/1QzmPk-RvWS5wl8sR3xPaWpmDAGU1cNET/view?usp=sharing" target="_blank" rel="noopener" class="shortcut-button" data-busca="tutorial diárias de viagem acesse o tutorial em vídeo sobre como dar encaminhamento as solicitações de pagamento de diárias de viagem.">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-route text-2xl md:text-4xl"></i><span class="button-text">TUTORIAL DIÁRIAS DE VIAGEM</span></div>
                             <div class="flip-card-back"><p class="flip-card-back-text">Acesse o tutorial em vídeo sobre como dar encaminhamento as solicitações de pagamento de diárias de viagem.</p></div>
                         </div>
                     </a>
-
-                    <a href="https://docs.google.com/spreadsheets/d/1OkqQtDUIBUT-5gJLD6NjJjG7K4Y4KKNxtZ2U4fZGejw/edit?gid=1753425432#gid=1753425432" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-truck-moving text-2xl md:text-4xl"></i><span class="button-text">VIATURAS</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Consulte a planilha com informações detalhadas sobre a frota das Viaturas do 1º BBM.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://docs.google.com/spreadsheets/d/1X2tn-ay7Xc0zOxV9lpJzN24KEelkzzB6JS7ewQzVCwE/edit?gid=926343856#gid=926343856" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-ship text-2xl md:text-4xl"></i><span class="button-text">EQUIPAMENTOS</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse a planilha de controle e informações sobre equipamentos nos Pelotões.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://gestaodefrotas.planejamento.rs.gov.br/frota/gestao/abastecimento/" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-file-invoice-dollar text-2xl md:text-4xl"></i><span class="button-text">CONSULTA VALORES<br>COMBUSTÍVEL</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Verifique valores de combustível no sistema de Gestão de Frotas, para abastecimento das viaturas.</p></div>
-                        </div>
-                    </a>
-
-
-                    <a href="https://drive.google.com/drive/folders/16hXVQaxmRfkn9YPNG1-4yTPgdong0UYm" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-gas-pump text-2xl md:text-4xl"></i><span class="button-text">ABASTECIMENTOS</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse e registre os abastecimento das viaturas do eu Pelotão.</p></div>
-                        </div>
-                    </a>
-
-
-            <a href="https://docs.google.com/document/d/1DRnUQCHcH__eoh_gcvJxhUUXp_nvavyguV-lyVkW20g/edit?usp=sharing" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-list-check text-2xl md:text-4xl"></i><span class="button-text">CHECKLIST DOS MAPAS</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Verifique os itens corretos para o preenchimento e conferência de mapas.</p></div>
-                        </div>
-                    </a>
-					
-					<a href="https://docs.google.com/spreadsheets/d/1eGyJ9OOvhvVACvd88X2oMfkYi_epj15X6sV9gUDWS8Q/edit?gid=1519715908#gid=1519715908" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-life-ring text-2xl md:text-4xl"></i><span class="button-text">SITUAÇÃO GUARDA VIDAS<br></span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Acompanhe a situação Datas de Recertificação dos Guarda-Vidas do 1º BBM.</p></div>
-                        </div>
-                    </a>
-					
-					<a href="https://drive.google.com/drive/folders/1rHzYM1PV-lMYFXnX9b6IQsyFRtO44jqn" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-life-ring text-2xl md:text-4xl"></i><span class="button-text">ATAS dos TAF's<br></span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Acompanhe a situação das Atas dos Testes de Aptidão Física, realizados pelo efetivo do 1º BBM.</p></div>
-                        </div>
-                    </a>
-
-
-					
-					
-					
-                    <a href="https://docs.google.com/spreadsheets/d/13ZiHTHxL9Gl5DRG-Nuhy3MgjuqqYzvVVkUet6xgKRQM/edit?gid=62629923#gid=62629923" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-water text-2xl md:text-4xl"></i><span class="button-text">MERGULHADORES e<br>CINOTÉCNICOS</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Verifique a disponibilidade das equipes especializadas em Mergulho e Busca com Cães do CBMRS.</p></div>
-                        </div>
-                    </a>
-
-					
-
-        
-
-                    <a href="https://drive.google.com/drive/folders/1DJm9aKGiudhPhEFBJ94SXQiMRTdV_xXN?usp=sharing" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-folder-open text-2xl md:text-4xl"></i><span class="button-text">ORDENS DE SERVIÇO EM VIGOR no 1º BBM</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Consulte as Ordens de Serviço (OS) atualmente em vigor no âmbito do Batalhão.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://drive.google.com/drive/folders/1rDz7ecttIN-z7h--wEdSQQO4cLkINZkk" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-folder-open text-2xl md:text-4xl"></i><span class="button-text">MODELOS de DOCUMENTOS</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse modelos padronizados pela CIA para encaminhamento de documentos funcionais.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://drive.google.com/drive/folders/1enYhn1PD-8nBmNKEWDQNjfAJoC6fKxeC?usp=sharing" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-newspaper text-2xl md:text-4xl"></i><span class="button-text">BOLETIM INTERNO</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse a pasta com os arquivos dos Boletins Internos (BI) confeccionados no 1º BBM.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://drive.google.com/drive/folders/1wLuQM7gZMsm5iMw3wOOJd7kA8HRmaHRN?usp=sharing" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-file-alt text-2xl md:text-4xl"></i><span class="button-text">NOTAS PARA BI</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse as pastas para envio de Notas para Boletim Interno, quinzenalmente.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://drive.google.com/drive/folders/1HNqrqk7n5lA00IgGvF7rXbcFOTfufJrE" class="shortcut-button" title="Substitua o # pelo link do seu material!">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-book text-2xl md:text-4xl"></i><span class="button-text">MATERIAL PARA LEITURA</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse a pasta com materiais diversos para leitura e consulta pelo efetivo.</p></div>
-                        </div>
-                    </a>
-
-                       <a href="https://ciabm-1bbm.github.io/site/organograma_cbmrs.html" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-certificate text-2xl md:text-4xl"></i><span class="button-text">ORGANOGRAMA DO CBMRS<br></span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Encontre aqui sua unidade dentro da organização da instituição e entenda a competência de cada setor.</p></div>
-                        </div>
-                    </a>
-					
-                    <a href="https://ciabm-1bbm.github.io/site/quadro_organizacional.html" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-certificate text-2xl md:text-4xl"></i><span class="button-text">QUADRO ORGANIZACIONAL 1ºBBM<br></span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Consulte aqui o quadro de vagas por seções e pelotões do 1º BBM e 1º CRBM.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="mailto:portoalegre-acorianos-cia@cbm.rs.gov.br" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-envelope-open-text text-2xl md:text-4xl"></i><span class="button-text">E-MAIL CIA</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Endereço de e-mail para envio a Companhia.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://wa.me/+5555984423613" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fab fa-whatsapp text-2xl md:text-4xl"></i><span class="button-text">WHATSAPP CIA</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Contato da CIA via WhatsApp Funcional, para dúvidas, consultas, e demais necessidades de contato.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://intranet.cbm.rs.gov.br/" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-desktop text-2xl md:text-4xl"></i><span class="button-text">INTRANET CBM</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Acessar a Intranet oficial do CBMRS.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="https://e193.cbm.rs.gov.br/" target="_blank" class="shortcut-button">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front"><i class="fas fa-phone-alt text-2xl md:text-4xl"></i><span class="button-text">E-193</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Acessar o sistema E-193.</p></div>
-                        </div>
-                    </a>
-
-                    <a href="guarnicoes.html" target="_blank" class="shortcut-button">
+                </div>
+            </section>
+            <section id="setor-op" class="setor" style="--cor:#ef4444;--rgb:239,68,68">
+                <div class="setor-cab">
+                    <span class="setor-icone"><i class="fas fa-fire"></i></span>
+                    <div class="setor-tit"><h2>Operacional</h2><p>Guarnições, ocorrências e adjunto de serviço</p></div>
+                    <span class="setor-qtd">9</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4 justify-center">
+                    <a href="guarnicoes.html" target="_blank" rel="noopener" class="shortcut-button" data-busca="guarnições de serviço verificar guarnições de serviço do 1º bbm (podem não estar atualizadas).">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-users-cog text-2xl md:text-4xl"></i><span class="button-text">GUARNIÇÕES DE SERVIÇO</span></div>
                             <div class="flip-card-back"><p class="flip-card-back-text">Verificar guarnições de serviço do 1º BBM (podem não estar atualizadas).</p></div>
                         </div>
                     </a>
-					
-                    <a href="painel-ciosp.html" target="_blank" class="shortcut-button">
+
+                    <a href="painel-ciosp.html" target="_blank" rel="noopener" class="shortcut-button" data-busca="painel de situação verifique no painel de situação, gu&#x27;s e vtr&#x27;s no terreno bem como ocorrências atendidas no dia, atualziado a cada 15s.">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-users-cog text-2xl md:text-4xl"></i><span class="button-text">PAINEL DE SITUAÇÃO</span></div>
                             <div class="flip-card-back"><p class="flip-card-back-text">Verifique no Painel de Situação, GU's e VTR's no terreno bem como ocorrências atendidas no dia, atualziado a cada 15s.</p></div>
                         </div>
                     </a>
-					
-                    <a href="https://ciabm-1bbm.github.io/site/monitor.html" target="_blank" class="shortcut-button">
+
+                    <a href="https://ciabm-1bbm.github.io/site/monitor.html" target="_blank" rel="noopener" class="shortcut-button" data-busca="monitor ocorrências - poa acompanhamento em tempo real das ocorrências em porto alegre.">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-tv text-2xl md:text-4xl"></i><span class="button-text">Monitor Ocorrências - POA</span></div>
                             <div class="flip-card-back"><p class="flip-card-back-text">Acompanhamento em tempo real das ocorrências em Porto Alegre.</p></div>
                         </div>
                     </a>
 
-                    <a href="https://ciabm-1bbm.github.io/site/monitor.cbmrs.html" target="_blank" class="shortcut-button">
+                    <a href="https://ciabm-1bbm.github.io/site/monitor.cbmrs.html" target="_blank" rel="noopener" class="shortcut-button" data-busca="monitor ocorrências - rs acompanhamento em tempo real das ocorrências no estado.">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-globe-americas text-2xl md:text-4xl"></i><span class="button-text">Monitor Ocorrências - RS</span></div>
                             <div class="flip-card-back"><p class="flip-card-back-text">Acompanhamento em tempo real das ocorrências no Estado.</p></div>
                         </div>
                     </a>
 
+                    <a href="relatorio-adjunto.html" class="shortcut-button" data-busca="relatório operacional (adjunto) contagem de ocorrências do turno por tipo e pelotão, lida do e193 e pronta para copiar no whatsapp.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-file-signature text-2xl md:text-4xl"></i><span class="button-text">RELATÓRIO OPERACIONAL (ADJUNTO)</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Contagem de ocorrências do turno por tipo e pelotão, lida do E193 e pronta para copiar no WhatsApp.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="encomendas.html" class="shortcut-button" data-busca="encomendas (adjunto) veja se há encomenda no seu nome (ou do cônjuge) no armário do adjunto e registre a retirada.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-box-open text-2xl md:text-4xl"></i><span class="button-text">ENCOMENDAS (ADJUNTO)</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Veja se há encomenda no seu nome (ou do cônjuge) no armário do Adjunto e registre a retirada.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://ciabm-1bbm.github.io/site/estatisticas.html" target="_blank" rel="noopener" class="shortcut-button" data-busca="estatísticas consulte as planilhas com as estatísticas de atendimento de ocorrências em porto alegre, pelos pelotões da cia.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-chart-bar text-2xl md:text-4xl"></i><span class="button-text">ESTATÍSTICAS</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Consulte as planilhas com as estatísticas de atendimento de ocorrências em Porto Alegre, pelos Pelotões da CIA.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://docs.google.com/spreadsheets/d/13ZiHTHxL9Gl5DRG-Nuhy3MgjuqqYzvVVkUet6xgKRQM/edit?gid=62629923#gid=62629923" target="_blank" rel="noopener" class="shortcut-button" data-busca="mergulhadores e cinotécnicos verifique a disponibilidade das equipes especializadas em mergulho e busca com cães do cbmrs.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-water text-2xl md:text-4xl"></i><span class="button-text">MERGULHADORES e CINOTÉCNICOS</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Verifique a disponibilidade das equipes especializadas em Mergulho e Busca com Cães do CBMRS.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://e193.cbm.rs.gov.br/" target="_blank" rel="noopener" class="shortcut-button" data-busca="e-193 acessar o sistema e-193.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-phone-alt text-2xl md:text-4xl"></i><span class="button-text">E-193</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Acessar o sistema E-193.</p></div>
+                        </div>
+                    </a>
                 </div>
+            </section>
+            <section id="setor-log" class="setor" style="--cor:#f59e0b;--rgb:245,158,11">
+                <div class="setor-cab">
+                    <span class="setor-icone"><i class="fas fa-boxes"></i></span>
+                    <div class="setor-tit"><h2>Logística</h2><p>Viaturas, equipamentos, abastecimento e fardamento</p></div>
+                    <span class="setor-qtd">7</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4 justify-center">
+                    <a href="https://docs.google.com/spreadsheets/d/1OkqQtDUIBUT-5gJLD6NjJjG7K4Y4KKNxtZ2U4fZGejw/edit?gid=1753425432#gid=1753425432" target="_blank" rel="noopener" class="shortcut-button" data-busca="viaturas consulte a planilha com informações detalhadas sobre a frota das viaturas do 1º bbm.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-truck-moving text-2xl md:text-4xl"></i><span class="button-text">VIATURAS</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Consulte a planilha com informações detalhadas sobre a frota das Viaturas do 1º BBM.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://docs.google.com/spreadsheets/d/1X2tn-ay7Xc0zOxV9lpJzN24KEelkzzB6JS7ewQzVCwE/edit?gid=926343856#gid=926343856" target="_blank" rel="noopener" class="shortcut-button" data-busca="equipamentos acesse a planilha de controle e informações sobre equipamentos nos pelotões.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-ship text-2xl md:text-4xl"></i><span class="button-text">EQUIPAMENTOS</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse a planilha de controle e informações sobre equipamentos nos Pelotões.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://drive.google.com/drive/folders/16hXVQaxmRfkn9YPNG1-4yTPgdong0UYm" target="_blank" rel="noopener" class="shortcut-button" data-busca="abastecimentos acesse e registre os abastecimento das viaturas do eu pelotão.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-gas-pump text-2xl md:text-4xl"></i><span class="button-text">ABASTECIMENTOS</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse e registre os abastecimento das viaturas do eu Pelotão.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://gestaodefrotas.planejamento.rs.gov.br/frota/gestao/abastecimento/" target="_blank" rel="noopener" class="shortcut-button" data-busca="consulta valores combustível verifique valores de combustível no sistema de gestão de frotas, para abastecimento das viaturas.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-file-invoice-dollar text-2xl md:text-4xl"></i><span class="button-text">CONSULTA VALORES COMBUSTÍVEL</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Verifique valores de combustível no sistema de Gestão de Frotas, para abastecimento das viaturas.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://docs.google.com/spreadsheets/d/1TgsrZ-67BDQs6ruf4aB-T4o1gELk1PTINDH-pocM9_g/edit?gid=1206238668#gid=1206238668" target="_blank" rel="noopener" class="shortcut-button" data-busca="partes slog acesse a planilha de registro e acompanhamento das partes do slog.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-clipboard-list text-2xl md:text-4xl"></i><span class="button-text">PARTES SLOG</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse a planilha de registro e acompanhamento das partes do SLOG.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://drive.google.com/drive/folders/1ykuBSdaPjFAkM0NKExloJZzzvQjc_c_Y" target="_blank" rel="noopener" class="shortcut-button" data-busca="avisos setor de logística confira os últimos avisos e informações do setor de logística.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-triangle-exclamation text-2xl md:text-4xl"></i><span class="button-text">AVISOS SETOR DE LOGÍSTICA</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Confira os últimos avisos e informações do setor de logística.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://ciabm-1bbm.github.io/troca_fardamento/" target="_blank" rel="noopener" class="shortcut-button" data-busca="plataforma para troca do novo fardamento acesse a plataforma para solicitar ou oferecer troca do novo fardamento aos colegas que também tem itens para troca.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-shirt text-2xl md:text-4xl"></i><span class="button-text">PLATAFORMA PARA TROCA DO NOVO FARDAMENTO</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse a plataforma para solicitar ou oferecer troca do novo fardamento aos colegas que também tem itens para troca.</p></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+            <section id="setor-sau" class="setor" style="--cor:#22c55e;--rgb:34,197,94">
+                <div class="setor-cab">
+                    <span class="setor-icone"><i class="fas fa-heartbeat"></i></span>
+                    <div class="setor-tit"><h2>Saúde</h2><p>Afastamentos, atas de saúde e toxicológicos</p></div>
+                    <span class="setor-qtd">4</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4 justify-center">
+                    <a href="https://docs.google.com/spreadsheets/d/1NQ31i3W5QChjhg1g5AtjCW4Rx5dAL3r_d0Ayki92e3c/edit?gid=2047429802#gid=2047429802" target="_blank" rel="noopener" class="shortcut-button" data-busca="afastamentos verifique a planilha de controle de afastamentos médicos e licenças do hbm.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-hospital-alt text-2xl md:text-4xl"></i><span class="button-text">AFASTAMENTOS</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Verifique a planilha de controle de afastamentos médicos e licenças do HBM.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://drive.google.com/drive/folders/1W9Yj8dwGh1ihA31qHKW4rz6LfWctw9Gm" target="_blank" rel="noopener" class="shortcut-button" data-busca="atas de saúde (ias e ibs) verifique se consta na pasta online sua ata de saúde atualizada.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-hospital-alt text-2xl md:text-4xl"></i><span class="button-text">ATAS DE SAÚDE (IAS e IBS)</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Verifique se consta na pasta online sua ata de saúde atualizada.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://docs.google.com/spreadsheets/d/1Uqcm1ATl_i7R5J9BMK6ZZay17bghB3ijXmuR599O0A0/edit?gid=2024029627#gid=2024029627" target="_blank" rel="noopener" class="shortcut-button" data-busca="toxicológico 1ºbbm acesse a planilha de controle de vencimento dos exames toxicológicos a nível de batalhão.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-flask text-2xl md:text-4xl"></i><span class="button-text">TOXICOLÓGICO 1ºBBM</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse a planilha de controle de vencimento dos exames toxicológicos a nível de Batalhão.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://rsgovbr-my.sharepoint.com/:x:/g/personal/joelcio-sibulski_cbm_rs_gov_br/IQAwYHHOrIBMQoCzlTtGpRmaAWzYwK3wVqKL7ZGGWK8id0o?e=3fgGJT&CID=9007b26d-6a0d-a6cf-c4ba-19254e4ed460" target="_blank" rel="noopener" class="shortcut-button" data-busca="toxicológico 1º crbm acesse a planilha de controle de liberação de vouchers para exame, a nível de crbm.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-flask text-2xl md:text-4xl"></i><span class="button-text">TOXICOLÓGICO 1º CRBM</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse a planilha de controle de liberação de vouchers para exame, a nível de CRBM.</p></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+            <section id="setor-ins" class="setor" style="--cor:#a855f7;--rgb:168,85,247">
+                <div class="setor-cab">
+                    <span class="setor-icone"><i class="fas fa-graduation-cap"></i></span>
+                    <div class="setor-tit"><h2>Instrução e Certificações</h2><p>TAF, guarda-vidas, CCVTE e leitura</p></div>
+                    <span class="setor-qtd">4</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4 justify-center">
+                    <a href="https://drive.google.com/drive/folders/1rHzYM1PV-lMYFXnX9b6IQsyFRtO44jqn" target="_blank" rel="noopener" class="shortcut-button" data-busca="atas dos taf&#x27;s acompanhe a situação das atas dos testes de aptidão física, realizados pelo efetivo do 1º bbm.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-life-ring text-2xl md:text-4xl"></i><span class="button-text">ATAS dos TAF's</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Acompanhe a situação das Atas dos Testes de Aptidão Física, realizados pelo efetivo do 1º BBM.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://docs.google.com/spreadsheets/d/1eGyJ9OOvhvVACvd88X2oMfkYi_epj15X6sV9gUDWS8Q/edit?gid=1519715908#gid=1519715908" target="_blank" rel="noopener" class="shortcut-button" data-busca="situação guarda vidas acompanhe a situação datas de recertificação dos guarda-vidas do 1º bbm.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-life-ring text-2xl md:text-4xl"></i><span class="button-text">SITUAÇÃO GUARDA VIDAS</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Acompanhe a situação Datas de Recertificação dos Guarda-Vidas do 1º BBM.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://docs.google.com/spreadsheets/d/11KSqhhZjiUnKAqxfADJ45PwTDfL9Em3K/edit?gid=2014955697#gid=2014955697" target="_blank" rel="noopener" class="shortcut-button" data-busca="validade ccvte consulte a validade dos cursos de condutor de veículo de transporte em emergência.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-id-card-alt text-2xl md:text-4xl"></i><span class="button-text">VALIDADE CCVTE</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Consulte a validade dos Cursos de Condutor de Veículo de Transporte em Emergência.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://drive.google.com/drive/folders/1HNqrqk7n5lA00IgGvF7rXbcFOTfufJrE" class="shortcut-button" data-busca="material para leitura acesse a pasta com materiais diversos para leitura e consulta pelo efetivo.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-book text-2xl md:text-4xl"></i><span class="button-text">MATERIAL PARA LEITURA</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse a pasta com materiais diversos para leitura e consulta pelo efetivo.</p></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+            <section id="setor-sec" class="setor" style="--cor:#14b8a6;--rgb:20,184,166">
+                <div class="setor-cab">
+                    <span class="setor-icone"><i class="fas fa-folder-open"></i></span>
+                    <div class="setor-tit"><h2>Secretaria e Documentos</h2><p>BI, ordens de serviço, modelos e organização</p></div>
+                    <span class="setor-qtd">7</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4 justify-center">
+                    <a href="https://drive.google.com/drive/folders/1enYhn1PD-8nBmNKEWDQNjfAJoC6fKxeC?usp=sharing" target="_blank" rel="noopener" class="shortcut-button" data-busca="boletim interno acesse a pasta com os arquivos dos boletins internos (bi) confeccionados no 1º bbm.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-newspaper text-2xl md:text-4xl"></i><span class="button-text">BOLETIM INTERNO</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse a pasta com os arquivos dos Boletins Internos (BI) confeccionados no 1º BBM.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://drive.google.com/drive/folders/1wLuQM7gZMsm5iMw3wOOJd7kA8HRmaHRN?usp=sharing" target="_blank" rel="noopener" class="shortcut-button" data-busca="notas para bi acesse as pastas para envio de notas para boletim interno, quinzenalmente.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-file-alt text-2xl md:text-4xl"></i><span class="button-text">NOTAS PARA BI</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse as pastas para envio de Notas para Boletim Interno, quinzenalmente.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://drive.google.com/drive/folders/1DJm9aKGiudhPhEFBJ94SXQiMRTdV_xXN?usp=sharing" target="_blank" rel="noopener" class="shortcut-button" data-busca="ordens de serviço em vigor no 1º bbm consulte as ordens de serviço (os) atualmente em vigor no âmbito do batalhão.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-folder-open text-2xl md:text-4xl"></i><span class="button-text">ORDENS DE SERVIÇO EM VIGOR no 1º BBM</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Consulte as Ordens de Serviço (OS) atualmente em vigor no âmbito do Batalhão.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://drive.google.com/drive/folders/1rDz7ecttIN-z7h--wEdSQQO4cLkINZkk" target="_blank" rel="noopener" class="shortcut-button" data-busca="modelos de documentos acesse modelos padronizados pela cia para encaminhamento de documentos funcionais.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-folder-open text-2xl md:text-4xl"></i><span class="button-text">MODELOS de DOCUMENTOS</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Acesse modelos padronizados pela CIA para encaminhamento de documentos funcionais.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://docs.google.com/spreadsheets/d/1DbFURN7FxvMs_UeSWQkODaMRo1t06LA3Ww6t5B8l0RA/edit?gid=693248110#gid=693248110" target="_blank" rel="noopener" class="shortcut-button" data-busca="nº msg expressas planilha com controle de numeração e situação das mensagens expressas enviadas pela cia.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-comment-dots text-2xl md:text-4xl"></i><span class="button-text">Nº MSG EXPRESSAS</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Planilha com Controle de Numeração e situação das Mensagens Expressas enviadas pela CIA.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://ciabm-1bbm.github.io/site/organograma_cbmrs.html" target="_blank" rel="noopener" class="shortcut-button" data-busca="organograma do cbmrs encontre aqui sua unidade dentro da organização da instituição e entenda a competência de cada setor.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-certificate text-2xl md:text-4xl"></i><span class="button-text">ORGANOGRAMA DO CBMRS</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Encontre aqui sua unidade dentro da organização da instituição e entenda a competência de cada setor.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://ciabm-1bbm.github.io/site/quadro_organizacional.html" target="_blank" rel="noopener" class="shortcut-button" data-busca="quadro organizacional 1ºbbm consulte aqui o quadro de vagas por seções e pelotões do 1º bbm e 1º crbm.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-certificate text-2xl md:text-4xl"></i><span class="button-text">QUADRO ORGANIZACIONAL 1ºBBM</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Consulte aqui o quadro de vagas por seções e pelotões do 1º BBM e 1º CRBM.</p></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+            <section id="setor-con" class="setor" style="--cor:#94a3b8;--rgb:148,163,184">
+                <div class="setor-cab">
+                    <span class="setor-icone"><i class="fas fa-address-book"></i></span>
+                    <div class="setor-tit"><h2>Contatos e Sistemas</h2><p>Canais da CIA e sistemas do CBMRS</p></div>
+                    <span class="setor-qtd">3</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4 justify-center">
+                    <a href="mailto:portoalegre-acorianos-cia@cbm.rs.gov.br" class="shortcut-button" data-busca="e-mail cia endereço de e-mail para envio a companhia.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-envelope-open-text text-2xl md:text-4xl"></i><span class="button-text">E-MAIL CIA</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Endereço de e-mail para envio a Companhia.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/+5555984423613" target="_blank" rel="noopener" class="shortcut-button" data-busca="whatsapp cia contato da cia via whatsapp funcional, para dúvidas, consultas, e demais necessidades de contato.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fab fa-whatsapp text-2xl md:text-4xl"></i><span class="button-text">WHATSAPP CIA</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Contato da CIA via WhatsApp Funcional, para dúvidas, consultas, e demais necessidades de contato.</p></div>
+                        </div>
+                    </a>
+
+                    <a href="https://intranet.cbm.rs.gov.br/" class="shortcut-button" data-busca="intranet cbm acessar a intranet oficial do cbmrs.">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front"><i class="fas fa-desktop text-2xl md:text-4xl"></i><span class="button-text">INTRANET CBM</span></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Acessar a Intranet oficial do CBMRS.</p></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
             </div>
         </main>
     </div>
@@ -742,6 +840,47 @@
             }
         }
         checarAniversarios();
+
+        // --- BUSCA DE ATALHOS ---
+        (function(){
+            const campo = document.getElementById('busca-atalho');
+            const semAcento = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+            campo.addEventListener('input', () => {
+                const q = semAcento(campo.value.trim());
+                let visiveis = 0;
+                document.querySelectorAll('.setor').forEach(sec => {
+                    let n = 0;
+                    sec.querySelectorAll('.shortcut-button').forEach(a => {
+                        const ok = !q || semAcento(a.dataset.busca || '').includes(q);
+                        a.style.display = ok ? '' : 'none'; if (ok) n++;
+                    });
+                    sec.style.display = n ? '' : 'none'; visiveis += n;
+                });
+                document.getElementById('busca-vazia').classList.toggle('hidden', visiveis > 0);
+            });
+        })();
+
+        // --- CONTADOR DE ACESSOS ---
+        // Serviço gratuito Abacus (abacus.jasoncameron.dev), sem cadastro.
+        // Conta 1 acesso por sessão do navegador (recarregar a página não soma),
+        // e mantém um total geral e um contador por dia (horário de Brasília).
+        (function(){
+            const API = 'https://abacus.jasoncameron.dev';
+            const NS = 'ciabm-1bbm-site';
+            const dia = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date()).replace(/-/g, '');
+            let jaContou = false;
+            try { jaContou = sessionStorage.getItem('acesso-contado') === dia; } catch (e) {}
+            const acao = jaContou ? 'get' : 'hit';
+            const pedir = chave => fetch(`${API}/${acao}/${NS}/${chave}`).then(r => r.ok ? r.json() : null).catch(() => null);
+            Promise.all([pedir('total'), pedir('dia-' + dia)]).then(([t, d]) => {
+                if (!t) return;   // serviço fora do ar: o contador simplesmente não aparece
+                const fmt = n => Number(n || 0).toLocaleString('pt-BR');
+                document.getElementById('acessos-total').textContent = fmt(t.value);
+                document.getElementById('acessos-hoje').textContent = d ? fmt(d.value) : '—';
+                document.getElementById('contador-acessos').classList.remove('hidden');
+                if (!jaContou) { try { sessionStorage.setItem('acesso-contado', dia); } catch (e) {} }
+            });
+        })();
     </script>
 </body>
 </html>
