@@ -29,14 +29,12 @@
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #111827; }
         
-        .hero-background {
-            background-image: url('images/background.jpg');
-            background-size: cover; background-position: center; position: relative; z-index: 0;
-            min-height: 100vh; display: flex; flex-direction: column;
-        }
+        .hero-background { position: relative; z-index: 0; min-height: 100vh; display: flex; flex-direction: column; }
+        /* Papel de parede parado: camada fixa atrás de tudo. Só o conteúdo rola.
+           (background-attachment: fixed não funciona no iPhone; a camada fixa sim.) */
         .hero-background::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.7); z-index: -1;
+            content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+            background: linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.72)), url('images/background.jpg') center / cover no-repeat;
         }
 
         /* Botão App */
@@ -75,8 +73,7 @@
         .badge-top i { color: #111827 !important; text-shadow: none; font-size: 8px; }
 
         /* Seções */
-        .setor { margin-top: 30px; scroll-margin-top: 130px; }
-        .setor-cab { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 8px 12px;
+                .setor-cab { display: flex; align-items: center; gap: 12px; margin-bottom: 0; padding: 8px 12px;
             border-left: 5px solid var(--cor); border-radius: 10px; text-align: left;
             background: linear-gradient(90deg, rgba(var(--rgb), .28), rgba(0,0,0,.15) 70%, transparent); }
         .setor-icone { width: 38px; height: 38px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--cor); }
@@ -85,6 +82,32 @@
         .setor-tit p { font-size: 12px; color: #cbd5e1; }
         .setor-qtd { margin-left: auto; font-size: 12px; font-weight: 800; color: #fff; background: rgba(var(--rgb), .45);
             border: 1px solid rgba(var(--rgb), .8); border-radius: 999px; padding: 2px 10px; }
+
+
+        /* --- SANFONA DE SETORES ------------------------------------------ */
+        .setor { margin-top: 10px; scroll-margin-top: 130px; }
+        button.setor-cab { width: 100%; margin-bottom: 0; cursor: pointer; color: inherit; font: inherit;
+            border-top: 0; border-right: 0; border-bottom: 0; transition: background .25s, transform .15s; }
+        button.setor-cab:hover { background: linear-gradient(90deg, rgba(var(--rgb), .45), rgba(0,0,0,.2) 75%, transparent); }
+        button.setor-cab:active { transform: scale(.995); }
+        button.setor-cab:focus-visible { outline: 2px solid var(--cor); outline-offset: 2px; }
+        .setor-seta { color: #fff !important; text-shadow: none; margin-left: 10px; transition: transform .35s ease; }
+        .setor.aberto .setor-seta { transform: rotate(180deg); }
+        .setor.aberto button.setor-cab { background: linear-gradient(90deg, rgba(var(--rgb), .55), rgba(0,0,0,.2) 75%, transparent); }
+        /* Altura animada sem medir nada: grid de 0fr → 1fr */
+        .setor-corpo { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.8,.2,1); }
+        .setor.aberto .setor-corpo { grid-template-rows: 1fr; }
+        .setor-corpo-in { overflow: hidden; min-height: 0; }
+        .setor.aberto .setor-corpo-in { overflow: visible; }
+        /* Grade: o JS escolhe o nº de colunas para no máximo 2–3 linhas equilibradas */
+        .grade-cards { display: flex; flex-wrap: wrap; justify-content: center; margin: 0 auto; gap: var(--gap, 14px); padding: 14px 2px 6px; }
+        /* Largura do card = 1/cols da linha (no máx. 190px); a última linha fica centralizada */
+        .grade-cards .shortcut-button { flex: 0 0 auto; width: min(190px, calc((100% - (var(--cols, 4) - 1) * var(--gap, 14px)) / var(--cols, 4))); }
+        .grade-cards .shortcut-button { opacity: 0; transform: translateY(10px) scale(.97); transition: opacity .35s ease, transform .35s ease; }
+        .setor.aberto .grade-cards .shortcut-button { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 25ms + 80ms); }
+        @media (prefers-reduced-motion: reduce) {
+            .setor-corpo, .grade-cards .shortcut-button, .setor-seta { transition: none !important; }
+        }
 
         /* Barra de navegação por setores (fica presa no topo ao rolar) */
         .barra-setores { position: sticky; top: 0; z-index: 30; margin: 0 -1rem; padding: 10px 1rem;
@@ -183,12 +206,13 @@
                 <p id="busca-vazia" class="hidden text-gray-300 text-sm mt-6">Nenhum atalho encontrado.</p>
 
             <section id="setor-rh" class="setor" style="--cor:#3b82f6;--rgb:59,130,246">
-                <div class="setor-cab">
+                <button type="button" class="setor-cab" aria-expanded="false" aria-controls="corpo-rh">
                     <span class="setor-icone"><i class="fas fa-id-badge"></i></span>
                     <div class="setor-tit"><h2>Pessoal / RH</h2><p>Escalas, mapas, férias e efetivo</p></div>
                     <span class="setor-qtd">15</span>
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4 justify-center">
+                <i class="fas fa-chevron-down setor-seta"></i></button>
+                <div class="setor-corpo" id="corpo-rh"><div class="setor-corpo-in">
+                <div class="grade-cards">
                     <a href="https://docs.google.com/spreadsheets/d/1Zfyc8-oTRuI43OYmxBbmK3zcZtD4jFi2fOO-K90jQ2Q/edit" target="_blank" rel="noopener" class="shortcut-button destaque" data-busca="escala de serviço acesse a escala de serviço unificada para o mês corrente.">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><span class="badge-top"><i class="fas fa-star"></i> Mais acessado</span><i class="fas fa-calendar-alt text-2xl md:text-4xl"></i><span class="button-text">ESCALA de SERVIÇO</span></div>
@@ -294,14 +318,16 @@
                         </div>
                     </a>
                 </div>
+                </div></div>
             </section>
             <section id="setor-op" class="setor" style="--cor:#ef4444;--rgb:239,68,68">
-                <div class="setor-cab">
+                <button type="button" class="setor-cab" aria-expanded="false" aria-controls="corpo-op">
                     <span class="setor-icone"><i class="fas fa-fire"></i></span>
                     <div class="setor-tit"><h2>Operacional</h2><p>Guarnições, ocorrências e adjunto de serviço</p></div>
                     <span class="setor-qtd">9</span>
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4 justify-center">
+                <i class="fas fa-chevron-down setor-seta"></i></button>
+                <div class="setor-corpo" id="corpo-op"><div class="setor-corpo-in">
+                <div class="grade-cards">
                     <a href="guarnicoes.html" target="_blank" rel="noopener" class="shortcut-button" data-busca="guarnições de serviço verificar guarnições de serviço do 1º bbm (podem não estar atualizadas).">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-users-cog text-2xl md:text-4xl"></i><span class="button-text">GUARNIÇÕES DE SERVIÇO</span></div>
@@ -365,14 +391,16 @@
                         </div>
                     </a>
                 </div>
+                </div></div>
             </section>
             <section id="setor-log" class="setor" style="--cor:#f59e0b;--rgb:245,158,11">
-                <div class="setor-cab">
+                <button type="button" class="setor-cab" aria-expanded="false" aria-controls="corpo-log">
                     <span class="setor-icone"><i class="fas fa-boxes"></i></span>
                     <div class="setor-tit"><h2>Logística</h2><p>Viaturas, equipamentos, abastecimento e fardamento</p></div>
                     <span class="setor-qtd">7</span>
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4 justify-center">
+                <i class="fas fa-chevron-down setor-seta"></i></button>
+                <div class="setor-corpo" id="corpo-log"><div class="setor-corpo-in">
+                <div class="grade-cards">
                     <a href="https://docs.google.com/spreadsheets/d/1OkqQtDUIBUT-5gJLD6NjJjG7K4Y4KKNxtZ2U4fZGejw/edit?gid=1753425432#gid=1753425432" target="_blank" rel="noopener" class="shortcut-button" data-busca="viaturas consulte a planilha com informações detalhadas sobre a frota das viaturas do 1º bbm.">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-truck-moving text-2xl md:text-4xl"></i><span class="button-text">VIATURAS</span></div>
@@ -422,14 +450,16 @@
                         </div>
                     </a>
                 </div>
+                </div></div>
             </section>
             <section id="setor-sau" class="setor" style="--cor:#22c55e;--rgb:34,197,94">
-                <div class="setor-cab">
+                <button type="button" class="setor-cab" aria-expanded="false" aria-controls="corpo-sau">
                     <span class="setor-icone"><i class="fas fa-heartbeat"></i></span>
                     <div class="setor-tit"><h2>Saúde</h2><p>Afastamentos, atas de saúde e toxicológicos</p></div>
                     <span class="setor-qtd">4</span>
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4 justify-center">
+                <i class="fas fa-chevron-down setor-seta"></i></button>
+                <div class="setor-corpo" id="corpo-sau"><div class="setor-corpo-in">
+                <div class="grade-cards">
                     <a href="https://docs.google.com/spreadsheets/d/1NQ31i3W5QChjhg1g5AtjCW4Rx5dAL3r_d0Ayki92e3c/edit?gid=2047429802#gid=2047429802" target="_blank" rel="noopener" class="shortcut-button" data-busca="afastamentos verifique a planilha de controle de afastamentos médicos e licenças do hbm.">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-hospital-alt text-2xl md:text-4xl"></i><span class="button-text">AFASTAMENTOS</span></div>
@@ -458,14 +488,16 @@
                         </div>
                     </a>
                 </div>
+                </div></div>
             </section>
             <section id="setor-ins" class="setor" style="--cor:#a855f7;--rgb:168,85,247">
-                <div class="setor-cab">
+                <button type="button" class="setor-cab" aria-expanded="false" aria-controls="corpo-ins">
                     <span class="setor-icone"><i class="fas fa-graduation-cap"></i></span>
                     <div class="setor-tit"><h2>Instrução e Certificações</h2><p>TAF, guarda-vidas, CCVTE e leitura</p></div>
                     <span class="setor-qtd">4</span>
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4 justify-center">
+                <i class="fas fa-chevron-down setor-seta"></i></button>
+                <div class="setor-corpo" id="corpo-ins"><div class="setor-corpo-in">
+                <div class="grade-cards">
                     <a href="https://drive.google.com/drive/folders/1rHzYM1PV-lMYFXnX9b6IQsyFRtO44jqn" target="_blank" rel="noopener" class="shortcut-button" data-busca="atas dos taf&#x27;s acompanhe a situação das atas dos testes de aptidão física, realizados pelo efetivo do 1º bbm.">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-life-ring text-2xl md:text-4xl"></i><span class="button-text">ATAS dos TAF's</span></div>
@@ -494,14 +526,16 @@
                         </div>
                     </a>
                 </div>
+                </div></div>
             </section>
             <section id="setor-sec" class="setor" style="--cor:#14b8a6;--rgb:20,184,166">
-                <div class="setor-cab">
+                <button type="button" class="setor-cab" aria-expanded="false" aria-controls="corpo-sec">
                     <span class="setor-icone"><i class="fas fa-folder-open"></i></span>
                     <div class="setor-tit"><h2>Secretaria e Documentos</h2><p>BI, ordens de serviço, modelos e organização</p></div>
                     <span class="setor-qtd">7</span>
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4 justify-center">
+                <i class="fas fa-chevron-down setor-seta"></i></button>
+                <div class="setor-corpo" id="corpo-sec"><div class="setor-corpo-in">
+                <div class="grade-cards">
                     <a href="https://drive.google.com/drive/folders/1enYhn1PD-8nBmNKEWDQNjfAJoC6fKxeC?usp=sharing" target="_blank" rel="noopener" class="shortcut-button" data-busca="boletim interno acesse a pasta com os arquivos dos boletins internos (bi) confeccionados no 1º bbm.">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-newspaper text-2xl md:text-4xl"></i><span class="button-text">BOLETIM INTERNO</span></div>
@@ -551,14 +585,16 @@
                         </div>
                     </a>
                 </div>
+                </div></div>
             </section>
             <section id="setor-con" class="setor" style="--cor:#94a3b8;--rgb:148,163,184">
-                <div class="setor-cab">
+                <button type="button" class="setor-cab" aria-expanded="false" aria-controls="corpo-con">
                     <span class="setor-icone"><i class="fas fa-address-book"></i></span>
                     <div class="setor-tit"><h2>Contatos e Sistemas</h2><p>Canais da CIA e sistemas do CBMRS</p></div>
                     <span class="setor-qtd">3</span>
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4 justify-center">
+                <i class="fas fa-chevron-down setor-seta"></i></button>
+                <div class="setor-corpo" id="corpo-con"><div class="setor-corpo-in">
+                <div class="grade-cards">
                     <a href="mailto:portoalegre-acorianos-cia@cbm.rs.gov.br" class="shortcut-button" data-busca="e-mail cia endereço de e-mail para envio a companhia.">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-envelope-open-text text-2xl md:text-4xl"></i><span class="button-text">E-MAIL CIA</span></div>
@@ -580,6 +616,7 @@
                         </div>
                     </a>
                 </div>
+                </div></div>
             </section>
 
             </div>
@@ -841,21 +878,80 @@
         }
         checarAniversarios();
 
-        // --- BUSCA DE ATALHOS ---
+        // --- SANFONA DE SETORES + GRADE EQUILIBRADA ---
         (function(){
+            const setores = [...document.querySelectorAll('.setor')];
+            // Escolhe as colunas para que os cards fiquem em poucas linhas e
+            // equilibradas (ex.: 15 → 8+7, 9 → 5+4), em vez de sobrar 1 sozinho.
+            // No celular a largura mínima cai para caber 3 por linha.
+            function ajustarGrade(sec){
+                const grade = sec.querySelector('.grade-cards');
+                const cards = [...grade.querySelectorAll('.shortcut-button')].filter(a => a.style.display !== 'none');
+                const larg = grade.clientWidth || document.querySelector('main .container').clientWidth;
+                const estreito = larg < 640;
+                const minCard = estreito ? 100 : 138, gap = estreito ? 10 : 14;
+                const maxCols = Math.max(2, Math.min(8, Math.floor((larg + gap) / (minCard + gap))));
+                const linhas = Math.max(1, Math.ceil(cards.length / maxCols));
+                const cols = Math.max(1, Math.ceil(cards.length / linhas));
+                grade.style.setProperty('--cols', cols);
+                grade.style.setProperty('--gap', gap + 'px');
+                // Trava a largura da linha em "cols" cards, para não caber um a mais.
+                grade.style.maxWidth = (cols * 190 + (cols - 1) * gap + 4) + 'px';
+                cards.forEach((a, i) => a.style.setProperty('--i', i));
+            }
+
+            function abrir(sec, rolar){
+                setores.forEach(s => {
+                    const ab = s === sec && !s.classList.contains('aberto');
+                    s.classList.toggle('aberto', ab);
+                    s.querySelector('.setor-cab').setAttribute('aria-expanded', ab);
+                });
+                if (sec.classList.contains('aberto')) {
+                    ajustarGrade(sec);
+                    try { localStorage.setItem('setor-aberto', sec.id); } catch (e) {}
+                    // Rola só depois que o setor anterior terminou de fechar (a animação dura 0,45 s);
+                    // antes disso a posição ainda muda e o título ficaria escondido sob a barra.
+                    if (rolar) setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 480);
+                }
+            }
+
+            setores.forEach(sec => sec.querySelector('.setor-cab').addEventListener('click', () => abrir(sec, true)));
+            document.querySelectorAll('.chip-setor').forEach(ch => ch.addEventListener('click', ev => {
+                ev.preventDefault();
+                const sec = document.querySelector(ch.getAttribute('href'));
+                if (!sec.classList.contains('aberto')) abrir(sec, true);
+                else sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }));
+            window.addEventListener('resize', () => setores.filter(s => s.classList.contains('aberto')).forEach(ajustarGrade));
+
+            // Ao entrar: abre o setor usado por último; na 1ª visita, Pessoal / RH
+            // (Escala e Mapas são os mais buscados).
+            let inicial = null;
+            try { inicial = document.getElementById(localStorage.getItem('setor-aberto') || ''); } catch (e) {}
+            abrir(inicial || document.getElementById('setor-rh'), false);
+
+            // Busca: mostra só os cards que casam e abre todos os setores com resultado.
             const campo = document.getElementById('busca-atalho');
             const semAcento = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+            let antesDaBusca = null;
             campo.addEventListener('input', () => {
                 const q = semAcento(campo.value.trim());
+                if (q && antesDaBusca === null) antesDaBusca = setores.find(s => s.classList.contains('aberto')) || false;
                 let visiveis = 0;
-                document.querySelectorAll('.setor').forEach(sec => {
+                setores.forEach(sec => {
                     let n = 0;
                     sec.querySelectorAll('.shortcut-button').forEach(a => {
                         const ok = !q || semAcento(a.dataset.busca || '').includes(q);
                         a.style.display = ok ? '' : 'none'; if (ok) n++;
                     });
                     sec.style.display = n ? '' : 'none'; visiveis += n;
+                    if (q) { sec.classList.toggle('aberto', n > 0); if (n) ajustarGrade(sec); }
                 });
+                if (!q && antesDaBusca !== null) {
+                    setores.forEach(s => s.classList.remove('aberto'));
+                    if (antesDaBusca) abrir(antesDaBusca, false);
+                    antesDaBusca = null;
+                }
                 document.getElementById('busca-vazia').classList.toggle('hidden', visiveis > 0);
             });
         })();
