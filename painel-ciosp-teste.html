@@ -362,14 +362,25 @@ body.parado{cursor:none}
    que larga, o palco deixa de ser folha fixa: os quadrantes empilham numa
    coluna só e a página rola normalmente. */
 @media (max-width:1100px), (max-aspect-ratio:1/1){
-  html,body{overflow:auto}
+  /* height:auto é o que deixa a página rolar até o fim: com height:100%
+     (modo TV) o corpo ficava do tamanho da tela e o resto era cortado. */
+  html,body{overflow:auto;height:auto}
   #viewport{position:static;display:block;min-height:100vh}
   #palco{position:relative;width:100%!important;max-width:none;height:auto;min-height:100vh;transform:none!important;padding:14px}
   #palco::before{background-size:340px}
 
-  header{flex-wrap:wrap;gap:14px}
-  .titulo h1{font-size:26px;letter-spacing:1px}
-  .relogio .hora{font-size:46px}
+  /* Cabeçalho em duas linhas: brasão + título; indicador "no ar" + relógio. */
+  header{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"logo tit" "pulso rel";
+    align-items:center;gap:10px 14px}
+  header img{grid-area:logo;height:52px}
+  .titulo{grid-area:tit;min-width:0}
+  .pulso{grid-area:pulso;justify-self:center}
+  .relogio{grid-area:rel;text-align:right}
+  .titulo h1{font-size:22px;letter-spacing:1px;white-space:normal;line-height:1.05}
+  .titulo p{font-size:11px;letter-spacing:2px}
+  .relogio .hora{font-size:44px;line-height:1}
+  .relogio .data{font-size:11px;letter-spacing:1px}
+  .anel{width:46px;height:46px}
 
   main{flex:none;display:block}
   #grade-painel{grid-template-columns:1fr;grid-template-rows:none;gap:12px}
