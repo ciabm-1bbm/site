@@ -441,7 +441,9 @@ function montarServico(){
     const [fc, ordem] = funcaoCurta(funcB);
     const pessoa = { nome:nomeMilitar(nomeB), fc, ordem, turno:turnoCurto(l.horario), resg:(String(l.func||'').match(/^(\d)\t/)||[])[1] };
     if (/^(BBS|AODC)\b/.test(obm)) continue;           // outras unidades ficam fora
-    if (obm.includes('ESTADO MAIOR')) { if (!of.some(x => x.nome === pessoa.nome)) of.push({...pessoa, vtr:l.vtr}); continue; }
+    if (obm.includes('ESTADO MAIOR')) {
+      if (pessoa.fc === 'COV') pessoa.fc = 'MOT.';
+      if (!of.some(x => x.nome === pessoa.nome)) of.push({...pessoa, vtr:l.vtr}); continue; }
     const p = SV_PEL.find(p => obm.includes(p.k));
     if (!p) continue;
     const v = (l.vtr||'').replace(/\(.*\)/,'').trim() || 'SEM VTR';
@@ -492,7 +494,7 @@ function montarServico(){
   atualizarLinkSv();
 
   const av = [];
-  if (SV.erro) av.push('Não consegui ler a escala (' + SV.erro + '). Toque em ↻ Atualizar escala.');
+  if (SV.erro) av.push('Não consegui ler a escala (' + SV.erro + ').');
   if (vazios.length && !SV.erro) av.push('Sem guarnição na escala: ' + vazios.join(', ') + '.');
   if (!of.length && !SV.erro) av.push('Oficial de serviço não veio na escala — confira o nome antes de enviar.');
   const el = document.getElementById('svAviso'); el.hidden = !av.length; el.innerHTML = av.map(a => '• ' + a).join('<br>');
@@ -501,23 +503,47 @@ function atualizarLinkSv(){
   document.getElementById('svWa').href = 'https://wa.me/?text=' + encodeURIComponent(document.getElementById('msgSv').value);
 }
 
+// Escala da data escolhida. Cada dia fica guardado em dados/escalas/AAAA-MM-DD.json
+// (coletor "Escala por dia", de hora em hora). A ponte ao vivo só serve para o
+// serviço de HOJE depois das 08h: de madrugada ela já mostra o dia seguinte,
+// ainda sendo lançado no E193.
+function servicoAtual(){ const a = agoraBR(); return isoDia(a.getHours() < 8 ? addDias(a, -1) : a); }
+async function lerArquivoDia(iso){
+  const r = await fetch(`dados/escalas/${iso}.json?t=${Date.now()}`, { cache:'no-store' });
+  if (!r.ok) throw new Error(r.status === 404 ? 'escala deste dia ainda não foi guardada' : 'HTTP ' + r.status);
+  const j = await r.json();
+  return { linhas:j.dados || [], carimbo:new Date(j.geradoEm), fonte:'arquivo' };
+}
+async function lerPonte(){
+  const r = await fetch(URL_ESCALA);   // sem enfeites: o /exec redireciona
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json();
+  const linhas = Array.isArray(j) ? j : (j.dados || []);
+  if (!linhas.length) throw new Error('escala vazia');
+  return { linhas, carimbo:new Date(j.timestamp_extracao || linhas[0].timestamp_extracao || Date.now()), fonte:'ponte' };
+}
+let svPedido = 0;
 async function carregarEscala(){
   const dot = document.getElementById('svDot'), st = document.getElementById('svSt');
-  dot.className = 'dot'; st.textContent = 'Carregando escala…';
-  try {
-    const r = await fetch(URL_ESCALA);   // sem enfeites: o /exec redireciona
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json();
-    SV.linhas = Array.isArray(j) ? j : (j.dados || []);
-    if (!SV.linhas.length) throw new Error('escala vazia');
-    SV.carimbo = new Date(j.timestamp_extracao || SV.linhas[0].timestamp_extracao || Date.now());
-    SV.erro = null;
+  const iso = document.getElementById('svData').value || servicoAtual();
+  const pedido = ++svPedido;
+  dot.className = 'dot'; st.textContent = 'Carregando escala de ' + iso.split('-').reverse().join('/') + '…';
+  const hoje = isoDia(agoraBR()), ehHojeApos8 = iso === hoje && agoraBR().getHours() >= 8;
+  const ordem = ehHojeApos8 ? [lerPonte, () => lerArquivoDia(iso)] : [() => lerArquivoDia(iso)];
+  let res = null, erros = [];
+  for (const f of ordem){ try { res = await f(); break; } catch(e){ erros.push(e.message); } }
+  if (pedido !== svPedido) return;          // trocaram a data no meio da leitura
+  if (res){
+    SV.linhas = res.linhas; SV.carimbo = res.carimbo; SV.erro = null;
     const min = Math.round((Date.now() - SV.carimbo) / 60000);
     const quando = SV.carimbo.toLocaleString('pt-BR', { timeZone:'America/Sao_Paulo', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
-    dot.className = 'dot ' + (min <= 30 ? 'ok' : min <= 120 ? 'warn' : 'bad');
-    st.textContent = `Escala do E193 lida em ${quando} (há ${min < 60 ? min + ' min' : Math.floor(min/60) + ' h ' + (min%60) + ' min'})`;
-  } catch(e){
-    SV.erro = e.message; dot.className = 'dot bad'; st.textContent = 'Escala indisponível.';
+    const recente = res.fonte === 'ponte' ? min <= 30 : true;
+    dot.className = 'dot ' + (recente ? 'ok' : 'warn');
+    st.textContent = (res.fonte === 'ponte' ? 'Escala de hoje, ao vivo do E193' : 'Escala guardada do dia') + ` · lida em ${quando}`;
+  } else {
+    SV.linhas = []; SV.carimbo = null;
+    SV.erro = erros.join('; ') + (iso > servicoAtual() ? ' — esse serviço ainda não começou' : '. Para gerar: GitHub › guarnicao › Actions › "Escala por dia" › Run workflow, informando a data');
+    dot.className = 'dot bad'; st.textContent = 'Escala indisponível para esta data.';
   }
   montarServico();
 }
@@ -525,7 +551,7 @@ async function carregarEscala(){
 function iniciarServico(){
   const agora = agoraBR();
   // O serviço vira às 08h: de madrugada ainda vale o do dia anterior.
-  document.getElementById('svData').value = isoDia(agora.getHours() < 8 ? addDias(agora, -1) : agora);
+  if (!document.getElementById('svData').value) document.getElementById('svData').value = servicoAtual();
   document.getElementById('svAdj').value = svCfg.adjunto || '';
   document.getElementById('svOfInd').value = svCfg.ofInd || '';
   document.getElementById('svOfVtr').value = svCfg.ofVtr || '';
@@ -537,12 +563,14 @@ function iniciarServico(){
   });
   for (const [id, chave] of [['svAdj','adjunto'],['svOfInd','ofInd'],['svOfVtr','ofVtr']])
     document.getElementById(id).addEventListener('input', e => { svCfg[chave] = e.target.value; svSalvar(); montarServico(); });
-  document.getElementById('svData').addEventListener('change', montarServico);
+  document.getElementById('svData').addEventListener('change', carregarEscala);
   document.getElementById('msgSv').addEventListener('input', atualizarLinkSv);
   document.getElementById('svRecarregar').addEventListener('click', carregarEscala);
   document.getElementById('svPadrao').addEventListener('click', () => {
     if (!confirm('Voltar os equipamentos e embarcações de todos os pelotões ao texto padrão?')) return;
-    svCfg.equip = {}; svSalvar(); iniciarServico(); montarServico();
+    svCfg.equip = {}; svSalvar();
+    document.querySelectorAll('#svEquip textarea').forEach(t => { t.value = SV_EQUIP_PADRAO[t.dataset.k] || ''; t.previousElementSibling.querySelector('small').textContent = ''; });
+    montarServico();
   });
   document.getElementById('svCopiar').onclick = () => copiarTexto(document.getElementById('msgSv').value);
 }
