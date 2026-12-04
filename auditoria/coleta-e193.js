@@ -22,9 +22,13 @@ const OBMS      = (process.env.OBMS || '').split(',').map(s => s.trim()).filter(
 
 /* ------------------------------------------------------------ período */
 function periodo() {
+  // Sem AUDIT_MES: até o dia 5 audita o mês ANTERIOR inteiro (fechamento dos mapas);
+  // depois do dia 5, o mês em curso até hoje (prévia semanal).
   const hoje = new Date();
-  const mes = process.env.AUDIT_MES ? +process.env.AUDIT_MES : hoje.getMonth() + 1;
-  const ano = process.env.AUDIT_ANO ? +process.env.AUDIT_ANO : hoje.getFullYear();
+  let mes, ano;
+  if (process.env.AUDIT_MES) { mes = +process.env.AUDIT_MES; ano = +(process.env.AUDIT_ANO || hoje.getFullYear()); }
+  else if (hoje.getDate() <= 5) { const a = new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1); mes = a.getMonth() + 1; ano = a.getFullYear(); }
+  else { mes = hoje.getMonth() + 1; ano = hoje.getFullYear(); }
   const ini = new Date(ano, mes - 1, 1);
   const ultimo = new Date(ano, mes, 0);
   const emCurso = (mes === hoje.getMonth() + 1 && ano === hoje.getFullYear());
@@ -36,21 +40,35 @@ const dd  = n => String(n).padStart(2, '0');
 const br  = d => `${dd(d.getDate())}/${dd(d.getMonth() + 1)}/${d.getFullYear()}`;
 const iso = d => `${d.getFullYear()}-${dd(d.getMonth() + 1)}-${dd(d.getDate())}`;
 
-/* -------------------------------------------------------------- login */
+/* -------------------------------------------------------------- login
+   Desde 2026 o E-193 entra pelo SSO (Keycloak): "Entrar" → /auth/keycloak.php
+   → /sso/realms/e193/... com os campos "Id Funcional" e "Senha".            */
 async function login(page) {
-  await page.goto(E193_URL, { waitUntil: 'domcontentloaded' });
-  await page.waitForSelector('[name="usuario"]', { timeout: 25000 });
-  await page.fill('[name="usuario"]', E193_USER);
-  await page.fill('[name="senha"]', E193_PASS);
-  await page.click('button[type="submit"]');
-  await page.waitForLoadState('networkidle');
-  if (await page.locator('[name="senha"]').count())
-    throw new Error('Login recusado pelo E-193 — confira E193_USER / E193_PASS');
+  await page.goto(`${E193_URL}auth/keycloak.php?action=login`, { waitUntil: 'domcontentloaded' });
+  const usuario = page.locator('#username, input[name="username"]').first();
+  await usuario.waitFor({ timeout: 30000 }).catch(async () => {
+    // fallback: página inicial com o botão "Entrar"
+    await page.goto(E193_URL, { waitUntil: 'domcontentloaded' });
+    await page.getByText('Entrar', { exact: true }).first().click();
+    await usuario.waitFor({ timeout: 30000 });
+  });
+  await usuario.fill(E193_USER);
+  await page.locator('#password, input[name="password"]').first().fill(E193_PASS);
+  await Promise.all([
+    page.waitForURL(u => !/\/sso\//.test(String(u)), { timeout: 45000 }).catch(() => {}),
+    page.locator('#kc-login, input[type="submit"], button[type="submit"]').first().click()
+  ]);
+  await page.waitForLoadState('networkidle').catch(() => {});
+  if (/\/sso\//.test(page.url())) {
+    const msg = await page.locator('#input-error, .alert-error, .kc-feedback-text, [class*="error"]').first().textContent().catch(() => '');
+    throw new Error('Login recusado pelo SSO do E-193' + (msg ? ` (${msg.trim()})` : '') + ' — confira E193_USER (Id Funcional) / E193_PASS. Se o SSO pedir 2º fator, a coleta automática não consegue entrar.');
+  }
 }
 
 /* --------------------------------------------------- consulta do mês */
 async function consultar(page, ini, fim) {
-  await page.goto(`${E193_URL}cons_guarnicao.php`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${E193_URL}index.php?modulo=./modulos/guarnicao/cons_guarnicao.php&rotina=23&complemento=`, { waitUntil: 'domcontentloaded' });
+  if (/\/sso\//.test(page.url())) throw new Error('Sessão do E-193 não aberta (voltou para o SSO)');
   await page.waitForLoadState('networkidle');
 
   // cidade sede (campo com busca; o valor 325 corresponde a PORTO ALEGRE)
@@ -297,17 +315,18 @@ async function lerTabela(page) {
     ? registros.filter(r => OBMS.some(o => String(r['Obm Escalado']).toUpperCase().includes(o.toUpperCase())))
     : registros;
 
-  // dedupe: a mesma jornada aparece repetida quando há mais de uma viatura
+  // remove só linhas idênticas (paginação repetida). A mesma jornada em 2 viaturas
+  // fica — o motor une os horários e precisa da viatura para checar COV/AEM.
   const vis = new Set(), ded = [];
-  for (const r of filtrados.sort((a, b) => b['Int.'] - a['Int.'])) {
-    const k = (r['Id/CPF'] || r['N. Guerra']) + '|' + r['Início'];
+  for (const r of filtrados) {
+    const k = [r['Id/CPF'] || r['N. Guerra'], r['Início'], r['Viatura'], r['Função']].join('|');
     if (vis.has(k)) continue; vis.add(k); ded.push(r);
   }
 
   fs.mkdirSync('dados', { recursive: true });
   fs.writeFileSync('dados/e193.json', JSON.stringify(ded, null, 1));
   console.log(`\nColetados ${registros.length} registro(s) · ${filtrados.length} nas OBMs auditadas · ` +
-              `${ded.length} jornadas após remover repetições`);
+              `${ded.length} registro(s) após remover linhas repetidas`);
 
   const semId = ded.filter(r => !r['Id/CPF']).length;
   if (semId) console.warn(`Atenção: ${semId} registro(s) sem Id Func.`);

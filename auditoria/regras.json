@@ -1,0 +1,19 @@
+{
+  "_leia": "Regras da auditoria. Quando o Comando mudar uma norma, altere aqui — o motor lê este arquivo a cada execução.",
+  "cargaPorDiasDoMes": { "28": 160, "29": 165, "30": 171, "31": 177 },
+  "abateHorasPorDia": 5.7,
+  "limiteHE": 40,
+  "jornadaMaxima": 24,
+  "fcMaxPorDia": 6,
+  "siglasNaoAbatem": ["F", "FE", "INST", "INVIA", "OP", "VIA", "CA", "RR", "C", "FN", "FJ"],
+  "siglasSemOperacional": ["VIA", "INVIA", "INST", "EDT", "CV", "CA", "OS", "SSCI"],
+  "siglasFerias": ["FER"],
+  "toleranciaHorasDia": 3,
+  "minHorasServico": 4,
+  "funcoesCOV": ["COV / OPERADOR / CONDUTOR"],
+  "viaturasAEM": ["AEM"],
+  "viaturasPelotaoAEM": ["AEM", "AT"],
+  "abasEscalaIgnorar": ["ADJUNTO", "ADM", "TENENTES", "TROCAS", "SUGESTAO", "ALFA", "PAGINA", "AUTO RESGATE", "SILVA SO"],
+  "heAcimaLimite": "A",
+  "heAMenorGraveAcimaDe": 3
+}

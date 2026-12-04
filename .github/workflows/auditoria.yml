@@ -12,7 +12,7 @@ on:
         description: 'Auditar do dia 1 até esta data (AAAA-MM-DD). Vazio = hoje.'
         required: false
       audit_mes:
-        description: 'Mês a coletar (1-12). Vazio = mês corrente.'
+        description: 'Mês a auditar (1-12). Vazio = até o dia 5 o mês anterior, depois o mês corrente.'
         required: false
       audit_ano:
         description: 'Ano a coletar. Vazio = ano corrente.'
@@ -22,6 +22,8 @@ jobs:
   auditar:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      RELATORIO_SENHA: ${{ secrets.RELATORIO_SENHA }}
     steps:
       - uses: actions/checkout@v4
 
@@ -37,13 +39,12 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
 
-      - name: Coletar guarnição do E-193 (dia 1 até a data da auditoria)
+      - name: Coletar guarnição do E-193 (Porto Alegre inteira — o motor filtra pelos Ids dos mapas)
         working-directory: auditoria
         env:
           E193_URL:  ${{ secrets.E193_URL }}
           E193_USER: ${{ secrets.E193_USER }}
           E193_PASS: ${{ secrets.E193_PASS }}
-          OBMS: "AÇORIANOS,TERESÓPOLIS,ASSUNÇÃO,RESTINGA,BELÉM NOVO,FLORESTA,PASSO,PARTENON"
           AUDIT_DATE: ${{ github.event.inputs.audit_date }}
           AUDIT_MES:  ${{ github.event.inputs.audit_mes }}
           AUDIT_ANO:  ${{ github.event.inputs.audit_ano }}
@@ -57,24 +58,35 @@ jobs:
           DRIVE_BRIDGE_URL:   ${{ secrets.DRIVE_BRIDGE_URL }}
           DRIVE_BRIDGE_TOKEN: ${{ secrets.DRIVE_BRIDGE_TOKEN }}
           COTA_HE:            ${{ vars.COTA_HE }}
+          AUDIT_MES:          ${{ github.event.inputs.audit_mes }}
+          AUDIT_ANO:          ${{ github.event.inputs.audit_ano }}
         run: node rodar-auditoria.js
 
-      - name: Publicar relatório no site da CIA
+      # O repositório é PÚBLICO: o relatório tem nomes e Id Func, então por padrão
+      # ele NÃO vai para o site. Só publica se a variável PUBLICAR_SITE = 1.
+      - name: Publicar relatório no site da CIA (opcional)
+        if: ${{ vars.PUBLICAR_SITE == '1' }}
         run: |
           mkdir -p auditorias
           MES=$(date +%Y-%m)
           cp auditoria/saida/relatorio.html "auditorias/auditoria-$MES.html"
           cp auditoria/saida/relatorio.html  auditorias/ultima.html
-          cp auditoria/saida/apontamentos.csv "auditorias/apontamentos-$MES.csv"
           git config user.name  "Auditoria Automática"
           git config user.email "actions@users.noreply.github.com"
           git add auditorias
           git diff --staged --quiet || git commit -m "Auditoria prévia — $(date +%d/%m/%Y)"
-          git push
+          git pull --rebase origin main && git push
 
-      - name: Guardar resultado como artefato
+      # Artefato criptografado: em repositório público qualquer conta do GitHub baixa artefatos.
+      # Defina o secret RELATORIO_SENHA; sem ele o artefato não é gerado.
+      - name: Empacotar resultado com senha
+        if: ${{ env.RELATORIO_SENHA != '' }}
+        run: 7z a -p"$RELATORIO_SENHA" -mhe=on auditoria-resultado.7z ./auditoria/saida/*
+
+      - name: Guardar resultado (protegido por senha)
+        if: ${{ env.RELATORIO_SENHA != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: auditoria-${{ github.run_number }}
-          path: auditoria/saida/
-          retention-days: 90
+          path: auditoria-resultado.7z
+          retention-days: 30
