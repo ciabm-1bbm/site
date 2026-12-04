@@ -1,12 +1,12 @@
 {
- "geradoEm": "2026-12-04T19:42:20.929Z",
+ "geradoEm": "2026-12-04T21:35:57.640Z",
  "periodo": {
   "inicio": "2026-12-03",
   "fim": "2026-12-04"
  },
  "fonte": "E193 — Parametrizado Geral (abrangência BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 42,
- "totalEmAndamento": 4,
+ "totalFinalizadas": 49,
+ "totalEmAndamento": 5,
  "ocorrencias": [
   {
    "oc": "971204",
@@ -513,6 +513,20 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "971662",
+   "data": "2026-12-04",
+   "hora": "09:22",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "ALBERTO BINS",
+   "local": "AVENIDA: ALBERTO BINS",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "971694",
    "data": "2026-12-04",
    "hora": "10:18",
@@ -584,18 +598,18 @@
    "situacao": "finalizada"
   },
   {
-   "oc": "971804",
+   "oc": "971799",
    "data": "2026-12-04",
-   "hora": "14:48",
+   "hora": "14:31",
    "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "BOM JESUS",
-   "local": "",
+   "bairro": "CENTRO HISTÓRICO",
+   "local": "AVENIDA LOUREIRO DA SILVA",
    "viaturas": [
-    "ABT-1363"
+    "ABT-0595"
    ],
-   "obm": "PARTENON",
-   "pelotao": "PARTENON",
-   "situacao": "em andamento"
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
   },
   {
    "oc": "971814",
@@ -612,25 +626,109 @@
    "situacao": "finalizada"
   },
   {
-   "oc": "971846",
+   "oc": "971821",
    "data": "2026-12-04",
-   "hora": "16:09",
+   "hora": "15:30",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "MORRO SANTANA",
+   "local": "RUA: NILO RUSCHEL",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "971823",
+   "data": "2026-12-04",
+   "hora": "15:38",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "CENTRO HISTÓRICO",
+   "local": "RUA: DEMETRIO RIBEIRO",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "971831",
+   "data": "2026-12-04",
+   "hora": "15:49",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "RESTINGA",
+   "local": "RUA TOBAGO",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "971838",
+   "data": "2026-12-04",
+   "hora": "15:56",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "SANTA ROSA DE LIMA",
+   "local": "AVENIDA: VILA SANTISSIMA TRINDADE",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "971857",
+   "data": "2026-12-04",
+   "hora": "16:23",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "SARANDI",
+   "local": "RUA: NICOLAU COPERNICO",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "971878",
+   "data": "2026-12-04",
+   "hora": "16:56",
    "tipo": "INCÊNDIO",
-   "bairro": "CRISTAL",
+   "bairro": "ARQUIPÉLAGO",
    "local": "",
    "viaturas": [
-    "ABT-0599"
+    "ABTS-866"
    ],
-   "obm": "BELÉM NOVO",
-   "pelotao": "BELÉM NOVO",
+   "obm": "TERRESTRE",
+   "pelotao": "TERRESTRE",
    "situacao": "em andamento"
   },
   {
-   "oc": "971852",
+   "oc": "971901",
    "data": "2026-12-04",
-   "hora": "16:16",
+   "hora": "17:32",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "JARDIM BOTÂNICO",
+   "local": "",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "971912",
+   "data": "2026-12-04",
+   "hora": "17:53",
    "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "PARTENON",
+   "bairro": "FARROUPILHA",
    "local": "",
    "viaturas": [
     "AR-0455"
@@ -640,17 +738,31 @@
    "situacao": "em andamento"
   },
   {
-   "oc": "971857",
+   "oc": "971924",
    "data": "2026-12-04",
-   "hora": "16:23",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "SARANDI",
+   "hora": "18:07",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "RIO BRANCO",
    "local": "",
    "viaturas": [
-    "ABT-0600"
+    "ABT-0597"
    ],
-   "obm": "PASSO D`AREIA",
-   "pelotao": "PASSO D`AREIA",
+   "obm": "FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "971931",
+   "data": "2026-12-04",
+   "hora": "18:23",
+   "tipo": "INCÊNDIO",
+   "bairro": "ABERTA DOS MORROS",
+   "local": "",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
    "situacao": "em andamento"
   }
  ]
