@@ -81,8 +81,6 @@ footer.cred b{color:var(--gold)}
 .pd .cab{width:100%;border-collapse:collapse}
 .pd .cab td{vertical-align:middle;text-align:center}
 .pd .cab .lado{width:24mm}
-.pd .selo{width:20mm;height:20mm;overflow:hidden;border-radius:50%;display:inline-block}
-.pd .selo img{height:20mm;width:auto;display:block}
 .pd .brasao{height:20mm;width:auto;display:block;margin:0 auto 1.5mm}
 .pd .org{font-weight:bold;font-size:10pt;line-height:1.25;text-transform:uppercase}
 .pd .org .u{font-size:11pt}
@@ -224,7 +222,6 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbxb0W3yHmoSMO81a43A3SEK
 const URL_ESCALA = 'https://script.google.com/macros/s/AKfycbyJtHsY61b2wj8ZATEAZGoYeNx4-3G2GqDCds1RA8nF8JBHR2FVXRuEEzoq9MmyMONF/exec';
 const BASE_SITE = 'https://ciabm-1bbm.github.io/site/';
 const IMG_1BBM = 'images/brasao_1BBM_PARA_site.png';
-const IMG_CBMRS = 'https://www.bombeiros.rs.gov.br/themes/sitecbmrs/images/logos/logo.png';
 
 const PELOTOES = [
   ['ACORIANOS','Açorianos'],['FLORESTA','Floresta'],['PASSO D',"Passo D'Areia"],['ASSUNCAO','Assunção'],
@@ -459,7 +456,7 @@ function desenhar(){
   const oficial = x.oficial || 'Oficial de Serviço';
   $('#doc').innerHTML = `
   <table class="cab"><tr>
-    <td class="lado"><span class="selo"><img src="${IMG_CBMRS}" alt="CBMRS"></span></td>
+    <td class="lado"></td>
     <td><img class="brasao" src="${IMG_1BBM}" alt="Brasão do 1º BBM">
       <div class="org">Estado do Rio Grande do Sul<br>Secretaria da Segurança Pública<br>Corpo de Bombeiros Militar<br><span class="u">1º Batalhão de Bombeiros Militar</span></div></td>
     <td class="lado"></td>
