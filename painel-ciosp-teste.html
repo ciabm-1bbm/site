@@ -1801,6 +1801,7 @@ function ajustarEscala(){
     palco.classList.remove("estreito");
     $("viewport").style.position = $("viewport").style.height = "";
     document.documentElement.style.overflowY = document.body.style.overflowY = "";
+    document.documentElement.style.height = document.body.style.height = "";
     ajustarConteudo();
     return;
   }
@@ -1829,6 +1830,8 @@ function ajustarEscala(){
   vp.style.position = rola ? "relative" : "";
   vp.style.height = rola ? (altura * escala) + "px" : "";
   document.documentElement.style.overflowY = document.body.style.overflowY = rola ? "auto" : "";
+  // html/body têm height:100% (modo TV); com rolagem precisam crescer junto.
+  document.documentElement.style.height = document.body.style.height = rola ? "auto" : "";
   ajustarConteudo();
 }
 
