@@ -44,8 +44,8 @@ jobs:
         working-directory: auditoria
         env:
           E193_URL:  ${{ secrets.E193_URL }}
-          E193_USER: ${{ secrets.E193_USER }}
-          E193_PASS: ${{ secrets.E193_PASS }}
+          E193_USER: ${{ secrets.E193_USUARIO || secrets.E193_USER }}
+          E193_PASS: ${{ secrets.E193_SENHA || secrets.E193_PASS }}
           AUDIT_DATE: ${{ github.event.inputs.audit_date }}
           AUDIT_MES:  ${{ github.event.inputs.audit_mes }}
           AUDIT_ANO:  ${{ github.event.inputs.audit_ano }}
