@@ -126,11 +126,10 @@
         .chip-setor i { color: #fff !important; text-shadow: none; font-size: 11px; }
         @media (max-width: 640px) { .chips { flex-wrap: nowrap; justify-content: flex-start; padding-bottom: 2px; } }
 
-        /* Contador de acessos */
-        .contador { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #e5e7eb;
-            background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.15); border-radius: 999px; padding: 4px 12px; }
-        .contador i { color: #FFD700 !important; text-shadow: none; }
-        .contador b { color: #FFD700; font-variant-numeric: tabular-nums; }
+        /* Contador de acessos: discreto, no rodapé */
+        .contador { margin-top: 6px; font-size: 10.5px; color: #6b7280; letter-spacing: .02em; }
+        .contador i { color: #6b7280 !important; text-shadow: none; font-size: 10px; margin-right: 2px; }
+        .contador b { color: #9ca3af; font-weight: 600; font-variant-numeric: tabular-nums; }
 
         /* Balão dos aniversariantes */
         .niver-chip { position: relative; cursor: pointer; white-space: nowrap; transition: color .2s; outline: none; }
@@ -160,9 +159,6 @@
                 <div class="mt-3">
                     <h2 class="text-lg md:text-xl font-bold text-white drop-shadow-md">Bem-vindo, <span class="text-bombeiros-orange">Guerreiro do Fogo!</span></h2>
                     <p class="text-sm text-gray-300 max-w-2xl mx-auto mt-1 drop-shadow-sm">Aqui tu poderás acessar as principais ferramentas criadas pelos membros da CIA para facilitar o acesso às demandas administrativas, otimizando teu tempo e o nosso trabalho em prol da sociedade. Avante CBMRS!</p>
-                    <div id="contador-acessos" class="contador mt-3 hidden" title="Contagem de visitas ao portal (uma por sessão do navegador)">
-                        <i class="fas fa-eye"></i> <span><b id="acessos-total">—</b> acessos</span> <span class="opacity-50">·</span> <span><b id="acessos-hoje">—</b> hoje</span>
-                    </div>
                 </div>
                 
                 <div class="mt-4 max-w-4xl mx-auto flex flex-col md:flex-row gap-4 justify-center">
@@ -627,6 +623,9 @@
     <footer class="bg-gray-800 text-gray-400 py-3 z-10">
         <div class="container mx-auto px-4 text-center text-xs">
             <p>&copy; 2026 Companhia de Bombeiro Militar - 1º BBM. Desenvolvido por Gustavo Medeiros.</p>
+            <p id="contador-acessos" class="contador hidden" title="Visitas ao portal (uma por sessão do navegador)">
+                <i class="fas fa-eye"></i> <b id="acessos-total">—</b> acessos · <b id="acessos-hoje">—</b> hoje
+            </p>
             <p class="mt-1">
                 Para demais assuntos acesse a
                 <a href="https://www.bombeiros.rs.gov.br/inicial" target="_blank" class="text-cbmrs-light-blue hover:underline">Página do CBMRS na Internet.</a>
