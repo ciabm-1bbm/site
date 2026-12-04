@@ -31,7 +31,11 @@
 html,body{height:100%;background:var(--bg);overflow:hidden}
 body{font-family:'Inter',sans-serif;color:var(--txt)}
 
-#viewport{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);overflow:hidden}
+/* A folha fica presa no canto (0,0) e o script a escala e centraliza com
+   translate + scale. Antes ela era centralizada pela grade: quando passava da
+   largura da janela, o navegador a encostava à esquerda, a escala era feita
+   pelo meio dela e o painel ficava deslocado e cortado à direita no PC. */
+#viewport{position:fixed;inset:0;background:var(--bg);overflow:hidden}
 #palco{
   /* A altura é definida pelo script: a folha acompanha a proporção da janela
      em vez de assumir 1080 fixos. Sem isso, fora do modo tela cheia sobra
@@ -41,7 +45,7 @@ body{font-family:'Inter',sans-serif;color:var(--txt)}
      automático, então um conteúdo interno mais largo empurrava a folha para
      além dos 1920 e o excesso saía pela direita da tela. */
   width:1920px;min-width:0;max-width:1920px;height:1080px;overflow:hidden;
-  transform-origin:center center;position:relative;
+  transform-origin:0 0;position:absolute;left:0;top:0;
   padding:18px 24px 0;display:flex;flex-direction:column;
   background:
     radial-gradient(circle at 50% 40%, rgba(30,41,59,.55) 0%, rgba(11,17,32,.97) 70%),
@@ -60,6 +64,11 @@ header img{height:64px}
 .titulo{flex:1}
 .titulo h1{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:700;letter-spacing:3px;line-height:1}
 .titulo h1 b{color:var(--laranja)}
+.titulo h1{white-space:nowrap}
+/* Folha mais estreita (PC/notebook): título e relógio um pouco menores para o
+   cabeçalho caber numa linha. Classe aplicada pelo script. */
+#palco.estreito .titulo h1{font-size:36px;letter-spacing:2px}
+#palco.estreito .relogio .hora{font-size:60px}
 .titulo p{font-size:15px;color:var(--txt-fraco);letter-spacing:4px;text-transform:uppercase;margin-top:4px}
 
 .relogio{text-align:right;line-height:1}
@@ -137,6 +146,10 @@ main{flex:1;min-height:0;padding:12px 0 6px;display:flex}
   padding:3px 10px;border-radius:99px;
 }
 .corpo{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column}
+/* Nos quadros de cima os itens não podem ser espremidos: espremidos, as placas
+   das viaturas empenhadas ficavam cortadas e o ajustarConteudo() não percebia
+   (a caixa "cabia"). Sem espremer, o excesso aparece e o quadro reduz a escala. */
+#p-efetivo .corpo > *, #p-viaturas .corpo > *{flex-shrink:0}
 
 /* Número grande e composição lado a lado. */
 .linha-topo{display:flex;align-items:center;gap:14px;flex:none}
@@ -349,14 +362,26 @@ body.parado{cursor:none}
    que larga, o palco deixa de ser folha fixa: os quadrantes empilham numa
    coluna só e a página rola normalmente. */
 @media (max-width:1100px), (max-aspect-ratio:1/1){
-  html,body{overflow:auto}
+  /* height:auto é o que deixa a página rolar até o fim: com height:100%
+     (modo TV) o corpo ficava do tamanho da tela e o resto era cortado. */
+  html,body{overflow:auto;height:auto}
   #viewport{position:static;display:block;min-height:100vh}
-  #palco{width:100%;height:auto;min-height:100vh;transform:none!important;padding:14px}
+  #palco{position:relative;width:100%!important;max-width:none;height:auto;min-height:100vh;transform:none!important;padding:14px}
   #palco::before{background-size:340px}
 
-  header{flex-wrap:wrap;gap:14px}
-  .titulo h1{font-size:26px;letter-spacing:1px}
-  .relogio .hora{font-size:46px}
+  /* Cabeçalho em duas linhas: brasão + título; indicador "no ar" + relógio. */
+  header{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"logo tit" "pulso rel";
+    align-items:center;gap:10px 14px}
+  header img{grid-area:logo;height:52px}
+  .titulo{grid-area:tit;min-width:0}
+  .pulso{grid-area:pulso;justify-self:center}
+  .relogio{grid-area:rel;text-align:right}
+  .titulo h1{font-size:22px;letter-spacing:1px;white-space:normal;line-height:1.05}
+  .titulo p{font-size:11px;letter-spacing:2px}
+  .relogio .hora{font-size:44px;line-height:1}
+  .relogio{min-width:0}
+  .relogio .data{font-size:10.5px;letter-spacing:.5px;white-space:normal}
+  .anel{width:46px;height:46px}
 
   main{flex:none;display:block}
   #grade-painel{grid-template-columns:1fr;grid-template-rows:none;gap:12px}
@@ -369,7 +394,11 @@ body.parado{cursor:none}
   .barras-mes{grid-template-columns:1fr;gap:12px}
   .bloco-tempo + .bloco-tempo{border-left:0;padding-left:0;
     border-top:2px solid var(--linha);padding-top:12px}
-  .grade-guarnicoes{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  /* #tela-guarnicoes na frente: a regra geral de 8 colunas vem depois no
+     arquivo e, com o mesmo peso, ganhava desta — as 8 guarnições ficavam
+     espremidas lado a lado no celular. */
+  #tela-guarnicoes .grade-guarnicoes{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .card-guarnicao{min-height:0}
   .linha-nat{grid-template-columns:minmax(0,1.3fr) minmax(40px,1fr) 28px}
   .barras-mes .lista-nat{grid-auto-rows:22px}
 
@@ -1482,7 +1511,8 @@ function mostrarBalao(alvo, html, cor){
   tip.innerHTML = html;
 
   const r = alvo.getBoundingClientRect(), p = palco.getBoundingClientRect();
-  const k = p.width / 1920;
+  const W = palco.offsetWidth, H = palco.offsetHeight;
+  const k = p.width / W;
   const centro = (r.left + r.width / 2 - p.left) / k;
   const topo   = (r.top - p.top) / k;
   const base   = (r.bottom - p.top) / k;
@@ -1492,8 +1522,8 @@ function mostrarBalao(alvo, html, cor){
 
   let y = topo - alt - 12;              // acima por padrão
   if (y < M) y = base + 12;             // não coube? vai para baixo
-  y = Math.max(M, Math.min(1080 - alt - M, y));
-  const x = Math.max(M, Math.min(1920 - larg - M, centro - larg / 2));
+  y = Math.max(M, Math.min(H - alt - M, y));
+  const x = Math.max(M, Math.min(W - larg - M, centro - larg / 2));
 
   tip.style.left = x + "px";
   tip.style.top  = y + "px";
@@ -1749,7 +1779,16 @@ const modoEmpilhado = () => innerWidth <= 1100 || innerHeight > innerWidth;
    acomoda — em vez de a página inteira diminuir e sobrar tarja preta.
    O piso de 860 evita que uma janela muito achatada esmague tudo; abaixo
    disso volta a valer a redução proporcional. */
-const ALTURA_MIN = 860, ALTURA_MAX = 1350;
+/* Largura da folha: 1920 na TV e em monitor Full HD; em telas menores
+   (notebook 1366/1440/1536) a folha acompanha a largura da tela, até o piso de
+   1440 — assim o texto não encolhe à toa. Os limites de altura são
+   proporcionais à largura (860 e 1350 quando a folha tem 1920). */
+const LARGURA_MIN = 1440, LARGURA_MAX = 1920;
+const ALTURA_MIN_REL = 860 / 1920, ALTURA_MAX_REL = 1350 / 1920;
+/* Altura mínima de conforto da folha (em px da folha): abaixo disso o conteúdo
+   teria de ser espremido ou cortado. Na TV (1080) nunca é atingida; num
+   notebook a folha fica com esta altura e a página rola um pouco. */
+const ALTURA_CONFORTO = 1000;
 
 /* Encolhe o conteúdo de cada quadro até caber, em vez de deixar transbordar.
    Substitui o cálculo de altura no papel: o navegador mede o que realmente
@@ -1777,22 +1816,42 @@ function ajustarEscala(){
   const palco = $("palco");
   if (modoEmpilhado()){
     palco.style.transform = "";
+    palco.style.width = "";
     palco.style.height = "auto";
+    palco.classList.remove("estreito");
+    $("viewport").style.position = $("viewport").style.height = "";
+    document.documentElement.style.overflowY = document.body.style.overflowY = "";
+    document.documentElement.style.height = document.body.style.height = "";
+    ajustarConteudo();
     return;
   }
-  let escala = innerWidth / 1920;
+  const larg = Math.min(LARGURA_MAX, Math.max(LARGURA_MIN, innerWidth));
+  const altMax = larg * ALTURA_MAX_REL;
+  let escala = innerWidth / larg;
   let altura = innerHeight / escala;
+  let rola = false;
 
-  if (altura < ALTURA_MIN){          // janela baixa demais: reduz mais
-    altura = ALTURA_MIN;
-    escala = Math.min(innerWidth / 1920, innerHeight / ALTURA_MIN);
-  } else if (altura > ALTURA_MAX){   // janela muito alta: não estica sem limite
-    altura = ALTURA_MAX;
-    escala = Math.min(innerWidth / 1920, innerHeight / ALTURA_MAX);
+  if (altura < ALTURA_CONFORTO){     // janela baixa (notebook): mantém a
+    altura = ALTURA_CONFORTO;        // largura e deixa a página rolar
+    rola = true;
+  } else if (altura > altMax){       // janela muito alta: não estica sem limite
+    altura = altMax;
+    escala = Math.min(innerWidth / larg, innerHeight / altMax);
   }
 
+  const dx = Math.max(0, (innerWidth - larg * escala) / 2);
+  const dy = rola ? 0 : Math.max(0, (innerHeight - altura * escala) / 2);
+  palco.classList.toggle("estreito", larg < 1700);
+  palco.style.width = larg + "px";
   palco.style.height = altura + "px";
-  palco.style.transform = `scale(${escala})`;
+  palco.style.transform = `translate(${dx}px, ${dy}px) scale(${escala})`;
+  // Com rolagem, a "janela" passa a ter a altura da folha já escalada.
+  const vp = $("viewport");
+  vp.style.position = rola ? "relative" : "";
+  vp.style.height = rola ? (altura * escala) + "px" : "";
+  document.documentElement.style.overflowY = document.body.style.overflowY = rola ? "auto" : "";
+  // html/body têm height:100% (modo TV); com rolagem precisam crescer junto.
+  document.documentElement.style.height = document.body.style.height = rola ? "auto" : "";
   ajustarConteudo();
 }
 
