@@ -563,7 +563,10 @@ const CONFIG = {
   // fora da rede do e193: o navegador não lê o oc.php de outro domínio, mas
   // lê o JSON de casa sem problema. Fica alguns minutos atrás do tempo real,
   // que é a cadência do GitHub Actions.
-  espelhoOcorrencias: "dados/AODC_ATIVAS.json",
+  // Desde dez/2026 o oc.php exige login; o coletor monitor-aodc.js (repositório
+  // guarnicao) lê a página a cada ~30 s e publica este JSON no branch "ao-vivo".
+  // Lido pelo raw.githubusercontent.com para não depender do GitHub Pages.
+  espelhoOcorrencias: "https://raw.githubusercontent.com/ciabm-1bbm/site/ao-vivo/dados/AODC_ATIVAS.json",
 
   // Consolidado mensal de ocorrências — mesmo repositório da página de estatísticas
   repoDados: "https://raw.githubusercontent.com/ciabm-1bbm/site/main",
@@ -863,7 +866,14 @@ function filtrar1BBM(todas){
 }
 
 function lerEspelho(json){
-  const todas = (json.ocorrencias || []).map(o => {
+  // Formato do coletor monitor-aodc.js → formato interno do painel.
+  const conv = o => o.vtrs ? o : ({
+    numero: o.id, hora: o.hora, natureza: (o.tipo || "DIVERSOS").toUpperCase(),
+    municipio: (o.cidade || "").toUpperCase(),
+    endereco: [o.bairro, o.endereco].filter(x => x && x !== "0").join(" — "),
+    vtrs: (o.viaturas || []).map(v => ({ prefixo: v.prefixo, guarnicao: v.unidade || "", sit: v.sit || null, hora: v.hora || null }))
+  });
+  const todas = (json.ocorrencias || []).map(conv).map(o => {
     const chave = sitOcorrencia(o);
     return { ...o, situacao: { chave, ...SITUACOES[chave] } };
   });
@@ -1669,7 +1679,23 @@ async function buscarDados(){
   // O AODC só responde dentro da rede do e193 ou pelo espelho do repositório.
   // Fora disso é o esperado, não um defeito — fica no console, não no rodapé,
   // que deve mostrar apenas o que exige providência.
-  if (!leuOco) console.info("Ocorrências ao vivo indisponíveis (AODC fora de alcance).");
+  // Fora da rede do e193 (GitHub Pages, TV do CIOSP) vale o espelho publicado
+  // pelo coletor: mesmo conteúdo do oc.php, já interpretado.
+  if (!leuOco && CONFIG.espelhoOcorrencias){
+    try {
+      const r3 = await fetch(CONFIG.espelhoOcorrencias + "?t=" + Date.now(), { cache: "no-store" });
+      if (r3.ok){
+        const j = await r3.json();
+        const lidas = lerEspelho(j);
+        estado.ocorrencias = lidas;
+        estado.ocorrenciasLidasEm = Date.parse(j.lido_em) || null;
+        leuOco = true;
+        const atraso = estado.ocorrenciasLidasEm ? Math.round((Date.now() - estado.ocorrenciasLidasEm) / 60000) : null;
+        if (atraso !== null && atraso >= 10) falhas.push("ocorrências ao vivo: última leitura do E193 há " + atraso + " min");
+      }
+    } catch(e){ /* espelho indisponível */ }
+  }
+  if (!leuOco) console.info("Ocorrências ao vivo indisponíveis (nem o AODC nem o espelho responderam).");
 
   renderPanorama();
   renderGuarnicoes();
