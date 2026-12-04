@@ -146,6 +146,10 @@ main{flex:1;min-height:0;padding:12px 0 6px;display:flex}
   padding:3px 10px;border-radius:99px;
 }
 .corpo{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column}
+/* Nos quadros de cima os itens não podem ser espremidos: espremidos, as placas
+   das viaturas empenhadas ficavam cortadas e o ajustarConteudo() não percebia
+   (a caixa "cabia"). Sem espremer, o excesso aparece e o quadro reduz a escala. */
+#p-efetivo .corpo > *, #p-viaturas .corpo > *{flex-shrink:0}
 
 /* Número grande e composição lado a lado. */
 .linha-topo{display:flex;align-items:center;gap:14px;flex:none}
