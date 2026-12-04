@@ -1,226 +1,184 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Telefones Funcionais - 1º BBM</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'bombeiros-orange': '#FF8C00',
-                        'bombeiros-yellow': '#FFD700',
-                        'cbmrs-blue': '#1A5276',
-                        'cbmrs-light-blue': '#4A90E2',
-                        'fire-red': '#DC2626',
-                        'dark-red-opaque': '#8B0000',
-                        'pure-white': '#FFFFFF',
-                    },
-                    fontFamily: {
-                        inter: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #111827; /* Dark background from your template */
-        }
-        /* Para simular o background hero, mantendo o fundo escuro do corpo */
-        .page-header {
-            background-color: rgba(0, 0, 0, 0.6);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>Telefones Funcionais - 1º BBM</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+:root{ --laranja:#FF8C00; --ouro:#FFD700; --wa:#25D366; --txt:#f1f5f9; --mut:#94a3b8; --card:rgba(15,23,42,.78); --linha:rgba(255,255,255,.1); }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--txt);min-height:100vh;background:#111827}
+/* Mesmo papel de parede fixo do portal */
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(0,0,0,.74),rgba(0,0,0,.74)),url('images/background.jpg') center/cover no-repeat}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+header img{height:56px;background:#1A5276;border-radius:10px;padding:5px}
+header h1{font-size:21px;font-weight:800;color:var(--ouro);text-transform:uppercase;line-height:1.1}
+header p{font-size:13px;color:#cbd5e1;margin-top:2px}
+.voltar{margin-left:auto;color:var(--ouro);text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap;
+  border:1px solid rgba(255,215,0,.4);border-radius:999px;padding:6px 12px}
+.voltar:hover{background:rgba(255,215,0,.12)}
 
-        /* Estilo base dos botões de atalho, replicado do seu código */
-        .shortcut-button {
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            height: 100px;
-            padding: 8px;
-            text-decoration: none; /* Garantir que o link não tenha sublinhado */
-        }
-        .shortcut-button:hover {
-            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
-            transform: translateY(-5px);
-        }
-        
-        /* Cores dos botões de atalho, replicadas do seu código */
-        .shortcut-button.bg-bombeiros-orange {
-            background-color: rgba(255, 140, 0, 0.7); /* Ligeiramente mais opaco para destaque */
-        }
-        .shortcut-button.bg-bombeiros-orange:hover {
-            background-color: rgba(255, 140, 0, 0.9);
-        }
-        .shortcut-button.bg-dark-red-opaque {
-            background-color: rgba(139, 0, 0, 0.7); /* Ligeiramente mais opaco para destaque */
-        }
-        .shortcut-button.bg-dark-red-opaque:hover {
-            background-color: rgba(139, 0, 0, 0.9);
-        }
-        .button-text {
-            font-size: 12px;
-            font-weight: 700;
-            color: white;
-            line-height: 1.2;
-            word-break: break-word;
-            hyphens: auto;
-            margin-top: 5px;
-        }
+/* Busca: igual à do portal */
+.busca{position:sticky;top:0;z-index:5;padding:10px 0 12px;background:linear-gradient(#111827ee,#111827cc 80%,transparent)}
+.busca div{position:relative}
+.busca i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#9ca3af;font-size:14px}
+.busca input{width:100%;background:rgba(0,0,0,.5);border:1px solid rgba(255,215,0,.4);border-radius:999px;
+  padding:11px 16px 11px 38px;font-size:15px;color:#fff;outline:none}
+.busca input:focus{border-color:var(--ouro);box-shadow:0 0 0 3px rgba(255,215,0,.15)}
 
-        /* Estilo para destacar o telefone */
-        .phone-number {
-            font-size: 14px;
-            font-weight: 900;
-            color: #FFD700; /* bombeiros-yellow */
-            margin-top: 2px;
-        }
+/* Destaque: Oficial de Serviço */
+.destaque{display:flex;align-items:center;gap:14px;padding:14px 16px;margin-bottom:14px;border-radius:14px;text-decoration:none;color:inherit;
+  background:linear-gradient(135deg,rgba(239,68,68,.35),rgba(255,140,0,.25));border:1px solid rgba(255,140,0,.6);
+  box-shadow:0 6px 20px rgba(239,68,68,.25);transition:transform .15s}
+.destaque:hover{transform:translateY(-2px)}
+.destaque .ic{width:46px;height:46px;flex:none;border-radius:12px;display:grid;place-items:center;background:#ef4444;font-size:20px}
+.destaque .rot{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fecaca}
+.destaque .nome{font-size:17px;font-weight:800}
+.destaque .num{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff}
 
-    </style>
+/* Lista */
+.lista{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card);border:1px solid var(--linha);
+  border-left:4px solid var(--cor,#3b82f6);border-radius:12px;backdrop-filter:blur(4px)}
+.sigla{min-width:68px;text-align:center;font-size:12px;font-weight:800;color:#fff;background:var(--cor,#3b82f6);border-radius:8px;padding:5px 6px;line-height:1.1}
+.info{flex:1;min-width:0}
+.info .nome{font-size:15px;font-weight:700;line-height:1.2}
+.info .grupo{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.acoes{display:flex;align-items:center;gap:6px;flex:none}
+.wa{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#052e16;background:var(--wa);
+  font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;border-radius:999px;padding:8px 13px;white-space:nowrap;transition:filter .15s}
+.wa:hover{filter:brightness(1.1)}
+.wa i{font-size:17px}
+.lig{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:#fff;text-decoration:none;
+  border:1px solid var(--linha);background:rgba(255,255,255,.06)}
+.lig:hover{background:rgba(255,255,255,.15)}
+.vazio{text-align:center;color:#cbd5e1;padding:24px 0;font-size:14px}
+mark{background:rgba(255,215,0,.35);color:inherit;border-radius:3px;padding:0 1px}
+footer{text-align:center;font-size:12px;color:#9ca3af;margin-top:22px;line-height:1.6}
+@media (max-width:520px){
+  header h1{font-size:17px} header img{height:46px}
+  .item{flex-wrap:wrap} .info{flex-basis:calc(100% - 92px)}
+  .acoes{width:100%;justify-content:flex-end}
+  .destaque{flex-wrap:wrap}
+  .destaque .num{font-size:19px;width:100%;text-align:center;background:var(--wa);color:#052e16;border-radius:999px;padding:8px 0}
+}
+</style>
 </head>
-<body class="text-white min-h-screen flex flex-col">
-
-    <div class="flex-grow">
-        <header class="py-4 shadow-lg z-10 page-header">
-            <div class="container mx-auto px-4 text-center">
-                <div class="flex flex-wrap items-center justify-center gap-4">
-                    <div class="bg-cbmrs-blue p-2 rounded-lg">
-                        <i class="fas fa-fire-extinguisher text-4xl text-bombeiros-yellow md:text-5xl"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-xl md:text-2xl font-extrabold text-bombeiros-yellow">
-                            CONTATOS FUNCIONAIS
-                        </h1>
-                        <h2 class="text-lg md:text-xl font-bold text-white">
-                            1º Batalhão de Bombeiro Militar (1º BBM)
-                        </h2>
-                    </div>
-                    <div class="bg-cbmrs-blue p-2 rounded-lg">
-                        <i class="fas fa-phone-volume text-4xl text-bombeiros-yellow md:text-5xl"></i>
-                    </div>
-                </div>
-                <div class="mt-3">
-                    <p class="text-sm text-gray-300 max-w-2xl mx-auto mt-1">
-                        Acesse, copie e disque os telefones essenciais para a comunicação interna e operacional.
-                    </p>
-                </div>
-            </div>
-        </header>
-
-        <main class="py-6">
-            <div class="container mx-auto px-4">
-                
-                <h3 class="text-center text-2xl font-bold text-bombeiros-orange mb-6 mt-4 border-b border-bombeiros-orange/50 pb-2">
-                    Setores e Seções Operacionais/Apoio
-                </h3>
-                
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 justify-center max-w-6xl mx-auto">
-                    
-                    <a href="tel:51986581402" class="shortcut-button bg-bombeiros-orange rounded-lg shadow-xl">
-                        <i class="fas fa-hammer text-2xl md:text-4xl text-bombeiros-yellow mb-1"></i> <span class="button-text">S-Log - Almoxarifado</span>
-                        <span class="phone-number">(51) 98658-1402</span>
-                    </a>
-                    
-                    <a href="tel:51984346952" class="shortcut-button bg-bombeiros-orange rounded-lg shadow-xl">
-                        <i class="fas fa-bullhorn text-2xl md:text-4xl text-bombeiros-yellow mb-1"></i>
-                        <span class="button-text">SCS - Comunicação Social</span>
-                        <span class="phone-number">(51) 98434-6952</span>
-                    </a>
-
-                    <a href="tel:51985296447" class="shortcut-button bg-bombeiros-orange rounded-lg shadow-xl">
-                        <i class="fas fa-book-open text-2xl md:text-4xl text-bombeiros-yellow mb-1"></i> <span class="button-text">SODC - Operações</span>
-                        <span class="phone-number">(51) 98529-6447</span>
-                    </a>
-
-                    <a href="tel:55984423613" class="shortcut-button bg-bombeiros-orange rounded-lg shadow-xl">
-                        <i class="fas fa-users text-2xl md:text-4xl text-bombeiros-yellow mb-1"></i>
-                        <span class="button-text">1ª e 2ª Companhia do 1º BBM</span>
-                        <span class="phone-number">(55) 98442-3613</span>
-                    </a>
-                    
-                    <a href="tel:51985773504" class="shortcut-button bg-bombeiros-orange rounded-lg shadow-xl">
-                        <i class="fas fa-star text-2xl md:text-4xl text-bombeiros-yellow mb-1"></i>
-                        <span class="button-text">Oficial de Serviço</span>
-                        <span class="phone-number">(51) 98577-3504</span>
-                    </a>
-                    
-                    <a href="tel:51984348201" class="shortcut-button bg-bombeiros-orange rounded-lg shadow-xl">
-                        <i class="fas fa-car text-2xl md:text-4xl text-bombeiros-yellow mb-1"></i> <span class="button-text">Auto Tanque e Auto Escada (COV)</span>
-                        <span class="phone-number">(51) 98434-8201</span>
-                    </a>
-
-                </div>
-                
-                <h3 class="text-center text-2xl font-bold text-dark-red-opaque mb-6 mt-8 border-b border-dark-red-opaque/50 pb-2">
-                    Contatos dos Pelotões/Quartéis
-                </h3>
-
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-4 justify-center max-w-6xl mx-auto">
-                    
-                    <a href="tel:51985772086" class="shortcut-button bg-dark-red-opaque rounded-lg shadow-xl">
-                        <i class="fas fa-fire-truck text-2xl md:text-4xl text-pure-white mb-1"></i> <span class="button-text">Pelotão Açorianos (Bravo 1)</span>
-                        <span class="phone-number">(51) 98577-2086</span>
-                    </a>
-
-                    <a href="tel:51985772436" class="shortcut-button bg-dark-red-opaque rounded-lg shadow-xl">
-                        <i class="fas fa-fire-truck text-2xl md:text-4xl text-pure-white mb-1"></i> <span class="button-text">Pelotão Floresta (Bravo 2)</span>
-                        <span class="phone-number">(51) 98577-2436</span>
-                    </a>
-
-                    <a href="tel:51985772437" class="shortcut-button bg-dark-red-opaque rounded-lg shadow-xl">
-                        <i class="fas fa-fire-truck text-2xl md:text-4xl text-pure-white mb-1"></i> <span class="button-text">Pelotão Passo D'Areia (Bravo 3)</span>
-                        <span class="phone-number">(51) 98577-2437</span>
-                    </a>
-                    
-                    <a href="tel:51985772434" class="shortcut-button bg-dark-red-opaque rounded-lg shadow-xl">
-                        <i class="fas fa-fire-truck text-2xl md:text-4xl text-pure-white mb-1"></i> <span class="button-text">Pelotão Assunção (Bravo 6)</span>
-                        <span class="phone-number">(51) 98577-2434</span>
-                    </a>
-                    
-                    <a href="tel:51982450105" class="shortcut-button bg-dark-red-opaque rounded-lg shadow-xl">
-                        <i class="fas fa-fire-truck text-2xl md:text-4xl text-pure-white mb-1"></i> <span class="button-text">Pelotão Partenon (Bravo 7)</span>
-                        <span class="phone-number">(51) 98245-0105</span>
-                    </a>
-
-                    <a href="tel:51985772435" class="shortcut-button bg-dark-red-opaque rounded-lg shadow-xl">
-                        <i class="fas fa-fire-truck text-2xl md:text-4xl text-pure-white mb-1"></i> <span class="button-text">Pelotão Belém Novo (Bravo 10)</span>
-                        <span class="phone-number">(51) 98577-2435</span>
-                    </a>
-                    
-                    <a href="tel:51985772438" class="shortcut-button bg-dark-red-opaque rounded-lg shadow-xl">
-                        <i class="fas fa-fire-truck text-2xl md:text-4xl text-pure-white mb-1"></i> <span class="button-text">Pelotão Restinga (Bravo 11)</span>
-                        <span class="phone-number">(51) 98577-2438</span>
-                    </a>
-
-                    <a href="tel:51985772430" class="shortcut-button bg-dark-red-opaque rounded-lg shadow-xl">
-                        <i class="fas fa-fire-truck text-2xl md:text-4xl text-pure-white mb-1"></i> <span class="button-text">Pelotão Teresópolis (Bravo 12)</span>
-                        <span class="phone-number">(51) 98577-2430</span>
-                    </a>
-                    
-                </div>
-            </div>
-        </main>
+<body>
+<div class="wrap">
+  <header>
+    <img src="images/brasao_1BBM_PARA_site.png" alt="Brasão 1º BBM">
+    <div>
+      <h1>Telefones Funcionais</h1>
+      <p>1º BBM · toque no número para abrir o WhatsApp</p>
     </div>
+    <a class="voltar" href="index.html"><i class="fas fa-arrow-left"></i> Site da CIA</a>
+  </header>
 
-    <footer class="bg-gray-800 text-gray-400 py-3 z-10">
-        <div class="container mx-auto px-4 text-center text-xs">
-            <p>&copy; 2025 Companhia de Bombeiro Militar - 1º BBM.</p>
-            <p class="mt-1">
-                Para emergências, disque:
-                <span href="tel:51985772430" class="text-fire-red font-bold">tel:193</span>
-            </p>
-        </div>
-    </footer>
+  <div class="busca"><div>
+    <i class="fas fa-search"></i>
+    <input id="busca" type="search" placeholder="Buscar nome, sigla ou número (ex.: Floresta, 2436)" autocomplete="off">
+  </div></div>
 
+  <div id="destaque"></div>
+  <div class="lista" id="lista"></div>
+  <p class="vazio" id="vazio" hidden>Nenhum telefone encontrado.</p>
+
+  <footer>
+    Fonte: Lista de Telefones Funcionais do 1º BBM.<br>
+    Número errado ou desatualizado? Avise a CIA para corrigir.
+  </footer>
+</div>
+
+<script>
+// ---------------------------------------------------------------------------
+//  Lista de telefones funcionais (fonte: PDF "Telefones Funcionais 1º BBM").
+//  Para alterar um número, edite só esta lista. grupo define a cor.
+// ---------------------------------------------------------------------------
+const TELEFONES = [
+  { nome: "Oficial de Serviço",                  sigla: "OfSv",     tel: "(51) 98577-3504", grupo: "Serviço" },
+  { nome: "Companhias do 1º BBM",                sigla: "CiaBM",    tel: "(55) 98442-3613", grupo: "Administrativo" },
+  { nome: "Seção de Logística - Almoxarifado",   sigla: "SLog",     tel: "(51) 98658-1402", grupo: "Administrativo" },
+  { nome: "Seção de Comunicação Social",         sigla: "SCS",      tel: "(51) 98434-6952", grupo: "Administrativo" },
+  { nome: "Seção de Operações e Defesa Civil",   sigla: "SODC",     tel: "(51) 98529-6447", grupo: "Administrativo" },
+  { nome: "Auto Escada Mecânica / Auto Tanque",  sigla: "AEM/AT",   tel: "(51) 98434-8201", grupo: "Operacional" },
+  { nome: "Pelotão Açorianos",                   sigla: "Bravo 1",  tel: "(51) 98577-2086", grupo: "Pelotões" },
+  { nome: "Pelotão Floresta",                    sigla: "Bravo 2",  tel: "(51) 98577-2436", grupo: "Pelotões" },
+  { nome: "Pelotão Passo D'Areia",               sigla: "Bravo 3",  tel: "(51) 98577-2437", grupo: "Pelotões" },
+  { nome: "Pelotão Assunção",                    sigla: "Bravo 6",  tel: "(51) 98577-2434", grupo: "Pelotões" },
+  { nome: "Pelotão Partenon",                    sigla: "Bravo 7",  tel: "(51) 98245-0105", grupo: "Pelotões" },
+  { nome: "Pelotão Belém Novo",                  sigla: "Bravo 10", tel: "(51) 98577-2435", grupo: "Pelotões" },
+  { nome: "Pelotão Restinga",                    sigla: "Bravo 11", tel: "(51) 98577-2438", grupo: "Pelotões" },
+  { nome: "Pelotão Teresópolis",                 sigla: "Bravo 12", tel: "(51) 98577-2430", grupo: "Pelotões" },
+];
+const CORES = { "Serviço": "#ef4444", "Administrativo": "#3b82f6", "Operacional": "#f59e0b", "Pelotões": "#22c55e" };
+
+const digitos = t => t.replace(/\D/g, "");
+const waLink  = t => "https://wa.me/55" + digitos(t);
+const telLink = t => "tel:+55" + digitos(t);
+const semAcento = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Destaca o trecho buscado (ignora acento e maiúsculas).
+function marcar(texto, q){
+  if (!q) return esc(texto);
+  const base = semAcento(texto), i = base.indexOf(q);
+  if (i < 0) return esc(texto);
+  return esc(texto.slice(0, i)) + "<mark>" + esc(texto.slice(i, i + q.length)) + "</mark>" + esc(texto.slice(i + q.length));
+}
+// Número: destaca os dígitos buscados mesmo com parênteses, espaço e hífen no meio.
+function marcarNumero(tel, qd){
+  if (!qd) return esc(tel);
+  const d = digitos(tel), i = d.indexOf(qd);
+  if (i < 0) return esc(tel);
+  let out = "", k = 0;
+  for (const ch of tel){
+    const ehDig = /\d/.test(ch);
+    const dentro = ehDig && k >= i && k < i + qd.length;
+    out += dentro ? "<mark>" + ch + "</mark>" : esc(ch);
+    if (ehDig) k++;
+  }
+  return out.replace(/<\/mark><mark>/g, "");
+}
+
+function botoes(t, qd){
+  return `<a class="wa" href="${waLink(t.tel)}" target="_blank" rel="noopener" title="Abrir conversa no WhatsApp"><i class="fab fa-whatsapp"></i> ${marcarNumero(t.tel, qd)}</a>
+          <a class="lig" href="${telLink(t.tel)}" title="Ligar"><i class="fas fa-phone"></i></a>`;
+}
+
+function render(){
+  const bruto = document.getElementById("busca").value.trim();
+  const q = semAcento(bruto), qd = digitos(bruto);
+  const casa = t => !q ||
+    semAcento(t.nome + " " + t.sigla + " " + t.grupo).includes(q) ||
+    (qd.length >= 2 && (digitos(t.tel).includes(qd) || ("55" + digitos(t.tel)).includes(qd)));
+
+  const of = TELEFONES[0];
+  document.getElementById("destaque").innerHTML = casa(of) ? `
+    <a class="destaque" href="${waLink(of.tel)}" target="_blank" rel="noopener">
+      <span class="ic"><i class="fas fa-user-shield"></i></span>
+      <span style="flex:1;min-width:0">
+        <span class="rot">${esc(of.sigla)}</span><br>
+        <span class="nome">${marcar(of.nome, q)}</span>
+      </span>
+      <span class="num"><i class="fab fa-whatsapp"></i> ${marcarNumero(of.tel, qd)}</span>
+    </a>` : "";
+
+  const itens = TELEFONES.slice(1).filter(casa);
+  document.getElementById("lista").innerHTML = itens.map(t => `
+    <div class="item" style="--cor:${CORES[t.grupo]}">
+      <span class="sigla">${marcar(t.sigla, q)}</span>
+      <div class="info"><div class="nome">${marcar(t.nome, q)}</div><div class="grupo">${esc(t.grupo)}</div></div>
+      <div class="acoes">${botoes(t, qd)}</div>
+    </div>`).join("");
+  document.getElementById("vazio").hidden = !!(itens.length || casa(of));
+}
+document.getElementById("busca").addEventListener("input", render);
+render();
+</script>
 </body>
-
 </html>
