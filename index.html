@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Site da CIA - 1º BBM - CBMRS</title>
     
-    <meta name="theme-color" content="#FF8C00">
+    <meta name="theme-color" content="#0d1117">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
     <meta name="apple-mobile-web-app-capable" content="yes">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -141,6 +144,120 @@
             opacity: 0; transition: opacity .15s, transform .15s; z-index: 50; box-shadow: 0 4px 10px rgba(0,0,0,.5);
         }
         .niver-chip:hover::after, .niver-chip:focus::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* =====================================================================
+           TEMA NEON — mesma linguagem do organograma_cbmrs.html
+           (fundo escuro, Oswald/Barlow, cor por setor, brilho e anel neon)
+           ===================================================================== */
+        :root { --bg:#0d1117; --panel:#161d27; --panel2:#1b2431; --linha:#2a3543; --txt:#e6edf3; --dim:#8b98a8; --ouro:#ffcb47; }
+        body { background: var(--bg); font-family: 'Barlow', sans-serif; color: var(--txt); }
+        .hero-background::before {
+            background:
+              radial-gradient(1100px 560px at 12% -8%, rgba(255,140,0,.13), transparent 60%),
+              radial-gradient(900px 520px at 92% 2%, rgba(59,130,246,.11), transparent 62%),
+              linear-gradient(rgba(13,17,23,.92), rgba(13,17,23,.97)),
+              url('images/background.jpg') center / cover no-repeat;
+        }
+        /* Cabeçalho */
+        header h1 { font-family: 'Oswald', sans-serif !important; font-weight: 600 !important; letter-spacing: 1.5px;
+            color: var(--ouro) !important; text-shadow: 0 0 14px rgba(255,203,71,.45), 0 0 2px rgba(255,203,71,.6); }
+        header h2 { font-family: 'Oswald', sans-serif; font-weight: 500 !important; letter-spacing: .5px; }
+        header p { color: var(--dim) !important; }
+        header .bg-cbmrs-blue { background: #002b5c; box-shadow: 0 8px 26px rgba(0,0,0,.45), 0 0 18px rgba(59,130,246,.18), inset 0 1px 0 rgba(255,255,255,.12); }
+        #widget-aniversarios-dia, #widget-aniversarios-mes { background: rgba(22,29,39,.85) !important; border: 1px solid var(--linha) !important;
+            border-left: 4px solid var(--ouro) !important; border-radius: 12px; box-shadow: 0 6px 22px rgba(0,0,0,.3); }
+        #widget-aniversarios-mes { border-left-color: #7c9cff !important; }
+
+        /* Barra de busca e atalhos de setor */
+        .barra-setores { background: rgba(13,17,23,.88); border-bottom: 1px solid var(--linha); }
+        .busca input { background: var(--panel); border: 1px solid var(--linha); border-radius: 10px; font-family: 'Barlow'; }
+        .busca input:focus { border-color: var(--ouro); box-shadow: 0 0 0 3px rgba(255,203,71,.15), 0 0 18px rgba(255,203,71,.12); }
+        .chip-setor { font-family: 'Oswald'; font-weight: 500; letter-spacing: .5px; text-transform: uppercase; font-size: 11.5px;
+            background: var(--panel); border: 1px solid var(--linha); border-left: 3px solid var(--cor); border-radius: 9px; color: var(--txt);
+            transition: box-shadow .2s, border-color .2s, transform .15s; }
+        .chip-setor i { color: var(--cor) !important; filter: drop-shadow(0 0 4px var(--cor)); }
+        .chip-setor:hover { background: var(--panel2); border-color: var(--cor); transform: translateY(-1px);
+            box-shadow: 0 0 0 1px rgba(var(--rgb),.4), 0 0 16px rgba(var(--rgb),.4); }
+
+        /* Cabeçalho de setor (sanfona) */
+        button.setor-cab { background: var(--panel) !important; border: 1px solid var(--linha); border-left: 4px solid var(--cor); border-radius: 12px; }
+        button.setor-cab:hover { background: var(--panel2) !important; box-shadow: 0 0 18px rgba(var(--rgb),.22); }
+        .setor.aberto button.setor-cab { background: linear-gradient(100deg, rgba(var(--rgb),.16), var(--panel) 70%) !important;
+            border-color: rgba(var(--rgb),.6); animation: brilhoSetor 2.6s ease-in-out infinite; }
+        @keyframes brilhoSetor { 0%,100% { box-shadow: 0 0 14px rgba(var(--rgb),.22), inset 0 0 0 1px rgba(var(--rgb),.25); }
+                                 50%     { box-shadow: 0 0 28px rgba(var(--rgb),.42), inset 0 0 0 1px rgba(var(--rgb),.5); } }
+        .setor-icone { background: transparent; box-shadow: inset 0 0 0 2px var(--cor), 0 0 12px rgba(var(--rgb),.55); border-radius: 50%; }
+        .setor-icone i { color: var(--cor) !important; text-shadow: 0 0 8px rgba(var(--rgb),.9); }
+        .setor-tit h2 { font-family: 'Oswald'; font-weight: 600; letter-spacing: 1.5px; color: var(--cor); text-shadow: 0 0 10px rgba(var(--rgb),.55); }
+        .setor-tit p { color: var(--dim); }
+        .setor-qtd { font-family: 'Oswald'; background: transparent; border: 1px solid rgba(var(--rgb),.7); color: var(--cor); box-shadow: 0 0 10px rgba(var(--rgb),.3); }
+        .setor-seta { color: var(--dim) !important; }
+
+        /* Cards: sem giro; painel escuro com ícone num círculo neon */
+        .shortcut-button { height: 118px; perspective: none; }
+        .shortcut-button:hover .flip-card-inner, .shortcut-button:focus-visible .flip-card-inner { transform: translateY(-3px); }
+        .flip-card-inner { transition: transform .2s ease; }
+        .flip-card-back { display: none; }
+        .flip-card-front { background: linear-gradient(170deg, var(--panel2), var(--panel)); border: 1px solid var(--linha);
+            border-bottom: 2px solid rgba(var(--rgb, 255,140,0), .55); border-radius: 12px; gap: 7px; padding: 8px 6px;
+            box-shadow: 0 6px 16px rgba(0,0,0,.28); transition: border-color .25s, box-shadow .25s; }
+        .shortcut-button:hover .flip-card-front, .shortcut-button:focus-visible .flip-card-front {
+            border-color: var(--cor); box-shadow: 0 0 0 1px rgba(var(--rgb),.5), 0 0 24px rgba(var(--rgb),.35), 0 10px 22px rgba(0,0,0,.35); }
+        .setor .flip-card-front > i.fas, .setor .flip-card-front > i.fab {
+            position: relative; width: 52px; height: 52px; flex: none; border-radius: 50%; display: grid; place-items: center;
+            font-size: 21px !important; color: var(--cor) !important; text-shadow: 0 0 10px rgba(var(--rgb),.85);
+            background: radial-gradient(circle, rgba(var(--rgb),.20), rgba(var(--rgb),.04) 70%);
+            box-shadow: inset 0 0 0 1.5px rgba(var(--rgb),.5); transition: color .2s, box-shadow .2s; }
+        /* Fogo ao passar o mouse: labaredas em gota (span.chamas, criado pelo
+           script) nascem atrás do ícone, sobem, encolhem e somem — amarelo no
+           pé, laranja e vermelho na ponta. O círculo vira "brasa". */
+        .setor .flip-card-front > i { isolation: isolate; }
+        .setor .flip-card-front > i::after { content: none; }
+        .chamas { position: absolute; left: 50%; bottom: 10px; width: 60px; height: 80px; transform: translateX(-50%);
+            z-index: -1; pointer-events: none; opacity: 0; transition: opacity .25s;
+            filter: blur(1.1px) drop-shadow(0 0 6px rgba(255,110,0,.85)); }
+        .chamas b { position: absolute; bottom: 0; left: calc(50% + var(--x)); width: var(--l); height: var(--l);
+            margin-left: calc(var(--l) / -2); border-radius: 50% 0 50% 50%; opacity: 0;
+            background: linear-gradient(-45deg, #fff6c2 0%, #ffd54f 22%, #ff9100 50%, #ff3d00 78%, rgba(200,30,0,0) 100%);
+            animation: labareda var(--t) ease-in infinite; animation-delay: var(--d); animation-play-state: paused; }
+        .shortcut-button:hover .chamas, .shortcut-button:focus-visible .chamas { opacity: 1; }
+        .shortcut-button:hover .chamas b, .shortcut-button:focus-visible .chamas b { animation-play-state: running; }
+        @keyframes labareda {
+            0%   { transform: translateY(0) rotate(-45deg) scale(1);   opacity: .95; }
+            60%  { opacity: .8; }
+            100% { transform: translateY(-54px) rotate(-45deg) scale(.12); opacity: 0; } }
+        .shortcut-button:hover .flip-card-front > i, .shortcut-button:focus-visible .flip-card-front > i {
+            color: #fff !important; text-shadow: 0 0 10px rgba(255,140,0,.95), 0 0 2px #fff;
+            animation: brasa 1.4s ease-out infinite; }
+        @keyframes brasa { 0%   { box-shadow: inset 0 0 0 1.5px rgba(255,140,0,.9), 0 0 0 0 rgba(255,90,0,.5); }
+                           100% { box-shadow: inset 0 0 0 1.5px rgba(255,140,0,.9), 0 0 0 14px rgba(255,90,0,0); } }
+        /* Giro do card: só depois de 1 s com o mouse parado (classe posta pelo script) */
+        .flip-card-front { backface-visibility: visible; }
+        .shortcut-button.girar .flip-card-inner { animation: giroCard .9s cubic-bezier(.45,.05,.35,1); }
+        @keyframes giroCard { from { transform: translateY(-3px) rotateY(0); } to { transform: translateY(-3px) rotateY(360deg); } }
+        .button-text { font-family: 'Oswald', sans-serif; font-weight: 500; letter-spacing: .4px; color: var(--txt); margin-top: 0;
+            text-shadow: none; text-transform: uppercase; }
+        .shortcut-button:hover .button-text { color: #fff; text-shadow: 0 0 8px rgba(255,140,0,.6); }
+        /* Mais acessados: brilho dourado contínuo */
+        .destaque .flip-card-front { border-color: rgba(255,203,71,.7); animation: brilhoOuro 2.4s ease-in-out infinite; }
+        @keyframes brilhoOuro { 0%,100% { box-shadow: 0 0 14px rgba(255,203,71,.25), inset 0 0 0 1px rgba(255,203,71,.35); }
+                                50%     { box-shadow: 0 0 28px rgba(255,203,71,.5), inset 0 0 0 1px rgba(255,203,71,.6); } }
+        .badge-top { background: var(--ouro); box-shadow: 0 0 12px rgba(255,203,71,.65); font-family: 'Oswald'; letter-spacing: .6px; }
+
+        /* Descrição do card num balão (substitui o verso) */
+        #tip-card { position: fixed; z-index: 60; max-width: 210px; pointer-events: none; opacity: 0; transform: translateY(-4px);
+            transition: opacity .2s, transform .2s; background: rgba(16,21,29,.62); backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,.08); border-top: 2px solid var(--cor, var(--ouro)); border-radius: 9px;
+            padding: 6px 9px; font-size: 11px; line-height: 1.3; color: rgba(226,232,240,.88); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+        #tip-card.on { opacity: 1; transform: none; }
+        #tip-card::before { content: ''; position: absolute; top: -7px; left: var(--seta, 50%); transform: translateX(-50%);
+            border: 5px solid transparent; border-bottom-color: var(--cor, var(--ouro)); }
+        #tip-card b { display: block; font-family: 'Oswald'; font-weight: 500; letter-spacing: .4px; color: var(--cor, var(--ouro));
+            margin-bottom: 1px; text-transform: uppercase; font-size: 10.5px; }
+
+        footer { background: #0a0e14 !important; border-top: 1px solid var(--linha); }
+        @media (prefers-reduced-motion: reduce) { .chamas b, .setor .flip-card-front > i, .shortcut-button.girar .flip-card-inner,
+            .setor.aberto button.setor-cab, .destaque .flip-card-front { animation: none !important; } }
     </style>
 </head>
 <body class="text-white">
@@ -996,6 +1113,56 @@
                 document.getElementById('contador-acessos').classList.remove('hidden');
                 if (!jaContou) { try { sessionStorage.setItem('acesso-contado', dia); } catch (e) {} }
             });
+        })();
+
+        // --- FOGO NOS ÍCONES: cria as labaredas (só se mexem com o mouse em cima) ---
+        (function(){
+            const L = [ // deslocamento, tamanho, duração, atraso
+                ['-16px','20px','.95s','0s'], ['-8px','28px','1.15s','.25s'], ['0px','34px','1.05s','.5s'],
+                ['8px','27px','1.2s','.1s'], ['16px','19px','.9s','.4s'], ['-3px','24px','1s','.75s'], ['4px','30px','1.1s','.9s'],
+                ['-12px','22px','1.25s','.6s'], ['12px','22px','1.05s','.85s'] ];
+            document.querySelectorAll('.setor .flip-card-front > i').forEach(i => {
+                const c = document.createElement('span'); c.className = 'chamas'; c.setAttribute('aria-hidden', 'true');
+                c.innerHTML = L.map(([x, l, t, d]) => `<b style="--x:${x};--l:${l};--t:${t};--d:${d}"></b>`).join('');
+                i.appendChild(c);
+            });
+        })();
+
+        // --- GIRO + BALÃO: só depois de 1 s com o mouse parado sobre o card ---
+        (function(){
+            if (!matchMedia('(hover: hover)').matches) return;   // celular: toque abre o link direto
+            const ESPERA = 1000;
+            const tip = document.createElement('div'); tip.id = 'tip-card'; document.body.appendChild(tip);
+            let timer = null, atual = null;
+
+            function mostrar(a){
+                const desc = a.querySelector('.flip-card-back-text'), tit = a.querySelector('.button-text');
+                if (!desc) return;
+                // gira o card uma vez
+                a.classList.remove('girar'); void a.offsetWidth; a.classList.add('girar');
+                // balão sempre abaixo do card
+                const st = getComputedStyle(a.closest('.setor'));
+                tip.style.setProperty('--cor', st.getPropertyValue('--cor'));
+                tip.innerHTML = '<b>' + tit.textContent + '</b>' + desc.textContent;
+                tip.style.left = '0px'; tip.style.top = '0px';
+                const r = a.getBoundingClientRect(), w = tip.offsetWidth;
+                const x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+                tip.style.left = x + 'px'; tip.style.top = (r.bottom + 9) + 'px';
+                tip.style.setProperty('--seta', (r.left + r.width / 2 - x) + 'px');
+                tip.classList.add('on');
+            }
+            function esconder(){ clearTimeout(timer); timer = null; tip.classList.remove('on'); }
+
+            document.querySelectorAll('.setor .shortcut-button').forEach(a => {
+                a.addEventListener('animationend', e => { if (e.animationName === 'giroCard') a.classList.remove('girar'); });
+                a.addEventListener('mouseenter', () => { atual = a; esconder(); timer = setTimeout(() => mostrar(a), ESPERA); });
+                a.addEventListener('mousemove', () => {
+                    if (tip.classList.contains('on') && atual === a) return;   // já aberto: não fecha por mexer um pouco
+                    clearTimeout(timer); timer = setTimeout(() => mostrar(a), ESPERA);
+                });
+                a.addEventListener('mouseleave', () => { atual = null; esconder(); });
+            });
+            addEventListener('scroll', esconder, { passive: true });
         })();
     </script>
 </body>
