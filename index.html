@@ -208,36 +208,27 @@
             font-size: 21px !important; color: var(--cor) !important; text-shadow: 0 0 10px rgba(var(--rgb),.85);
             background: radial-gradient(circle, rgba(var(--rgb),.20), rgba(var(--rgb),.04) 70%);
             box-shadow: inset 0 0 0 1.5px rgba(var(--rgb),.5); transition: color .2s, box-shadow .2s; }
-        /* Fogo ao passar o mouse: labaredas em gota (span.chamas, criado pelo
-           script) nascem atrás do ícone, sobem, encolhem e somem — amarelo no
-           pé, laranja e vermelho na ponta. O círculo vira "brasa". */
-        .setor .flip-card-front > i { isolation: isolate; }
-        .setor .flip-card-front > i::after { content: none; }
-        .chamas { position: absolute; left: 50%; bottom: 10px; width: 60px; height: 80px; transform: translateX(-50%);
-            z-index: -1; pointer-events: none; opacity: 0; transition: opacity .25s;
-            filter: blur(1.1px) drop-shadow(0 0 6px rgba(255,110,0,.85)); }
-        .chamas b { position: absolute; bottom: 0; left: calc(50% + var(--x)); width: var(--l); height: var(--l);
-            margin-left: calc(var(--l) / -2); border-radius: 50% 0 50% 50%; opacity: 0;
-            background: linear-gradient(-45deg, #fff6c2 0%, #ffd54f 22%, #ff9100 50%, #ff3d00 78%, rgba(200,30,0,0) 100%);
-            animation: labareda var(--t) ease-in infinite; animation-delay: var(--d); animation-play-state: paused; }
-        .shortcut-button:hover .chamas, .shortcut-button:focus-visible .chamas { opacity: 1; }
-        .shortcut-button:hover .chamas b, .shortcut-button:focus-visible .chamas b { animation-play-state: running; }
-        @keyframes labareda {
-            0%   { transform: translateY(0) rotate(-45deg) scale(1);   opacity: .95; }
-            60%  { opacity: .8; }
-            100% { transform: translateY(-54px) rotate(-45deg) scale(.12); opacity: 0; } }
+        /* Anel neon: aparece e gira em volta do ícone ao passar o mouse */
+        .setor .flip-card-front > i::after {
+            content: ''; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none; opacity: 0;
+            background: conic-gradient(from 0deg, transparent 0 52%, rgba(var(--rgb),.15) 60%, var(--cor) 80%, #fff 86%, transparent 90%);
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+                    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+            filter: drop-shadow(0 0 5px var(--cor)); transition: opacity .25s; }
+        .shortcut-button:hover .flip-card-front > i::after, .shortcut-button:focus-visible .flip-card-front > i::after {
+            opacity: 1; animation: anelNeon 1.1s linear infinite; }
         .shortcut-button:hover .flip-card-front > i, .shortcut-button:focus-visible .flip-card-front > i {
-            color: #fff !important; text-shadow: 0 0 10px rgba(255,140,0,.95), 0 0 2px #fff;
-            animation: brasa 1.4s ease-out infinite; }
-        @keyframes brasa { 0%   { box-shadow: inset 0 0 0 1.5px rgba(255,140,0,.9), 0 0 0 0 rgba(255,90,0,.5); }
-                           100% { box-shadow: inset 0 0 0 1.5px rgba(255,140,0,.9), 0 0 0 14px rgba(255,90,0,0); } }
+            color: #fff !important; animation: pulsoNeon 1.4s ease-out infinite; }
+        @keyframes anelNeon { to { transform: rotate(360deg); } }
+        @keyframes pulsoNeon { 0%   { box-shadow: inset 0 0 0 1.5px var(--cor), 0 0 0 0 rgba(var(--rgb),.55); }
+                               100% { box-shadow: inset 0 0 0 1.5px var(--cor), 0 0 0 16px rgba(var(--rgb),0); } }
         /* Giro do card: só depois de 1 s com o mouse parado (classe posta pelo script) */
         .flip-card-front { backface-visibility: visible; }
         .shortcut-button.girar .flip-card-inner { animation: giroCard .9s cubic-bezier(.45,.05,.35,1); }
         @keyframes giroCard { from { transform: translateY(-3px) rotateY(0); } to { transform: translateY(-3px) rotateY(360deg); } }
         .button-text { font-family: 'Oswald', sans-serif; font-weight: 500; letter-spacing: .4px; color: var(--txt); margin-top: 0;
             text-shadow: none; text-transform: uppercase; }
-        .shortcut-button:hover .button-text { color: #fff; text-shadow: 0 0 8px rgba(255,140,0,.6); }
+        .shortcut-button:hover .button-text { color: #fff; text-shadow: 0 0 8px rgba(var(--rgb),.7); }
         /* Mais acessados: brilho dourado contínuo */
         .destaque .flip-card-front { border-color: rgba(255,203,71,.7); animation: brilhoOuro 2.4s ease-in-out infinite; }
         @keyframes brilhoOuro { 0%,100% { box-shadow: 0 0 14px rgba(255,203,71,.25), inset 0 0 0 1px rgba(255,203,71,.35); }
@@ -245,18 +236,8 @@
         .badge-top { background: var(--ouro); box-shadow: 0 0 12px rgba(255,203,71,.65); font-family: 'Oswald'; letter-spacing: .6px; }
 
         /* Descrição do card num balão (substitui o verso) */
-        #tip-card { position: fixed; z-index: 60; max-width: 210px; pointer-events: none; opacity: 0; transform: translateY(-4px);
-            transition: opacity .2s, transform .2s; background: rgba(16,21,29,.62); backdrop-filter: blur(6px);
-            border: 1px solid rgba(255,255,255,.08); border-top: 2px solid var(--cor, var(--ouro)); border-radius: 9px;
-            padding: 6px 9px; font-size: 11px; line-height: 1.3; color: rgba(226,232,240,.88); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
-        #tip-card.on { opacity: 1; transform: none; }
-        #tip-card::before { content: ''; position: absolute; top: -7px; left: var(--seta, 50%); transform: translateX(-50%);
-            border: 5px solid transparent; border-bottom-color: var(--cor, var(--ouro)); }
-        #tip-card b { display: block; font-family: 'Oswald'; font-weight: 500; letter-spacing: .4px; color: var(--cor, var(--ouro));
-            margin-bottom: 1px; text-transform: uppercase; font-size: 10.5px; }
-
         footer { background: #0a0e14 !important; border-top: 1px solid var(--linha); }
-        @media (prefers-reduced-motion: reduce) { .chamas b, .setor .flip-card-front > i, .shortcut-button.girar .flip-card-inner,
+        @media (prefers-reduced-motion: reduce) { .setor .flip-card-front > i::after, .setor .flip-card-front > i, .shortcut-button.girar .flip-card-inner,
             .setor.aberto button.setor-cab, .destaque .flip-card-front { animation: none !important; } }
     </style>
 </head>
@@ -1115,54 +1096,18 @@
             });
         })();
 
-        // --- FOGO NOS ÍCONES: cria as labaredas (só se mexem com o mouse em cima) ---
+        // --- GIRO DO CARD: depois de 1 s com o mouse parado sobre ele ---
         (function(){
-            const L = [ // deslocamento, tamanho, duração, atraso
-                ['-16px','20px','.95s','0s'], ['-8px','28px','1.15s','.25s'], ['0px','34px','1.05s','.5s'],
-                ['8px','27px','1.2s','.1s'], ['16px','19px','.9s','.4s'], ['-3px','24px','1s','.75s'], ['4px','30px','1.1s','.9s'],
-                ['-12px','22px','1.25s','.6s'], ['12px','22px','1.05s','.85s'] ];
-            document.querySelectorAll('.setor .flip-card-front > i').forEach(i => {
-                const c = document.createElement('span'); c.className = 'chamas'; c.setAttribute('aria-hidden', 'true');
-                c.innerHTML = L.map(([x, l, t, d]) => `<b style="--x:${x};--l:${l};--t:${t};--d:${d}"></b>`).join('');
-                i.appendChild(c);
-            });
-        })();
-
-        // --- GIRO + BALÃO: só depois de 1 s com o mouse parado sobre o card ---
-        (function(){
-            if (!matchMedia('(hover: hover)').matches) return;   // celular: toque abre o link direto
+            if (!matchMedia('(hover: hover)').matches) return;
             const ESPERA = 1000;
-            const tip = document.createElement('div'); tip.id = 'tip-card'; document.body.appendChild(tip);
-            let timer = null, atual = null;
-
-            function mostrar(a){
-                const desc = a.querySelector('.flip-card-back-text'), tit = a.querySelector('.button-text');
-                if (!desc) return;
-                // gira o card uma vez
-                a.classList.remove('girar'); void a.offsetWidth; a.classList.add('girar');
-                // balão sempre abaixo do card
-                const st = getComputedStyle(a.closest('.setor'));
-                tip.style.setProperty('--cor', st.getPropertyValue('--cor'));
-                tip.innerHTML = '<b>' + tit.textContent + '</b>' + desc.textContent;
-                tip.style.left = '0px'; tip.style.top = '0px';
-                const r = a.getBoundingClientRect(), w = tip.offsetWidth;
-                const x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
-                tip.style.left = x + 'px'; tip.style.top = (r.bottom + 9) + 'px';
-                tip.style.setProperty('--seta', (r.left + r.width / 2 - x) + 'px');
-                tip.classList.add('on');
-            }
-            function esconder(){ clearTimeout(timer); timer = null; tip.classList.remove('on'); }
-
             document.querySelectorAll('.setor .shortcut-button').forEach(a => {
+                let timer = null, girou = false;
+                const girar = () => { a.classList.remove('girar'); void a.offsetWidth; a.classList.add('girar'); girou = true; };
                 a.addEventListener('animationend', e => { if (e.animationName === 'giroCard') a.classList.remove('girar'); });
-                a.addEventListener('mouseenter', () => { atual = a; esconder(); timer = setTimeout(() => mostrar(a), ESPERA); });
-                a.addEventListener('mousemove', () => {
-                    if (tip.classList.contains('on') && atual === a) return;   // já aberto: não fecha por mexer um pouco
-                    clearTimeout(timer); timer = setTimeout(() => mostrar(a), ESPERA);
-                });
-                a.addEventListener('mouseleave', () => { atual = null; esconder(); });
+                a.addEventListener('mouseenter', () => { girou = false; clearTimeout(timer); timer = setTimeout(girar, ESPERA); });
+                a.addEventListener('mousemove', () => { if (girou) return; clearTimeout(timer); timer = setTimeout(girar, ESPERA); });
+                a.addEventListener('mouseleave', () => clearTimeout(timer));
             });
-            addEventListener('scroll', esconder, { passive: true });
         })();
     </script>
 </body>
