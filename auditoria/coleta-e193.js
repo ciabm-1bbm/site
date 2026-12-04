@@ -32,8 +32,19 @@ function periodo() {
   const ini = new Date(ano, mes - 1, 1);
   const ultimo = new Date(ano, mes, 0);
   const emCurso = (mes === hoje.getMonth() + 1 && ano === hoje.getFullYear());
-  const fim = process.env.AUDIT_DATE ? new Date(process.env.AUDIT_DATE + 'T12:00:00')
-            : (emCurso ? hoje : ultimo);
+  let fim = emCurso ? hoje : ultimo;
+  // AUDIT_DATE aceita 2026-11-30, 30/11/2026 ou só o dia (30); valor inválido é ignorado
+  const ad = String(process.env.AUDIT_DATE || '').trim();
+  if (ad) {
+    let m, d = null;
+    if ((m = ad.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) d = new Date(+m[1], +m[2] - 1, +m[3]);
+    else if ((m = ad.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) d = new Date(+m[3], +m[2] - 1, +m[1]);
+    else if ((m = ad.match(/^(\d{1,2})$/))) d = new Date(ano, mes - 1, +m[1]);
+    if (d && !isNaN(d)) fim = d;
+    else console.warn(`Aviso: data final "${ad}" não reconhecida (use AAAA-MM-DD) — usando ${br(fim)}`);
+  }
+  if (fim < ini) fim = ini;
+  if (fim > ultimo) fim = ultimo;
   return { ini, fim, mes, ano };
 }
 const dd  = n => String(n).padStart(2, '0');
@@ -93,9 +104,27 @@ async function consultar(page, ini, fim) {
     else throw new Error('Campos de Data Inicial/Final não encontrados na tela de guarnição');
   }
 
-  await page.click('button:has-text("Filtrar"), input[value="Filtrar"]');
-  await page.waitForLoadState('networkidle');
-  await page.waitForSelector('table tbody tr', { timeout: 40000 }).catch(() => {});
+  console.log(`  datas preenchidas: ${iso(ini)} a ${iso(fim)}`);
+  await page.click('button:has-text("Filtrar"), input[value="Filtrar"], a:has-text("Filtrar")');
+  await page.waitForLoadState('networkidle').catch(() => {});
+  // espera a tabela de verdade: linha com Id Func (5 a 9 dígitos) ou DataTables inicializado
+  await page.waitForFunction(() => {
+    const $ = window.jQuery || window.$;
+    if ($ && $.fn && $.fn.dataTable && $.fn.dataTable.tables().length) return true;
+    return [...document.querySelectorAll('table tbody tr td')].some(td => /^\d{5,9}$/.test(td.innerText.trim()));
+  }, null, { timeout: 60000 }).catch(() => console.warn('  a tabela não apareceu em 60s'));
+  // diagnóstico sem dados pessoais
+  const diag = await page.evaluate(() => ({
+    caminho: location.pathname + location.search.replace(/&?complemento=[^&]*/, ''),
+    titulo: document.title,
+    datas: [...document.querySelectorAll('input[type="date"]')].map(i => i.value),
+    tabelas: document.querySelectorAll('table').length,
+    linhas: document.querySelectorAll('table tbody tr').length,
+    entrar: !!document.querySelector('#username, input[name="username"]') || /\bEntrar\b/.test(document.body.innerText.slice(0, 400)),
+    aviso: (document.querySelector('.dataTables_empty, .alert, .alert-danger, .alert-warning') || {}).innerText || ''
+  })).catch(e => ({ erro: e.message }));
+  console.log('  diagnóstico da tela:', JSON.stringify(diag));
+  if (diag.entrar && !diag.linhas) throw new Error('A tela de guarnição pediu login de novo — a sessão do SSO não ficou aberta');
 
   // amplia a paginação para trazer tudo em memória (quando o processamento é local)
   await page.evaluate(() => {
