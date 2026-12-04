@@ -292,9 +292,9 @@
                         <input id="busca-atalho" type="search" placeholder="Buscar atalho… (ex.: férias, viaturas, BI)" autocomplete="off">
                     </div>
                     <div class="chips">
-                    <a href="#setor-rh" class="chip-setor" style="--cor:#3b82f6;--rgb:59,130,246"><i class="fas fa-id-badge"></i> Pessoal / RH</a>
+                    <a href="#setor-rh" class="chip-setor" style="--cor:#f59e0b;--rgb:245,158,11"><i class="fas fa-id-badge"></i> Escalas e Mapas</a>
                     <a href="#setor-op" class="chip-setor" style="--cor:#ef4444;--rgb:239,68,68"><i class="fas fa-fire"></i> Operacional</a>
-                    <a href="#setor-log" class="chip-setor" style="--cor:#f59e0b;--rgb:245,158,11"><i class="fas fa-boxes"></i> Logística</a>
+                    <a href="#setor-log" class="chip-setor" style="--cor:#3b82f6;--rgb:59,130,246"><i class="fas fa-boxes"></i> Logística</a>
                     <a href="#setor-sau" class="chip-setor" style="--cor:#22c55e;--rgb:34,197,94"><i class="fas fa-heartbeat"></i> Saúde</a>
                     <a href="#setor-ins" class="chip-setor" style="--cor:#a855f7;--rgb:168,85,247"><i class="fas fa-graduation-cap"></i> Instrução e Certificações</a>
                     <a href="#setor-sec" class="chip-setor" style="--cor:#14b8a6;--rgb:20,184,166"><i class="fas fa-folder-open"></i> Secretaria e Documentos</a>
@@ -303,24 +303,24 @@
                 </nav>
                 <p id="busca-vazia" class="hidden text-gray-300 text-sm mt-6">Nenhum atalho encontrado.</p>
 
-            <section id="setor-rh" class="setor" style="--cor:#3b82f6;--rgb:59,130,246">
+            <section id="setor-rh" class="setor" style="--cor:#f59e0b;--rgb:245,158,11">
                 <button type="button" class="setor-cab" aria-expanded="false" aria-controls="corpo-rh">
                     <span class="setor-icone"><i class="fas fa-id-badge"></i></span>
-                    <div class="setor-tit"><h2>Pessoal / RH</h2><p>Escalas, mapas, férias e efetivo</p></div>
+                    <div class="setor-tit"><h2>Escalas e Mapas</h2><p>Escalas, mapas, férias e efetivo</p></div>
                     <span class="setor-qtd">15</span>
                 <i class="fas fa-chevron-down setor-seta"></i></button>
                 <div class="setor-corpo" id="corpo-rh"><div class="setor-corpo-in">
                 <div class="grade-cards">
-                    <a href="https://docs.google.com/spreadsheets/d/1Zfyc8-oTRuI43OYmxBbmK3zcZtD4jFi2fOO-K90jQ2Q/edit" target="_blank" rel="noopener" class="shortcut-button destaque" data-busca="escala de serviço acesse a escala de serviço unificada para o mês corrente.">
+                    <a href="https://docs.google.com/spreadsheets/d/1Zfyc8-oTRuI43OYmxBbmK3zcZtD4jFi2fOO-K90jQ2Q/edit" target="_blank" rel="noopener" class="shortcut-button" data-busca="escala de serviço acesse a escala de serviço unificada para o mês corrente.">
                         <div class="flip-card-inner">
-                            <div class="flip-card-front"><span class="badge-top"><i class="fas fa-star"></i> Mais acessado</span><i class="fas fa-calendar-alt text-2xl md:text-4xl"></i><span class="button-text">ESCALA de SERVIÇO</span></div>
+                            <div class="flip-card-front"><i class="fas fa-calendar-alt text-2xl md:text-4xl"></i><span class="button-text">ESCALA de SERVIÇO</span></div>
                             <div class="flip-card-back"><p class="flip-card-back-text">Acesse a escala de serviço unificada para o mês corrente.</p></div>
                         </div>
                     </a>
 
-                    <a href="https://drive.google.com/drive/search?q=MAPA%20type:folder" target="_blank" rel="noopener" class="shortcut-button destaque" data-busca="mapas de etapa e he acesse o o mapa de etapa e horas extras do seu pelotão (a pasta ou o arquivo deve ter sido compartilhado ou criado por você.).">
+                    <a href="https://drive.google.com/drive/search?q=MAPA%20type:folder" target="_blank" rel="noopener" class="shortcut-button" data-busca="mapas de etapa e he acesse o o mapa de etapa e horas extras do seu pelotão (a pasta ou o arquivo deve ter sido compartilhado ou criado por você.).">
                         <div class="flip-card-inner">
-                            <div class="flip-card-front"><span class="badge-top"><i class="fas fa-star"></i> Mais acessado</span><i class="fas fa-users text-2xl md:text-4xl"></i><span class="button-text">MAPAS de ETAPA e HE</span></div>
+                            <div class="flip-card-front"><i class="fas fa-users text-2xl md:text-4xl"></i><span class="button-text">MAPAS de ETAPA e HE</span></div>
                             <div class="flip-card-back"><p class="flip-card-back-text">Acesse o o mapa de etapa e horas extras do seu Pelotão (a pasta ou o arquivo deve ter sido compartilhado ou criado por você.).</p></div>
                         </div>
                     </a>
@@ -491,7 +491,7 @@
                 </div>
                 </div></div>
             </section>
-            <section id="setor-log" class="setor" style="--cor:#f59e0b;--rgb:245,158,11">
+            <section id="setor-log" class="setor" style="--cor:#3b82f6;--rgb:59,130,246">
                 <button type="button" class="setor-cab" aria-expanded="false" aria-controls="corpo-log">
                     <span class="setor-icone"><i class="fas fa-boxes"></i></span>
                     <div class="setor-tit"><h2>Logística</h2><p>Viaturas, equipamentos, abastecimento e avisos</p></div>
@@ -1045,11 +1045,7 @@
             }));
             window.addEventListener('resize', () => setores.filter(s => s.classList.contains('aberto')).forEach(ajustarGrade));
 
-            // Ao entrar: abre o setor usado por último; na 1ª visita, Pessoal / RH
-            // (Escala e Mapas são os mais buscados).
-            let inicial = null;
-            try { inicial = document.getElementById(localStorage.getItem('setor-aberto') || ''); } catch (e) {}
-            abrir(inicial || document.getElementById('setor-rh'), false);
+            // Ao entrar, todas as seções começam recolhidas.
 
             // Busca: mostra só os cards que casam e abre todos os setores com resultado.
             const campo = document.getElementById('busca-atalho');
@@ -1102,7 +1098,7 @@
         // --- VIRADA DO CARD: depois de 2 s com o mouse parado mostra o verso; ao sair, volta ---
         (function(){
             if (!matchMedia('(hover: hover)').matches) return;   // celular: toque abre o link direto
-            const ESPERA = 2000;
+            const ESPERA = 1000;
             document.querySelectorAll('.setor .shortcut-button').forEach(a => {
                 let timer = null;
                 const agendar = () => { clearTimeout(timer); timer = setTimeout(() => a.classList.add('virado'), ESPERA); };
