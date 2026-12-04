@@ -64,6 +64,11 @@ header img{height:64px}
 .titulo{flex:1}
 .titulo h1{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:700;letter-spacing:3px;line-height:1}
 .titulo h1 b{color:var(--laranja)}
+.titulo h1{white-space:nowrap}
+/* Folha mais estreita (PC/notebook): título e relógio um pouco menores para o
+   cabeçalho caber numa linha. Classe aplicada pelo script. */
+#palco.estreito .titulo h1{font-size:36px;letter-spacing:2px}
+#palco.estreito .relogio .hora{font-size:60px}
 .titulo p{font-size:15px;color:var(--txt-fraco);letter-spacing:4px;text-transform:uppercase;margin-top:4px}
 
 .relogio{text-align:right;line-height:1}
@@ -1760,6 +1765,10 @@ const modoEmpilhado = () => innerWidth <= 1100 || innerHeight > innerWidth;
    proporcionais à largura (860 e 1350 quando a folha tem 1920). */
 const LARGURA_MIN = 1440, LARGURA_MAX = 1920;
 const ALTURA_MIN_REL = 860 / 1920, ALTURA_MAX_REL = 1350 / 1920;
+/* Altura mínima de conforto da folha (em px da folha): abaixo disso o conteúdo
+   teria de ser espremido ou cortado. Na TV (1080) nunca é atingida; num
+   notebook a folha fica com esta altura e a página rola um pouco. */
+const ALTURA_CONFORTO = 1000;
 
 /* Encolhe o conteúdo de cada quadro até caber, em vez de deixar transbordar.
    Substitui o cálculo de altura no papel: o navegador mede o que realmente
@@ -1789,29 +1798,37 @@ function ajustarEscala(){
     palco.style.transform = "";
     palco.style.width = "";
     palco.style.height = "auto";
+    palco.classList.remove("estreito");
+    $("viewport").style.position = $("viewport").style.height = "";
+    document.documentElement.style.overflowY = document.body.style.overflowY = "";
     ajustarConteudo();
     return;
   }
   const larg = Math.min(LARGURA_MAX, Math.max(LARGURA_MIN, innerWidth));
-  const altMin = larg * ALTURA_MIN_REL, altMax = larg * ALTURA_MAX_REL;
+  const altMax = larg * ALTURA_MAX_REL;
   let escala = innerWidth / larg;
   let altura = innerHeight / escala;
+  let rola = false;
 
-  if (altura < altMin){              // janela baixa demais: reduz mais
-    altura = altMin;
-    escala = Math.min(innerWidth / larg, innerHeight / altMin);
+  if (altura < ALTURA_CONFORTO){     // janela baixa (notebook): mantém a
+    altura = ALTURA_CONFORTO;        // largura e deixa a página rolar
+    rola = true;
   } else if (altura > altMax){       // janela muito alta: não estica sem limite
     altura = altMax;
     escala = Math.min(innerWidth / larg, innerHeight / altMax);
   }
 
-  // Centraliza o que sobrar (faixa lateral ou inferior quando a proporção
-  // da janela foge dos limites).
   const dx = Math.max(0, (innerWidth - larg * escala) / 2);
-  const dy = Math.max(0, (innerHeight - altura * escala) / 2);
+  const dy = rola ? 0 : Math.max(0, (innerHeight - altura * escala) / 2);
+  palco.classList.toggle("estreito", larg < 1700);
   palco.style.width = larg + "px";
   palco.style.height = altura + "px";
   palco.style.transform = `translate(${dx}px, ${dy}px) scale(${escala})`;
+  // Com rolagem, a "janela" passa a ter a altura da folha já escalada.
+  const vp = $("viewport");
+  vp.style.position = rola ? "relative" : "";
+  vp.style.height = rola ? (altura * escala) + "px" : "";
+  document.documentElement.style.overflowY = document.body.style.overflowY = rola ? "auto" : "";
   ajustarConteudo();
 }
 
