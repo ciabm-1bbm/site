@@ -55,6 +55,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
 /* ---------- área do sistema ---------- */
 .palco{flex:1;position:relative;z-index:1;min-height:0}
 iframe{width:100%;height:100%;border:0;display:block;background:var(--navy-950)}
+.fora{position:absolute;right:14px;bottom:14px;z-index:5;font:600 11px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#C9A227;background:rgba(7,14,29,.85);border:1px solid #8C7420;border-radius:8px;padding:8px 12px;text-decoration:none}
 
 /* ---------- carregando ---------- */
 .load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
@@ -100,6 +101,9 @@ iframe{width:100%;height:100%;border:0;display:block;background:var(--navy-950)}
     <a id="direto" href="#" target="_blank" rel="noopener">Abrir o sistema em nova aba</a>
   </div>
 
+  <!-- o evento "load" do iframe dispara até quando o Google recusa abrir o app (várias contas logadas),
+       então o acesso direto fica sempre visível -->
+  <a class="fora" id="fora" href="#" target="_blank" rel="noopener">Abrir em nova aba ↗</a>
   <iframe id="quadro" title="Sistema de Auditoria Prévia" src="about:blank"
           allow="clipboard-write; fullscreen"></iframe>
 </div>
@@ -110,6 +114,7 @@ iframe{width:100%;height:100%;border:0;display:block;background:var(--navy-950)}
   var load   = document.getElementById('load');
   var aviso  = document.getElementById('aviso');
   document.getElementById('direto').href = URL_SISTEMA;
+  document.getElementById('fora').href = URL_SISTEMA;
 
   if (URL_SISTEMA.indexOf('COLE_AQUI') >= 0) {
     load.classList.add('off');
