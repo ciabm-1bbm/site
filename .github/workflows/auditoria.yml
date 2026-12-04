@@ -26,9 +26,9 @@ jobs:
       RELATORIO_SENHA: ${{ secrets.RELATORIO_SENHA }}
       DRIVE_BRIDGE_URL: ${{ secrets.DRIVE_BRIDGE_URL }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -89,7 +89,7 @@ jobs:
 
       - name: Guardar resultado (protegido por senha)
         if: ${{ env.RELATORIO_SENHA != '' && env.DRIVE_BRIDGE_URL != '' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: auditoria-${{ github.run_number }}
           path: auditoria-resultado.7z
