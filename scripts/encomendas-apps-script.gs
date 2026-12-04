@@ -13,6 +13,12 @@
  *
  *  Ao alterar este código depois: Implantar > Gerenciar implantações >
  *  editar (lápis) > Versão: "Nova versão" — assim a URL continua a mesma.
+ *
+ *  Este mesmo script guarda também a PARTE DIÁRIA DO ADJUNTO (parte-diaria.html):
+ *  aba "Partes Diárias" nesta planilha + PDFs na pasta do Drive
+ *  "Partes Diárias - Adjunto 1º BBM". Depois de colar a versão nova, execute
+ *  uma vez a função  setupParte  (autoriza o acesso ao Drive) e publique a
+ *  nova versão como explicado acima.
  * ============================================================
  */
 
@@ -78,6 +84,8 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   try {
     if (p.action === 'history') return out_(historico_(p));
+    if (p.action === 'parte_get') return out_(parteGet_(p));
+    if (p.action === 'parte_list') return out_(parteList_(p));
     return out_(listar_());
   } catch (err) {
     return out_({ ok: false, erro: String(err.message || err) });
@@ -99,6 +107,8 @@ function doPost(e) {
       case 'editar': return out_(editar_(d));
       case 'excluir': return out_(excluir_(d));
       case 'checkPin': checaPin_(d); return out_({ ok: true });
+      case 'parte_save': return out_(parteSave_(d));
+      case 'parte_pdf': return out_(partePdf_(d));
       default: return out_({ ok: false, erro: 'Ação desconhecida.' });
     }
   } catch (err) {
@@ -281,4 +291,123 @@ function txt_(s) {
 function up_(s) { return txt_(s).toUpperCase(); }
 function norm_(s) {
   return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().trim();
+}
+
+
+/* ============================================================
+ *  PARTE DIÁRIA DO ADJUNTO (parte-diaria.html)
+ *  Uma linha por serviço (data + turno). O conteúdo completo vai em
+ *  JSON na coluna "Dados"; as outras colunas são para consulta rápida.
+ * ============================================================ */
+const ABA_PARTE = 'Partes Diárias';
+const PASTA_PARTE = 'Partes Diárias - Adjunto 1º BBM';
+const CAB_PARTE = ['Chave', 'Data do serviço', 'Turno', 'Nº', 'Adjunto', 'Id Funcional', 'Passou ao',
+  'Oficial Coordenador', 'Alterações?', 'Salva em', 'Atualizada em', 'PDF no Drive', 'Dados (JSON)'];
+const P = { CH: 0, DATA: 1, TURNO: 2, NUM: 3, ADJ: 4, ID: 5, REC: 6, OF: 7, ALT: 8, CRIADA: 9, UPD: 10, PDF: 11, JSON: 12 };
+
+function setupParte() {
+  abaParte_();
+  pastaParte_();
+}
+
+function abaParte_() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(ABA_PARTE);
+  if (!sh) {
+    sh = ss.insertSheet(ABA_PARTE);
+    sh.getRange(1, 1, 1, CAB_PARTE.length).setValues([CAB_PARTE])
+      .setFontWeight('bold').setBackground('#0b1a33').setFontColor('#d4a537');
+    sh.setFrozenRows(1);
+    sh.getRange('J:K').setNumberFormat('dd/MM/yyyy HH:mm');
+    sh.setColumnWidths(1, CAB_PARTE.length, 150);
+    sh.setColumnWidth(13, 300);
+  }
+  return sh;
+}
+
+function pastaParte_() {
+  const it = DriveApp.getFoldersByName(PASTA_PARTE);
+  return it.hasNext() ? it.next() : DriveApp.createFolder(PASTA_PARTE);
+}
+
+function linhasParte_() {
+  const sh = abaParte_();
+  const n = sh.getLastRow() - 1;
+  return { sh, rows: n > 0 ? sh.getRange(2, 1, n, CAB_PARTE.length).getValues() : [] };
+}
+
+function parteObj_(r) {
+  let dados = {};
+  try { dados = JSON.parse(r[P.JSON] || '{}'); } catch (e) {}
+  return { chave: String(r[P.CH]), pdf: String(r[P.PDF] || ''),
+    salvaEm: r[P.CRIADA] instanceof Date ? r[P.CRIADA].toISOString() : '',
+    atualizadaEm: r[P.UPD] instanceof Date ? r[P.UPD].toISOString() : '', dados };
+}
+
+function parteGet_(p) {
+  const { rows } = linhasParte_();
+  const r = rows.find(x => String(x[P.CH]) === String(p.chave || ''));
+  return { ok: true, parteApi: true, parte: r ? parteObj_(r) : null };
+}
+
+function parteList_(p) {
+  const { rows } = linhasParte_();
+  const pref = String(p.mes || '');           // AAAA-MM (vazio = últimas 60)
+  const res = rows.filter(r => r[P.CH] && (!pref || String(r[P.CH]).indexOf(pref) === 0))
+    .map(r => ({ chave: String(r[P.CH]), data: String(r[P.DATA]), turno: String(r[P.TURNO]),
+      adjunto: String(r[P.ADJ]), recebeu: String(r[P.REC]), pdf: String(r[P.PDF] || ''),
+      atualizadaEm: r[P.UPD] instanceof Date ? r[P.UPD].toISOString() : '' }));
+  res.sort((a, b) => a.chave < b.chave ? 1 : -1);
+  return { ok: true, parteApi: true, partes: res.slice(0, 60) };
+}
+
+function parteSave_(d) {
+  const x = d.dados || {};
+  const chave = String(d.chave || '');
+  if (!/^\d{4}-\d{2}-\d{2}_(24h|12h)$/.test(chave)) throw new Error('Chave da parte inválida.');
+  if (!txt_(x.adjunto)) throw new Error('Informe o adjunto.');
+  const alt = ['altServico', 'altMaterial', 'troca', 'obs'].some(k => {
+    const v = String(x[k] || '').trim().toUpperCase();
+    return v && v !== 'S/N' && v !== 'SEM ALTERAÇÃO' && v !== 'SEM ALTERAÇÕES';
+  });
+  const linha = [chave, txt_(x.dataTexto), txt_(x.turnoTexto), txt_(x.numero), txt_(x.adjunto), txt_(x.idFuncional),
+    txt_(x.recebeu), txt_(x.oficial), alt ? 'SIM' : 'NÃO'];
+  const json = JSON.stringify(x).slice(0, 45000);
+  const { sh, rows } = linhasParte_();
+  const i = rows.findIndex(r => String(r[P.CH]) === chave);
+  if (i < 0) {
+    sh.appendRow(linha.concat([new Date(), new Date(), '', json]));
+    log_('PARTE SALVA', chave, x.adjunto);
+  } else {
+    sh.getRange(i + 2, 1, 1, linha.length).setValues([linha]);
+    sh.getRange(i + 2, P.UPD + 1).setValue(new Date());
+    sh.getRange(i + 2, P.JSON + 1).setValue(json);
+    log_('PARTE ATUALIZADA', chave, x.adjunto);
+  }
+  return { ok: true, parteApi: true, chave };
+}
+
+// Gera o PDF no Drive a partir do HTML do documento enviado pela página.
+// As imagens (brasões) são baixadas aqui e embutidas, para sair no PDF.
+function partePdf_(d) {
+  const chave = String(d.chave || '');
+  let html = String(d.html || '');
+  if (!html) throw new Error('Documento vazio.');
+  html = html.replace(/src="(https:[^"]+)"/g, (m, url) => {
+    try {
+      const b = UrlFetchApp.fetch(url, { muteHttpExceptions: true }).getBlob();
+      return 'src="data:' + b.getContentType() + ';base64,' + Utilities.base64Encode(b.getBytes()) + '"';
+    } catch (e) { return m; }
+  });
+  const nome = 'Parte Diaria Adjunto ' + chave.replace('_', ' ') + '.pdf';
+  const pasta = pastaParte_();
+  const antigos = pasta.getFilesByName(nome);
+  while (antigos.hasNext()) antigos.next().setTrashed(true);
+  const pdf = pasta.createFile(Utilities.newBlob(html, 'text/html', 'parte.html').getAs('application/pdf').setName(nome));
+  const url = pdf.getUrl();
+  const { sh, rows } = linhasParte_();
+  const i = rows.findIndex(r => String(r[P.CH]) === chave);
+  if (i >= 0) sh.getRange(i + 2, P.PDF + 1).setValue(url);
+  log_('PARTE PDF', chave, url);
+  return { ok: true, parteApi: true, url };
 }

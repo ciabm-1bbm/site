@@ -149,6 +149,7 @@ details.eq textarea{border:0;border-top:1px solid var(--line2);border-radius:0 0
     </section>
   </div>
 </main>
+<footer style="text-align:center;color:var(--mut);font-size:12px;padding:22px 0 8px">Relatório Operacional · Adjunto de Serviço · 1º BBM<br>Desenvolvido por <b style="color:var(--gold)">Sd Medeiros</b></footer>
 <div class="toast" id="toast">Copiado!</div>
 
 <script>
@@ -441,7 +442,9 @@ function montarServico(){
     const [fc, ordem] = funcaoCurta(funcB);
     const pessoa = { nome:nomeMilitar(nomeB), fc, ordem, turno:turnoCurto(l.horario), resg:(String(l.func||'').match(/^(\d)\t/)||[])[1] };
     if (/^(BBS|AODC)\b/.test(obm)) continue;           // outras unidades ficam fora
-    if (obm.includes('ESTADO MAIOR')) {
+    if (/OPERADOR COBOM|^FR$/.test(semAcento(funcB).trim())) continue;   // COBOM fica fora da mensagem
+    if (obm.includes('ESTADO MAIOR') || /^ATP-?0*640$/.test((l.vtr||'').trim()) || /OFICIAL DE SV/.test(semAcento(funcB))) {
+      if (/MOTORISTA/.test(semAcento(funcB))) pessoa.fc = 'MOT.';
       if (pessoa.fc === 'COV') pessoa.fc = 'MOT.';
       if (!of.some(x => x.nome === pessoa.nome)) of.push({...pessoa, vtr:l.vtr}); continue; }
     const p = SV_PEL.find(p => obm.includes(p.k));
