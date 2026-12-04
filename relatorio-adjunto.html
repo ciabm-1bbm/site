@@ -62,6 +62,19 @@ td.h{white-space:nowrap;font-variant-numeric:tabular-nums}
 .vazio{color:var(--mut);font-size:14px;padding:12px 0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ok);color:#062;font-weight:700;padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none}
 .toast.on{opacity:1}
+.abas{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.aba{border:1px solid var(--line);background:transparent;border-radius:11px;padding:9px 15px;font-weight:600;cursor:pointer;color:var(--mut)}
+.aba.on{background:linear-gradient(145deg,var(--gold2),var(--gold));color:var(--navy);border-color:transparent}
+textarea{width:100%;background:#0b1a36;border:1px solid var(--line2);border-radius:12px;color:var(--txt);
+  padding:12px;font-family:'Barlow',system-ui,sans-serif;font-size:14px;line-height:1.4;resize:vertical}
+textarea#msgSv{min-height:520px;font-size:15px}
+input.tx{width:100%;background:#0c1d3d;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:15px;color:var(--txt)}
+.lin{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+details.eq{border:1px solid var(--line2);border-radius:11px;margin-bottom:8px;background:rgba(0,0,0,.12)}
+details.eq summary{cursor:pointer;padding:9px 12px;font-weight:600;font-size:14px}
+details.eq summary small{color:var(--mut);font-weight:400}
+details.eq textarea{border:0;border-top:1px solid var(--line2);border-radius:0 0 11px 11px;min-height:150px;font-size:13px}
+.dica{font-size:12px;color:var(--mut);margin:-4px 0 10px}
 .chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-top:10px;cursor:pointer}
 </style>
 </head>
@@ -79,7 +92,11 @@ td.h{white-space:nowrap;font-variant-numeric:tabular-nums}
 </header>
 
 <main class="wrap">
-  <div class="grid">
+  <div class="abas" role="tablist">
+    <button class="aba on" data-aba="oc">📊 Ocorrências do turno</button>
+    <button class="aba" data-aba="sv">🚒 Serviço operacional (08h)</button>
+  </div>
+  <div class="grid" id="v-oc">
     <section class="card">
       <h2>Mensagem para o WhatsApp</h2>
       <label class="lb" for="turno">Turno</label>
@@ -98,6 +115,37 @@ td.h{white-space:nowrap;font-variant-numeric:tabular-nums}
     <section class="card">
       <h2>Ocorrências contadas <span id="qtd" style="color:var(--txt)"></span></h2>
       <div id="lista"></div>
+    </section>
+  </div>
+
+  <div class="grid" id="v-sv" hidden>
+    <section class="card">
+      <h2>Mensagem para o WhatsApp</h2>
+      <div class="lin">
+        <div><label class="lb" for="svData">Data do serviço</label><input class="tx" type="date" id="svData"></div>
+        <div><label class="lb" for="svAdj">Adjunto</label><input class="tx" id="svAdj" placeholder="Ex.: Sd Espinosa"></div>
+      </div>
+      <div class="status"><span class="dot" id="svDot"></span><span id="svSt">Carregando escala…</span></div>
+      <div class="aviso" id="svAviso" hidden></div>
+      <p class="dica" style="margin:12px 0 6px">Guarnições lidas da escala do E193. Dá para corrigir o texto aqui antes de copiar.</p>
+      <textarea id="msgSv" spellcheck="false"></textarea>
+      <div class="btns">
+        <button class="btn gold" id="svCopiar">📋 Copiar</button>
+        <a class="btn wa" id="svWa" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="btn ghost" id="svRecarregar">↻ Atualizar escala</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Equipamentos e embarcações</h2>
+      <p class="dica">Texto que vai abaixo da guarnição de cada pelotão. Fica salvo neste aparelho; mude só o que mudar (ex.: F/A, QAP).</p>
+      <label class="lb" for="svOfVtr">Oficial de serviço — indicativo e viatura</label>
+      <div class="lin">
+        <input class="tx" id="svOfInd" placeholder="ALFA 04">
+        <input class="tx" id="svOfVtr" placeholder="ATP - 640">
+      </div>
+      <div id="svEquip"></div>
+      <div class="btns"><button class="btn ghost" id="svPadrao">Restaurar texto padrão</button></div>
     </section>
   </div>
 </main>
@@ -273,13 +321,245 @@ async function carregar(){
 document.getElementById('turno').addEventListener('change', montar);
 document.getElementById('incluirAnd').addEventListener('change', montar);
 document.getElementById('recarregar').addEventListener('click', carregar);
-document.getElementById('copiar').addEventListener('click', async () => {
-  const txt = document.getElementById('msg').textContent;
+async function copiarTexto(txt){
   try { await navigator.clipboard.writeText(txt); }
   catch(e){ const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
   const t = document.getElementById('toast'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1400);
-});
+}
+document.getElementById('copiar').addEventListener('click', () => copiarTexto(document.getElementById('msg').textContent));
 carregar();
+
+// ===========================================================================
+//  SERVIÇO OPERACIONAL (08h): quem está em cada pelotão e as viaturas em QAP.
+//  Guarnições: escala do dia do E193, pela mesma ponte (Apps Script) que o
+//  painel do CIOSP usa. Equipamentos/embarcações: texto fixo editável, salvo
+//  no navegador (localStorage).
+// ===========================================================================
+const URL_ESCALA = 'https://script.google.com/macros/s/AKfycbyJtHsY61b2wj8ZATEAZGoYeNx4-3G2GqDCds1RA8nF8JBHR2FVXRuEEzoq9MmyMONF/exec';
+const SV_PEL = [  // ordem e indicativo de rádio de cada pelotão
+  { k:'ACORIANOS',    ind:'BRAVO 01', nome:'AÇORIANOS' },
+  { k:'FLORESTA',     ind:'BRAVO 02', nome:'FLORESTA' },
+  { k:'PASSO D',      ind:'BRAVO 03', nome:'PASSO DA AREIA' },
+  { k:'ASSUNCAO',     ind:'BRAVO 06', nome:'ASSUNÇÃO' },
+  { k:'PARTENON',     ind:'BRAVO 07', nome:'PARTENON' },
+  { k:'BELEM NOVO',   ind:'BRAVO 10', nome:'BELÉM NOVO' },
+  { k:'RESTINGA',     ind:'BRAVO 11', nome:'RESTINGA' },
+  { k:'TERESOPOLIS',  ind:'BRAVO 12', nome:'TERESÓPOLIS' }
+];
+const SV_EQUIP_PADRAO = {
+  'ACORIANOS': `CASCATA EM QAP
+EQUIPAMENTOS EM QAP
+3MM-1MA-1MP-4PA-1DES-1SERRA SABRE -2EPI APIC- 6ALM PNEUM-1VSTRUT ESTABILIZADOR VEICULAR- 1GERADOR- 1MEDIDOR GÁS-1PEGA SERPENTE - 1PEGA CACHORRO- 1 PEGA RÉPTIL - 1 MIC RET–MANTA PARA 25 EM VEÍCULO ELÉTRICO – 1SOPRADOR – 1MACA DE RIBANCEIRA – MATERIAL BASICO PARA APH – MATERIAL DE SALVAMENTO EM ALTURA
+
+EMBARCAÇÃO
+EIN *ELDORADO* 50HP QAP`,
+  'FLORESTA': `EQUIPAMENTOS EM QAP
+4MM-1MA-1MP-4PA-1DES-1SERRA SABRE F/A-2EPI APIC-5ALMPNEUM-2VSTRUT- 1MEDIDOR GÁS-1GERADOR-1PEGA SERPENTE-1PEGA CACHORRO – ALTURA-CHAVE ELEVADOR-1DES- MICRO RETIFICA
+
+EMBARCAÇÃO
+15 HP QAP`,
+  'PASSO D': `EQUIPAMENTOS EM QAP
+4MM-1MA-1MP-4PA-1DES -1SERRA SABRE F/A-2EPI APIC- ALMPNEUM F/A- 1VSTRUT –1SOPRADOR-1GERADOR-1 MEDIDOR GÁS-MICRO RETÍFICA NÃO POSSUI-1PEGA SERPENTE - 1PEGA CACHORRO– PROPORCIONADOR DE ESPUMA / BOLSA DE APH, MATERIAL DE SALVAMENTO EM ALTURA
+
+EMBARCAÇÃO
+QAP - MOTOR HIDEA 25HP`,
+  'ASSUNCAO': `EQUIPAMENTOS EM QAP
+4MM-1MA-1MP-4PA-1DES -1SERRA SABRE FA-2EPI APIC- ALMPNEUM F/A- 1VSTRUT –1SOPRADOR-1GERADOR-1 MEDIDOR GÁS FA-MICRO RETÍFICA-1PEGA SERPENTE - 1PEGA CACHORRO– PROPORCIONADOR DE ESPUMA / BOLSA DE APH, MATERIAL DE SALVAMENTO EM ALTURA
+
+EMBARCAÇÃO
+BARCO ALUMÍNIO 30 HP`,
+  'PARTENON': `EQUIPAMENTOS EM QAP
+3MM-4PA–2EPI APIC–1DES-1VSTRUT-1GERADOR–MACA RÍGIDA- 1PEGA CACHORRO-CHAVE DE ELEVADOR - DETEC GÁS NÃO POSSUI - SERRA SABRE FA– MA - ALM. PNEUM - MICRO RETÍFICA NA. MATERIAL DE SALVAMENTO EM ALTURA. APH -
+
+EMBARCAÇÃO
+EM F/A - NÃO POSSUI`,
+  'BELEM NOVO': `EQUIPAMENTOS EM QAP
+3MM-1MA-2PA+2CIL-1MP-1DES-1SERRA SABRE -2EPI APIC-1VSTRUT ESTABILIZADOR VEICULAR–1GERADOR-MEDIDOR GÁS-1SOPRADOR-1PEGA SERPENTE-1PEGA CACHORRO - CHAVE DE ELEVADOR NÃO POSSUI–TREPA – ALM PNEUM.
+
+EMBARCAÇÃO
+QAP BOTE 15HP`,
+  'RESTINGA': `EQUIPAMENTOS EM QAP
+4MM-1MA-1MP-4PA-1DES-1SERRA SABRE -2EPI APIC-1VSTRUT –1GERADOR-1SOPRADOR-MEDIDOR GÁS- MICRO RETIFICA-1PEGA SERPENTE-1PEGA CACHORRO – ALMPNEU Não possui
+
+EMBARCAÇÃO
+BOTE 15 HP`,
+  'TERESOPOLIS': `EQUIPAMENTOS EM QAP
+3MM-1MA-1MP-2PA+3CILI-1DES-2EPI APIC-1VSTRUT-SERRA SABRE NÃO POSSUI/MOTO PODA F/A -1GERADOR-MEDIDOR GÁS-1PEGA SERPENTE-1PEGA CACHORRO-1SOPRADOR-ALTURA-MICRO RETIFICA-ALM PNEUM NÃO POSSUI , 1 OXIGÊNIO – 1 DESFIBRILADOR ( AR - 0455). escada prolongável em FA
+
+EMBARCAÇÃO
+*EIN 056 - MOTOR 50HP*`
+};
+const DIAS_SEM = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+const LS = 'svAdjunto.v1';
+let SV = { linhas:null, carimbo:null, erro:null };
+let svCfg = (() => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch(e){ return {}; } })();
+const svSalvar = () => { try { localStorage.setItem(LS, JSON.stringify(svCfg)); } catch(e){} };
+svCfg.equip ||= {};
+
+// "SD TEMP JAYSSON" -> "SdT Jaysson";  "SGT PME ARAGÃO" -> "Sgt PME Aragão"
+const POSTO = { SD:'Sd', SDT:'SdT', CB:'Cb', SGT:'Sgt', SUBTEN:'SubTen', ST:'ST', ASP:'Asp', TEN:'Ten', CAP:'Cap', MAJ:'Maj', TC:'TC', CEL:'Cel' };
+const capitaliza = w => w.split('-').map(p => p ? p[0] + p.slice(1).toLowerCase() : p).join('-');
+function nomeMilitar(bruto){
+  let t = bruto.toUpperCase().replace(/\d{7}/g,' ').replace(/\s+/g,' ').trim().split(' ');
+  const out = [];
+  if (/^\d+º$/.test(t[0])) out.push(t.shift());                 // 1º SGT
+  if (t[0] === 'SD' && t[1] === 'TEMP'){ out.push('SdT'); t.splice(0,2); }
+  else if (POSTO[t[0]]) out.push(POSTO[t.shift()]);
+  if (t[0] === 'PME' || t[0] === 'QOEM' || t[0] === 'QOES') out.push(t.shift());
+  const nome = t.map(w => /^(DE|DA|DO|DOS|DAS|E)$/.test(w) ? w.toLowerCase() : capitaliza(w)).join(' ');
+  return (out.join(' ') + ' ' + nome).trim();
+}
+function funcaoCurta(f){
+  f = f.toUpperCase();
+  if (/COMANDANTE|GUARNI/.test(f)) return ['C/G',1];
+  if (/COV|OPERADOR \/ CONDUTOR|^CONDUTOR$/.test(f) && !/NAVAL/.test(f)) return ['COV',2];
+  if (/LINHA/.test(f)) return ['COMB',3];
+  if (/RESGATISTA|SOCORRISTA/.test(f)) return ['RESG',4];
+  if (/MOTORISTA/.test(f)) return ['MOT.',5];
+  return [f.replace(/\s+/g,' ').trim(), 6];
+}
+// "08:00 20:00" -> "08x20" ; 24 h -> ""
+function turnoCurto(h){
+  const m = String(h||'').match(/(\d{1,2}):\d{2}\D+(\d{1,2}):\d{2}/);
+  if (!m || m[1] === m[2]) return '';
+  return dd(+m[1]) + 'x' + dd(+m[2]);
+}
+// "ABT-0594" -> "ABT - 0594"
+const vtrTxt = v => v.replace(/\(.*\)/,'').trim().replace(/^([A-Z]+)-?(\d+)$/, '$1 - $2');
+
+function montarServico(){
+  const ta = document.getElementById('msgSv');
+  const dataIso = document.getElementById('svData').value;
+  const [y,m,d] = (dataIso || isoDia(agoraBR())).split('-').map(Number);
+  const dia = new Date(y, m-1, d);
+  const pels = {};  SV_PEL.forEach(p => pels[p.k] = {});
+  const of = [];
+  for (const l of (SV.linhas || [])){
+    const obm = semAcento(l.obm);
+    const [nomeB, funcB=''] = String(l.nome||'').split('\t');
+    if (!nomeB || /A CONFIRMAR|^ND$/.test(nomeB.trim().toUpperCase())) continue;
+    const [fc, ordem] = funcaoCurta(funcB);
+    const pessoa = { nome:nomeMilitar(nomeB), fc, ordem, turno:turnoCurto(l.horario), resg:(String(l.func||'').match(/^(\d)\t/)||[])[1] };
+    if (/^(BBS|AODC)\b/.test(obm)) continue;           // outras unidades ficam fora
+    if (obm.includes('ESTADO MAIOR')) { if (!of.some(x => x.nome === pessoa.nome)) of.push({...pessoa, vtr:l.vtr}); continue; }
+    const p = SV_PEL.find(p => obm.includes(p.k));
+    if (!p) continue;
+    const v = (l.vtr||'').replace(/\(.*\)/,'').trim() || 'SEM VTR';
+    (pels[p.k][v] ||= []);
+    if (!pels[p.k][v].some(x => x.nome === pessoa.nome && x.fc === pessoa.fc)) pels[p.k][v].push(pessoa);
+  }
+  const linhaPessoa = (x, i) => {
+    const rot = x.fc === 'RESG' ? 'RESG ' + (x.resg || i) : x.fc;
+    return `${rot} - ${x.nome}${x.turno ? ' ' + x.turno : ''}`;
+  };
+  const blocosVtr = vtrs => {
+    // Viaturas com a mesma guarnição (ex.: AT-0672 e AT-1590) saem juntas.
+    const grupos = [];
+    const ordemVtr = v => /^ABT/.test(v) ? 0 : /^AEM/.test(v) ? 1 : /^AR/.test(v) ? 2 : 3;
+    for (const v of Object.keys(vtrs).sort((a,b) => ordemVtr(a)-ordemVtr(b) || a.localeCompare(b))){
+      const chave = vtrs[v].map(x => x.fc + x.nome).sort().join('|');
+      const g = grupos.find(g => g.chave === chave && ordemVtr(v) === 3 && ordemVtr(g.vtrs[0]) === 3);
+      if (g) g.vtrs.push(v); else grupos.push({ chave, vtrs:[v], gente:vtrs[v] });
+    }
+    return grupos.map(g => {
+      const gente = [...g.gente].sort((a,b) => a.ordem-b.ordem || (a.turno||'').localeCompare(b.turno||''));
+      let nResg = 0;
+      return `VTR - ${g.vtrs.map(vtrTxt).join(' / ')} EM QAP\n` +
+        gente.map(x => linhaPessoa(x, x.fc === 'RESG' ? ++nResg : 0)).join('\n');
+    }).join('\n\n');
+  };
+
+  const adj = document.getElementById('svAdj').value.trim();
+  const ofInd = document.getElementById('svOfInd').value.trim() || 'ALFA 04';
+  const ofVtrCampo = document.getElementById('svOfVtr').value.trim();
+  const ofVtr = ofVtrCampo || (of.find(x => x.vtr) ? vtrTxt(of.find(x => x.vtr).vtr) : '');
+  const ofLinhas = of.sort((a,b) => (a.fc==='MOT.') - (b.fc==='MOT.'))
+    .map(x => x.fc === 'MOT.' ? `MOT. ${x.nome}` : x.nome).filter((v,i,a) => a.indexOf(v) === i);
+
+  let txt = `*SERVIÇO OPERACIONAL - 1°BBM*\n\nDATA ${dd(dia.getDate())}/${dd(dia.getMonth()+1)}/${dia.getFullYear()} ${DIAS_SEM[dia.getDay()]}\n\n`;
+  txt += `*OFICIAL ${ofInd}*\n` + (ofVtr ? `VTR - ${ofVtr}\n` : '') + (ofLinhas.length ? ofLinhas.join('\n') : '(a confirmar)') + '\n\n';
+  txt += `ADJUNTO\n${adj || '(preencher)'}\n`;
+  const vazios = [];
+  for (const p of SV_PEL){
+    const vtrs = pels[p.k];
+    txt += `\n*${p.ind} ${p.nome}*\n`;
+    if (Object.keys(vtrs).length) txt += blocosVtr(vtrs) + '\n';
+    else { txt += '(guarnição não lida na escala)\n'; vazios.push(p.nome); }
+    const eq = (svCfg.equip[p.k] ?? SV_EQUIP_PADRAO[p.k] ?? '').trim();
+    if (eq) txt += '\n' + eq + '\n';
+  }
+  ta.value = txt.trim();
+  atualizarLinkSv();
+
+  const av = [];
+  if (SV.erro) av.push('Não consegui ler a escala (' + SV.erro + '). Toque em ↻ Atualizar escala.');
+  if (vazios.length && !SV.erro) av.push('Sem guarnição na escala: ' + vazios.join(', ') + '.');
+  if (!of.length && !SV.erro) av.push('Oficial de serviço não veio na escala — confira o nome antes de enviar.');
+  const el = document.getElementById('svAviso'); el.hidden = !av.length; el.innerHTML = av.map(a => '• ' + a).join('<br>');
+}
+function atualizarLinkSv(){
+  document.getElementById('svWa').href = 'https://wa.me/?text=' + encodeURIComponent(document.getElementById('msgSv').value);
+}
+
+async function carregarEscala(){
+  const dot = document.getElementById('svDot'), st = document.getElementById('svSt');
+  dot.className = 'dot'; st.textContent = 'Carregando escala…';
+  try {
+    const r = await fetch(URL_ESCALA);   // sem enfeites: o /exec redireciona
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    SV.linhas = Array.isArray(j) ? j : (j.dados || []);
+    if (!SV.linhas.length) throw new Error('escala vazia');
+    SV.carimbo = new Date(j.timestamp_extracao || SV.linhas[0].timestamp_extracao || Date.now());
+    SV.erro = null;
+    const min = Math.round((Date.now() - SV.carimbo) / 60000);
+    const quando = SV.carimbo.toLocaleString('pt-BR', { timeZone:'America/Sao_Paulo', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+    dot.className = 'dot ' + (min <= 30 ? 'ok' : min <= 120 ? 'warn' : 'bad');
+    st.textContent = `Escala do E193 lida em ${quando} (há ${min < 60 ? min + ' min' : Math.floor(min/60) + ' h ' + (min%60) + ' min'})`;
+  } catch(e){
+    SV.erro = e.message; dot.className = 'dot bad'; st.textContent = 'Escala indisponível.';
+  }
+  montarServico();
+}
+
+function iniciarServico(){
+  const agora = agoraBR();
+  // O serviço vira às 08h: de madrugada ainda vale o do dia anterior.
+  document.getElementById('svData').value = isoDia(agora.getHours() < 8 ? addDias(agora, -1) : agora);
+  document.getElementById('svAdj').value = svCfg.adjunto || '';
+  document.getElementById('svOfInd').value = svCfg.ofInd || '';
+  document.getElementById('svOfVtr').value = svCfg.ofVtr || '';
+  const box = document.getElementById('svEquip');
+  box.innerHTML = SV_PEL.map(p => `<details class="eq"><summary>${p.ind} ${p.nome} <small>${svCfg.equip[p.k] != null ? '· editado' : ''}</small></summary><textarea data-k="${p.k}" spellcheck="false"></textarea></details>`).join('');
+  box.querySelectorAll('textarea').forEach(t => {
+    t.value = svCfg.equip[t.dataset.k] ?? SV_EQUIP_PADRAO[t.dataset.k] ?? '';
+    t.addEventListener('input', () => { svCfg.equip[t.dataset.k] = t.value; svSalvar(); t.previousElementSibling.querySelector('small').textContent = '· editado'; montarServico(); });
+  });
+  for (const [id, chave] of [['svAdj','adjunto'],['svOfInd','ofInd'],['svOfVtr','ofVtr']])
+    document.getElementById(id).addEventListener('input', e => { svCfg[chave] = e.target.value; svSalvar(); montarServico(); });
+  document.getElementById('svData').addEventListener('change', montarServico);
+  document.getElementById('msgSv').addEventListener('input', atualizarLinkSv);
+  document.getElementById('svRecarregar').addEventListener('click', carregarEscala);
+  document.getElementById('svPadrao').addEventListener('click', () => {
+    if (!confirm('Voltar os equipamentos e embarcações de todos os pelotões ao texto padrão?')) return;
+    svCfg.equip = {}; svSalvar(); iniciarServico(); montarServico();
+  });
+  document.getElementById('svCopiar').onclick = () => copiarTexto(document.getElementById('msgSv').value);
+}
+
+// Abas (o endereço com #servico abre direto no relatório das 08h)
+function mostrarAba(a){
+  document.querySelectorAll('.aba').forEach(b => b.classList.toggle('on', b.dataset.aba === a));
+  document.getElementById('v-oc').hidden = a !== 'oc';
+  document.getElementById('v-sv').hidden = a !== 'sv';
+  history.replaceState(null, '', a === 'sv' ? '#servico' : location.pathname);
+  if (a === 'sv' && !SV.linhas && !SV.carregando){ SV.carregando = true; carregarEscala(); }
+}
+document.querySelectorAll('.aba').forEach(b => b.addEventListener('click', () => mostrarAba(b.dataset.aba)));
+iniciarServico();
+montarServico();
+if (location.hash === '#servico') mostrarAba('sv');
+
 </script>
 </body>
 </html>
