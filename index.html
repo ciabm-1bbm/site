@@ -51,7 +51,7 @@
            os cards herdam e ficam com a cor do seu setor. */
         .shortcut-button { background-color: transparent; height: 100px; perspective: 1000px; text-decoration: none; display: block; }
         .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; border-radius: 0.6rem; }
-        .shortcut-button:hover .flip-card-inner, .shortcut-button:focus-visible .flip-card-inner { transform: rotateX(180deg); }
+        .shortcut-button:hover .flip-card-inner, .shortcut-button:focus-visible .flip-card-inner { transform: rotateY(180deg); }
         .flip-card-front, .flip-card-back {
             position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -60,9 +60,10 @@
             box-shadow: 0 4px 10px rgba(0,0,0,.25);
         }
         .flip-card-front { background: linear-gradient(160deg, rgba(var(--rgb, 255,140,0), .62), rgba(var(--rgb, 255,140,0), .34)); }
-        .flip-card-back { transform: rotateX(180deg); background: rgba(15,23,42,.92); backdrop-filter: blur(4px); padding: 12px; }
-        .button-text { font-size: 11px; font-weight: 700; color: #fff; line-height: 1.2; text-align: center; margin-top: 4px; hyphens: auto; word-break: break-word; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
-        .flip-card-back-text { font-size: 11px; color: #f1f5f9; text-align: center; line-height: 1.3; font-weight: 500; }
+        .flip-card-back { transform: rotateY(180deg); background: rgba(15,23,42,.92); backdrop-filter: blur(4px); padding: 7px 8px; }
+        .button-text { display: block; font-size: 11px; font-weight: 700; color: #fff; line-height: 1.15; text-align: center; margin-top: 4px; hyphens: none; word-break: normal; overflow-wrap: normal; max-width: 100%; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
+        .flip-card-back-text { font-size: 11px; color: #f1f5f9; text-align: center; line-height: 1.25; font-weight: 500; hyphens: none; overflow-wrap: normal; }
+        .flip-card-front, .flip-card-back { overflow: hidden; }
         i { color: #FFD700 !important; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
         .setor .flip-card-front i { color: #fff !important; }
 
@@ -335,10 +336,10 @@
                         </div>
                     </a>
 
-                    <a href="painel-ciosp.html" target="_blank" rel="noopener" class="shortcut-button" data-busca="painel de situação verifique no painel de situação, gu&#x27;s e vtr&#x27;s no terreno bem como ocorrências atendidas no dia, atualziado a cada 15s.">
+                    <a href="painel-ciosp.html" target="_blank" rel="noopener" class="shortcut-button" data-busca="painel de situação verifique no painel de situação, gu&#x27;s e vtr&#x27;s no terreno bem como ocorrências atendidas no dia, atualizado a cada 15s.">
                         <div class="flip-card-inner">
                             <div class="flip-card-front"><i class="fas fa-users-cog text-2xl md:text-4xl"></i><span class="button-text">PAINEL DE SITUAÇÃO</span></div>
-                            <div class="flip-card-back"><p class="flip-card-back-text">Verifique no Painel de Situação, GU's e VTR's no terreno bem como ocorrências atendidas no dia, atualziado a cada 15s.</p></div>
+                            <div class="flip-card-back"><p class="flip-card-back-text">Verifique no Painel de Situação, GU's e VTR's no terreno bem como ocorrências atendidas no dia, atualizado a cada 15s.</p></div>
                         </div>
                     </a>
 
@@ -898,6 +899,26 @@
                 // Trava a largura da linha em "cols" cards, para não caber um a mais.
                 grade.style.maxWidth = (cols * 190 + (cols - 1) * gap + 4) + 'px';
                 cards.forEach((a, i) => a.style.setProperty('--i', i));
+                requestAnimationFrame(() => cards.forEach(ajustarTexto));
+            }
+
+            // Reduz a fonte do título (frente) e da descrição (verso) até caber
+            // no card — sem cortar palavra no meio nem hifenizar.
+            function caber(el, caixa, max, min){
+                el.style.fontSize = max + 'px';
+                for (let f = max; f > min; f -= 0.5) {
+                    const larguraOk = el.scrollWidth <= el.clientWidth + 1;
+                    const alturaOk = caixa.scrollHeight <= caixa.clientHeight + 1;
+                    if (larguraOk && alturaOk) break;
+                    el.style.fontSize = (f - 0.5) + 'px';
+                }
+            }
+            function ajustarTexto(a){
+                const frente = a.querySelector('.flip-card-front'), verso = a.querySelector('.flip-card-back');
+                const titulo = a.querySelector('.button-text'), desc = a.querySelector('.flip-card-back-text');
+                if (!frente || !frente.clientWidth) return;
+                if (titulo) caber(titulo, frente, 11, 7.5);
+                if (desc) caber(desc, verso, 11, 7.5);
             }
 
             function abrir(sec, rolar){
