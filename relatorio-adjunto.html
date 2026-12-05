@@ -158,6 +158,15 @@ details.eq textarea{border:0;border-top:1px solid var(--line2);border-radius:0 0
 //  publica dados/RELATORIO_ADJUNTO.json (ocorrências do 1º BBM de ontem e hoje).
 // ---------------------------------------------------------------------------
 const URL_DADOS = 'dados/RELATORIO_ADJUNTO.json';
+// Coletor contínuo (a cada 10 min) publica aqui; o arquivo do site fica de reserva.
+const URL_AO_VIVO = 'https://raw.githubusercontent.com/ciabm-1bbm/site/ao-vivo-adjunto/dados/RELATORIO_ADJUNTO.json';
+async function lerDadosMaisNovos(){
+  const ler = u => fetch(u + '?t=' + Date.now(), { cache:'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  const res = await Promise.allSettled([ler(URL_AO_VIVO), ler(URL_DADOS)]);
+  const ok = res.filter(x => x.status === 'fulfilled' && x.value && x.value.geradoEm).map(x => x.value);
+  if (!ok.length) throw new Error(res.map(x => x.reason && x.reason.message).filter(Boolean).join('; ') || 'sem dados');
+  return ok.sort((a,b) => Date.parse(b.geradoEm) - Date.parse(a.geradoEm))[0];
+}
 
 // Linhas fixas do modelo, na ordem em que o comandante recebe.
 const PEL_INCENDIO = ['Açorianos','Floresta',"Passo D'Areia",'Partenon','Teresópolis','Assunção','Belém Novo','Restinga','AT1590'];
@@ -298,13 +307,11 @@ async function carregar(){
   const dot = document.getElementById('dot'), st = document.getElementById('st');
   dot.className = 'dot'; st.textContent = 'Carregando dados…';
   try {
-    const r = await fetch(URL_DADOS + '?t=' + Date.now(), { cache:'no-store' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    DADOS = await r.json();
+    DADOS = await lerDadosMaisNovos();
     const lido = new Date(DADOS.geradoEm);
     const min = Math.round((Date.now() - lido) / 60000);
     const quando = lido.toLocaleString('pt-BR', { timeZone:'America/Sao_Paulo', day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
-    dot.className = 'dot ' + (min <= 90 ? 'ok' : min <= 240 ? 'warn' : 'bad');
+    dot.className = 'dot ' + (min <= 25 ? 'ok' : min <= 90 ? 'warn' : 'bad');
     st.textContent = `E193 lido em ${quando} (há ${min < 60 ? min + ' min' : Math.floor(min/60) + ' h ' + (min%60) + ' min'})`;
   } catch(e){
     dot.className = 'dot bad'; st.textContent = 'Não consegui ler os dados (' + e.message + ').';
@@ -329,6 +336,8 @@ async function copiarTexto(txt){
 }
 document.getElementById('copiar').addEventListener('click', () => copiarTexto(document.getElementById('msg').textContent));
 carregar();
+// Relê sozinho a cada 5 min (o coletor publica a cada 10).
+setInterval(() => { if (!document.hidden) carregar(); }, 300000);
 
 // ===========================================================================
 //  SERVIÇO OPERACIONAL (08h): quem está em cada pelotão e as viaturas em QAP.
