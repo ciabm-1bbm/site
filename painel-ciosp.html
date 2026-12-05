@@ -602,6 +602,8 @@ const CONFIG = {
   // Exportação CSV do E193 › Relatórios › Mapa › Calor BBM, filtrada no 1º BBM,
   // do dia 1 até hoje. É a fonte preferida: já vem filtrada e alcança o dia.
   arquivoMesAtual: "dados/PAINEL_MES_ATUAL.csv",
+  // Coletor contínuo (a cada 10 min); o arquivo do main fica de reserva.
+  mesAoVivo: "https://raw.githubusercontent.com/ciabm-1bbm/site/ao-vivo-adjunto/dados/PAINEL_MES_ATUAL.csv",
 
   // Pasta com os 3x4. Nome do arquivo = ID funcional (7 dígitos) + .jpg
   // Pasta das fotos 3x4. O painel tenta dois nomes de arquivo, nesta ordem:
@@ -1148,11 +1150,11 @@ async function buscarEstatisticasMes(){
     // Ordem: primeiro o arquivo do painel (exportação do Mapa de Calor por BBM,
     // que já vem filtrada e vai até hoje); depois o consolidado mensal.
     const arquivos = recuo === 0
-      ? [CONFIG.arquivoMesAtual, `dados/${MESES_CSV[ref.getMonth()]}_${ref.getFullYear()}.csv`]
+      ? [CONFIG.mesAoVivo, CONFIG.arquivoMesAtual, `dados/${MESES_CSV[ref.getMonth()]}_${ref.getFullYear()}.csv`]
       : [`dados/${MESES_CSV[ref.getMonth()]}_${ref.getFullYear()}.csv`];
     for (const arq of arquivos){
       try {
-        const r = await fetch(`${CONFIG.repoDados}/${arq}?t=${Date.now()}`);
+        const r = await fetch(`${/^https?:/.test(arq) ? arq : CONFIG.repoDados + '/' + arq}?t=${Date.now()}`);
         if (!r.ok) continue;
         const dados = processarCSVMes(await r.text(), ref);
         if (dados && dados.total){ dados.atrasado = recuo > 0; dados.arquivo = arq; return dados; }
@@ -1689,9 +1691,9 @@ async function buscarDados(){
   // ── Ocorrências (AODC) ────────────────────────────────────────────────
   // Em bloco próprio: se a escala falhar, as ocorrências ainda entram, e
   // vice-versa. Antes uma falha derrubava as duas de uma vez.
-  // Consolidado do mês: relido de hora em hora, é número acumulado e não muda
-  // de minuto a minuto.
-  if (!estado.mes || Date.now() - ultimoMes > 3600000){
+  // Consolidado do mês: relido a cada 5 min (o coletor contínuo publica a
+  // cada 10).
+  if (!estado.mes || Date.now() - ultimoMes > 300000){
     const m = await buscarEstatisticasMes();
     if (m){ estado.mes = m; ultimoMes = Date.now(); }
     else falhas.push("consolidado do mês: CSV não encontrado no repositório");
