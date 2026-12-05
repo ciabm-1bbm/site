@@ -1,12 +1,12 @@
 {
- "geradoEm": "2026-12-05T19:14:04.288Z",
+ "geradoEm": "2026-12-05T20:49:46.212Z",
  "periodo": {
   "inicio": "2026-12-04",
   "fim": "2026-12-05"
  },
  "fonte": "E193 — Parametrizado Geral (abrangência BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 55,
- "totalEmAndamento": 2,
+ "totalFinalizadas": 58,
+ "totalEmAndamento": 5,
  "ocorrencias": [
   {
    "oc": "971605",
@@ -655,6 +655,20 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "972113",
+   "data": "2026-12-05",
+   "hora": "08:35",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "PRAIA DE BELAS",
+   "local": "AV AUGUSTO DE CARVALHO",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "972137",
    "data": "2026-12-05",
    "hora": "09:55",
@@ -711,6 +725,34 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "972192",
+   "data": "2026-12-05",
+   "hora": "12:41",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "MONT SERRAT",
+   "local": "RUA FABRÍCIO PILAR",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972204",
+   "data": "2026-12-05",
+   "hora": "13:20",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "FARRAPOS",
+   "local": "RUA VEREADOR ELOY MARTINS",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "972216",
    "data": "2026-12-05",
    "hora": "13:46",
@@ -723,20 +765,6 @@
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
    "situacao": "finalizada"
-  },
-  {
-   "oc": "972222",
-   "data": "2026-12-05",
-   "hora": "13:58",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "RIO BRANCO",
-   "local": "",
-   "viaturas": [
-    "ABT-0597"
-   ],
-   "obm": "FLORESTA",
-   "pelotao": "FLORESTA",
-   "situacao": "em andamento"
   },
   {
    "oc": "972233",
@@ -795,17 +823,73 @@
    "situacao": "finalizada"
   },
   {
-   "oc": "972261",
+   "oc": "972294",
    "data": "2026-12-05",
-   "hora": "15:17",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "SANTANA",
+   "hora": "16:51",
+   "tipo": "AUXÍLIOS/APOIOS",
+   "bairro": "VILA NOVA",
    "local": "",
    "viaturas": [
-    "AR-0455"
+    "ABC-792"
+   ],
+   "obm": "CANIL",
+   "pelotao": "CANIL",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "972297",
+   "data": "2026-12-05",
+   "hora": "16:57",
+   "tipo": "INCÊNDIO",
+   "bairro": "ABERTA DOS MORROS",
+   "local": "",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "972307",
+   "data": "2026-12-05",
+   "hora": "17:13",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "AUXILIADORA",
+   "local": "",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "972313",
+   "data": "2026-12-05",
+   "hora": "17:32",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "TERESÓPOLIS",
+   "local": "",
+   "viaturas": [
+    "ABT-0594"
    ],
    "obm": "TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "972320",
+   "data": "2026-12-05",
+   "hora": "17:43",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "SARANDI",
+   "local": "",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
    "situacao": "em andamento"
   }
  ]
