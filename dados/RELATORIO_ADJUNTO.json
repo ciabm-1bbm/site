@@ -1,12 +1,12 @@
 {
- "geradoEm": "2026-12-05T04:15:40.499Z",
+ "geradoEm": "2026-12-05T12:29:31.638Z",
  "periodo": {
   "inicio": "2026-12-04",
   "fim": "2026-12-05"
  },
  "fonte": "E193 — Parametrizado Geral (abrangência BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 40,
- "totalEmAndamento": 1,
+ "totalFinalizadas": 46,
+ "totalEmAndamento": 2,
  "ocorrencias": [
   {
    "oc": "971605",
@@ -543,6 +543,20 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "971962",
+   "data": "2026-12-04",
+   "hora": "19:24",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "ARQUIPÉLAGO",
+   "local": "BR 290",
+   "viaturas": [
+    "ABTS-866"
+   ],
+   "obm": "BBS / 1ª CIA / 1º PEL / TERRESTRE",
+   "pelotao": "TERRESTRE",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "972013",
    "data": "2026-12-04",
    "hora": "20:45",
@@ -554,6 +568,48 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972038",
+   "data": "2026-12-04",
+   "hora": "22:14",
+   "tipo": "INCÊNDIO",
+   "bairro": "CENTRO HISTÓRICO",
+   "local": "PRAÇA DOM FELICIANO",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972040",
+   "data": "2026-12-04",
+   "hora": "22:20",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
+   "bairro": "CAMPO NOVO",
+   "local": "RUA ANTONIO AMARO DA SILVA",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972047",
+   "data": "2026-12-04",
+   "hora": "22:39",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "JARDIM CARVALHO",
+   "local": "BECO DOS MARIANOS",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
    "situacao": "finalizada"
   },
   {
@@ -574,14 +630,56 @@
    "oc": "972072",
    "data": "2026-12-05",
    "hora": "00:56",
-   "tipo": "DIVERSOS",
+   "tipo": "AÇÕES PREVENTIVAS",
    "bairro": "CIDADE BAIXA",
-   "local": "",
+   "local": "R. JOSÉ DO PATROCÍNIO",
    "viaturas": [
     "ABT-0595"
    ],
-   "obm": "AÇORIANOS",
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972097",
+   "data": "2026-12-05",
+   "hora": "06:35",
+   "tipo": "INCÊNDIO",
+   "bairro": "CAMAQUÃ",
+   "local": "RUA CAMAQUA",
+   "viaturas": [
+    "ABT-0596"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972118",
+   "data": "2026-12-05",
+   "hora": "08:52",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "IPANEMA",
+   "local": "",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "972123",
+   "data": "2026-12-05",
+   "hora": "09:09",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "JARDIM DONA LEOPOLDINA",
+   "local": "",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
    "situacao": "em andamento"
   }
  ]
