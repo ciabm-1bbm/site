@@ -1,12 +1,12 @@
 {
- "geradoEm": "2026-12-06T19:14:43.163Z",
+ "geradoEm": "2026-12-06T20:50:51.017Z",
  "periodo": {
   "inicio": "2026-12-05",
   "fim": "2026-12-06"
  },
  "fonte": "E193 — Parametrizado Geral (abrangência BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 60,
- "totalEmAndamento": 4,
+ "totalFinalizadas": 61,
+ "totalEmAndamento": 3,
  "ocorrencias": [
   {
    "oc": "972072",
@@ -835,34 +835,6 @@
    "situacao": "finalizada"
   },
   {
-   "oc": "972578",
-   "data": "2026-12-06",
-   "hora": "13:35",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "MORRO SANTANA",
-   "local": "",
-   "viaturas": [
-    "ABT-1363"
-   ],
-   "obm": "PARTENON",
-   "pelotao": "PARTENON",
-   "situacao": "em andamento"
-  },
-  {
-   "oc": "972609",
-   "data": "2026-12-06",
-   "hora": "15:17",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "LOMBA DO PINHEIRO",
-   "local": "",
-   "viaturas": [
-    "AR-0455"
-   ],
-   "obm": "TERESÓPOLIS",
-   "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
-  },
-  {
    "oc": "972612",
    "data": "2026-12-06",
    "hora": "15:28",
@@ -877,31 +849,59 @@
    "situacao": "finalizada"
   },
   {
-   "oc": "972626",
+   "oc": "972634",
    "data": "2026-12-06",
-   "hora": "16:04",
+   "hora": "16:16",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "SANTA ROSA DE LIMA",
+   "local": "R. ALCÍDES HONÓRIO DA SILVEIRA",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972644",
+   "data": "2026-12-06",
+   "hora": "16:50",
    "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "HÍPICA",
+   "bairro": "CORONEL APARÍCIO BORGES",
    "local": "",
    "viaturas": [
-    "ABT-0598"
+    "ABT-1363"
    ],
-   "obm": "RESTINGA",
-   "pelotao": "RESTINGA",
+   "obm": "PARTENON",
+   "pelotao": "PARTENON",
    "situacao": "em andamento"
   },
   {
-   "oc": "972627",
+   "oc": "972654",
    "data": "2026-12-06",
-   "hora": "16:05",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "BELÉM NOVO",
+   "hora": "17:23",
+   "tipo": "INCÊNDIO",
+   "bairro": "SERRARIA",
    "local": "",
    "viaturas": [
     "ABT-0599"
    ],
    "obm": "BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "972656",
+   "data": "2026-12-06",
+   "hora": "17:28",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "NONOAI",
+   "local": "",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
    "situacao": "em andamento"
   }
  ]
