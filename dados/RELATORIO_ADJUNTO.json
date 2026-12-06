@@ -1,12 +1,12 @@
 {
- "geradoEm": "2026-12-06T12:26:23.780Z",
+ "geradoEm": "2026-12-06T19:14:43.163Z",
  "periodo": {
   "inicio": "2026-12-05",
   "fim": "2026-12-06"
  },
  "fonte": "E193 — Parametrizado Geral (abrangência BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 52,
- "totalEmAndamento": 1,
+ "totalFinalizadas": 60,
+ "totalEmAndamento": 4,
  "ocorrencias": [
   {
    "oc": "972072",
@@ -742,12 +742,166 @@
    "hora": "09:10",
    "tipo": "INCÊNDIO",
    "bairro": "CENTRO HISTÓRICO",
-   "local": "",
+   "local": "RUA DUQUE DE CAXIAS",
    "viaturas": [
     "ABT-0595"
    ],
-   "obm": "AÇORIANOS",
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972519",
+   "data": "2026-12-06",
+   "hora": "09:39",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "CENTRO",
+   "local": "RUA RIACHUELO",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972530",
+   "data": "2026-12-06",
+   "hora": "10:43",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "LAMI",
+   "local": "RUA OTAVIANO JOSÉ PINTO",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972531",
+   "data": "2026-12-06",
+   "hora": "10:44",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "LAMI",
+   "local": "RUA OTÁVIANO JOSÉ PINTO",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972532",
+   "data": "2026-12-06",
+   "hora": "10:45",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "CRISTAL",
+   "local": "RUA INHANDUI",
+   "viaturas": [
+    "ABT-0596"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972533",
+   "data": "2026-12-06",
+   "hora": "10:47",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "CAMAQUÃ",
+   "local": "RUA INHANDUI",
+   "viaturas": [
+    "ABT-0596"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972556",
+   "data": "2026-12-06",
+   "hora": "11:54",
+   "tipo": "INCÊNDIO",
+   "bairro": "MENINO DEUS",
+   "local": "R. SILVEIRO",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972578",
+   "data": "2026-12-06",
+   "hora": "13:35",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "MORRO SANTANA",
+   "local": "",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "972609",
+   "data": "2026-12-06",
+   "hora": "15:17",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "972612",
+   "data": "2026-12-06",
+   "hora": "15:28",
+   "tipo": "INCÊNDIO",
+   "bairro": "VILA ASSUNÇÃO",
+   "local": "RUA COROADOS NÚMERO",
+   "viaturas": [
+    "ABT-0596"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972626",
+   "data": "2026-12-06",
+   "hora": "16:04",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "HÍPICA",
+   "local": "",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "972627",
+   "data": "2026-12-06",
+   "hora": "16:05",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "BELÉM NOVO",
+   "local": "",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
    "situacao": "em andamento"
   }
  ]
