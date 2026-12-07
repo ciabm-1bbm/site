@@ -94,7 +94,8 @@ footer b{color:var(--gold)}
     <h2><span class="passo">2</span>Tire a foto</h2>
     <ul class="reg">
       <li>Fardado, de frente, sem boné nem óculos escuros.</li>
-      <li>Fundo liso e claro (parede branca), boa luz no rosto.</li>
+      <li>Tire <b>de dia</b>, com luz natural no rosto (perto de uma janela ou na sombra), <b>sem flash</b>.</li>
+      <li>Fundo liso e claro (parede branca).</li>
       <li>Peça a um colega para tirar com a <b>câmera traseira</b>, a uns 2 metros, na altura dos olhos (o zoom 2x já vem ligado).</li>
       <li>Topo da cabeça na marca de cima, rosto no oval, ombros e tarjetas dentro do contorno de baixo.</li>
     </ul>
@@ -202,13 +203,15 @@ async function abrirCamera(){
   pararCamera();
   const av = $('#camAviso'); av.textContent = 'Abrindo a câmera…'; av.hidden = false;
   const pedir = facing => navigator.mediaDevices.getUserMedia({ audio:false,
-    video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1920 } } });
+    video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1920 }, zoom: { ideal: 2 }, torch: false } });
   try {
     try { stream = await pedir({ exact: 'environment' }); }
     catch(e){ stream = await pedir({ ideal: 'environment' }); }   // computador: usa a webcam que houver
     const v = $('#video'); v.srcObject = stream;
     await v.play().catch(() => {});
     await aplicarZoom();
+    // Alguns celulares só aceitam o zoom depois que a imagem começa a chegar: reaplica.
+    setTimeout(aplicarZoom, 600); setTimeout(aplicarZoom, 1500);
     av.hidden = true;
   } catch(e){
     av.textContent = 'Não consegui abrir a câmera aqui. Toque em “Câmera do celular” (use a câmera traseira).';
@@ -220,6 +223,8 @@ async function aplicarZoom(){
   const v = $('#video'), tr = stream && stream.getVideoTracks()[0];
   const cap = tr && tr.getCapabilities ? tr.getCapabilities() : {};
   zoomDigital = zoom;
+  // Sem flash/lanterna: a luz direta estoura o rosto e reflete nas tarjetas.
+  if (cap.torch){ try { await tr.applyConstraints({ advanced: [{ torch: false }] }); } catch(e){} }
   if (cap.zoom){
     const z = Math.min(cap.zoom.max, Math.max(cap.zoom.min, zoom));
     try { await tr.applyConstraints({ advanced: [{ zoom: z }] }); zoomDigital = zoom / z; } catch(e){}
@@ -227,7 +232,7 @@ async function aplicarZoom(){
   v.style.transform = zoomDigital > 1.01 ? `scale(${zoomDigital})` : '';
 }
 document.querySelectorAll('#zoomBtns button').forEach(b => b.onclick = () => {
-  zoom = +b.dataset.z;
+  zoom = +b.dataset.z;   // padrão: 2x
   document.querySelectorAll('#zoomBtns button').forEach(x => x.classList.toggle('on', x === b));
   aplicarZoom();
 });
