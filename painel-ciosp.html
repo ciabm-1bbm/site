@@ -634,6 +634,9 @@ const CONFIG = {
   // Assim vale o nome que for mais prático de organizar, e a matrícula
   // sozinha continua funcionando como rede de segurança.
   urlFotos: "https://raw.githubusercontent.com/ciabm-1bbm/site/main/images/fotos-ciosp/",
+  // Fotos enviadas pelo próprio militar (foto-3x4.html) ficam no Drive da CIA;
+  // a planilha devolve { Id Funcional: id do arquivo }. Vale mais que a pasta acima.
+  apiFotos: "https://script.google.com/macros/s/AKfycbxb0W3yHmoSMO81a43A3SEKhqOyBMftCoNg6vRgheysXcor9x44e7P5x7CoZiUrqam7NQ/exec?action=foto_mapa",
 
   intervaloDados: 15000,   // releitura das ocorrências (muda o tempo todo)
   // Releitura da escala. A ponte do Apps Script é gratuita e leve, então
@@ -1179,6 +1182,23 @@ function processarCSVMes(txt, refMes){
    de Calor) só traz as finalizadas, então sem isto a ocorrência só entrava no
    painel horas depois. */
 let pendentesRel = [];
+/* Fotos 3x4: primeiro a do Drive (enviada pelo militar), depois a pasta do
+   repositório (nome_id.jpg, depois id.jpg); sem foto, fica o boneco. */
+let fotosDrive = {}, ultimoFotos = 0;
+async function buscarFotos(){
+  if (Date.now() - ultimoFotos < 30 * 60000) return;
+  try {
+    const j = await (await fetch(CONFIG.apiFotos + "&_=" + Date.now())).json();
+    if (j && j.fotoApi) fotosDrive = j.fotos || {};
+    ultimoFotos = Date.now();
+  } catch(e){ ultimoFotos = Date.now() - 25 * 60000; }   // tenta de novo em 5 min
+}
+function tagFoto(m){
+  const repo1 = `${CONFIG.urlFotos}${nomeArquivo(m.nome)}_${m.id}.jpg`, repo2 = `${CONFIG.urlFotos}${m.id}.jpg`;
+  const fila = fotosDrive[m.id] ? [`https://drive.google.com/thumbnail?id=${fotosDrive[m.id]}&sz=w400`, repo1, repo2] : [repo1, repo2];
+  return `<img src="${fila[0]}" data-fila="${fila.slice(1).join("|")}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="const f=(this.dataset.fila||'').split('|').filter(Boolean);if(f.length){this.dataset.fila=f.slice(1).join('|');this.src=f[0];}else{this.remove();}">`;
+}
+
 async function buscarPendentesRel(){
   const urls = ["https://raw.githubusercontent.com/ciabm-1bbm/site/ao-vivo-adjunto/dados/RELATORIO_ADJUNTO.json", "dados/RELATORIO_ADJUNTO.json"];
   let melhor = null;
@@ -1556,7 +1576,7 @@ function renderGuarnicoes(){
               <div class="militar">
                 <div class="retrato">
                   ${SILHUETA}
-                  ${idFuncional(m.id) ? `<img src="${CONFIG.urlFotos}${nomeArquivo(m.nome)}_${m.id}.jpg" data-reserva="${CONFIG.urlFotos}${m.id}.jpg" alt="" loading="lazy" onerror="if(this.dataset.reserva){this.src=this.dataset.reserva;this.dataset.reserva='';}else{this.remove();}">` : ""}
+                  ${idFuncional(m.id) ? tagFoto(m) : ""}
                 </div>
                 <div class="nm">${m.nome}</div>
                 <div class="fn">${m.funcao}</div>
@@ -1939,7 +1959,7 @@ async function buscarDados(){
   // Consolidado do mês: relido a cada 5 min (o coletor contínuo publica a
   // cada 10).
   if (!estado.mes || Date.now() - ultimoMes > 300000){
-    await buscarPendentesRel();
+    await Promise.all([buscarPendentesRel(), buscarFotos()]);
     const m = await buscarEstatisticasMes();
     if (m){ estado.mes = m; ultimoMes = Date.now(); }
     else falhas.push("consolidado do mês: CSV não encontrado no repositório");
