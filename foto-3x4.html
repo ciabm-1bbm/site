@@ -51,12 +51,15 @@ ul.reg li::before{content:"✓";color:var(--ok);font-weight:700;position:absolut
 /* câmera */
 .cam{position:relative;width:100%;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#000}
 .cam video,.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cam video.espelho{transform:scaleX(-1)}
 .cam svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cam .aviso{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:13px;color:#fff;text-shadow:0 1px 3px #000}
 .disparo{width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:var(--gold);cursor:pointer;flex:none;box-shadow:0 0 0 3px rgba(0,0,0,.4)}
 .barra-cam{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
 .barra-cam .mini{padding:10px 12px;font-size:14px}
+.zoom{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.zoom button{background:transparent;border:0;padding:10px 10px;font-size:14px;font-weight:700;color:var(--mut);cursor:pointer}
+.zoom button.on{background:var(--gold);color:var(--navy)}
+.cam video{transition:transform .2s}
 .ok-final{text-align:center;padding:10px 0}
 .ok-final .ic{font-size:52px}
 .ok-final img{width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:2px solid var(--gold);margin:10px auto;display:block}
@@ -92,24 +95,25 @@ footer b{color:var(--gold)}
     <ul class="reg">
       <li>Fardado, de frente, sem boné nem óculos escuros.</li>
       <li>Fundo liso e claro (parede branca), boa luz no rosto.</li>
-      <li>Peça a um colega para tirar com a <b>câmera traseira</b>, na altura dos olhos.</li>
-      <li>Encaixe o rosto no oval e os ombros na linha.</li>
+      <li>Peça a um colega para tirar com a <b>câmera traseira</b>, a uns 2 metros, na altura dos olhos (o zoom 2x já vem ligado).</li>
+      <li>Topo da cabeça na marca de cima, rosto no oval, ombros e tarjetas dentro do contorno de baixo.</li>
     </ul>
     <div class="cam" id="cam" style="margin-top:12px">
       <video id="video" playsinline muted autoplay></video>
       <svg viewBox="0 0 300 400" preserveAspectRatio="none">
-        <defs><mask id="m"><rect width="300" height="400" fill="#fff"/><ellipse cx="150" cy="165" rx="78" ry="104" fill="#000"/></mask></defs>
-        <rect width="300" height="400" fill="rgba(0,0,0,.38)" mask="url(#m)"/>
-        <ellipse cx="150" cy="165" rx="78" ry="104" fill="none" stroke="#f0c75e" stroke-width="2.5" stroke-dasharray="7 5"/>
-        <path d="M30 400 C 40 330, 95 300, 150 300 C 205 300, 260 330, 270 400" fill="none" stroke="#f0c75e" stroke-width="2" stroke-dasharray="7 5" opacity=".8"/>
-        <rect x="1.5" y="1.5" width="297" height="397" fill="none" stroke="#f0c75e" stroke-width="3" rx="10"/>
+        <!-- cabeça: topo encostado em cima, queixo perto da metade da foto -->
+        <ellipse cx="150" cy="92" rx="58" ry="78" fill="none" stroke="#f0c75e" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <!-- ombros e tarjetas: formato quadrado, quase na largura toda -->
+        <path d="M12 400 V262 Q12 222 52 222 H248 Q288 222 288 262 V400" fill="none" stroke="#f0c75e" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <line x1="150" y1="6" x2="150" y2="14" stroke="#f0c75e" stroke-width="1.4"/>
+        <rect x="1" y="1" width="298" height="398" fill="none" stroke="#f0c75e" stroke-width="2" rx="10"/>
       </svg>
       <div class="aviso" id="camAviso">Abrindo a câmera…</div>
     </div>
     <div class="barra-cam">
-      <button class="mini" id="trocar">🔄 Virar câmera</button>
+      <div class="zoom" id="zoomBtns"><button data-z="1">1x</button><button data-z="1.5">1,5x</button><button data-z="2" class="on">2x</button></div>
       <button class="disparo" id="disparar" aria-label="Tirar foto"></button>
-      <label class="mini" for="arquivo" style="text-align:center">🖼️ Da galeria</label>
+      <label class="mini" for="arquivo" style="text-align:center">📷 Câmera do celular</label>
       <input type="file" id="arquivo" accept="image/*" capture="environment" hidden>
     </div>
   </section>
@@ -154,7 +158,8 @@ const WHATS_CIA = '5555984423613';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const semAcento = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
-let EFETIVO = [], ESCOLHIDO = null, stream = null, frente = false, FOTO = null;
+let EFETIVO = [], ESCOLHIDO = null, stream = null, FOTO = null;
+let zoom = 2, zoomDigital = 2;   // zoomDigital > 1 quando a câmera não tem zoom próprio
 
 /* ---------- efetivo (mesma lista do site da CIA: Id Funcional → nome, pelotão) ---------- */
 async function carregarEfetivo(){
@@ -191,30 +196,51 @@ $('#idf').addEventListener('input', () => {
 $('#q').addEventListener('input', filtrar);
 
 /* ---------- câmera ---------- */
+// Só a câmera TRASEIRA: a frontal espelha a imagem (o nome da tarjeta sai ao
+// contrário) e distorce o rosto de perto.
 async function abrirCamera(){
   pararCamera();
   const av = $('#camAviso'); av.textContent = 'Abrindo a câmera…'; av.hidden = false;
+  const pedir = facing => navigator.mediaDevices.getUserMedia({ audio:false,
+    video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1920 } } });
   try {
-    stream = await navigator.mediaDevices.getUserMedia({ audio:false,
-      video: { facingMode: { ideal: frente ? 'user' : 'environment' }, width: { ideal: 1920 }, height: { ideal: 1920 } } });
-    const v = $('#video'); v.srcObject = stream; v.classList.toggle('espelho', frente);
+    try { stream = await pedir({ exact: 'environment' }); }
+    catch(e){ stream = await pedir({ ideal: 'environment' }); }   // computador: usa a webcam que houver
+    const v = $('#video'); v.srcObject = stream;
     await v.play().catch(() => {});
+    await aplicarZoom();
     av.hidden = true;
   } catch(e){
-    av.textContent = 'Não consegui abrir a câmera aqui. Use “Da galeria” para tirar pela câmera do celular.';
+    av.textContent = 'Não consegui abrir a câmera aqui. Toque em “Câmera do celular” (use a câmera traseira).';
   }
 }
 function pararCamera(){ if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
-$('#trocar').onclick = () => { frente = !frente; abrirCamera(); };
+// Zoom: usa o zoom da própria câmera quando o celular oferece; senão, recorta (zoom digital).
+async function aplicarZoom(){
+  const v = $('#video'), tr = stream && stream.getVideoTracks()[0];
+  const cap = tr && tr.getCapabilities ? tr.getCapabilities() : {};
+  zoomDigital = zoom;
+  if (cap.zoom){
+    const z = Math.min(cap.zoom.max, Math.max(cap.zoom.min, zoom));
+    try { await tr.applyConstraints({ advanced: [{ zoom: z }] }); zoomDigital = zoom / z; } catch(e){}
+  }
+  v.style.transform = zoomDigital > 1.01 ? `scale(${zoomDigital})` : '';
+}
+document.querySelectorAll('#zoomBtns button').forEach(b => b.onclick = () => {
+  zoom = +b.dataset.z;
+  document.querySelectorAll('#zoomBtns button').forEach(x => x.classList.toggle('on', x === b));
+  aplicarZoom();
+});
 
 // Recorta a área 3x4 visível (o vídeo/imagem está em "cover" num quadro 3x4)
-function recortar3x4(fonte, w, h, espelhar){
+function recortar3x4(fonte, w, h, zoomDig = 1){
   const alvo = 3 / 4;
   let sx = 0, sy = 0, sw = w, sh = h;
   if (w / h > alvo){ sw = h * alvo; sx = (w - sw) / 2; } else { sh = w / alvo; sy = (h - sh) / 2; }
+  if (zoomDig > 1){ sx += sw * (1 - 1 / zoomDig) / 2; sy += sh * (1 - 1 / zoomDig) / 2; sw /= zoomDig; sh /= zoomDig; }
   const c = document.createElement('canvas'); c.width = 600; c.height = 800;
   const g = c.getContext('2d');
-  if (espelhar){ g.translate(600, 0); g.scale(-1, 1); }
+  g.imageSmoothingQuality = 'high';
   g.drawImage(fonte, sx, sy, sw, sh, 0, 0, 600, 800);
   return c.toDataURL('image/jpeg', 0.86);
 }
@@ -227,12 +253,12 @@ function mostrarPrevia(dataUrl){
 $('#disparar').onclick = () => {
   const v = $('#video');
   if (!stream || !v.videoWidth){ $('#arquivo').click(); return; }
-  mostrarPrevia(recortar3x4(v, v.videoWidth, v.videoHeight, frente));
+  mostrarPrevia(recortar3x4(v, v.videoWidth, v.videoHeight, zoomDigital));
 };
 $('#arquivo').onchange = e => {
   const f = e.target.files[0]; if (!f) return;
   const img = new Image();
-  img.onload = () => { mostrarPrevia(recortar3x4(img, img.naturalWidth, img.naturalHeight, false)); URL.revokeObjectURL(img.src); };
+  img.onload = () => { mostrarPrevia(recortar3x4(img, img.naturalWidth, img.naturalHeight, 1)); URL.revokeObjectURL(img.src); };
   img.src = URL.createObjectURL(f);
   e.target.value = '';
 };
