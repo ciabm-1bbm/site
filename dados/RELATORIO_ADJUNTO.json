@@ -1,12 +1,12 @@
 {
- "geradoEm": "2026-12-07T04:12:45.334Z",
+ "geradoEm": "2026-12-07T14:01:43.805Z",
  "periodo": {
   "inicio": "2026-12-06",
   "fim": "2026-12-07"
  },
  "fonte": "E193 — Parametrizado Geral (abrangência BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 43,
- "totalEmAndamento": 1,
+ "totalFinalizadas": 54,
+ "totalEmAndamento": 0,
  "ocorrencias": [
   {
    "oc": "972471",
@@ -135,6 +135,20 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "972529",
+   "data": "2026-12-06",
+   "hora": "10:35",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "SANTA TEREZA",
+   "local": "DOUTOR LUCIDORO BRITO",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "972530",
    "data": "2026-12-06",
    "hora": "10:43",
@@ -219,6 +233,20 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "972567",
+   "data": "2026-12-06",
+   "hora": "12:23",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "JARDIM ITU SABARÁ",
+   "local": "TEN ARY TARRAGO",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "972578",
    "data": "2026-12-06",
    "hora": "13:35",
@@ -244,6 +272,20 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972609",
+   "data": "2026-12-06",
+   "hora": "15:17",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "VENCEDOR",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
    "situacao": "finalizada"
   },
   {
@@ -597,6 +639,20 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "972752",
+   "data": "2026-12-06",
+   "hora": "22:46",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "RIO BRANCO",
+   "local": "VICENTE DA FONTOURA",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "972765",
    "data": "2026-12-07",
    "hora": "00:10",
@@ -611,18 +667,103 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "972767",
+   "data": "2026-12-07",
+   "hora": "00:15",
+   "tipo": "PRODUTOS PERIGOSOS",
+   "bairro": "RESTINGA",
+   "local": "R. SABINO PEREIRA NUNES",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "972769",
    "data": "2026-12-07",
    "hora": "00:40",
-   "tipo": "AUXÍLIOS/APOIOS",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
    "bairro": "VILA NOVA",
-   "local": "",
+   "local": "RUA DR. ARTHUR MICKELBERG",
    "viaturas": [
     "ABT-0599"
    ],
-   "obm": "BELÉM NOVO",
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972771",
+   "data": "2026-12-07",
+   "hora": "00:57",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
+   "bairro": "PARTENON",
+   "local": "R. JOÃO DO RIO",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972775",
+   "data": "2026-12-07",
+   "hora": "01:23",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "CENTRO HISTÓRICO",
+   "local": "R. DR. FLORES",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972789",
+   "data": "2026-12-07",
+   "hora": "05:32",
+   "tipo": "INCÊNDIO",
+   "bairro": "RESTINGA",
+   "local": "ESTR. JOÃO ANTONIO DA SILVEIRA",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972799",
+   "data": "2026-12-07",
+   "hora": "07:09",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "PRAIA DE BELAS",
+   "local": "AV. PRAIA DE BELAS",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972807",
+   "data": "2026-12-07",
+   "hora": "07:32",
+   "tipo": "INCÊNDIO",
+   "bairro": "CENTRO HISTÓRICO",
+   "local": "R. SIQUEIRA CAMPOS",
+   "viaturas": [
+    "ABT-0595",
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
   }
  ]
 }
