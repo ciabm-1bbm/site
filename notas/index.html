@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nota p/ BI · CiaBM</title>
+<meta name="claude:search" content="Sistema de auditoria e montagem da Nota para Boletim Interno da Companhia a partir das notas quinzenais dos pelotões. Interpreta PDFs e textos, confere férias, licenças e substituições contra planilhas e o quadro de vagas, e gera a nota padronizada para assinatura. Visual institucional azul-marinho e dourado, com abas de trabalho.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow:wght@400;500;600&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: livro de registro do quartel — sóbrio, preciso, pronto para assinatura
+   IDEA: mesa do sargenteante: pilha de notas dos pelotões à esquerda, a nota da CIA montada à direita
+   PICTURE: a própria ferramenta — painel de pelotões com selos de recebido/pendente e a folha A4 da nota
+   COLOUR and TYPE: marinho institucional, dourado de divisa, vermelho de erro; Oswald nos títulos, Barlow no corpo, Tinos na folha
+   LAYOUT: faixa de cabeçalho com a quinzena, abas, conteúdo em largura até 1240px */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0b1424);--pn:light-dark(#ffffff,#122038);--pn2:light-dark(#f6f8fb,#0f1b30);--ink:light-dark(#0f1a2c,#e8edf5);--mut:light-dark(#5a6780,#93a1ba);--ln:light-dark(#d9dfea,#22324f);--nv:#0f2547;--au:#c9a227;--au2:light-dark(#8a6d0e,#e2c25a);--er:light-dark(#b3261e,#ff7b72);--al:light-dark(#9a5b00,#f3b34b);--ok:light-dark(#1d7a46,#5bd08e);--in:light-dark(#2d5aa8,#8fb4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Barlow,sans-serif;font-weight:600;letter-spacing:.01em;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);cursor:pointer;font-weight:600;font-size:15px}
+.btn:hover{border-color:var(--au)}.btn.pri{background:var(--nv);color:#fff;border-color:var(--nv)}.btn.au{background:var(--au);color:#1a1405;border-color:var(--au)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--au);outline-offset:2px}
+input,select,textarea{border:1px solid var(--ln);background:var(--pn2);border-radius:8px;padding:8px 10px;font-size:16px;min-height:40px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+.mut{color:var(--mut)}.sm{font-size:14px}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.tbl.stack td{display:flow-root;border:0!important;padding:3px 10px;padding-inline-start:8em;text-align:start}.tbl.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.top{background:linear-gradient(180deg,#0f2547,#0b1c38);color:#fff;border-bottom:3px solid var(--au)}
+.top .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-block:18px}
+.brasao{width:52px;height:52px;flex:none}
+.top h1{font-size:clamp(22px,3vw,32px);line-height:1.05}
+.top .sub{color:#c8d3e6;font-size:15px}
+.qsel{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qsel select,.qsel input{background:#0b1a33;border-color:#2c4673;color:#fff}
+.qsel label{font-size:13px;color:#c8d3e6;display:flex;flex-direction:column;gap:2px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--pn);border-bottom:1px solid var(--ln)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tab{flex:none;border:0;background:none;padding:14px 14px 12px;font-family:Oswald;font-size:16px;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--au)}
+.tab .bd{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;font:600 12px Barlow;margin-left:6px;background:var(--ln);color:var(--ink)}
+.tab .bd.er{background:var(--er);color:#fff}
+main{padding-block:22px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:18px}
+.grid{display:grid;gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 12px}
+.sec-h h2{font-size:24px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--nv);color:#fff;padding:10px 16px;border-radius:10px;border:1px solid var(--au);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:92vw}
+.toast.on{opacity:1}
+</style>
+<header class="top"><div class="wrap">
+  <svg class="brasao" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 3 46 10v15c0 12-8 20-20 24C14 45 6 37 6 25V10z" fill="#0b1c38" stroke="#c9a227" stroke-width="2"/><path d="M26 13c4 5 7 8 7 13a7 7 0 0 1-14 0c0-3 2-5 3-7 1 3 2 4 4 4-1-4 0-7 0-10z" fill="#e2563a"/><path d="M26 22c2 2 3 4 3 6a3 3 0 0 1-6 0c0-2 1-3 3-6z" fill="#f4c542"/><path d="M14 40h24" stroke="#c9a227" stroke-width="2"/></svg>
+  <div><h1>Nota p/ BI — 1ª e 2ª CiaBM</h1><div class="sub">1º BBM “Cmdo Cel. Ângelo” · auditoria das notas dos pelotões</div></div>
+  <div class="qsel">
+    <label>Mês<select id="selMes"></select></label>
+    <label>Ano<input id="selAno" type="number" min="2024" max="2035" style="width:90px"></label>
+    <label>Quinzena<select id="selQ"><option value="1">1ª (01–15)</option><option value="2">2ª (16–fim)</option></select></label>
+  </div>
+</div></header>
+<nav class="tabs" role="tablist"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap">
+
+<style>
+.mhead{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;margin-bottom:16px}
+.mhead .tit h2{font-size:clamp(22px,2.6vw,28px)}
+.mhead label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.mhead input{min-height:38px}
+.mk{display:flex;gap:16px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.mk div{text-align:right;line-height:1.1}.mk b{display:block;font:600 26px Oswald}.mk span{font-size:12px;color:var(--mut)}
+.mk .er b{color:var(--er)}.mk .al b{color:var(--al)}.mk .ok b{color:var(--ok)}
+.mesa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;align-items:start}
+@media(max-width:1020px){.mesa{grid-template-columns:1fr}}
+.drop{border:2px dashed var(--ln);border-radius:14px;padding:16px;text-align:center;background:var(--pn);cursor:pointer;transition:border-color .15s;display:block}
+.drop.on,.drop:hover{border-color:var(--au)}
+.drop b{font:600 18px Oswald;display:block}
+.pastas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.pasta{position:relative;background:var(--pn);border:1px solid var(--ln);border-radius:4px 12px 12px 12px;padding:14px 14px 12px;margin-top:12px;transition:border-color .15s,box-shadow .15s}
+.pasta::before{content:"";position:absolute;left:-1px;top:-12px;width:42%;height:13px;background:inherit;border:1px solid var(--ln);border-bottom:0;border-radius:8px 8px 0 0}
+.pasta.ok{border-color:color-mix(in srgb,var(--ok) 55%,var(--ln))}.pasta.ok::before{border-color:color-mix(in srgb,var(--ok) 55%,var(--ln))}
+.pasta.on{border-color:var(--au);box-shadow:0 0 0 3px color-mix(in srgb,var(--au) 35%,transparent)}
+.pasta h3{font-size:17px;display:flex;align-items:center;gap:8px}
+.pasta .cia{font-size:12px;color:var(--mut)}
+.pasta .selo{margin-left:auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 13px Barlow;flex:none}
+.pasta.ok .selo{background:var(--ok);color:#fff}.pasta:not(.ok) .selo{border:2px dashed var(--al);color:var(--al)}
+.pasta .vazia{font-size:13px;color:var(--al);font-weight:600;margin:6px 0 8px}
+.doc{border-top:1px solid var(--ln);padding:8px 0 4px;font-size:14px}
+.doc .dn{font-weight:600;overflow-wrap:anywhere}.doc .dm{font-size:12px;color:var(--mut)}
+.doc .dm .e{color:var(--er);font-weight:600}.doc .dm .a{color:var(--al);font-weight:600}
+.doc .ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.doc .ac button{min-height:32px;padding:3px 9px;font-size:13px;font-weight:600}
+.doc pre{white-space:pre-wrap;font:12px/1.45 ui-monospace,monospace;background:var(--pn2);padding:8px;border-radius:8px;max-height:260px;overflow:auto;margin:6px 0 0}
+.pasta .add{display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:8px;min-height:36px;border:1px dashed var(--ln);border-radius:8px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
+.pasta .add:hover{border-color:var(--au);color:var(--ink)}
+.paste{display:grid;gap:8px;margin-top:10px}.paste textarea{min-height:110px;resize:vertical}
+.lado{position:sticky;top:64px}
+@media(max-width:1020px){.lado{position:static}}
+.lado-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.lado-h h2{font-size:20px;margin-right:auto}
+.lado-h .btn{min-height:36px;padding:6px 12px;font-size:14px}
+.lado .rolo{max-height:calc(100vh - 140px);overflow:auto;border-radius:4px;background:#d9dde5;padding:14px}
+@media(max-width:1020px){.lado .rolo{max-height:none}}
+.folha.mini{font-size:14px;padding:34px 34px 40px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.folha.mini h4{font-size:14px}
+.folha li[data-ref],.folha p[data-ref]{cursor:pointer;border-radius:3px}
+.folha li[data-ref]:hover,.folha p[data-ref]:hover{background:#eef3ff}
+.folha .l-erro{background:#fde3e0;box-shadow:inset 3px 0 0 #b3261e;padding-left:4px}
+.folha .l-alerta{background:#fff3d6;box-shadow:inset 3px 0 0 #c98a00;padding-left:4px}
+.folha .novo{animation:brilho 1.6s ease-out}
+@keyframes brilho{from{background:#cfe0ff}to{background:transparent}}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:8px;flex-wrap:wrap}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:4px}
+.prazo{border-left:4px solid var(--au);padding:8px 12px;background:var(--pn2);border-radius:0 10px 10px 0;margin-top:14px;font-size:14px}
+</style>
+<section class="view" id="v-mesa">
+  <div class="card mhead">
+    <div class="tit"><h2 id="pTitulo">Quinzena</h2><div class="mut sm" id="pPeriodo"></div></div>
+    <label>Nº da nota<input id="mNum" type="number" min="1" style="width:90px"></label>
+    <label>Data da nota<input id="mData" type="date"></label>
+    <label style="min-width:230px">Referência do QO<input id="mBG"></label>
+    <div class="mk" id="kpis"></div>
+  </div>
+  <div class="mesa">
+    <div>
+      <label class="drop" id="drop"><input type="file" id="fileIn" multiple accept=".pdf,.docx,.txt" hidden><b>Solte aqui as notas da quinzena</b><span class="mut sm">PDF assinado, .docx ou .txt — o pelotão é reconhecido pelo cabeçalho. Ou solte direto na pasta do pelotão.</span></label>
+      <div class="pastas" id="pastas"></div>
+      <details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Colar texto de uma nota</summary>
+        <div class="paste"><textarea id="pasteTxt" placeholder="Cole aqui o texto da nota do pelotão"></textarea>
+        <div class="row"><select id="pastePel"></select><button class="btn pri" id="btnPaste">Interpretar texto</button></div></div></details>
+      <div class="prazo" id="prazo"></div>
+      <div class="row" style="margin-top:12px"><button class="btn au" id="btnFechar">Fechar quinzena e atualizar QO</button><span class="sm mut">grava férias/licenças no histórico, aplica dispensas/assunções no QO, aprende o efetivo e avança o número</span></div>
+    </div>
+    <aside class="lado">
+      <div class="lado-h"><h2>Nota da CIA — ao vivo</h2><span class="sm" id="mStatus"></span><button class="btn pri js-copy">Copiar formatado</button><button class="btn au js-doc">Baixar .doc</button></div>
+      <div class="rolo"><article class="folha mini" id="folhaMesa"></article></div>
+      <div class="leg"><span><i style="background:#fde3e0;box-shadow:inset 3px 0 0 #b3261e"></i>erro na auditoria</span><span><i style="background:#fff3d6;box-shadow:inset 3px 0 0 #c98a00"></i>alerta</span><span>toque numa linha para corrigir</span></div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tbl{width:100%;border-collapse:collapse;background:var(--pn);border:1px solid var(--ln);border-radius:12px;overflow:hidden;font-size:15px}
+.tbl th{font:600 13px Barlow;color:var(--mut);text-align:left;padding:10px;border-bottom:1px solid var(--ln);background:var(--pn2)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+.tbl tr.off td{opacity:.45;text-decoration:line-through}
+.tbl tr.sel td{background:color-mix(in srgb,var(--au) 12%,transparent)}
+.tbl tr[data-id]{cursor:pointer}.tbl tr[data-id]:hover td{background:var(--pn2)}
+.tp{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;background:var(--ln)}
+.tp.FERIAS{background:#d8ecff;color:#0b3d7a}.tp.APRES{background:#dcf5e5;color:#11562f}.tp.LIC{background:#fde6d6;color:#7a3008}.tp.DISP{background:#efe1fb;color:#4c1d7a}.tp.ASSU{background:#f8e7b8;color:#5e4500}.tp.CONV{background:#dff3f5;color:#0d4f57}
+.flag{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.flag.erro{background:var(--er)}.flag.alerta{background:var(--al)}.flag.info{background:var(--in)}
+.nowrap{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
+.ed{position:fixed;inset:auto 0 0 0;max-height:80vh;overflow:auto;background:var(--pn);border-top:3px solid var(--au);box-shadow:0 -10px 30px rgba(0,0,0,.25);padding:18px max(3vw,14px);z-index:15;display:none}
+.ed.on{display:block}
+.ed .meta{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.ed .wide{grid-column:1/-1}
+.ed .iss{margin:10px 0;display:grid;gap:4px;font-size:14px}
+</style>
+<section class="view" id="v-lanc">
+  <div class="sec-h"><h2>Lançamentos</h2><span class="mut sm">toque numa linha para corrigir · desmarque “incluir” para tirar da nota</span></div>
+  <div class="flt"><select id="fPel"></select><select id="fTipo"></select><select id="fProb"><option value="">Todos</option><option value="erro">Só com erro</option><option value="alerta">Com erro ou alerta</option></select><input id="fBusca" placeholder="Buscar nome ou Id"><button class="btn" id="btnNovo">+ Lançamento manual</button></div>
+  <div><table class="tbl stack" id="tblI"><thead><tr><th></th><th>Tipo</th><th>Data</th><th>Militar</th><th>Id Func</th><th>Dias / Vaga</th><th>Pelotão</th></tr></thead><tbody></tbody></table></div>
+</section>
+<div class="ed" id="ed" role="dialog" aria-label="Editar lançamento"></div>
+
+<style>
+.aud{display:grid;gap:16px}
+.agr h3{font-size:18px;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.ai{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--pn);margin-bottom:6px;font-size:15px}
+.ai .lv{font:600 12px Barlow;padding:2px 8px;border-radius:8px;color:#fff}
+.lv.erro{background:var(--er)}.lv.alerta{background:var(--al)}.lv.info{background:var(--in)}
+.ai button{min-height:32px;padding:4px 10px;font-size:13px}
+.aud-ok{padding:30px;text-align:center;font:600 20px Oswald;color:var(--ok)}
+</style>
+<section class="view" id="v-aud">
+  <div class="sec-h"><h2>Auditoria</h2><span class="mut sm">cruzamento: notas × Confirmação de Férias × Controle de Afastamentos × Quadro Organizacional × notas anteriores</span></div>
+  <div class="row" style="margin-bottom:12px"><label class="sm"><input type="checkbox" id="aInfo"> mostrar avisos informativos</label></div>
+  <div class="aud" id="aud"></div>
+</section>
+
+<style>
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+.plan textarea{width:100%;min-height:90px}
+.mini{width:100%;border-collapse:collapse;font-size:13px}.mini td,.mini th{padding:5px 6px;border-bottom:1px solid var(--ln);text-align:left}.mini th{color:var(--mut);font-weight:600}
+.hbox{max-height:340px;overflow:auto;border:1px solid var(--ln);border-radius:8px;margin-top:10px}
+.qo input{min-height:32px;padding:4px 6px;font-size:14px;width:100%}
+</style>
+<section class="view" id="v-plan">
+  <div class="sec-h"><h2>Planilhas e quadro</h2><span class="mut sm">dados de novembro/2026 já carregados · cole as abas do Google Sheets (selecione as células, Ctrl+C) ou envie .xlsx/.csv</span></div>
+  <div class="plan">
+    <div class="card"><h3>Confirmação de Férias <span class="mut sm" id="cFer"></span></h3>
+      <p class="sm mut">Aba do mês da planilha “Confirmação FÉRIAS 2026 - CIABM”.</p>
+      <textarea id="tFer" placeholder="Cole as linhas da aba do mês"></textarea>
+      <div class="row"><button class="btn pri" data-imp="ferias">Importar colado</button><label class="btn">Arquivo<input type="file" accept=".xlsx,.xls,.csv" data-impf="ferias" hidden></label><button class="btn" data-lmp="ferias">Limpar</button></div>
+      <div class="hbox" id="hFer"></div></div>
+    <div class="card"><h3>Controle de Afastamentos <span class="mut sm" id="cAf"></span></h3>
+      <p class="sm mut">Aba do mês do “CONTROLE DE AFASTAMENTOS CIA [FSR/JUNTA HBM]”.</p>
+      <textarea id="tAf" placeholder="Cole as linhas da aba do mês"></textarea>
+      <div class="row"><button class="btn pri" data-imp="afast">Importar colado</button><label class="btn">Arquivo<input type="file" accept=".xlsx,.xls,.csv" data-impf="afast" hidden></label><button class="btn" data-lmp="afast">Limpar</button></div>
+      <div class="hbox" id="hAf"></div></div>
+  </div>
+  <div class="plan" style="margin-top:16px">
+    <div class="card"><h3>Base de efetivo <span class="mut sm" id="cBase"></span></h3><p class="sm mut">Usada para validar Id Func e nome. Aprende sozinha ao fechar a quinzena.</p>
+      <input id="bBusca" placeholder="Buscar" style="width:100%"><div class="hbox" id="hBase"></div></div>
+    <div class="card"><h3>Histórico de concessões <span class="mut sm" id="cHist"></span></h3><p class="sm mut">Férias e licenças já publicadas — servem para cobrar a apresentação no retorno.</p><div class="hbox" id="hHist"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Backup</h3><p class="sm mut">Copie o backup para guardar ou levar para outro computador; cole para restaurar.</p>
+    <div class="row"><button class="btn" id="btnBkC">Copiar backup</button><button class="btn" id="btnBkR">Restaurar do texto abaixo</button><button class="btn" id="btnReset">Zerar todos os dados</button></div>
+    <textarea id="tBk" style="width:100%;margin-top:8px;min-height:70px" placeholder="Cole aqui um backup para restaurar"></textarea></div>
+</section>
+
+<style>
+.qtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px}
+.qtab{flex:none;border:1px solid var(--ln);background:var(--pn);border-radius:999px;padding:8px 14px;font:600 14px Barlow;cursor:pointer;min-height:40px}
+.qtab[aria-selected=true]{background:var(--nv);color:#fff;border-color:var(--nv)}
+.qtab .c{display:inline-block;margin-left:6px;min-width:18px;padding:0 5px;border-radius:9px;background:var(--au);color:#1a1405;font-size:11px}
+.qres{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.qres span{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font-size:14px}
+.qres b{font:600 20px Oswald;margin-right:4px}
+.qgr h3{font-size:16px;color:var(--mut);margin:14px 0 8px;text-transform:none}
+.vagas{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.vg{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px;display:grid;gap:8px;border-top:4px solid var(--ok)}
+.vg.sub{border-top-color:var(--au)}.vg.vago{border-top-color:var(--er)}
+.vg .hd{display:flex;align-items:baseline;gap:10px}
+.vg .nn{font:600 30px/1 Oswald}.vg .fn{font-weight:600;white-space:nowrap}.vg .st{margin-left:auto;font-size:12px;font-weight:600;padding:2px 8px;border-radius:8px;background:var(--pn2)}
+.vg .k{font-size:12px;color:var(--mut)}.vg .v{font-weight:600;overflow-wrap:anywhere}.vg .id{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.vg .tit-af{font-size:13px;color:var(--al);font-weight:600}
+.mov{border-top:1px dashed var(--ln);padding-top:8px;display:grid;gap:4px;font-size:13px}
+.mov div{cursor:pointer}.mov .d{font-weight:700;color:var(--er)}.mov .a{font-weight:700;color:var(--ok)}
+.mov .apos{color:var(--mut)}
+.vg details summary{font-size:13px;color:var(--mut);cursor:pointer}
+.vg details .meta{grid-template-columns:1fr 1fr;margin-top:8px}
+.vg details input{min-height:34px;padding:4px 8px;font-size:14px}
+</style>
+<section class="view" id="v-qo">
+  <div class="sec-h"><h2>Quadro Organizacional</h2><span class="mut sm">ocupação atual de cada vaga e o que muda com a nota desta quinzena</span></div>
+  <div class="qtabs" id="qtabs" role="tablist"></div>
+  <div id="qoBody"></div>
+</section>
+
+<style>
+.ntop{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.folha{background:#fff;color:#111;max-width:820px;margin:0 auto;padding:clamp(22px,6vw,70px) clamp(18px,7vw,80px);box-shadow:0 12px 40px rgba(0,0,0,.25);font:16px/1.5 Tinos,"Times New Roman",serif;border-radius:2px}
+.folha .cab{text-align:center;font-weight:700;line-height:1.35;margin-bottom:22px}
+.folha .dir{text-align:right;margin:10px 0}
+.folha .ctr{text-align:center;font-weight:700;margin:12px 0}
+.folha h4{font:700 16px Tinos,serif;text-align:center;margin:22px 0 8px;text-decoration:underline}
+.folha p{margin:8px 0;text-align:justify}
+.folha ul{list-style:none;padding:0 0 0 28px;margin:6px 0 10px}
+.folha li{margin:2px 0}
+.folha .ass{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:60px;text-align:center}
+.folha .ass div{border-top:1px solid #111;padding-top:6px;font-size:15px}
+.folha .vz{color:#b3261e;font-weight:700;background:#fde8e6}
+.sigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:14px}
+.sigs label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+@media(max-width:600px){.folha .ass{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-nota">
+  <div class="ntop"><h2 style="font-size:24px;margin-right:auto">Nota da CIA</h2><span class="sm" id="nStatus"></span>
+    <button class="btn pri" id="btnCopy">Copiar formatado</button><button class="btn" id="btnCopyTxt">Copiar texto</button><button class="btn au" id="btnDoc">Baixar .doc</button></div>
+  <details class="card" style="margin-bottom:14px"><summary style="cursor:pointer;font-weight:600">Assinaturas, assunto extra e retificação</summary>
+    <div class="sigs" style="margin-top:12px">
+      <label>Cmt da 1ª CiaBM<input id="sig1"></label><label>Cmt da 2ª CiaBM<input id="sig2"></label>
+    </div>
+    <label class="sm mut" style="display:flex;flex-direction:column;gap:4px">Retificação de nota anterior (um parágrafo por linha)<textarea id="retif" style="min-height:70px"></textarea></label>
+  </details>
+  <article class="folha" id="folha"></article>
+</section>
+</main>
+<footer class="wrap sm mut" style="padding:0 0 28px;text-align:center">Desenvolvido por Sd Medeiros · 1º BBM</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+// ===== NÚCLEO: interpretação, auditoria e geração da Nota p/ BI da CIA =====
+const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MESES_NOME = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const PELOTOES = [
+  {k:'ACORIANOS',n:'Açorianos',cia:1,re:/A[ÇC]ORIANOS/i},
+  {k:'TERESOPOLIS',n:'Teresópolis',cia:1,re:/TERES[ÓO]POLIS/i},
+  {k:'ASSUNCAO',n:'Assunção',cia:1,re:/ASSUN[ÇC][ÃA]O(?!\s*DE\s*FUN)/i},
+  {k:'RESTINGA',n:'Restinga',cia:1,re:/RESTINGA/i},
+  {k:'BELEMNOVO',n:'Belém Novo',cia:1,re:/BEL[ÉE]M\s*NOVO/i},
+  {k:'FLORESTA',n:'Floresta',cia:2,re:/FLORESTA/i},
+  {k:'PASSODAREIA',n:"Passo D'Areia",cia:2,re:/PASSO\s*D.?\s*AREIA/i},
+  {k:'PARTENON',n:'Partenon',cia:2,re:/PARTENON/i},
+  {k:'AR',n:'Auto-Resgate / S.Cmdo',cia:0,re:/AUTO.?RESGATE|S\.?\s*CMDO/i},
+  {k:'BBM',n:'1º BBM / SADM',cia:0,re:/\bSADM\b/},
+];
+const EXT = ['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','catorze','quinze','dezesseis','dezessete','dezoito','dezenove'];
+const DEZ = ['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];
+function extenso(n){n=+n;if(n<20)return EXT[n];if(n<100){const d=Math.floor(n/10),u=n%10;return DEZ[d]+(u?' e '+EXT[u]:'');}if(n===100)return 'cem';if(n<200)return 'cento e '+extenso(n-100);return String(n);}
+const pad=n=>String(n).padStart(2,'0');
+const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function parseISO(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
+function addDias(s,n){const d=parseISO(s);d.setDate(d.getDate()+n);return iso(d);}
+function fmtMil(s){ if(!s)return '??'; const d=parseISO(s); return pad(d.getDate())+cap1(MESES[d.getMonth()])+String(d.getFullYear()).slice(2);} // 01Nov26
+function fmtBR(s){if(!s)return '';const d=parseISO(s);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear();}
+function semAcento(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'');}
+function chaveNome(s){return semAcento(s).toUpperCase().replace(/[^A-Z ]/g,' ').replace(/\s+/g,' ').trim();}
+
+function quinzena(ano,mes,q){ // mes 1-12
+  const ult=new Date(ano,mes,0).getDate();
+  return {ano,mes,q,ini:iso(new Date(ano,mes-1,q===1?1:16)),fim:iso(new Date(ano,mes-1,q===1?15:ult)),
+    rot:(q===1?'1ª':'2ª')+' Quinz. '+cap1(MESES_NOME[mes-1])+' '+String(ano).slice(2), key:ano+'-'+pad(mes)+'-Q'+q};
+}
+
+// ---------- normalização de texto ----------
+function normTexto(t){
+  return (t||'').replace(/\r/g,'').replace(/ /g,' ').replace(/\\_/g,'_').replace(/[“”]/g,'"').replace(/[’‘]/g,"'")
+   .replace(/°/g,'º').replace(/\bId\.?\s*Fun(?:c|ç)?\.?\s*[;:,.]?\s*/gi,'Id Func ').replace(/IdFunc/gi,'Id Func ')
+   .replace(/[ \t]+/g,' ');
+}
+// ---------- posto/graduação ----------
+const RE_POSTO_SRC="(?:(?:1|2|3)\\s*º?\\s*(?:SGT|SARGENTO|TEN|TENENTE)|SUBTEN|SD|SDT|SOLDADO|CAP|MAJ|TC|TEN\\s*CEL|CEL)";
+const RE_QUALIF_SRC="(?:\\s+(?:QPBM|QTBM|QOEM|QOBM|BMT|BM|TEMP|PME|QPM))*";
+const RE_PESSOA=new RegExp("("+RE_POSTO_SRC+RE_QUALIF_SRC+")\\s+([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'´`\\- ]{3,80}?)\\s*[,;.]?\\s*Id Func\\s*(\\d{5,8})","gi");
+function normPosto(p){
+  let s=semAcento(p).toUpperCase().replace(/\s+/g,' ').trim();
+  const temp=/\bBMT\b|\bTEMP\b|^SDT\b/.test(s), pme=/\bPME\b/.test(s);
+  let base='';
+  let m=s.match(/^(1|2|3)\s*º?\s*(SGT|SARGENTO|TEN|TENENTE)/);
+  if(m) base=m[1]+'º '+(m[2].startsWith('S')?'SGT':'TEN');
+  else if(/^SUBTEN/.test(s)) base='SUBTEN';
+  else if(/^(SD|SDT|SOLDADO)/.test(s)) base='SD';
+  else if(/^TEN ?CEL|^TC/.test(s)) base='TC';
+  else base=s.split(' ')[0];
+  const ofic=/TEN|CAP|MAJ|TC|CEL/.test(base);
+  if(base==='SD' && temp) return 'SD TEMP';
+  if(pme) return base+(ofic?' PME':' PME');
+  if(ofic) return base+' '+(/QOEM/.test(s)?'QOEM':'QTBM');
+  return base+' QPBM';
+}
+function ehOficial(posto){return /TEN|CAP|MAJ|TC|CEL/.test(posto||'');}
+
+// ---------- datas ----------
+const RE_DATA=/\b(\d{1,2})\s*º?\s*(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-zç]*\.?\s*(\d{4}|\d{2})?\b/i;
+function lerData(txt,anoPadrao){
+  let m=txt.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{2,4})\b/);
+  if(m){let y=+m[3];if(y<100)y+=2000;return iso(new Date(y,+m[2]-1,+m[1]));}
+  m=txt.match(RE_DATA);
+  if(m){let y=m[3]?+m[3]:anoPadrao;if(y<100)y+=2000;return iso(new Date(y,MESES.indexOf(m[2].toLowerCase()),+m[1]));}
+  return '';
+}
+
+// ---------- classificação de seções ----------
+const SECOES=[
+  ['RETIF',/RETIFICA[ÇC][ÃA]O/],
+  ['DISP',/DISPENSA DE FUN[ÇC][ÃA]O|DEIXOU DE RESPONDER/],
+  ['ASSU',/ASSUN[ÇC][ÃA]O DE FUN[ÇC][ÃA]O|PASSOU A RESPONDER/],
+  ['APRES',/APRESENTA[ÇC][ÃA]O/],
+  ['FERIAS',/F[ÉE]RIAS[^\n]{0,25}(CONCESS|DE PRA|DE OFIC)|CONCESS[ÃA]O (DE )?F[ÉE]RIAS|^F[ÉE]RIAS$/],
+  ['LIC',/LICEN[ÇC]A|AFASTAMENTO/],
+  ['CONV',/CONVOCA[ÇC][ÃA]O/],
+  ['DESL',/DESLIGAMENTO/],
+  ['CERT',/CERTIFICADO/],
+  ['ELOG',/ELOGIO|REFER[ÊE]NCIA ELOGIOSA/],
+  ['TRANSF',/TRANSFER[ÊE]NCIA|CLASSIFICA[ÇC][ÃA]O DE PRA/],
+];
+function tipoPorTexto(t){
+  const s=t.toLowerCase();
+  if(/deixou de responder|dispensad[oa] da fun/.test(s))return 'DISP';
+  if(/passou a responder|assumiu a fun/.test(s))return 'ASSU';
+  if(/apresent/.test(s))return 'APRES';
+  if(/deslig/.test(s))return 'DESL';
+  if(/convoca/.test(s))return 'CONV';
+  if(/f[ée]rias/.test(s)&&/conced/.test(s))return 'FERIAS';
+  if(/\blts\b|licen[çc]a|afastou|\ble\b|\blnj\b|\blpa\b/.test(s))return 'LIC';
+  if(/certificad/.test(s))return 'CERT';
+  if(/elogi/.test(s))return 'ELOG';
+  return '';
+}
+function subLicenca(t){
+  const s=semAcento(t).toUpperCase();
+  if(/\bLTS\b|TRATAMENTO DE SAUDE/.test(s))return 'LTS';
+  if(/NOJO|LUTO|\bLNJ\b/.test(s))return 'LNJ';
+  if(/PATERNIDADE|\bLPA\b/.test(s))return 'LPA';
+  if(/LICENCA ESPECIAL|\bLE\b/.test(s))return 'LE';
+  if(/FAMILIA|\bLFC\b/.test(s))return 'LFC';
+  if(/GESTANTE|MATERNIDADE/.test(s))return 'LG';
+  return 'LTS';
+}
+const LIC_NOME={LTS:'Licença Tratamento de Saúde (LTS)',LNJ:'Licença Nojo ou Luto (LNJ)',LPA:'Licença Paternidade (LPA)',LE:'Licença Especial (LE)',LFC:'Licença por Motivo de Doença em Pessoa da Família (LFC)',LG:'Licença Gestante'};
+
+let _seq=0; const novoId=()=> 'i'+Date.now().toString(36)+(++_seq);
+
+// ---------- PARSER PRINCIPAL ----------
+function detectarPelotao(t){
+  const cab=t.slice(0,600);
+  for(const p of PELOTOES) if(p.re.test(cab)) return p.k;
+  for(const p of PELOTOES) if(p.re.test(t)) return p.k;
+  return '';
+}
+function parseNota(textoBruto,ctx){
+  ctx=ctx||{}; const ano=ctx.ano||new Date().getFullYear();
+  let t=normTexto(textoBruto);
+  // corta tabelas auxiliares no final (ex.: Belém Novo)
+  t=t.replace(/CLASSIFICA[ÇC][ÃA]O DAS SUBSTITUI[ÇC][ÕO]ES[\s\S]*$/i,'');
+  const pel=ctx.pel||detectarPelotao(t);
+  const numNota=(t.match(/Nota[^\n]{0,25}?n\s*[ºo°]?\s*\.?\s*(\d{1,3})/i)||[])[1]||'';
+  // marcadores: cabeçalhos em CAIXA ALTA e inícios de evento "Em DDMmm"
+  const marc=[];
+  const reHead=/(?:^|\n|\s)((?:[A-ZÀ-Ú][A-ZÀ-Ú'’\-–\/ ]{4,70}))(?=:?\s*(?:\n|Em\s|Deixou|Passou|Segue|Comunico|Encaminho|N[ãa]o houve|$))/g;
+  let m;
+  while((m=reHead.exec(t))){const h=m[1].trim();const sec=SECOES.find(s=>s[1].test(h));if(sec&&h.length<70)marc.push({i:m.index+m[0].indexOf(h),tipo:'H',sec:sec[0],h});}
+  const reEv=/\bEm\s+(\d{1,2}\s*º?\s*(?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-zç]*\.?\s*(?:\d{4}|\d{2})?|\d{1,2}\/\d{1,2}\/\d{2,4})/gi;
+  while((m=reEv.exec(t)))marc.push({i:m.index,tipo:'E'});
+  const reLivre=/\b(Segue em anexo|Encaminho em anexo|Comunico,? para fins)/g;
+  while((m=reLivre.exec(t)))marc.push({i:m.index,tipo:'L'});
+  marc.sort((a,b)=>a.i-b.i);
+  const itens=[]; let secAtual='';
+  const fimDoc=(()=>{const r=t.search(/_{6,}|\n[A-ZÀ-Ú ]{8,}\s*[–-]\s*(1º|2º)?\s*(TEN|SGT|CAP)/);return r>0?r:t.length;})();
+  for(let k=0;k<marc.length;k++){
+    const mk=marc[k]; if(mk.i>=fimDoc)break;
+    if(mk.tipo==='H'){secAtual=mk.sec;continue;}
+    const fim=Math.min(k+1<marc.length?marc[k+1].i:t.length,fimDoc);
+    const bloco=t.slice(mk.i,fim).trim();
+    if(mk.tipo==='L'){ if(/\S/.test(bloco)) itens.push(itemLivre(bloco,secAtual,pel)); continue; }
+    const data=lerData(bloco.slice(0,25),ano);
+    let tipo=tipoPorTexto(bloco.slice(0,160))||secAtual||'OUTRO';
+    if(secAtual==='DISP'||secAtual==='ASSU'){ if(!/deixou|passou/i.test(bloco.slice(0,120))) tipo=secAtual; }
+    if(tipo==='RETIF')tipo='OUTRO';
+    // vaga
+    let vaga='',vagaTxt='', corpo=bloco;
+    const mv=bloco.match(/vaga\s*(?:n[ºo]\s*)?(?:(\d{1,3})(?!\s*º)\b)?[^(\n,]{0,12}?\s*,?\s*(?:\(([^()]*(?:\([^)]*\)[^()]*)*)\)|(visto[^,]*),)/i);
+    if(mv){vaga=mv[1]||'';vagaTxt=(mv[2]||mv[3]||'').replace(/\s+/g,' ').trim();
+      if(!vaga){const n=vagaTxt.match(/\b(\d{1,2})\b(?!\s*º)/);if(n)vaga=n[1];}
+      corpo=bloco.replace(mv[0],' ');}
+    corpo=corpo.replace(/\([^)]*Id Func[^)]*\)/g,' ');
+    const dm=bloco.match(/(\d{1,3})\s*\(\s*([a-zçãéêíóú ]+)\s*\)\s*dias/i)||bloco.match(/(\d{1,3})\s*dias/i);
+    const dias=dm?+dm[1]:'';
+    const anoRef=(bloco.match(/ano de (\d{4})/i)||[])[1]||'';
+    // descrição (texto entre a data e o primeiro militar)
+    const pessoas=[]; RE_PESSOA.lastIndex=0; let mp;
+    while((mp=RE_PESSOA.exec(corpo))){
+      let nome=mp[2].replace(/\s+/g,' ').replace(/^(o|a|os|as)\s+/i,'').trim();
+      nome=nome.replace(/^(QPBM|QTBM|BMT|BM|TEMP|PME)\s+/i,'');
+      pessoas.push({posto:normPosto(mp[1]),nome:nome.toUpperCase(),idf:mp[3],pos:mp.index});
+    }
+    let desc=bloco;
+    const iPes=pessoas.length?bloco.search(/(?:1|2|3)\s*º?\s*(?:SGT|TEN)|\bSD\b|\bSd\b|\bSDT\b|\bCAP\b/):-1;
+    if(iPes>0)desc=bloco.slice(0,iPes);
+    desc=desc.replace(reEv,'').replace(/^[\s,]+/,'').replace(/[,:;\s]+$/,'').replace(/\s+/g,' ').trim();
+    if(!pessoas.length){ if(desc.length>20) itens.push(itemLivre(bloco,secAtual,pel)); continue; }
+    for(const p of pessoas){
+      const it={id:novoId(),tipo,data,dias,posto:p.posto,nome:p.nome,idf:p.idf,vaga,vagaTxt,pel,desc,anoRef,sub:'',origem:ctx.origem||'',numNota};
+      if(tipo==='LIC')it.sub=subLicenca(bloco);
+      if(tipo==='APRES')it.sub=/f[ée]rias/i.test(bloco)?'FERIAS':/\blts\b|tratamento de sa/i.test(bloco)?'LTS':/licen/i.test(bloco)?subLicenca(bloco):'OUTRO';
+      itens.push(it);
+    }
+  }
+  return {pel,numNota,itens};
+}
+function itemLivre(bloco,sec,pel){
+  const tipo=sec==='ELOG'||/elogi/i.test(bloco)?'ELOG':sec==='CERT'||/certificad/i.test(bloco)?'CERT':'OUTRO';
+  return {id:novoId(),tipo,data:'',dias:'',posto:'',nome:'',idf:'',vaga:'',vagaTxt:'',pel,desc:bloco.replace(/\s+/g,' ').trim(),livre:true};
+}
+
+// ---------- padronização com o QO ----------
+function tituloCurto(v){return v&&v.titular?cap1(v.titular.toLowerCase()).replace(/\b(sgt|ten|cap)\b/g,x=>cap1(x)).replace(/º sgt (\w)/i,(a,b)=>'º Sgt '+b.toUpperCase()):'';}
+function sugerirVagaTxt(it,qo){
+  const v=(qo||[]).find(q=>+q.n===+it.vaga); if(!v)return it.vagaTxt;
+  const s=semAcento(it.vagaTxt||'').toLowerCase(); const tit=v.titular||'';
+  if(/cargo vago/.test(s)||/CARGO VAGO/.test(tit))return 'CARGO VAGO - '+v.func;
+  const nm=' - '+nomeTitular(tit);
+  if(/op\.?\s*ver/.test(s))return 'Visto Op. Verão tit.'+nm;
+  if(/ret(orno)?\.?\s*(de )?(f[ée]rias|tit)|retorno do titular/.test(s))return (it.tipo==='DISP'?'Visto Ret. Férias tit.':'Ret. Tit.')+nm;
+  if(/ferias/.test(s))return 'Visto Férias tit.'+nm;
+  if(/\blts\b|saude/.test(s))return 'Visto LTS tit.'+nm;
+  if(/cedenc|cedid/.test(s))return 'Visto Cedência tit.'+nm;
+  if(/pris/.test(s))return 'Visto prisão tit.'+nm;
+  if(/transf/.test(s))return 'Visto Transferência tit.'+nm;
+  if(/instru|cbfbmt|curso/.test(s))return 'Visto Inst./Curso tit.'+nm;
+  return it.vagaTxt;
+}
+function nomeTitular(t){const m=(t||'').match(/^(\d)º\s*(SGT|TEN)\s+(.*)$/i);if(m)return m[1]+'º '+cap1(m[2].toLowerCase())+' '+m[3].split(' ').map(w=>cap1(w.toLowerCase())).join(' ');return t;}
+function completarItens(st){ // deduz dias de apresentação a partir das concessões
+  const fontes=[...(st.historico||[]),...st.itens.filter(i=>i.tipo==='FERIAS'||i.tipo==='LIC'),...(st.ferias||[]).filter(r=>!/N[ÃA]O/i.test(r.sit||'')).map(r=>({idf:r.idf,data:r.ini,dias:r.dias,tipo:'FERIAS'})),...(st.afast||[]).map(r=>({idf:r.idf,data:r.ini,dias:r.dias,tipo:'LIC',sub:r.tipo}))];
+  for(const it of st.itens){ if(it.tipo!=='APRES'||it.dias||!it.data)continue;
+    const f=fontes.find(h=>h.idf===it.idf&&h.data&&h.dias&&addDias(h.data,+h.dias)===it.data);
+    if(f){it.dias=+f.dias;it.auto=(it.auto||'')+' dias deduzidos da concessão de '+fmtMil(f.data);} }
+}
+
+// ---------- GERAÇÃO DO TEXTO DA NOTA ----------
+const plural=(n,s,p)=>n>1?p:s;
+function linhaPessoa(it){return it.posto+' '+it.nome+', Id Func '+it.idf;}
+function agrupar(lista,chave){const g=new Map();for(const it of lista){const k=chave(it);if(!g.has(k))g.set(k,[]);g.get(k).push(it);}return [...g.values()];}
+const porData=(a,b)=>(a.data||'').localeCompare(b.data||'')||(+a.vaga||0)-(+b.vaga||0);
+function motivoApres(it){
+  const d=it.dias?pad(it.dias)+' ('+extenso(it.dias)+') dias de':'';
+  if(it.sub==='FERIAS')return 'por término de '+(d?d+' ':'')+'férias regulamentares relativas ao ano de '+(it.anoRef||parseISO(it.data||'2026-01-01').getFullYear());
+  if(LIC_NOME[it.sub])return 'por término de '+(d?d+' ':'')+LIC_NOME[it.sub];
+  return (it.desc||'').replace(/^(apresent\w*-se|apresentou-se|apresentaram-se)\s*/i,'').replace(/,?\s*(o|os)\s+ME'?s?\s+abaixo\s+nominados?:?$/i,'').trim();
+}
+function gerarNota(st){
+  const Q=st.q, itens=st.itens.filter(i=>i.ok!==false);
+  const B=[]; const assunto=[];
+  const P=(s,cls)=>B.push({t:s,c:cls||'p'});
+  const H=s=>B.push({t:s,c:'h'});
+  const L=(its,fmt)=>B.push({t:its.map(fmt),c:'l',ids:its.map(i=>i.id)});
+  const refQO='tendo em vista o Quadro Organizacional do 1ºBBM, publicado no '+(st.cfg.bg||'BG nº 018 de 07 de maio de 2026');
+  const ofic=itens.filter(i=>ehOficial(i.posto)), praca=itens.filter(i=>!ehOficial(i.posto));
+  if(st.retificacao&&st.retificacao.trim()){assunto.push('Retificação de Nota Anterior');H('RETIFICAÇÃO DE NOTA ANTERIOR');st.retificacao.trim().split(/\n+/).forEach(x=>P(x));}
+  const blocoFerias=(lst,titulo)=>{ if(!lst.length)return; H(titulo);
+    for(const g of agrupar(lst.sort(porData),i=>i.data+'|'+i.dias+'|'+(i.anoRef||''))){const a=g[0];const n=g.length;
+      P('Em '+fmtMil(a.data)+', foram concedidos '+pad(a.dias||0)+' ('+extenso(a.dias||0)+') dias de férias regulamentares relativas ao ano de '+(a.anoRef||Q.ano)+', '+plural(n,'ao ME abaixo nominado:','aos ME’s abaixo nominados:'));L(g,linhaPessoa);}};
+  const blocoApres=(lst,titulo)=>{ if(!lst.length)return; H(titulo);
+    for(const g of agrupar(lst.sort(porData),i=>i.data+'|'+motivoApres(i))){const a=g[0],n=g.length;
+      P('Em '+fmtMil(a.data)+', '+plural(n,'apresentou-se ','apresentaram-se ')+motivoApres(a)+', '+plural(n,'o ME abaixo nominado:','os MEs abaixo nominados:'));L(g,linhaPessoa);}};
+  const blocoSubst=(lst,titulo)=>{ const d=lst.filter(i=>i.tipo==='DISP').sort(porData),a=lst.filter(i=>i.tipo==='ASSU').sort(porData); if(!d.length&&!a.length)return; H(titulo);
+    if(d.length){H('DISPENSA DE FUNÇÃO');P('Deixou de responder pela seguinte função, a contar da data mencionada, '+refQO+', '+plural(d.length,'o ME abaixo nominado:','os ME\'s abaixo nominados:'));L(d,linhaVaga);}
+    if(a.length){H('ASSUNÇÃO DE FUNÇÃO');P('Passou a responder pela seguinte função, a contar da data mencionada, '+refQO+', '+plural(a.length,'o ME abaixo nominado:','os ME\'s abaixo nominados:'));L(a,linhaVaga);}};
+  // oficiais
+  const oF=ofic.filter(i=>i.tipo==='FERIAS'),oA=ofic.filter(i=>i.tipo==='APRES'),oS=ofic.filter(i=>i.tipo==='DISP'||i.tipo==='ASSU');
+  const pS=praca.filter(i=>i.tipo==='DISP'||i.tipo==='ASSU');
+  const sOf=itens.filter(i=>(i.tipo==='DISP'||i.tipo==='ASSU')&&+i.vaga>=1&&+i.vaga<=8);
+  const sPr=itens.filter(i=>(i.tipo==='DISP'||i.tipo==='ASSU')&&!(+i.vaga>=1&&+i.vaga<=8));
+  blocoFerias(oF,'FÉRIAS DE OFICIAL'); blocoApres(oA,'APRESENTAÇÃO DE OFICIAL');
+  if(sOf.length){assunto.push('Substituição de Oficial');blocoSubst(sOf,'SUBSTITUIÇÃO DE OFICIAL');}
+  if(sPr.length){assunto.push('Substituição de Praça');blocoSubst(sPr,'SUBSTITUIÇÃO DE PRAÇA');}
+  const pA=praca.filter(i=>i.tipo==='APRES'); if(pA.length||oA.length)assunto.push('Apresentação de Praça');
+  blocoApres(pA,'APRESENTAÇÃO DE PRAÇA');
+  const pL=praca.filter(i=>i.tipo==='LIC').concat(ofic.filter(i=>i.tipo==='LIC'));
+  if(pL.length){assunto.push('Licença de Praça');H('LICENÇA DE PRAÇA – CONCESSÃO');
+    for(const g of agrupar(pL.sort(porData),i=>i.data+'|'+i.dias+'|'+i.sub)){const a=g[0],n=g.length;
+      P('Em '+fmtMil(a.data)+', foram concedidos '+pad(a.dias||0)+' ('+extenso(a.dias||0)+') dias de '+(LIC_NOME[a.sub]||a.sub)+', '+plural(n,'ao ME abaixo nominado:','aos ME’s abaixo nominados:'));L(g,linhaPessoa);}}
+  const pF=praca.filter(i=>i.tipo==='FERIAS'); if(pF.length||oF.length)assunto.push('Férias de Praça');
+  blocoFerias(pF,'FÉRIAS DE PRAÇA – CONCESSÃO');
+  const pD=itens.filter(i=>i.tipo==='DESL');
+  if(pD.length){assunto.push('Desligamento de Praça');H('DESLIGAMENTO');
+    for(const g of agrupar(pD.sort(porData),i=>i.data+'|'+i.desc)){const a=g[0],n=g.length;P('Em '+fmtMil(a.data)+', '+plural(n,'foi desligado o militar abaixo nominado','foram desligados os militares abaixo nominados')+limpaMotivo(a.desc,' devido ao fim do contrato com o CBMRS')+':');L(g,linhaPessoa);}}
+  const pC=itens.filter(i=>i.tipo==='CONV');
+  if(pC.length){assunto.push('Convocação de Praça');H('CONVOCAÇÃO DE PRAÇA');
+    for(const g of agrupar(pC.sort(porData),i=>i.data+'|'+chaveNome(i.desc))){const a=g[0],n=g.length;P('Em '+fmtMil(a.data)+', '+plural(n,'foi convocado','foram convocados')+limpaMotivo(a.desc,'')+', '+plural(n,'o ME abaixo nominado:','os ME’s abaixo nominados:'));L(g,linhaPessoa);}}
+  const outros=itens.filter(i=>['CERT','ELOG','OUTRO','TRANSF'].includes(i.tipo));
+  if(outros.some(i=>i.tipo==='CERT'))assunto.push('Certificado');
+  if(outros.some(i=>i.tipo==='ELOG'))assunto.push('Elogio');
+  for(const tp of [['TRANSF','TRANSFERÊNCIA / CLASSIFICAÇÃO'],['CERT','PUBLICAÇÃO DE CERTIFICADO'],['ELOG','ELOGIO'],['OUTRO','OUTRAS ALTERAÇÕES']]){
+    const l=outros.filter(i=>i.tipo===tp[0]); if(!l.length)continue; H(tp[1]);
+    for(const it of l){ if(it.livre||!it.nome)B.push({t:it.desc,c:'p',ids:[it.id]}); else {P((it.data?'Em '+fmtMil(it.data)+', ':'')+it.desc);L([it],linhaPessoa);} } }
+  return {assunto,blocos:B};
+}
+function limpaMotivo(desc,padrao){
+  let s=(desc||'').replace(/^(foi|foram)\s+(convocad|desligad)\w*\s*/i,'').replace(/,?\s*(o|os)\s+(ME|militar|militares|Bombeiros Militares)[^:]*:?$/i,'').replace(/[,:\s]+$/,'').trim();
+  if(!s)return padrao; return ' '+s.replace(/^(para|devido|como)/i,x=>x.toLowerCase());
+}
+function linhaVaga(it){return 'Em '+fmtMil(it.data)+' na vaga '+pad(it.vaga||'??')+' ('+(it.vagaTxt||'?')+'), o '+linhaPessoa(it);}
+
+// ---------- AUDITORIA ----------
+function auditar(st){
+  const Q=st.q, I=[], itens=st.itens.filter(i=>i.ok!==false);
+  const add=(lvl,cat,msg,ref)=>I.push({lvl,cat,msg,ref});
+  const dentro=d=>d&&d>=Q.ini&&d<=Q.fim;
+  const base=st.base||{};
+  const porNome={}; for(const id in base){porNome[chaveNome(base[id].nome)]=id;}
+  // 1. identificação
+  for(const it of itens){ if(it.livre)continue;
+    if(!it.idf){add('erro','Id Func','Sem Id Func: '+it.nome,it.id);continue;}
+    if(!/^\d{7}$/.test(it.idf))add('erro','Id Func','Id Func com '+it.idf.length+' dígitos ('+it.idf+') — '+it.nome,it.id);
+    const b=base[it.idf];
+    if(b){const a=chaveNome(b.nome),c=chaveNome(it.nome);const ta=new Set(a.split(' ')),tc=c.split(' ');const comum=tc.filter(x=>x.length>2&&ta.has(x)).length;
+      if(comum<2&&a!==c)add('erro','Id Func','Id Func '+it.idf+' pertence a '+b.posto+' '+b.nome+', mas na nota está '+it.nome,it.id);
+      else if(b.posto&&it.posto&&b.posto.split(' ')[0]+b.posto.split(' ')[1]!==it.posto.split(' ')[0]+it.posto.split(' ')[1]&&!/PME|TEMP/.test(b.posto+it.posto))add('alerta','Posto',it.nome+': posto na nota "'+it.posto+'", na base "'+b.posto+'"',it.id);}
+    else{const idN=porNome[chaveNome(it.nome)];
+      if(idN&&idN!==it.idf)add('erro','Id Func',it.nome+': Id Func na nota '+it.idf+', na base '+idN,it.id);
+      else if(!idN)add('info','Base',it.nome+' ('+it.idf+') não está na base de efetivo — conferir e aprender',it.id);}
+    if(it.data&&!dentro(it.data))add(it.data<Q.ini?'alerta':'erro','Período',fmtMil(it.data)+' fora da quinzena ('+tipoNome(it.tipo)+' · '+it.nome+') — atraso de nota anterior ou retificação?',it.id);
+    if(!it.data)add('erro','Data','Sem data: '+tipoNome(it.tipo)+' · '+it.nome,it.id);
+    if(['FERIAS','LIC'].includes(it.tipo)&&!it.dias)add('erro','Dias','Sem quantidade de dias: '+it.nome,it.id);
+    if((it.tipo==='DISP'||it.tipo==='ASSU')&&!it.vaga)add('erro','Vaga','Sem número de vaga: '+it.nome,it.id);
+  }
+  // duplicados
+  const vis={}; for(const it of itens){if(it.livre)continue;const k=it.tipo+'|'+it.idf+'|'+it.data+'|'+it.vaga;if(vis[k])add('alerta','Duplicado',tipoNome(it.tipo)+' de '+it.nome+' em '+fmtMil(it.data)+' aparece em '+pelNome(vis[k].pel)+' e '+pelNome(it.pel),it.id);else vis[k]=it;}
+  // 2. férias × confirmação
+  const fer=(st.ferias||[]);
+  for(const r of fer){
+    const conf=!/N[ÃA]O/i.test(r.sit||'');
+    const itF=itens.find(i=>i.tipo==='FERIAS'&&i.idf===r.idf&&i.data===r.ini);
+    const itAny=itens.find(i=>i.tipo==='FERIAS'&&i.idf===r.idf);
+    if(dentro(r.ini)){
+      if(conf&&!itAny)add('alerta','Férias','Confirmada na planilha e ausente das notas: '+r.posto+' '+r.nome+' ('+pelNome(r.pel)+') '+fmtBR(r.ini)+' a '+fmtBR(r.fim)+', '+r.dias+' dias');
+      if(conf&&itAny&&!itF)add('alerta','Férias',r.nome+': início na nota '+fmtMil(itAny.data)+', na planilha '+fmtMil(r.ini),itAny.id);
+      if(itF&&r.dias&&+itF.dias!==+r.dias)add('erro','Férias',r.nome+': '+itF.dias+' dias na nota × '+r.dias+' na planilha',itF.id);
+      if(!conf&&itAny)add('alerta','Férias',r.nome+' está NÃO CONFIRMO na planilha ('+(r.obs||'sem obs')+') mas consta concessão na nota',itAny.id);
+      if(!conf&&!itAny)add('info','Férias','NÃO CONFIRMO: '+r.nome+' — '+(r.obs||'confirmar nova data'));
+    }
+    const volta=r.fim?addDias(r.fim,1):'';
+    if(conf&&dentro(volta)&&!itens.find(i=>i.tipo==='APRES'&&i.idf===r.idf))add('alerta','Apresentação','Apresentação esperada em '+fmtMil(volta)+' (fim de férias pela planilha): '+r.posto+' '+r.nome);
+  }
+  for(const it of itens.filter(i=>i.tipo==='FERIAS'&&dentro(i.data)))
+    if(fer.length&&!fer.find(r=>r.idf===it.idf))add('alerta','Férias',it.nome+': concessão na nota não consta na planilha de Confirmação de Férias',it.id);
+  // 3. pendências de quinzenas anteriores (histórico)
+  for(const h of (st.historico||[])){ if(!h.dias||!h.data)continue; const volta=addDias(h.data,+h.dias);
+    if(dentro(volta)&&!itens.find(i=>i.tipo==='APRES'&&i.idf===h.idf)&&!fer.find(r=>r.idf===h.idf&&addDias(r.fim,1)===volta))
+      add('alerta','Apresentação','Pendente de nota anterior ('+h.ref+'): '+h.posto+' '+h.nome+' — '+(h.tipo==='LIC'?h.sub:'férias')+' de '+h.dias+' dias desde '+fmtMil(h.data)+' → apresentação em '+fmtMil(volta)); }
+  for(const h of (st.historico||[])){const r=fer.find(r=>r.idf===h.idf&&r.ini===h.data);
+    if(h.tipo==='FERIAS'&&r&&r.dias&&+r.dias!==+h.dias)add('erro','Férias','Divergência: '+h.ref+' publicou '+h.dias+' dias de férias de '+h.nome+' a contar de '+fmtMil(h.data)+', a planilha de confirmação tem '+r.dias+' dias ('+fmtBR(r.ini)+' a '+fmtBR(r.fim)+') — retificar?');}
+  for(const it of itens.filter(i=>i.tipo==='APRES'&&i.dias&&i.data)){const ini=addDias(it.data,-it.dias);
+    const ok=(st.historico||[]).some(h=>h.idf===it.idf&&h.data===ini)||itens.some(i=>i.idf===it.idf&&i.data===ini)||fer.some(r=>r.idf===it.idf&&r.ini===ini)||(st.afast||[]).some(r=>r.idf===it.idf&&r.ini===ini);
+    if(!ok&&(st.historico||[]).length)add('info','Apresentação',it.nome+': término de '+it.dias+' dias em '+fmtMil(it.data)+' → início seria '+fmtMil(ini)+', não localizado nas notas/planilhas',it.id);}
+  // 4. afastamentos (LTS etc.)
+  for(const r of (st.afast||[])){
+    if(!/LTS|LE\b|LNJ|LPA|LFC/i.test(r.tipo||''))continue;
+    if(dentro(r.ini)&&!itens.find(i=>i.tipo==='LIC'&&i.idf===r.idf)&&!(st.historico||[]).find(h=>h.idf===r.idf&&h.data===r.ini))add('alerta','Licença','Controle de afastamentos: '+r.tipo+' de '+r.dias+' dias a contar de '+fmtMil(r.ini)+' — '+r.nome+' ('+pelNome(r.pel)+') não consta nas notas');
+    const v=r.fim?addDias(r.fim,1):''; if(dentro(v)&&!itens.find(i=>i.tipo==='APRES'&&i.idf===r.idf))add('alerta','Apresentação','Fim de '+r.tipo+' em '+fmtBR(r.fim)+' → apresentação esperada em '+fmtMil(v)+': '+r.nome);
+  }
+  for(const it of itens.filter(i=>i.tipo==='LIC'&&i.sub==='LTS'))
+    if((st.afast||[]).length&&!(st.afast||[]).find(r=>r.idf===it.idf))add('alerta','Licença',it.nome+': LTS na nota sem ata/atestado no Controle de Afastamentos',it.id);
+  // 5. quadro organizacional
+  const qo=st.qo||[]; const vagaQO=n=>qo.find(v=>+v.n===+n);
+  const ocup={}; for(const v of qo)ocup[+v.n]={id:v.idOcup,nome:v.ocup};
+  const subs=itens.filter(i=>i.tipo==='DISP'||i.tipo==='ASSU').sort((a,b)=>(a.data||'').localeCompare(b.data||'')||(a.tipo==='DISP'?-1:1));
+  for(const it of subs){const v=vagaQO(it.vaga);
+    if(!v){if(it.vaga)add('erro','Vaga','Vaga '+it.vaga+' não existe no Quadro Organizacional',it.id);continue;}
+    if(v.pel&&it.pel&&v.pel!==it.pel&&!['AR'].includes(it.pel))add('alerta','Vaga','Vaga '+v.n+' é de '+pelNome(v.pel)+', lançada pela nota de '+pelNome(it.pel),it.id);
+    const o=ocup[+v.n];
+    if(it.tipo==='DISP'){ if(o&&o.id&&o.id!==it.idf)add('alerta','Vaga','Dispensa de '+it.nome+' na vaga '+v.n+', mas o QO mostra '+o.nome+' ('+o.id+') ocupando',it.id); ocup[+v.n]={id:'',nome:''};}
+    else{ if(o&&o.id&&o.id!==it.idf&&o.id!==v.idTit)add('alerta','Vaga','Assunção de '+it.nome+' na vaga '+v.n+' sem dispensa de '+o.nome+' (ocupante atual)',it.id);
+      if(v.idTit===it.idf)add('info','Vaga',it.nome+' é o titular da vaga '+v.n+' — retorno do titular costuma ir só como dispensa do substituto',it.id);
+      if(ehOficial(it.posto)===false&&/TEN/.test(v.func||'')&&/^SD/.test(it.posto))add('info','Vaga','Soldado assumindo vaga de oficial ('+v.n+'): '+it.nome,it.id);
+      ocup[+v.n]={id:it.idf,nome:it.nome};}
+    if(!it.vagaTxt)add('alerta','Vaga','Vaga '+v.n+' sem motivo entre parênteses (ex.: "Visto Férias tit. - '+v.titular+'")',it.id);
+  }
+  // titular afastado sem substituto / retorno sem dispensa
+  for(const it of itens.filter(i=>i.tipo==='FERIAS'||i.tipo==='LIC')){const v=qo.find(q=>q.idTit===it.idf);
+    if(v&&!subs.find(s=>s.tipo==='ASSU'&&+s.vaga===+v.n))add('info','Vaga',it.nome+' (titular da vaga '+v.n+') afastado — nenhuma assunção lançada nessa vaga',it.id);}
+  for(const it of itens.filter(i=>i.tipo==='APRES')){const v=qo.find(q=>q.idTit===it.idf);
+    if(v&&v.idOcup&&v.idOcup!==it.idf&&!subs.find(s=>s.tipo==='DISP'&&+s.vaga===+v.n))add('alerta','Vaga','Retorno do titular '+it.nome+' (vaga '+v.n+'): falta a dispensa de '+v.ocup,it.id);}
+  // 6. notas recebidas
+  for(const p of PELOTOES.filter(p=>p.cia>0))if(!(st.notas||[]).some(n=>n.pel===p.k))add('alerta','Notas','Nota do pelotão '+p.n+' ainda não recebida');
+  return I;
+}
+function tipoNome(t){return {FERIAS:'Férias',APRES:'Apresentação',LIC:'Licença',DISP:'Dispensa de função',ASSU:'Assunção de função',CONV:'Convocação',DESL:'Desligamento',CERT:'Certificado',ELOG:'Elogio',TRANSF:'Transferência',OUTRO:'Outro'}[t]||t;}
+function pelNome(k){const p=PELOTOES.find(p=>p.k===k);return p?p.n:(k||'—');}
+
+// ---------- leitura de planilhas coladas/importadas ----------
+function lerLinhasPlanilha(rows,kind){
+  const out=[]; let pelCtx='';
+  for(const r0 of rows){const r=r0.map(c=>String(c==null?'':c).trim());
+    const linha=r.join(' ');
+    const pc=PELOTOES.find(p=>r.some(c=>p.re.test(c)&&c.length<25));
+    const idf=r.find(c=>/^\d{6,8}$/.test(c)); if(!idf)continue;
+    const datas=r.map(c=>{const m=c.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?iso(new Date(+m[3],+m[2]-1,+m[1])):''}).filter(Boolean);
+    const nome=r.filter(c=>/^[A-Za-zÀ-ÿ' .]{8,}$/.test(c)&&!/CONFIRMO|INCAPAZ|APTO|TEMPORARIAMENTE/i.test(c)&&!PELOTOES.some(p=>p.re.test(c)&&c.length<20)).sort((a,b)=>b.length-a.length)[0]||'';
+    const posto=r.find(c=>/^(1|2|3)\s*º?\s*(Sgt|Ten)|^Sd|^Sdt|^Cap/i.test(c))||'';
+    const pel=pc?pc.k:pelCtx;
+    if(kind==='ferias'){
+      const sit=r.find(c=>/CONFIRMO/i.test(c))||'';
+      const dias=r.find(c=>/^\d{1,2}$/.test(c)&&+c>0&&+c<=60)||'';
+      out.push({idf,nome:nome.toUpperCase(),posto:posto?normPosto(posto):'',pel,ini:datas[0]||'',fim:datas[1]||'',dias:dias?+dias:'',sit,obs:r[r.indexOf(sit)+1]||''});
+    } else {
+      const tipo=(r.find(c=>/^(LTS|DEFIM|LPA|LE|LNJ|LFC|LTSPF|DISPENSA)/i.test(c))||'').toUpperCase();
+      const dm=r.find(c=>/^\d{1,3}\s*dias?/i.test(c)); const parecer=r.find(c=>/APTO|INCAPAZ/i.test(c))||'';
+      out.push({idf,nome:nome.toUpperCase(),posto:posto?normPosto(posto):'',pel,atend:datas[0]||'',ini:datas[1]||'',fim:datas[2]||'',dias:dm?parseInt(dm):'',tipo,parecer});
+    }
+  }
+  return out;
+}
+function tsvParaLinhas(txt){return txt.replace(/\r/g,'').split('\n').map(l=>l.includes('\t')?l.split('\t'):l.split(/;|,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(c=>c.replace(/^"|"$/g,'')));}
+
+if(false)module.exports={sugerirVagaTxt,completarItens,parseNota,gerarNota,auditar,quinzena,lerLinhasPlanilha,tsvParaLinhas,normPosto,extenso,fmtMil};
+
+// ===== DADOS DE PARTIDA (estado após a Nota 033 – 1ª Quinz. Nov/26) =====
+const SEED_QO_TXT=``;
+const SEED_BASE_TXT=``;
+// concessões publicadas em notas anteriores (geram apresentações esperadas)
+const SEED_HIST_TXT=``;
+// Planilha "Confirmação FÉRIAS 2026 - CIABM", aba Novembro - 2026
+const SEED_FERIAS_NOV=``;
+// Planilha "CONTROLE DE AFASTAMENTOS CIA", aba NOV_2026
+const SEED_AFAST_NOV=``;
+function brISO(s){const m=(s||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?m[3]+'-'+m[2]+'-'+m[1]:'';}
+function seedQO(){return SEED_QO_TXT.split('\n').filter(Boolean).map(l=>{const c=l.split('|');return {n:+c[0],pel:c[1],grupo:c[2],func:c[3],titular:c[4],idTit:c[5],ocup:c[6],idOcup:c[7]||''};});}
+function seedBase(){const b={};SEED_BASE_TXT.split('\n').filter(Boolean).forEach(l=>{const c=l.split('|');b[c[0]]={posto:c[1],nome:c[2]};});return b;}
+function seedHist(){return SEED_HIST_TXT.split('\n').filter(Boolean).map(l=>{const c=l.split('|');return {tipo:c[0],data:c[1],dias:+c[2],sub:c[3],posto:c[4],nome:c[5],idf:c[6],ref:c[7]};});}
+function seedFerias(){return SEED_FERIAS_NOV.split('\n').filter(Boolean).map(l=>{const c=l.split('|');return {pel:c[0],idf:c[1],posto:normPosto(c[2]),nome:c[3].toUpperCase(),ini:brISO(c[4]),fim:brISO(c[5]),dias:+c[6],sit:c[7],obs:c[8]||''};});}
+function seedAfast(){return SEED_AFAST_NOV.split('\n').filter(Boolean).map(l=>{const c=l.split('|');return {pel:c[0],idf:c[1],posto:normPosto(c[2]),nome:c[3].toUpperCase(),atend:brISO(c[4]),ini:brISO(c[5]),fim:brISO(c[6]),dias:+c[7],tipo:c[8],parecer:c[9]};});}
+if(false)module.exports={seedQO,seedBase,seedHist,seedFerias,seedAfast};
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3200);};
+const hoje=()=>{const d=new Date();return iso(d);};
+
+// ---------- estado ----------
+const DEF_CFG={bg:'BG nº 018 de 07 de maio de 2026',sig1:'GUILHERME KERBER GIACOMONI - CAP QOEM\nComandante da 1ª CiaBM',sig2:'JOÃO RODOLFO FAGUNDES DA SILVEIRA - CAP QOEM\nComandante da 2ª CiaBM',prox:34};
+let G=null; // global: cfg, base, qo, historico, quinz:{key:{...}}
+function novoGlobal(){return {v:1,cfg:{...DEF_CFG},base:seedBase(),qo:seedQO(),historico:seedHist(),atual:{ano:2026,mes:11,q:2},quinz:{'2026-11-Q2':{notas:[],itens:[],ferias:seedFerias(),afast:seedAfast(),numero:34,data:'',retificacao:''}}};}
+let db=null; const LS='notaBI_CiaBM_v1';
+function salvarLocal(){try{localStorage.setItem(LS,JSON.stringify(G));}catch(e){}}
+let tSave=null; function salvar(){salvarLocal();clearTimeout(tSave);tSave=setTimeout(salvarDB,900);}
+async function salvarDB(){ if(!db)return; try{ await db.doc('estado/principal').set({json:JSON.stringify(G),em:Date.now()}); }catch(e){} }
+function carregarLocal(){try{const s=localStorage.getItem(LS);if(s)return JSON.parse(s);}catch(e){}return null;}
+G=carregarLocal()||novoGlobal();
+
+function Q(){const a=G.atual;return quinzena(a.ano,a.mes,a.q);}
+function QS(){const k=Q().key; if(!G.quinz[k]){const ant=Object.keys(G.quinz).sort().pop();G.quinz[k]={notas:[],itens:[],ferias:[],afast:[],numero:G.cfg.prox,data:'',retificacao:''};
+  // reaproveita planilhas do mesmo mês
+  const mesmo=Object.keys(G.quinz).find(x=>x!==k&&x.slice(0,7)===k.slice(0,7)); if(mesmo){G.quinz[k].ferias=G.quinz[mesmo].ferias.slice();G.quinz[k].afast=G.quinz[mesmo].afast.slice();}}
+  return G.quinz[k];}
+function ST(){const s=QS();return {q:Q(),itens:s.itens,notas:s.notas,ferias:s.ferias,afast:s.afast,base:G.base,qo:G.qo,historico:G.historico,cfg:G.cfg,retificacao:s.retificacao};}
+let ISS=[]; function recalc(){const st=ST();completarItens(st);ISS=auditar(st);}
+
+// ---------- cabeçalho / abas ----------
+const TABS=[['mesa','Mesa de trabalho'],['lanc','Lançamentos'],['aud','Auditoria'],['qo','Quadro Organizacional'],['plan','Planilhas'],['nota','Nota da CIA']];
+$('#tabs').innerHTML=TABS.map(t=>`<button class="tab" role="tab" id="t-${t[0]}" data-v="${t[0]}">${t[1]}<span class="bd" id="b-${t[0]}" hidden></span></button>`).join('');
+function abrir(v){$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render();}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)abrir(b.dataset.v);});
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(TABS.some(t=>t[0]===v))abrir(v);});
+$('#selMes').innerHTML=MESES_NOME.map((m,i)=>`<option value="${i+1}">${cap1(m)}</option>`).join('');
+function syncSel(){$('#selMes').value=G.atual.mes;$('#selAno').value=G.atual.ano;$('#selQ').value=G.atual.q;}
+['#selMes','#selAno','#selQ'].forEach(s=>$(s).addEventListener('change',()=>{G.atual={ano:+$('#selAno').value,mes:+$('#selMes').value,q:+$('#selQ').value};QS();salvar();render();}));
+const pelOpts=(sel,todos)=>(todos?`<option value="">${todos}</option>`:'')+PELOTOES.map(p=>`<option value="${p.k}" ${p.k===sel?'selected':''}>${esc(p.n)}</option>`).join('');
+
+// ---------- mesa de trabalho ----------
+const PASTAS=PELOTOES.filter(p=>p.cia>0).concat([{k:'AR',n:'S.Cmdo / Auto-Resgate / CIA',cia:0}]);
+let ultimoNovo=new Set();
+function renderMesa(){const q=Q(),s=QS();
+  $('#pTitulo').textContent=q.rot.replace('Quinz.','Quinzena de');$('#pPeriodo').textContent=fmtBR(q.ini)+' a '+fmtBR(q.fim);
+  $('#mNum').value=s.numero||G.cfg.prox;$('#mData').value=s.data||'';$('#mBG').value=G.cfg.bg;
+  const e=ISS.filter(i=>i.lvl==='erro').length,al=ISS.filter(i=>i.lvl==='alerta').length;const rec=PELOTOES.filter(p=>p.cia>0&&s.notas.some(n=>n.pel===p.k)).length;
+  $('#kpis').innerHTML=`<div><b>${rec}/8</b><span>pelotões</span></div><div><b>${s.itens.length}</b><span>lançamentos</span></div><div class="${e?'er':'ok'}"><b>${e}</b><span>erros</span></div><div class="${al?'al':'ok'}"><b>${al}</b><span>alertas</span></div>`;
+  const nivelNota=n=>{const ids=new Set(s.itens.filter(i=>i.nid===n.id).map(i=>i.id));const l=ISS.filter(x=>ids.has(x.ref));return [l.filter(x=>x.lvl==='erro').length,l.filter(x=>x.lvl==='alerta').length];};
+  $('#pastas').innerHTML=PASTAS.map(p=>{const ns=s.notas.filter(n=>n.pel===p.k||(p.k==='AR'&&!PELOTOES.some(x=>x.cia>0&&x.k===n.pel)));const ok=ns.length>0;
+    return `<div class="pasta ${ok?'ok':''}" data-pel="${p.k}"><h3>${esc(p.n)}<span class="selo">${ok?'✓':'!'}</span></h3><div class="cia">${p.cia?p.cia+'ª CiaBM':'documentos avulsos'}</div>
+    ${ok?ns.map(n=>{const [ne,na]=nivelNota(n);const ni=s.itens.filter(i=>i.nid===n.id).length;return `<div class="doc" data-n="${n.id}"><div class="dn">${n.num?'Nota nº '+esc(n.num):'Nota s/ nº'}</div><div class="dm">${esc(n.nome)} · ${ni} lanç.${ne?` · <span class="e">${ne} erro${ne>1?'s':''}</span>`:''}${na?` · <span class="a">${na} alerta${na>1?'s':''}</span>`:''}</div>
+      <div class="ac"><button class="btn" data-a="ver">Texto</button><button class="btn" data-a="re">Reinterpretar</button>${sample?'<button class="btn au" data-a="ia">Claude</button>':''}${p.k==='AR'?`<select data-a="pel" aria-label="Pelotão">${pelOpts(n.pel)}</select>`:''}<button class="btn" data-a="del" aria-label="Remover">✕</button></div></div>`;}).join(''):`<div class="vazia">Aguardando nota</div>`}
+    <label class="add">+ ${ok?'outro documento':'soltar ou escolher arquivo'}<input type="file" multiple accept=".pdf,.docx,.txt" hidden data-pin="${p.k}"></label></div>`;}).join('');
+  const dia1=addDias(q.fim,1);
+  $('#prazo').innerHTML=`A nota da CIA é confeccionada <b>após o fim da quinzena</b> (a partir de ${fmtBR(dia1)}). Arquivo: <b>${esc(String(s.numero||G.cfg.prox).padStart(3,'0')+' - CIABM - '+q.rot)}</b>.${s.data?'':' Sem data definida: sai com a data de hoje.'}`;
+  const n=montarNota();$('#folhaMesa').innerHTML=n.html;
+  $('#mStatus').innerHTML=e?`<span style="color:var(--er);font-weight:600">${e} erro(s)</span>`:'<span style="color:var(--ok);font-weight:600">sem erros</span>';
+}
+// pastas: soltar arquivo direto na pasta do pelotão
+$('#pastas').addEventListener('dragover',e=>{const p=e.target.closest('.pasta');if(!p)return;e.preventDefault();e.stopPropagation();$$('.pasta.on').forEach(x=>x!==p&&x.classList.remove('on'));p.classList.add('on');});
+$('#pastas').addEventListener('dragleave',e=>{const p=e.target.closest('.pasta');if(p&&!p.contains(e.relatedTarget))p.classList.remove('on');});
+$('#pastas').addEventListener('drop',e=>{const p=e.target.closest('.pasta');if(!p)return;e.preventDefault();e.stopPropagation();p.classList.remove('on');receberArquivos(e.dataTransfer.files,p.dataset.pel==='AR'?'':p.dataset.pel);});
+$('#pastas').addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.pin!==undefined){receberArquivos(t.files,t.dataset.pin==='AR'?'':t.dataset.pin);t.value='';return;}
+  if(t.dataset.a==='pel'){const s=QS();const no=s.notas.find(x=>x.id===t.closest('.doc').dataset.n);no.pel=t.value;s.itens.filter(i=>i.nid===no.id).forEach(i=>i.pel=no.pel);salvar();render();}});
+$('#pastas').addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;const d=b.closest('.doc');const s=QS();const no=s.notas.find(x=>x.id===d.dataset.n);const a=b.dataset.a;
+  if(a==='ver'){const p=d.querySelector('pre');if(p)p.remove();else{const pre=document.createElement('pre');pre.textContent=no.texto;d.appendChild(pre);}}
+  if(a==='del'){s.notas=s.notas.filter(x=>x!==no);s.itens=s.itens.filter(i=>i.nid!==no.id);salvar();render();}
+  if(a==='re'){const r=parseNota(no.texto,{ano:Q().ano,pel:no.pel,origem:no.nome});r.itens.forEach(i=>{i.nid=no.id;if(i.vaga)i.vagaOrig=i.vagaTxt,i.vagaTxt=sugerirVagaTxt(i,G.qo);});s.itens=s.itens.filter(i=>i.nid!==no.id).concat(r.itens);marcarNovos(r.itens);salvar();render();toast(r.itens.length+' lançamento(s).');}
+  if(a==='ia'){b.disabled=true;b.textContent='lendo…';try{const its=await interpretarIA(no);its.forEach(i=>{i.nid=no.id;i.pel=i.pel||no.pel;if(i.vaga&&i.vagaTxt)i.vagaOrig=i.vagaTxt,i.vagaTxt=sugerirVagaTxt(i,G.qo);});s.itens=s.itens.filter(i=>i.nid!==no.id).concat(its);marcarNovos(its);salvar();render();toast('Claude interpretou '+its.length+' lançamento(s).');}catch(err){toast(err&&err.code==='rate_limited'?'Limite de uso atingido; tente em instantes.':'Não foi possível interpretar com Claude agora.');b.disabled=false;b.textContent='Claude';}}
+});
+function marcarNovos(its){ultimoNovo=new Set(its.map(i=>i.id));setTimeout(()=>{ultimoNovo=new Set();},2500);}
+$('#folhaMesa').addEventListener('click',e=>{const el=e.target.closest('[data-ref]');if(el)editar(el.dataset.ref.split(',')[0]);});
+$('#folha').addEventListener('click',e=>{const el=e.target.closest('[data-ref]');if(el)editar(el.dataset.ref.split(',')[0]);});
+$('#mNum').addEventListener('change',e=>{QS().numero=+e.target.value;salvar();render();});
+$('#mData').addEventListener('change',e=>{QS().data=e.target.value;salvar();render();});
+$('#mBG').addEventListener('change',e=>{G.cfg.bg=e.target.value;salvar();render();});
+$('#btnFechar').addEventListener('click',()=>{const s=QS(),q=Q();const inc=s.itens.filter(i=>i.ok!==false&&!i.livre);
+  if(!inc.length){toast('Nada para fechar nesta quinzena.');return;}
+  const ref='Nota '+String(s.numero).padStart(3,'0');
+  G.historico=G.historico.filter(h=>h.ref!==ref);
+  for(const i of inc.filter(i=>(i.tipo==='FERIAS'||i.tipo==='LIC')&&i.dias))G.historico.push({tipo:i.tipo,data:i.data,dias:+i.dias,sub:i.sub,posto:i.posto,nome:i.nome,idf:i.idf,ref});
+  for(const i of inc.filter(i=>i.tipo==='DISP'||i.tipo==='ASSU').sort((a,b)=>(a.data||'').localeCompare(b.data||'')||(a.tipo==='DISP'?-1:1))){const v=G.qo.find(v=>+v.n===+i.vaga);if(!v)continue;
+    if(i.tipo==='DISP'){if(!v.idOcup||v.idOcup===i.idf){v.ocup=v.idTit&&v.idTit!==i.idf?v.titular:'—';v.idOcup=v.idTit&&v.idTit!==i.idf?v.idTit:'';}}
+    else{v.ocup=i.posto.replace(/ QPBM| QTBM/,'')+' '+i.nome.split(' ').slice(-1)[0];v.idOcup=i.idf;}}
+  for(const i of inc)if(i.idf&&/^\d{7}$/.test(i.idf)&&!G.base[i.idf])G.base[i.idf]={posto:i.posto,nome:i.nome};
+  s.fechada=true; G.cfg.prox=Math.max(G.cfg.prox,(+s.numero||0)+1);
+  // avança para a próxima quinzena
+  const a=G.atual; G.atual=a.q===1?{ano:a.ano,mes:a.mes,q:2}:(a.mes===12?{ano:a.ano+1,mes:1,q:1}:{ano:a.ano,mes:a.mes+1,q:1}); QS().numero=G.cfg.prox;
+  salvar();syncSel();render();toast(ref+' fechada. Agora em '+Q().rot+'.');});
+
+// ---------- leitura de arquivos ----------
+async function lerArquivo(f){const ext=f.name.split('.').pop().toLowerCase();
+  if(ext==='pdf'){ if(!window.pdfjsLib)throw new Error('leitor de PDF indisponível');
+    const buf=await f.arrayBuffer();const pdf=await pdfjsLib.getDocument({data:buf}).promise;let out='';
+    for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p);const tc=await pg.getTextContent();let y=null;
+      for(const it of tc.items){const yy=Math.round(it.transform[5]);if(y!==null&&Math.abs(yy-y)>3)out+='\n';else if(y!==null)out+=' ';out+=it.str;y=yy;} out+='\n';}
+    return out;}
+  if(ext==='docx'){ if(!window.mammoth)throw new Error('leitor de .docx indisponível'); const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});return r.value;}
+  return await f.text();}
+async function receberArquivos(files,pel){for(const f of [...files]){try{const txt=await lerArquivo(f);adicionarNota(txt,f.name,pel||'');}catch(e){toast('Não consegui ler '+f.name+': '+e.message);}}}
+function adicionarNota(txt,nome,pel){const s=QS();const r=parseNota(txt,{ano:Q().ano,pel,origem:nome});
+  const nid='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  r.itens.forEach(i=>{i.nid=nid;if(i.vaga)i.vagaOrig=i.vagaTxt,i.vagaTxt=sugerirVagaTxt(i,G.qo);});
+  s.notas.push({id:nid,nome,pel:r.pel,num:r.numNota,texto:txt,em:Date.now()});s.itens.push(...r.itens);marcarNovos(r.itens);
+  salvar();render();toast((pelNome(r.pel)||nome)+': '+r.itens.length+' lançamento(s) interpretado(s).');}
+const drop=$('#drop');
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('on');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('on');}));
+drop.addEventListener('drop',e=>receberArquivos(e.dataTransfer.files));
+$('#fileIn').addEventListener('change',e=>{receberArquivos(e.target.files);e.target.value='';});
+$('#pastePel').innerHTML=pelOpts('','Pelotão: detectar automaticamente');
+$('#btnPaste').addEventListener('click',()=>{const t=$('#pasteTxt').value.trim();if(!t)return;adicionarNota(t,'Texto colado',$('#pastePel').value);$('#pasteTxt').value='';});
+
+let sample=null;
+async function interpretarIA(no){
+  const prompt=`Você é sargenteante do 1º BBM (CBMRS). Extraia TODAS as alterações de pessoal desta "Nota p/ BI" de pelotão. Responda SOMENTE um array JSON, um objeto por militar por evento, com as chaves:
+tipo: "FERIAS" (concessão de férias) | "APRES" (apresentação/retorno) | "LIC" (licença: LTS, LE, LNJ, LPA, LFC) | "DISP" (dispensa de função / deixou de responder) | "ASSU" (assunção de função / passou a responder) | "CONV" (convocação) | "DESL" (desligamento) | "CERT" | "ELOG" | "OUTRO"
+data: "AAAA-MM-DD" (ano ${Q().ano} se omitido); dias: número ou null; sub: para LIC a sigla (LTS/LE/LNJ/LPA/LFC); para APRES o motivo do afastamento que terminou ("FERIAS","LTS","LE","OUTRO")
+posto: ex. "SD QPBM","SD TEMP","2º SGT QPBM","1º TEN QTBM"; nome: NOME COMPLETO em maiúsculas; idf: Id Func só dígitos
+vaga: número da vaga do Quadro Organizacional (DISP/ASSU) ou null; vagaTxt: motivo entre parênteses (ex. "Visto Férias tit. - 2º Sgt Kanofre" ou "CARGO VAGO - 2º SGT")
+desc: para CONV/DESL/CERT/ELOG/OUTRO o texto do motivo; anoRef: ano das férias se citado.
+Não invente dados; deixe null o que não constar. Ignore titulares citados apenas dentro do parênteses da vaga.
+NOTA:
+"""${no.texto.slice(0,14000)}"""`;
+  let arr; try{arr=await sample.json(prompt,{modelTier:'default'});}catch(e){ if(e&&e.code)throw e; const r=await sample(prompt,{modelTier:'default'});const m=r.text.match(/\[[\s\S]*\]/);arr=JSON.parse(m?m[0]:'[]');}
+  if(!Array.isArray(arr))arr=arr&&Array.isArray(arr.itens)?arr.itens:[];
+  return arr.map(o=>({id:novoId(),tipo:String(o.tipo||'OUTRO').toUpperCase(),data:o.data||'',dias:o.dias||'',sub:o.sub||'',posto:o.posto?normPosto(o.posto):'',nome:String(o.nome||'').toUpperCase(),idf:String(o.idf||'').replace(/\D/g,''),vaga:o.vaga?String(o.vaga):'',vagaTxt:o.vagaTxt||'',desc:o.desc||'',anoRef:o.anoRef?String(o.anoRef):'',pel:no.pel,livre:!o.nome,ia:true}));
+}
+
+// ---------- lançamentos ----------
+const TIPOS=['FERIAS','APRES','LIC','DISP','ASSU','CONV','DESL','CERT','ELOG','TRANSF','OUTRO'];
+$('#fPel').innerHTML=pelOpts('','Todos os pelotões');$('#fTipo').innerHTML='<option value="">Todos os tipos</option>'+TIPOS.map(t=>`<option value="${t}">${tipoNome(t)}</option>`).join('');
+['#fPel','#fTipo','#fProb','#fBusca'].forEach(s=>$(s).addEventListener('input',renderLanc));
+let selId=null;
+function nivelItem(id){const l=ISS.filter(i=>i.ref===id).map(i=>i.lvl);return l.includes('erro')?'erro':l.includes('alerta')?'alerta':l.includes('info')?'info':'';}
+function renderLanc(){const s=QS();const fp=$('#fPel').value,ft=$('#fTipo').value,fr=$('#fProb').value,fb=chaveNome($('#fBusca').value);
+  const ord=TIPOS;const lst=s.itens.filter(i=>(!fp||i.pel===fp)&&(!ft||i.tipo===ft)&&(!fb||chaveNome(i.nome+' '+i.idf+' '+i.desc).includes(fb))&&(!fr||(fr==='erro'?nivelItem(i.id)==='erro':['erro','alerta'].includes(nivelItem(i.id)))))
+    .sort((a,b)=>ord.indexOf(a.tipo)-ord.indexOf(b.tipo)||(a.data||'').localeCompare(b.data||''));
+  $('#tblI tbody').innerHTML=lst.length?lst.map(i=>{const n=nivelItem(i.id);return `<tr data-id="${i.id}" class="${i.ok===false?'off':''} ${i.id===selId?'sel':''}"><td>${n?`<span class="flag ${n}" title="${n}"></span>`:''}</td><td><span class="tp ${i.tipo}">${tipoNome(i.tipo)}${i.sub&&i.tipo!=='APRES'?' '+esc(i.sub):''}</span>${i.ia?' <span class="sm mut">IA</span>':''}</td><td class="nowrap num">${i.data?fmtMil(i.data):'—'}</td><td>${i.nome?esc(i.posto+' '+i.nome):'<span class="mut">'+esc((i.desc||'').slice(0,90))+'</span>'}</td><td class="num">${esc(i.idf)}</td><td class="nowrap">${i.tipo==='DISP'||i.tipo==='ASSU'?'vaga '+esc(i.vaga||'?'):(i.dias?esc(i.dias)+' dias':'')}</td><td>${esc(pelNome(i.pel))}</td></tr>`;}).join(''):'<tr><td colspan="7" class="mut">Nenhum lançamento. Envie as notas na aba “Notas dos pelotões”.</td></tr>';}
+$('#tblI').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)editar(tr.dataset.id);});
+$('#btnNovo').addEventListener('click',()=>{const it={id:novoId(),tipo:'FERIAS',data:Q().ini,dias:15,posto:'SD QPBM',nome:'',idf:'',vaga:'',vagaTxt:'',pel:'',desc:'',sub:'',manual:true};QS().itens.push(it);salvar();editar(it.id);render();});
+function editar(id){selId=id;const it=QS().itens.find(i=>i.id===id);if(!it)return;const ed=$('#ed');const iss=ISS.filter(i=>i.ref===id);const b=G.base[it.idf];
+  ed.innerHTML=`<div class="row" style="justify-content:space-between"><h3>${tipoNome(it.tipo)} · ${esc(it.nome||'texto livre')}</h3><div class="row"><label class="sm"><input type="checkbox" id="eOk" ${it.ok!==false?'checked':''}> incluir na nota</label><button class="btn" id="eDel">Excluir</button><button class="btn pri" id="eFechar">Concluir</button></div></div>
+  <div class="iss">${iss.map(i=>`<div><span class="flag ${i.lvl}"></span>${esc(i.msg)}</div>`).join('')}${it.auto?`<div class="mut">• ${esc(it.auto)}</div>`:''}${b&&chaveNome(b.nome)!==chaveNome(it.nome)?`<div>Base: ${esc(b.posto+' '+b.nome)} <button class="btn" id="eBase" style="min-height:30px;padding:2px 10px">Usar nome da base</button></div>`:''}</div>
+  <div class="meta">
+   <label>Tipo<select data-f="tipo">${TIPOS.map(t=>`<option value="${t}" ${t===it.tipo?'selected':''}>${tipoNome(t)}</option>`).join('')}</select></label>
+   <label>Data<input type="date" data-f="data" value="${esc(it.data)}"></label>
+   <label>Dias<input type="number" data-f="dias" value="${esc(it.dias)}"></label>
+   <label>Licença / motivo do retorno<select data-f="sub">${['','FERIAS','LTS','LE','LNJ','LPA','LFC','OUTRO'].map(x=>`<option ${x===it.sub?'selected':''}>${x}</option>`).join('')}</select></label>
+   <label>Posto/Grad.<input data-f="posto" value="${esc(it.posto)}" list="dlPosto"></label>
+   <label class="wide">Nome completo<input data-f="nome" value="${esc(it.nome)}"></label>
+   <label>Id Func<input data-f="idf" value="${esc(it.idf)}" inputmode="numeric"></label>
+   <label>Pelotão<select data-f="pel">${pelOpts(it.pel,'—')}</select></label>
+   <label>Vaga<input data-f="vaga" value="${esc(it.vaga)}" inputmode="numeric"></label>
+   <label class="wide">Motivo da vaga (parênteses)<input data-f="vagaTxt" value="${esc(it.vagaTxt)}">${it.vagaOrig&&it.vagaOrig!==it.vagaTxt?`<span class="sm mut">Na nota do pelotão: ${esc(it.vagaOrig)}</span>`:''}</label>
+   <label>Ano das férias<input data-f="anoRef" value="${esc(it.anoRef)}" inputmode="numeric"></label>
+   <label class="wide">Texto / motivo (convocação, desligamento, certificado, elogio)<textarea data-f="desc">${esc(it.desc)}</textarea></label>
+  </div><datalist id="dlPosto">${['SD QPBM','SD TEMP','3º SGT QPBM','2º SGT QPBM','1º SGT QPBM','2º SGT PME','1º SGT PME','1º TEN QTBM','2º TEN QTBM','CAP QOEM'].map(x=>`<option value="${x}">`).join('')}</datalist>`;
+  ed.classList.add('on');
+  ed.querySelectorAll('[data-f]').forEach(el=>el.addEventListener('change',()=>{let v=el.value;const f=el.dataset.f;if(f==='nome')v=v.toUpperCase();if(f==='idf'){v=v.replace(/\D/g,'');const bb=G.base[v];if(bb&&!it.nome){it.nome=bb.nome;it.posto=bb.posto;}}if(f==='vaga'||f==='tipo'){it[f]=v;if(it.vaga&&(!it.vagaTxt||it.vagaTxt===it.vagaOrig))it.vagaTxt=sugerirVagaTxt(it,G.qo);}it[f]=f==='dias'?(v?+v:''):v;salvar();render();}));
+  $('#eOk').addEventListener('change',e=>{it.ok=e.target.checked;salvar();render();});
+  $('#eDel').addEventListener('click',()=>{const s=QS();s.itens=s.itens.filter(i=>i!==it);ed.classList.remove('on');selId=null;salvar();render();});
+  $('#eFechar').addEventListener('click',()=>{ed.classList.remove('on');selId=null;render();});
+  const eb=$('#eBase');if(eb)eb.addEventListener('click',()=>{it.nome=b.nome;it.posto=b.posto;salvar();editar(id);render();});
+  if(location.hash==='#lanc')renderLanc();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ed').classList.contains('on')){$('#ed').classList.remove('on');selId=null;render();}});
+
+// ---------- auditoria ----------
+$('#aInfo').addEventListener('change',renderAud);
+function renderAud(){const inf=$('#aInfo').checked;const l=ISS.filter(i=>inf||i.lvl!=='info');
+  if(!l.length){$('#aud').innerHTML='<div class="card aud-ok">Nenhuma pendência — nota pronta para assinatura.</div>';return;}
+  const cats=[...new Set(l.map(i=>i.cat))];const peso={erro:0,alerta:1,info:2};
+  $('#aud').innerHTML=cats.map(c=>{const it=l.filter(i=>i.cat===c).sort((a,b)=>peso[a.lvl]-peso[b.lvl]);return `<div class="agr"><h3>${esc(c)} <span class="tp">${it.length}</span></h3>${it.map(i=>`<div class="ai"><span class="lv ${i.lvl}">${i.lvl}</span><span>${esc(i.msg)}</span>${i.ref?`<button class="btn" data-ref="${i.ref}">Corrigir</button>`:'<span></span>'}</div>`).join('')}</div>`;}).join('');}
+$('#aud').addEventListener('click',e=>{const b=e.target.closest('[data-ref]');if(!b)return;abrir('lanc');editar(b.dataset.ref);});
+
+// ---------- planilhas ----------
+function renderPlan(){const s=QS();
+  $('#cFer').textContent='· '+s.ferias.length+' linhas';$('#cAf').textContent='· '+s.afast.length+' linhas';
+  $('#hFer').innerHTML=`<table class="mini"><tr><th>Pelotão</th><th>Militar</th><th>Período</th><th>Dias</th><th>Situação</th></tr>${s.ferias.map(r=>`<tr><td>${esc(pelNome(r.pel))}</td><td>${esc(r.nome)}<br><span class="mut">${esc(r.idf)}</span></td><td class="nowrap">${fmtBR(r.ini)}<br>${fmtBR(r.fim)}</td><td>${esc(r.dias)}</td><td>${esc(r.sit)}${r.obs?'<br><span class="mut">'+esc(r.obs)+'</span>':''}</td></tr>`).join('')}</table>`;
+  $('#hAf').innerHTML=`<table class="mini"><tr><th>Pelotão</th><th>Militar</th><th>Tipo</th><th>Período</th><th>Dias</th></tr>${s.afast.map(r=>`<tr><td>${esc(pelNome(r.pel))}</td><td>${esc(r.nome)}<br><span class="mut">${esc(r.idf)}</span></td><td>${esc(r.tipo)}</td><td class="nowrap">${fmtBR(r.ini)}<br>${fmtBR(r.fim)}</td><td>${esc(r.dias)}</td></tr>`).join('')}</table>`;
+  const bb=chaveNome($('#bBusca').value);const ids=Object.keys(G.base).filter(id=>!bb||chaveNome(id+' '+G.base[id].nome).includes(bb));
+  $('#cBase').textContent='· '+Object.keys(G.base).length+' militares';
+  $('#hBase').innerHTML=`<table class="mini"><tr><th>Id Func</th><th>Posto</th><th>Nome</th></tr>${ids.slice(0,300).map(id=>`<tr><td class="num">${esc(id)}</td><td class="nowrap">${esc(G.base[id].posto)}</td><td>${esc(G.base[id].nome)}</td></tr>`).join('')}</table>`;
+  $('#cHist').textContent='· '+G.historico.length;
+  $('#hHist').innerHTML=`<table class="mini"><tr><th>Nota</th><th>Tipo</th><th>Início</th><th>Dias</th><th>Retorno</th><th>Militar</th></tr>${G.historico.slice().reverse().map(h=>`<tr><td>${esc(h.ref)}</td><td>${h.tipo==='LIC'?esc(h.sub):'Férias'}</td><td class="nowrap">${fmtMil(h.data)}</td><td>${esc(h.dias)}</td><td class="nowrap">${fmtMil(addDias(h.data,+h.dias))}</td><td>${esc(h.posto+' '+h.nome)}</td></tr>`).join('')}</table>`;
+}
+$('#bBusca').addEventListener('input',renderPlan);
+function importar(kind,rows){const s=QS();const r=lerLinhasPlanilha(rows,kind);if(!r.length){toast('Nenhuma linha com Id Func encontrada.');return;}s[kind]=r;salvar();render();toast(r.length+' linhas importadas.');}
+$$('[data-imp]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.imp;const t=$(k==='ferias'?'#tFer':'#tAf').value;importar(k,tsvParaLinhas(t));}));
+$$('[data-lmp]').forEach(b=>b.addEventListener('click',()=>{QS()[b.dataset.lmp]=[];salvar();render();}));
+$$('[data-impf]').forEach(inp=>inp.addEventListener('change',async()=>{const f=inp.files[0];if(!f)return;const k=inp.dataset.impf;
+  try{let rows;if(/\.csv$/i.test(f.name))rows=tsvParaLinhas(await f.text());else{const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:false,raw:false});
+    const mes=MESES_NOME[Q().mes-1];const nm=wb.SheetNames.find(n=>semAcento(n).toLowerCase().includes(semAcento(mes).slice(0,3))&&n.includes(String(Q().ano)))||wb.SheetNames.find(n=>semAcento(n).toLowerCase().startsWith(semAcento(mes).slice(0,3)))||wb.SheetNames[0];
+    rows=XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:false,dateNF:'dd/mm/yyyy'});toast('Aba usada: '+nm);}
+  importar(k,rows);}catch(e){toast('Falha ao ler: '+e.message);} inp.value='';}));
+$('#btnBkC').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(G));toast('Backup copiado.');}catch(e){$('#tBk').value=JSON.stringify(G);toast('Backup colocado na caixa abaixo.');}});
+$('#btnBkR').addEventListener('click',()=>{try{const o=JSON.parse($('#tBk').value);if(!o.quinz||!o.qo)throw 0;G=o;salvar();syncSel();render();toast('Backup restaurado.');}catch(e){toast('Backup inválido.');}});
+let resetArm=0;$('#btnReset').addEventListener('click',e=>{if(Date.now()-resetArm>4000){resetArm=Date.now();e.target.textContent='Toque de novo para confirmar';return;}G=novoGlobal();salvar();syncSel();render();e.target.textContent='Zerar todos os dados';toast('Dados zerados.');});
+
+// ---------- nota final ----------
+function montarNota(){const s=QS(),q=Q();const st=ST();completarItens(st);const g=gerarNota(st);const d=s.data||hoje();const dd=parseISO(d);
+  const num=String(s.numero||G.cfg.prox).padStart(3,'0');
+  const linha=t=>esc(t).replace(/\?\?|\(\?\)/g,m=>`<span class="vz">${m}</span>`);
+  let h=`<div class="cab">ESTADO DO RIO GRANDE DO SUL<br>SECRETARIA DA SEGURANÇA PÚBLICA<br>CBMRS<br>1º BBM – “Cmdo Cel. Ângelo”<br>1ª e 2ª COMPANHIA DE BOMBEIRO MILITAR</div>
+  <p class="dir">Quartel em Porto Alegre, ${dd.getDate()} de ${MESES_NOME[dd.getMonth()]} de ${dd.getFullYear()}.</p>
+  <p class="ctr">Nota p/ BI nº ${num}/CiaBM/${q.ano}</p>
+  <p>Dos Cmts da 1ª e 2ª CiaBM<br>Ao Sr Cmt do 1º BBM</p>
+  <p>Assunto: ${g.assunto.length?g.assunto.map((a,i)=>esc(a)+(i<g.assunto.length-1?';':'.')).join('<br>&emsp;&emsp;&ensp;&nbsp;'):'—'}</p>`;
+  const cl=id=>{const n=nivelItem(id);return (n==='erro'?'l-erro':n==='alerta'?'l-alerta':'')+(ultimoNovo.has(id)?' novo':'');};
+  for(const b of g.blocos){if(b.c==='h')h+=`<h4>${esc(b.t)}</h4>`;else if(b.c==='l')h+=`<ul>${b.t.map((x,k)=>`<li data-ref="${esc(b.ids[k])}" class="${cl(b.ids[k])}">${linha(x)}</li>`).join('')}</ul>`;else h+=b.ids?`<p data-ref="${esc(b.ids[0])}" class="${cl(b.ids[0])}">${linha(b.t)}</p>`:`<p>${linha(b.t)}</p>`;}
+  const sg=x=>esc(x).replace(/\n/g,'<br>');
+  h+=`<div class="ass"><div>${sg(G.cfg.sig1)}</div><div>${sg(G.cfg.sig2)}</div></div>`;
+  const txt=['ESTADO DO RIO GRANDE DO SUL','SECRETARIA DA SEGURANÇA PÚBLICA','CBMRS','1º BBM – “Cmdo Cel. Ângelo”','1ª e 2ª COMPANHIA DE BOMBEIRO MILITAR','',`Quartel em Porto Alegre, ${dd.getDate()} de ${MESES_NOME[dd.getMonth()]} de ${dd.getFullYear()}.`,'',`Nota p/ BI nº ${num}/CiaBM/${q.ano}`,'','Dos Cmts da 1ª e 2ª CiaBM','Ao Sr Cmt do 1º BBM','','Assunto: '+g.assunto.join(';\n ')+'.',''];
+  for(const b of g.blocos){if(b.c==='h')txt.push('',b.t,'');else if(b.c==='l')txt.push(...b.t,'');else txt.push(b.t,'');}
+  txt.push('',G.cfg.sig1,'',G.cfg.sig2);
+  return {html:h,txt:txt.join('\n'),nome:num+' - CIABM - '+q.rot};}
+function renderNota(){const n=montarNota();$('#folha').innerHTML=n.html;const e=ISS.filter(i=>i.lvl==='erro').length;
+  $('#nStatus').innerHTML=e?`<span style="color:var(--er);font-weight:600">${e} erro(s) na auditoria</span>`:'<span style="color:var(--ok);font-weight:600">Auditoria sem erros</span>';
+  $('#sig1').value=G.cfg.sig1;$('#sig2').value=G.cfg.sig2;$('#retif').value=QS().retificacao||'';}
+$('#sig1').addEventListener('change',e=>{G.cfg.sig1=e.target.value;salvar();renderNota();});
+$('#sig2').addEventListener('change',e=>{G.cfg.sig2=e.target.value;salvar();renderNota();});
+$('#retif').addEventListener('change',e=>{QS().retificacao=e.target.value;salvar();renderNota();});
+async function copiarFmt(){const f=$('#folha').innerHTML?$('#folha'):$('#folhaMesa');try{if(window.ClipboardItem){const n=montarNota();await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([docHTML(n.html)],{type:'text/html'}),'text/plain':new Blob([n.txt],{type:'text/plain'})})]);toast('Nota copiada com formatação — cole no Google Docs ou Word.');return;}}catch(e){}
+  const r=document.createRange();r.selectNodeContents(f);const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');toast('Nota copiada.');}catch(e){toast('Selecione o texto e copie manualmente.');}s.removeAllRanges();}
+$$('#btnCopy,.js-copy').forEach(b=>b.addEventListener('click',copiarFmt));
+$('#btnCopyTxt').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(montarNota().txt);toast('Texto copiado.');}catch(e){toast('Não foi possível copiar.');}});
+function docHTML(body){return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page{size:21cm 29.7cm;margin:2.5cm 2cm 2cm 3cm}body{font:12pt "Times New Roman",serif;line-height:1.5}.cab,.ctr{text-align:center;font-weight:bold}.dir{text-align:right}h4{font:bold 12pt "Times New Roman";text-align:center;text-decoration:underline;margin:14pt 0 6pt}p{text-align:justify;margin:6pt 0}ul{list-style:none;margin:4pt 0 8pt 1cm;padding:0}.ass{margin-top:48pt}.ass div{text-align:center;margin-top:36pt}.vz{color:#b3261e;font-weight:bold}</style></head><body>${body.replace(/ data-ref="[^"]*"/g,'').replace(/ class="(l-erro|l-alerta|novo| )*"/g,'')}</body></html>`;}
+let downloads=null;
+async function baixarDoc(){const n=montarNota();const data='﻿'+docHTML(n.html);const nome=n.nome.replace(/[^\wÀ-ÿ .ºª-]/g,'')+'.doc';
+  if(downloads){try{await downloads.save({filename:nome,data:new Blob([data],{type:'application/msword'})});return;}catch(e){toast('Download não concluído.');return;}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/msword'}));a.download=nome;document.body.appendChild(a);a.click();a.remove();toast('Arquivo gerado: '+nome);}catch(e){toast('Use “Copiar formatado” e cole no Docs.');}}
+$$('#btnDoc,.js-doc').forEach(b=>b.addEventListener('click',baixarDoc));
+
+// ---------- quadro organizacional por abas ----------
+const QO_ABAS=[['BBM','1º BBM · SADM',v=>v.pel==='BBM'],['SC1','S.Cmdo 1ª Cia',v=>v.pel==='AR'&&/1ª/.test(v.grupo)],['ACORIANOS','Açorianos'],['TERESOPOLIS','Teresópolis'],['ASSUNCAO','Assunção'],['RESTINGA','Restinga'],['BELEMNOVO','Belém Novo'],['SC2','S.Cmdo 2ª Cia',v=>v.pel==='AR'&&/2ª/.test(v.grupo)],['FLORESTA','Floresta'],['PASSODAREIA',"Passo D'Areia"],['PARTENON','Partenon']].map(x=>({k:x[0],n:x[1],f:x[2]||(v=>v.pel===x[0])}));
+let qoAba='ACORIANOS';
+function movsVaga(n){return QS().itens.filter(i=>i.ok!==false&&(i.tipo==='DISP'||i.tipo==='ASSU')&&+i.vaga===+n).sort((a,b)=>(a.data||'').localeCompare(b.data||'')||(a.tipo==='DISP'?-1:1));}
+function afastTitular(v){if(!v.idTit)return '';const q=Q();
+  const h=G.historico.concat(QS().itens.filter(i=>i.ok!==false&&(i.tipo==='FERIAS'||i.tipo==='LIC')&&i.dias)).find(h=>h.idf===v.idTit&&h.data&&h.data<=q.fim&&addDias(h.data,+h.dias)>q.ini);
+  if(h)return (h.tipo==='LIC'?(h.sub||'licença'):'férias')+' até '+fmtMil(addDias(h.data,+h.dias-1));
+  const f=QS().ferias.find(r=>r.idf===v.idTit&&!/N[ÃA]O/i.test(r.sit||'')&&r.ini<=q.fim&&r.fim>=q.ini);return f?'férias até '+fmtMil(f.fim):'';}
+function renderQO(){
+  $('#qtabs').innerHTML=QO_ABAS.map(t=>{const c=G.qo.filter(t.f).reduce((s,v)=>s+movsVaga(v.n).length,0);return `<button class="qtab" role="tab" data-k="${t.k}" aria-selected="${t.k===qoAba}">${esc(t.n)}${c?`<span class="c">${c}</span>`:''}</button>`;}).join('');
+  const ab=QO_ABAS.find(t=>t.k===qoAba);const vs=G.qo.filter(ab.f).sort((a,b)=>a.n-b.n);
+  const st=v=>!v.idOcup||v.ocup==='—'?['vago','sem ocupante']:v.idOcup===v.idTit?['','titular']:/CARGO VAGO/.test(v.titular)?['sub','cargo vago · respondendo']:['sub','substituição'];
+  const tot=vs.length,tit=vs.filter(v=>v.idOcup&&v.idOcup===v.idTit).length,sub=vs.filter(v=>st(v)[0]==='sub').length,vz=vs.filter(v=>st(v)[0]==='vago').length,mv=vs.reduce((s,v)=>s+movsVaga(v.n).length,0);
+  const grupos=[...new Set(vs.map(v=>v.grupo))];
+  $('#qoBody').innerHTML=`<div class="qres"><span><b>${tot}</b>vagas</span><span><b>${tit}</b>com titular</span><span><b>${sub}</b>em substituição</span>${vz?`<span style="border-color:var(--er)"><b>${vz}</b>sem ocupante</span>`:''}<span style="border-color:var(--au)"><b>${mv}</b>alterações nesta quinzena</span></div>`+
+  grupos.map(g=>`<div class="qgr"><h3>${esc(g)}</h3><div class="vagas">${vs.filter(v=>v.grupo===g).map(v=>{const [c,t]=st(v);const ms=movsVaga(v.n);const af=afastTitular(v);
+    let oc={nome:v.ocup,id:v.idOcup};for(const m of ms){if(m.tipo==='DISP'){if(!oc.id||oc.id===m.idf)oc=v.idTit&&v.idTit!==m.idf&&!af?{nome:v.titular+' (retorno do titular)',id:v.idTit}:{nome:'—',id:''};}else oc={nome:m.posto.replace(/ QPBM| QTBM/,'')+' '+m.nome,id:m.idf};}
+    return `<div class="vg ${c}"><div class="hd"><span class="nn">${pad(v.n)}</span><span class="fn">${esc(v.func)}</span><span class="st">${t}</span></div>
+    <div><div class="k">Titular</div><div class="v">${esc(v.titular)}</div><div class="id">${esc(v.idTit||'—')}</div>${af?`<div class="tit-af">titular em ${esc(af)}</div>`:''}</div>
+    <div><div class="k">Ocupado por</div><div class="v">${esc(v.ocup||'—')}</div><div class="id">${esc(v.idOcup||'')}</div></div>
+    ${ms.length?`<div class="mov">${ms.map(m=>`<div data-ref="${esc(m.id)}"><span class="${m.tipo==='DISP'?'d':'a'}">${m.tipo==='DISP'?'Dispensa':'Assume'}</span> ${fmtMil(m.data)} · ${esc(m.posto.split(' ')[0]+' '+m.nome)}${nivelItem(m.id)==='erro'?' <span class="flag erro"></span>':nivelItem(m.id)==='alerta'?' <span class="flag alerta"></span>':''}</div>`).join('')}<div class="apos">após a nota: ${esc(oc.nome||'—')}</div></div>`:''}
+    <details><summary>editar vaga</summary><div class="meta">${[['titular','Titular'],['idTit','Id titular'],['ocup','Ocupado por'],['idOcup','Id ocupante']].map(f=>`<label>${f[1]}<input data-n="${v.n}" data-q="${f[0]}" value="${esc(v[f[0]])}"></label>`).join('')}</div></details></div>`;}).join('')}</div></div>`).join('');
+}
+$('#qtabs').addEventListener('click',e=>{const b=e.target.closest('.qtab');if(b){qoAba=b.dataset.k;renderQO();}});
+$('#qoBody').addEventListener('change',e=>{const t=e.target;if(!t.dataset.q)return;const v=G.qo.find(x=>+x.n===+t.dataset.n);v[t.dataset.q]=t.value;salvar();recalc();renderBadges();renderQO();});
+$('#qoBody').addEventListener('click',e=>{const el=e.target.closest('[data-ref]');if(el)editar(el.dataset.ref);});
+
+// ---------- render geral ----------
+function renderBadges(){const s=QS();const e=ISS.filter(i=>i.lvl==='erro').length,a=ISS.filter(i=>i.lvl==='alerta').length;
+  const set=(k,v,er)=>{const b=$('#b-'+k);b.hidden=!v;b.textContent=v;b.classList.toggle('er',!!er);};
+  set('mesa',PELOTOES.filter(p=>p.cia>0&&s.notas.some(n=>n.pel===p.k)).length+'/8',0);set('lanc',s.itens.length,0);set('aud',e||a,e>0);}
+function render(){recalc();renderBadges();const v=(location.hash||'#mesa').slice(1);
+  if(v==='mesa')renderMesa();if(v==='qo')renderQO();if(v==='lanc')renderLanc();if(v==='aud')renderAud();if(v==='plan')renderPlan();if(v==='nota')renderNota();}
+syncSel();QS();abrir(TABS.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):'mesa');
+
+// ---------- capacidades da plataforma (quando disponíveis) ----------
+if(window.claude&&claude.use){
+  claude.use('sample').then(s=>{if(s){sample=s;render();}}).catch(()=>{});
+  claude.use('downloads').then(d=>{downloads=d;}).catch(()=>{});
+  claude.use('db').then(async d=>{if(!d)return;db=d;const tm=setTimeout(()=>{},10000);try{const snap=await d.doc('estado/principal').get();clearTimeout(tm);const val=snap&&(snap.data?snap.data():snap);
+    if(val&&val.json){const o=JSON.parse(val.json);if(o&&o.quinz){G=o;salvarLocal();syncSel();render();toast('Dados sincronizados da nuvem.');}} else salvarDB();}catch(e){clearTimeout(tm);}}).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
