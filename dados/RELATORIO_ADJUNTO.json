@@ -1,12 +1,13 @@
 {
- "geradoEm": "2026-12-07T14:01:43.805Z",
+ "geradoEm": "2026-12-07T18:27:26.718Z",
  "periodo": {
   "inicio": "2026-12-06",
   "fim": "2026-12-07"
  },
- "fonte": "E193 — Parametrizado Geral (abrangência BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 54,
- "totalEmAndamento": 0,
+ "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
+ "totalFinalizadas": 55,
+ "totalEmAndamento": 6,
+ "totalPendentes": 6,
  "ocorrencias": [
   {
    "oc": "972471",
@@ -764,6 +765,104 @@
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
    "situacao": "finalizada"
+  },
+  {
+   "oc": "972846",
+   "data": "2026-12-07",
+   "hora": "09:58",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "TERESÓPOLIS",
+   "local": "AV TERESÓPOLIS",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "972943",
+   "data": "2026-12-07",
+   "hora": "14:20",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "CENTRO HISTÓRICO",
+   "local": "PRAÇA OSWALDO CRUZ",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "972950",
+   "data": "2026-12-07",
+   "hora": "14:34",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "VILA ASSUNÇÃO",
+   "local": "AV GUAIBA",
+   "viaturas": [
+    "ABT-0596"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "972953",
+   "data": "2026-12-07",
+   "hora": "14:40",
+   "tipo": "PRODUTOS PERIGOSOS",
+   "bairro": "TERESÓPOLIS",
+   "local": "R. ENG. LUDOLFO BOEHL",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "972954",
+   "data": "2026-12-07",
+   "hora": "14:44",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "CAVALHADA",
+   "local": "RUA ESTEIO",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "972960",
+   "data": "2026-12-07",
+   "hora": "14:56",
+   "tipo": "INCÊNDIO",
+   "bairro": "BOM JESUS",
+   "local": "RUA CARUMBÉ",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "972964",
+   "data": "2026-12-07",
+   "hora": "15:04",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "CRISTAL",
+   "local": "R CEL MASSOT",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
   }
  ]
 }
