@@ -1163,7 +1163,7 @@ function processarCSVMes(txt, refMes){
 
   return {
     total: vistas.size, porNatureza, detalheHoje, vtrsMes, vtrsDia, refMes,
-    porDia, natPorDia, porHora, natPorHora, idsHoje: vistasHoje, lidoEm: Date.now(),
+    porDia, natPorDia, porHora, natPorHora, idsHoje: vistasHoje, idsMes: vistas, lidoEm: Date.now(),
     hoje: vistasHoje.size, cobreHoje, ultimaData, horaMaisTarde,
     linhas: linhas.length, jaFiltrado,
     tipos: Object.entries(porNatureza).sort((a, b) => b[1] - a[1]),
@@ -1171,6 +1171,30 @@ function processarCSVMes(txt, refMes){
       .map(([nat, d]) => [nat, d.ocs.size]).sort((a, b) => b[1] - a[1]),
     ultimoDia: ultimaData ? ultimaData.getDate() : null
   };
+}
+
+/* Ocorrências abertas e ainda NÃO finalizadas (em andamento ou encerradas
+   aguardando finalização), do relatório do adjunto — que lê a tela
+   "Ocorrências Pendentes" do E193 a cada 10 min. O consolidado do mês (Mapa
+   de Calor) só traz as finalizadas, então sem isto a ocorrência só entrava no
+   painel horas depois. */
+let pendentesRel = [];
+async function buscarPendentesRel(){
+  const urls = ["https://raw.githubusercontent.com/ciabm-1bbm/site/ao-vivo-adjunto/dados/RELATORIO_ADJUNTO.json", "dados/RELATORIO_ADJUNTO.json"];
+  let melhor = null;
+  for (const u of urls){
+    try {
+      const r = await fetch(u + "?t=" + Date.now()); if (!r.ok) continue;
+      const j = await r.json();
+      if (j && j.geradoEm && (!melhor || Date.parse(j.geradoEm) > Date.parse(melhor.geradoEm))) melhor = j;
+    } catch(e){}
+  }
+  if (!melhor) return;
+  pendentesRel = (melhor.ocorrencias || []).filter(o => o.situacao && o.situacao !== "finalizada").map(o => ({
+    numero: String(o.oc), data: o.data, hora: o.hora, natureza: String(o.tipo || "DIVERSOS").toUpperCase(),
+    municipio: "PORTO ALEGRE", endereco: [o.bairro, o.local].filter(Boolean).join(" — "), situacaoTxt: o.situacao,
+    vtrs: (o.viaturas || []).map(v => ({ prefixo: v }))
+  }));
 }
 
 async function buscarEstatisticasMes(){
@@ -1270,8 +1294,15 @@ function renderMes(){
   // monitor ao vivo (oc.php, a cada 30 s). Entram no "hoje" na hora, sem
   // esperar a guarnição fechar o atendimento no E193.
   const hojeIso = agora.getFullYear() + "-" + String(agora.getMonth()+1).padStart(2,"0") + "-" + String(agora.getDate()).padStart(2,"0");
-  const extras = (estado.ocorrencias || []).filter(o =>
-    (!o.data || o.data === hojeIso) && !(m.idsHoje && m.idsHoje.has(String(o.numero))));
+  const vistosExtra = new Set();
+  const extras = [...pendentesRel, ...(estado.ocorrencias || [])].filter(o => {
+    const id = String(o.numero);
+    if ((o.data && o.data !== hojeIso) || (m.idsHoje && m.idsHoje.has(id)) || vistosExtra.has(id)) return false;
+    vistosExtra.add(id); return true;
+  });
+  // Pendentes de dias anteriores do mesmo mês (ex.: ontem à noite, ainda sem finalizar)
+  const mesIso = hojeIso.slice(0, 7);
+  const extrasMesAnt = m.atrasado ? [] : pendentesRel.filter(o => o.data && o.data !== hojeIso && o.data.startsWith(mesIso) && !(m.idsMes && m.idsMes.has(String(o.numero))));
   const tiposHoje = new Map(m.tiposHoje);
   const vtrsDia = {}; for (const v in m.vtrsDia) vtrsDia[v] = new Set(m.vtrsDia[v]);
   const porHora = { ...m.porHora }, natPorHora = JSON.parse(JSON.stringify(m.natPorHora || {}));
@@ -1303,19 +1334,33 @@ function renderMes(){
       <div class="eixo">${rotulos.map(t => `<span>${t}</span>`).join("")}</div></div>`;
   };
   const nDias = new Date(m.refMes.getFullYear(), m.refMes.getMonth() + 1, 0).getDate();
-  const grafMes = grafico(nDias, i => (m.porDia || {})[i+1] || 0, i => "dia:" + (i+1),
+  const porDiaVivo = { ...(m.porDia || {}) };
+  if (!m.atrasado) [...extras, ...extrasMesAnt].forEach(o => { const d = +(o.data || hojeIso).slice(8, 10); porDiaVivo[d] = (porDiaVivo[d] || 0) + 1; });
+  const grafMes = grafico(nDias, i => porDiaVivo[i+1] || 0, i => "dia:" + (i+1),
     ["1", "10", "20", String(nDias)], i => !m.atrasado && i + 1 === agora.getDate());
   const grafHoje = grafico(24, i => porHora[i] || 0, i => "hora:" + i,
     ["00h", "06h", "12h", "18h", "23h"], i => i === agora.getHours());
 
   const lido = m.lidoEm ? new Date(m.lidoEm).toLocaleTimeString("pt-BR", { hour:"2-digit", minute:"2-digit" }) : "";
-  const blocoMes = bloco("var(--laranja)", m.total, "No mês", dias + (lido ? " · lido às " + lido : ""),
-    m.tipos, contarPorPelotao(m.vtrsMes), false, null, grafMes);
+  const extrasMes = m.atrasado ? [] : [...extras, ...extrasMesAnt];
+  const tiposMes = new Map(m.tipos), vtrsMes = {};
+  for (const v in m.vtrsMes) vtrsMes[v] = new Set(m.vtrsMes[v]);
+  const porDiaMes = { ...(m.porDia || {}) };
+  for (const o of extrasMes){
+    const nat = normalizarNatureza(o.natureza);
+    tiposMes.set(nat, (tiposMes.get(nat) || 0) + 1);
+    o.vtrs.forEach(v => (vtrsMes[String(v.prefixo).toUpperCase()] ||= new Set()).add("x:" + o.numero));
+    const d = +(o.data || hojeIso).slice(8, 10); porDiaMes[d] = (porDiaMes[d] || 0) + 1;
+  }
+  estado.mesVivo = { total: m.total + extrasMes.length, porDia: porDiaMes, extras: extrasMes.length,
+                     porNatureza: Object.fromEntries(tiposMes), vtrsMes };
+  const blocoMes = bloco("var(--laranja)", m.total + extrasMes.length, "No mês", dias + (lido ? " · lido às " + lido : ""),
+    [...tiposMes.entries()].sort((a, b) => b[1] - a[1]), contarPorPelotao(vtrsMes), false, null, grafMes);
 
   // "Sem cobertura" não é o mesmo que "zero hoje". Se o arquivo não alcança
   // hoje, a coluna diz isso em vez de exibir um zero que seria lido como
   // "nenhuma ocorrência até agora".
-  const hora = (ultimaHora ? " · última " + ultimaHora : "") + (extras.length ? " · " + extras.length + " em andamento" : "");
+  const hora = (ultimaHora ? " · última " + ultimaHora : "") + (extras.length ? " · " + extras.length + " não finalizadas" : "");
   const blocoDia = !m.cobreHoje && !extras.length
     ? bloco("var(--txt-fraco)", "—", "Hoje",
         "consolidado vai até " + (m.ultimaData
@@ -1759,32 +1804,33 @@ function montarDica(chave){
   const m = estado.mes;
   if (!m) return null;
   const diasCorridos = m.atrasado ? new Date(m.refMes.getFullYear(), m.refMes.getMonth() + 1, 0).getDate() : (m.ultimoDia || new Date().getDate());
+  const mv = estado.mesVivo || { total: m.total, porDia: m.porDia, porNatureza: m.porNatureza, vtrsMes: m.vtrsMes, extras: 0 };
   if (tipo === "tot-mes"){
-    const pico = Object.entries(m.porDia || {}).sort((a, b) => b[1] - a[1])[0];
+    const pico = Object.entries(mv.porDia || {}).sort((a, b) => b[1] - a[1])[0];
     return { cor: LJ, html: `<h4>${MES_EXTENSO[m.refMes.getMonth()]} até agora</h4>
-      <div class="sub">${m.total} ocorrências em ${diasCorridos} dias</div>
-      <div class="grande">${(m.total / Math.max(1, diasCorridos)).toFixed(1)} <span style="font-size:13px">por dia, em média</span></div>
+      <div class="sub">${mv.total} ocorrências em ${diasCorridos} dias${mv.extras ? " · " + mv.extras + " ainda não finalizadas" : ""}</div>
+      <div class="grande">${(mv.total / Math.max(1, diasCorridos)).toFixed(1)} <span style="font-size:13px">por dia, em média</span></div>
       ${pico ? `<div class="rodape-tip">Dia mais movimentado: ${String(pico[0]).padStart(2,"0")}/${String(m.refMes.getMonth()+1).padStart(2,"0")} com ${pico[1]}.</div>` : ""}` };
   }
   if (tipo === "tot-hoje"){
     const hv = estado.hojeVivo || { extras: [] };
-    const media = m.total / Math.max(1, diasCorridos);
+    const media = mv.total / Math.max(1, diasCorridos);
     return { cor: VD, html: `<h4>Hoje</h4>
-      <div class="sub">${m.hoje} finalizadas${hv.extras.length ? " + " + hv.extras.length + " em andamento" : ""}</div>
-      ${hv.extras.length ? `<ul>${hv.extras.map(o => `<li><b>${o.hora || ""} ${CURTO_NATUREZA[normalizarNatureza(o.natureza)] || o.natureza}</b><i>${o.vtrs.map(v => v.prefixo).join(" ")}</i></li>`).join("")}</ul>` : ""}
-      <div class="rodape-tip">Média do mês: ${media.toFixed(1)} por dia. Finalizadas vêm do relatório do E193 (a cada 10 min); em andamento, do monitor ao vivo (30 s).</div>` };
+      <div class="sub">${m.hoje} finalizadas${hv.extras.length ? " + " + hv.extras.length + " ainda não finalizadas" : ""}</div>
+      ${hv.extras.length ? `<ul>${hv.extras.map(o => `<li><b>${o.hora || ""} ${CURTO_NATUREZA[normalizarNatureza(o.natureza)] || o.natureza}</b><i>${o.vtrs.map(v => v.prefixo).join(" ")}${o.situacaoTxt && /encerrada/.test(o.situacaoTxt) ? " · encerrada" : " · em andamento"}</i></li>`).join("")}</ul>` : ""}
+      <div class="rodape-tip">Média do mês: ${media.toFixed(1)} por dia. Conta todas as ocorrências abertas: finalizadas (E193, a cada 10 min), pendentes de finalização (E193, a cada 10 min) e em andamento (monitor ao vivo, 30 s).</div>` };
   }
   if (tipo === "mnat" || tipo === "mpel"){
-    const n = tipo === "mnat" ? (m.porNatureza[arg] || 0)
-            : ((contarPorPelotao(m.vtrsMes).lista.find(x => x[0] === arg) || [0, 0])[1]);
+    const n = tipo === "mnat" ? (mv.porNatureza[arg] || 0)
+            : ((contarPorPelotao(mv.vtrsMes).lista.find(x => x[0] === arg) || [0, 0])[1]);
     const cor = tipo === "mnat" ? (COR_NATUREZA[arg] || COR_NATUREZA["OUTROS"]) : (COR_PELOTAO[arg] || LJ);
     return { cor, html: `<h4>${tipo === "mnat" ? (CURTO_NATUREZA[arg] || arg) : arg}</h4>
-      <div class="sub">${n} no mês · ${pct(n, m.total)}% do total</div>
+      <div class="sub">${n} no mês · ${pct(n, mv.total)}% do total</div>
       <div class="grande">${(n / Math.max(1, diasCorridos)).toFixed(1)} <span style="font-size:13px">por dia, em média</span></div>
       ${tipo === "mpel" ? `<div class="rodape-tip">Ocorrência atendida por viaturas de dois pelotões conta para os dois.</div>` : ""}` };
   }
   if (tipo === "dia"){
-    const d = +arg, n = (m.porDia || {})[d] || 0;
+    const d = +arg, n = (mv.porDia || {})[d] || 0;
     const nats = topNat((m.natPorDia || {})[d]);
     return { cor: LJ, html: `<h4>${String(d).padStart(2,"0")}/${String(m.refMes.getMonth()+1).padStart(2,"0")}</h4>
       <div class="sub">${n} ${n === 1 ? "ocorrência" : "ocorrências"}</div>
@@ -1893,6 +1939,7 @@ async function buscarDados(){
   // Consolidado do mês: relido a cada 5 min (o coletor contínuo publica a
   // cada 10).
   if (!estado.mes || Date.now() - ultimoMes > 300000){
+    await buscarPendentesRel();
     const m = await buscarEstatisticasMes();
     if (m){ estado.mes = m; ultimoMes = Date.now(); }
     else falhas.push("consolidado do mês: CSV não encontrado no repositório");

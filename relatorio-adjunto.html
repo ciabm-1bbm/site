@@ -101,7 +101,7 @@ details.eq textarea{border:0;border-top:1px solid var(--line2);border-radius:0 0
       <h2>Mensagem para o WhatsApp</h2>
       <label class="lb" for="turno">Turno</label>
       <select id="turno"></select>
-      <label class="chk"><input type="checkbox" id="incluirAnd" checked> Contar ocorrências ainda em andamento</label>
+      <label class="chk"><input type="checkbox" id="incluirAnd" checked> Contar ocorrências ainda não finalizadas</label>
       <div class="status"><span class="dot" id="dot"></span><span id="st">Carregando dados…</span></div>
       <div class="aviso" id="aviso" hidden></div>
       <pre id="msg" style="margin-top:12px"></pre>
@@ -235,7 +235,7 @@ function montar(){
   const t = LISTA_TURNOS[+document.getElementById('turno').value];
   if (!DADOS || !t) return;
   const incluirAnd = document.getElementById('incluirAnd').checked;
-  const ocs = DADOS.ocorrencias.filter(o => noTurno(o, t) && (incluirAnd || o.situacao !== 'em andamento'));
+  const ocs = DADOS.ocorrencias.filter(o => noTurno(o, t) && (incluirAnd || o.situacao === 'finalizada'));
 
   const cont = { aph:0, inc:{}, div:{}, nao:0 };
   for (const o of ocs){
@@ -285,8 +285,8 @@ ${linhas(PEL_DIVERSAS, cont.div)}
   const lido = new Date(DADOS.geradoEm);
   if (t.emCurso) avisos.push('Este turno ainda não terminou — os números vão mudar.');
   else if (lido < t.fim) avisos.push('Os dados foram lidos antes do fim deste turno. Toque em ↻ Atualizar mais tarde, ou rode o coletor na aba Actions do GitHub.');
-  const nAnd = ocs.filter(o => o.situacao === 'em andamento').length;
-  if (nAnd) avisos.push(`${nAnd} ocorrência(s) ainda em andamento entraram na conta (natureza informada no chamado, pode mudar ao fechar).`);
+  const nAnd = ocs.filter(o => o.situacao !== 'finalizada').length;
+  if (nAnd) avisos.push(`${nAnd} ocorrência(s) ainda não finalizadas (em andamento ou aguardando finalização) entraram na conta — a natureza pode mudar ao finalizar.`);
   const av = document.getElementById('aviso');
   av.hidden = !avisos.length; av.innerHTML = avisos.map(a => '• ' + a).join('<br>');
 
@@ -297,7 +297,7 @@ ${linhas(PEL_DIVERSAS, cont.div)}
     ${ocs.map(o => `<tr>
       <td class="h">${o.data.slice(8,10)}/${o.data.slice(5,7)} ${o.hora}</td>
       <td>${o.oc}</td>
-      <td><span class="tag t-${o._cat}">${ROT[o._cat]}</span> ${o.tipo}${o.situacao==='em andamento'?' <span class="and">EM ANDAMENTO</span>':''}</td>
+      <td><span class="tag t-${o._cat}">${ROT[o._cat]}</span> ${o.tipo}${o.situacao && o.situacao!=='finalizada' ? ' <span class="and">' + (/encerrada/.test(o.situacao) ? 'A FINALIZAR' : 'EM ANDAMENTO') + '</span>' : ''}</td>
       <td>${(o.viaturas||[]).some(v=>/1590/.test(v)) && o._cat==='inc' ? 'AT1590' : o._pel}</td>
       <td>${o.bairro||''}</td></tr>`).join('')}
     </tbody></table>` : '<p class="vazio">Nenhuma ocorrência do 1º BBM neste turno.</p>';
