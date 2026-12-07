@@ -19,6 +19,10 @@
  *  "Partes Diárias - Adjunto 1º BBM". Depois de colar a versão nova, execute
  *  uma vez a função  setupParte  (autoriza o acesso ao Drive) e publique a
  *  nova versão como explicado acima.
+ *
+ *  E também as FOTOS 3x4 do efetivo (foto-3x4.html): pasta do Drive
+ *  "Fotos 3x4 - 1º BBM" + aba "Fotos 3x4" (coluna Publicar = SIM/NÃO decide
+ *  se a foto aparece no Painel de Situação).
  * ============================================================
  */
 
@@ -86,6 +90,7 @@ function doGet(e) {
     if (p.action === 'history') return out_(historico_(p));
     if (p.action === 'parte_get') return out_(parteGet_(p));
     if (p.action === 'parte_list') return out_(parteList_(p));
+    if (p.action === 'foto_mapa') return out_(fotoMapa_());
     return out_(listar_());
   } catch (err) {
     return out_({ ok: false, erro: String(err.message || err) });
@@ -109,6 +114,7 @@ function doPost(e) {
       case 'checkPin': checaPin_(d); return out_({ ok: true });
       case 'parte_save': return out_(parteSave_(d));
       case 'parte_pdf': return out_(partePdf_(d));
+      case 'foto_upload': return out_(fotoUpload_(d));
       default: return out_({ ok: false, erro: 'Ação desconhecida.' });
     }
   } catch (err) {
@@ -308,6 +314,8 @@ const P = { CH: 0, DATA: 1, TURNO: 2, NUM: 3, ADJ: 4, ID: 5, REC: 6, OF: 7, ALT:
 function setupParte() {
   abaParte_();
   pastaParte_();
+  abaFotos_();
+  pastaFotos_();
 }
 
 function abaParte_() {
@@ -410,4 +418,72 @@ function partePdf_(d) {
   if (i >= 0) sh.getRange(i + 2, P.PDF + 1).setValue(url);
   log_('PARTE PDF', chave, url);
   return { ok: true, parteApi: true, url };
+}
+
+
+/* ============================================================
+ *  FOTOS 3x4 DO EFETIVO (foto-3x4.html → Painel de Situação)
+ *  Cada militar envia a própria foto; fica uma por Id Funcional
+ *  (a nova substitui a anterior). Coluna "Publicar": SIM mostra no
+ *  painel; troque para NÃO para tirar uma foto do ar.
+ * ============================================================ */
+const ABA_FOTOS = 'Fotos 3x4';
+const PASTA_FOTOS = 'Fotos 3x4 - 1º BBM';
+const CAB_FOTOS = ['Id Funcional', 'Militar', 'Pelotão/Seção', 'Enviada em', 'Foto (Drive)', 'Publicar', 'Arquivo (id)'];
+
+function abaFotos_() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(ABA_FOTOS);
+  if (!sh) {
+    sh = ss.insertSheet(ABA_FOTOS);
+    sh.getRange(1, 1, 1, CAB_FOTOS.length).setValues([CAB_FOTOS])
+      .setFontWeight('bold').setBackground('#0b1a33').setFontColor('#d4a537');
+    sh.setFrozenRows(1);
+    sh.getRange('D:D').setNumberFormat('dd/MM/yyyy HH:mm');
+    sh.getRange('F2:F').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['SIM', 'NÃO']).build());
+    sh.setColumnWidths(1, CAB_FOTOS.length, 160);
+  }
+  return sh;
+}
+function pastaFotos_() {
+  const it = DriveApp.getFoldersByName(PASTA_FOTOS);
+  return it.hasNext() ? it.next() : DriveApp.createFolder(PASTA_FOTOS);
+}
+
+function fotoUpload_(d) {
+  const id = String(d.id || '').replace(/\D/g, '');
+  const nome = txt_(d.nome), pel = txt_(d.pelotao);
+  if (!/^\d{6,8}$/.test(id)) throw new Error('Id Funcional inválido.');
+  if (!nome) throw new Error('Informe o militar.');
+  const b64 = String(d.imagem || '').replace(/^data:image\/\w+;base64,/, '');
+  if (b64.length < 2000 || b64.length > 3000000) throw new Error('Foto inválida.');
+  const arq = nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/^(\d+º\s*)?(sd|cb|sgt|ten|cap|maj|tc|cel|ten cel|subten|st)\s+(pme\s+|bmt\s+|temp\s+)?/i, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '_' + id + '.jpg';
+  const pasta = pastaFotos_();
+  {   // o doPost já segura o LockService
+    const sh = abaFotos_();
+    const n = sh.getLastRow() - 1;
+    const rows = n > 0 ? sh.getRange(2, 1, n, CAB_FOTOS.length).getValues() : [];
+    const i = rows.findIndex(r => String(r[0]) === id);
+    if (i >= 0 && rows[i][6]) { try { DriveApp.getFileById(String(rows[i][6])).setTrashed(true); } catch (e) {} }
+    const blob = Utilities.newBlob(Utilities.base64Decode(b64), 'image/jpeg', arq);
+    const file = pasta.createFile(blob);
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    const linha = [id, nome, pel, new Date(), file.getUrl(), i >= 0 ? (rows[i][5] || 'SIM') : 'SIM', file.getId()];
+    if (i >= 0) sh.getRange(i + 2, 1, 1, linha.length).setValues([linha]);
+    else sh.appendRow(linha);
+    log_('FOTO 3x4', id, nome + ' · ' + pel);
+    return { ok: true, fotoApi: true, arquivo: arq };
+  }
+}
+
+function fotoMapa_() {
+  const sh = abaFotos_();
+  const n = sh.getLastRow() - 1;
+  const fotos = {};
+  if (n > 0) sh.getRange(2, 1, n, CAB_FOTOS.length).getValues().forEach(r => {
+    if (r[0] && r[6] && String(r[5]).toUpperCase() !== 'NÃO') fotos[String(r[0])] = String(r[6]);
+  });
+  return { ok: true, fotoApi: true, fotos };
 }

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1730">
+<title>Foto 3x4 do efetivo · 1º BBM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1730;--card:#132a52;--line:rgba(212,165,55,.25);--line2:rgba(255,255,255,.08);--gold:#d4a537;--gold2:#f0c75e;--txt:#e9eef7;--mut:#9fb0cc;--ok:#3ccf8e;--bad:#ef5350;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+html,body{min-height:100%}
+body{font-family:'Barlow',system-ui,sans-serif;background:linear-gradient(180deg,#0a1730,#081226);color:var(--txt);padding-bottom:env(safe-area-inset-bottom)}
+button,input{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(10,23,48,.95);position:sticky;top:0;z-index:5}
+header img{height:42px}
+header h1{font-family:'Oswald',sans-serif;font-size:19px;font-weight:600;text-transform:uppercase;line-height:1.05}
+header h1 span{color:var(--gold)}
+header p{font-size:12.5px;color:var(--mut)}
+main{max-width:520px;margin:0 auto;padding:16px}
+.card{background:linear-gradient(180deg,var(--card),#10244a);border:1px solid var(--line2);border-radius:var(--r);padding:16px;margin-bottom:14px}
+h2{font-family:'Oswald',sans-serif;font-size:16px;font-weight:500;text-transform:uppercase;color:var(--gold);margin-bottom:10px;letter-spacing:.03em}
+.passo{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;font-size:13px;margin-right:6px}
+input.tx{width:100%;background:#0c1d3d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:17px}
+input.tx:focus{outline:2px solid var(--gold);outline-offset:1px}
+.lista{max-height:260px;overflow:auto;margin-top:8px;border-radius:12px;border:1px solid var(--line2)}
+.lista button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line2);padding:11px 13px;cursor:pointer;font-size:15.5px}
+.lista button:hover,.lista button:focus{background:rgba(212,165,55,.1)}
+.lista small{color:var(--mut);font-size:12.5px;text-align:right}
+.esc{display:flex;align-items:center;gap:10px;background:rgba(212,165,55,.08);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:4px}
+.esc b{font-size:17px}
+.esc small{display:block;color:var(--mut)}
+.esc .sp{flex:1}
+.mini{background:transparent;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:13px;color:var(--mut);cursor:pointer}
+.dica{font-size:13.5px;color:var(--mut);line-height:1.45}
+ul.reg{list-style:none;display:grid;gap:7px;margin:4px 0 2px}
+ul.reg li{position:relative;padding-left:22px;font-size:14.5px;line-height:1.35}
+ul.reg li::before{content:"✓";color:var(--ok);font-weight:700;position:absolute;left:2px;top:0}
+.btn{border:0;border-radius:13px;padding:13px 16px;font-weight:700;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.gold{background:linear-gradient(145deg,var(--gold2),var(--gold));color:var(--navy)}
+.btn.ok{background:var(--ok);color:#052}
+.btn.wa{background:#25d366;color:#053}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btns .btn{flex:1}
+.erro{color:#ffb4b2;font-size:14px;margin-top:8px}
+/* câmera */
+.cam{position:relative;width:100%;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#000}
+.cam video,.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam video.espelho{transform:scaleX(-1)}
+.cam svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cam .aviso{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:13px;color:#fff;text-shadow:0 1px 3px #000}
+.disparo{width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:var(--gold);cursor:pointer;flex:none;box-shadow:0 0 0 3px rgba(0,0,0,.4)}
+.barra-cam{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.barra-cam .mini{padding:10px 12px;font-size:14px}
+.ok-final{text-align:center;padding:10px 0}
+.ok-final .ic{font-size:52px}
+.ok-final img{width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:2px solid var(--gold);margin:10px auto;display:block}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 24px}
+footer b{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+  <img src="images/brasao_1BBM_PARA_site.png" alt="1º BBM">
+  <div><h1>Foto <span>3x4</span> do efetivo</h1><p>Para o Painel de Situação do 1º BBM</p></div>
+</header>
+
+<main>
+  <!-- 1. Quem é -->
+  <section class="card" id="s1">
+    <h2><span class="passo">1</span>Quem é o militar da foto?</h2>
+    <div id="escolha" hidden></div>
+    <div id="busca">
+      <input class="tx" id="q" placeholder="Digite o nome de guerra…" autocomplete="off" autocapitalize="characters">
+      <div class="lista" id="lista"><p class="dica" style="padding:12px">Carregando o efetivo…</p></div>
+    </div>
+    <div id="conf" hidden style="margin-top:12px">
+      <label class="dica" for="idf">Confirme o <b>Id Funcional</b> do militar:</label>
+      <input class="tx" id="idf" inputmode="numeric" maxlength="8" placeholder="Ex.: 2695278" style="margin-top:6px">
+      <div class="erro" id="idErro" hidden>Id Funcional não confere com o militar escolhido.</div>
+    </div>
+  </section>
+
+  <!-- 2. Orientações + câmera -->
+  <section class="card" id="s2" hidden>
+    <h2><span class="passo">2</span>Tire a foto</h2>
+    <ul class="reg">
+      <li>Fardado, de frente, sem boné nem óculos escuros.</li>
+      <li>Fundo liso e claro (parede branca), boa luz no rosto.</li>
+      <li>Peça a um colega para tirar com a <b>câmera traseira</b>, na altura dos olhos.</li>
+      <li>Encaixe o rosto no oval e os ombros na linha.</li>
+    </ul>
+    <div class="cam" id="cam" style="margin-top:12px">
+      <video id="video" playsinline muted autoplay></video>
+      <svg viewBox="0 0 300 400" preserveAspectRatio="none">
+        <defs><mask id="m"><rect width="300" height="400" fill="#fff"/><ellipse cx="150" cy="165" rx="78" ry="104" fill="#000"/></mask></defs>
+        <rect width="300" height="400" fill="rgba(0,0,0,.38)" mask="url(#m)"/>
+        <ellipse cx="150" cy="165" rx="78" ry="104" fill="none" stroke="#f0c75e" stroke-width="2.5" stroke-dasharray="7 5"/>
+        <path d="M30 400 C 40 330, 95 300, 150 300 C 205 300, 260 330, 270 400" fill="none" stroke="#f0c75e" stroke-width="2" stroke-dasharray="7 5" opacity=".8"/>
+        <rect x="1.5" y="1.5" width="297" height="397" fill="none" stroke="#f0c75e" stroke-width="3" rx="10"/>
+      </svg>
+      <div class="aviso" id="camAviso">Abrindo a câmera…</div>
+    </div>
+    <div class="barra-cam">
+      <button class="mini" id="trocar">🔄 Virar câmera</button>
+      <button class="disparo" id="disparar" aria-label="Tirar foto"></button>
+      <label class="mini" for="arquivo" style="text-align:center">🖼️ Da galeria</label>
+      <input type="file" id="arquivo" accept="image/*" capture="environment" hidden>
+    </div>
+  </section>
+
+  <!-- 3. Conferir e enviar -->
+  <section class="card" id="s3" hidden>
+    <h2><span class="passo">3</span>Ficou boa?</h2>
+    <div class="cam"><img id="previa" alt="Prévia da foto 3x4"></div>
+    <div class="btns">
+      <button class="btn ghost" id="refazer">↺ Refazer</button>
+      <button class="btn ok" id="enviar">Enviar para a CIA</button>
+    </div>
+    <div class="erro" id="envErro" hidden></div>
+    <div id="alternativa" hidden style="margin-top:12px">
+      <p class="dica">O envio direto ainda não está ligado. Mande a foto pelo WhatsApp da CIA:</p>
+      <div class="btns">
+        <button class="btn wa" id="compartilhar">Enviar pelo WhatsApp</button>
+        <a class="btn ghost" id="baixar" download>Baixar a foto</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Pronto -->
+  <section class="card ok-final" id="s4" hidden>
+    <div class="ic">✅</div>
+    <h2 style="margin:6px 0 0">Foto enviada!</h2>
+    <img id="final" alt="">
+    <p class="dica" id="finalTxt"></p>
+    <div class="btns"><button class="btn gold" id="outra">Enviar foto de outro militar</button></div>
+  </section>
+</main>
+<footer>Companhia de Bombeiro Militar · 1º BBM<br>Desenvolvido por <b>Sd Medeiros</b></footer>
+
+<script>
+// ===========================================================================
+//  FOTO 3x4 DO EFETIVO — tira a foto com moldura 3x4 e envia ao Drive da CIA
+//  (Apps Script das encomendas, ação foto_upload). Arquivo: nome_id.jpg,
+//  600x800. O Painel de Situação busca as fotos publicadas (foto_mapa).
+// ===========================================================================
+const API_URL = 'https://script.google.com/macros/s/AKfycbxb0W3yHmoSMO81a43A3SEKhqOyBMftCoNg6vRgheysXcor9x44e7P5x7CoZiUrqam7NQ/exec';
+const WHATS_CIA = '5555984423613';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const semAcento = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+let EFETIVO = [], ESCOLHIDO = null, stream = null, frente = false, FOTO = null;
+
+/* ---------- efetivo (mesma lista do site da CIA: Id Funcional → nome, pelotão) ---------- */
+async function carregarEfetivo(){
+  try {
+    const html = await (await fetch('index.html', { cache:'no-store' })).text();
+    const m = html.match(/efetivoAniversarios\s*=\s*(\{[\s\S]*?\n\s*\});/);
+    const obj = Function('return ' + m[1])();
+    EFETIVO = Object.entries(obj).map(([id, v]) => ({ id, nome: v.nomeGuerra, pel: v.pelotao || '' }))
+      .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  } catch(e){ EFETIVO = []; }
+  filtrar();
+}
+function filtrar(){
+  const q = semAcento($('#q').value.trim());
+  const lst = EFETIVO.filter(m => !q || semAcento(m.nome + ' ' + m.pel).includes(q)).slice(0, 80);
+  $('#lista').innerHTML = EFETIVO.length
+    ? (lst.map(m => `<button data-id="${m.id}"><span>${esc(m.nome)}</span><small>${esc(m.pel)}</small></button>`).join('') || '<p class="dica" style="padding:12px">Ninguém com esse nome. Confira a grafia do nome de guerra.</p>')
+    : '<p class="dica" style="padding:12px">Não consegui carregar a lista do efetivo. Recarregue a página.</p>';
+  $('#lista').querySelectorAll('button').forEach(b => b.onclick = () => escolher(EFETIVO.find(m => m.id === b.dataset.id)));
+}
+function escolher(m){
+  ESCOLHIDO = m;
+  $('#busca').hidden = true;
+  $('#escolha').hidden = false;
+  $('#escolha').innerHTML = `<div class="esc"><div><b>${esc(m.nome)}</b><small>${esc(m.pel)}</small></div><span class="sp"></span><button class="mini" id="trocarM">Trocar</button></div>`;
+  $('#trocarM').onclick = () => { ESCOLHIDO = null; $('#busca').hidden = false; $('#escolha').hidden = true; $('#conf').hidden = true; $('#s2').hidden = true; $('#s3').hidden = true; pararCamera(); $('#q').focus(); };
+  $('#conf').hidden = false; $('#idf').value = ''; $('#idErro').hidden = true; $('#idf').focus();
+}
+$('#idf').addEventListener('input', () => {
+  const v = $('#idf').value.replace(/\D/g, '');
+  $('#idErro').hidden = v.length < 7 || v === ESCOLHIDO.id;
+  if (v === ESCOLHIDO.id){ $('#idf').blur(); $('#s2').hidden = false; abrirCamera(); $('#s2').scrollIntoView({ behavior:'smooth' }); }
+});
+$('#q').addEventListener('input', filtrar);
+
+/* ---------- câmera ---------- */
+async function abrirCamera(){
+  pararCamera();
+  const av = $('#camAviso'); av.textContent = 'Abrindo a câmera…'; av.hidden = false;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio:false,
+      video: { facingMode: { ideal: frente ? 'user' : 'environment' }, width: { ideal: 1920 }, height: { ideal: 1920 } } });
+    const v = $('#video'); v.srcObject = stream; v.classList.toggle('espelho', frente);
+    await v.play().catch(() => {});
+    av.hidden = true;
+  } catch(e){
+    av.textContent = 'Não consegui abrir a câmera aqui. Use “Da galeria” para tirar pela câmera do celular.';
+  }
+}
+function pararCamera(){ if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
+$('#trocar').onclick = () => { frente = !frente; abrirCamera(); };
+
+// Recorta a área 3x4 visível (o vídeo/imagem está em "cover" num quadro 3x4)
+function recortar3x4(fonte, w, h, espelhar){
+  const alvo = 3 / 4;
+  let sx = 0, sy = 0, sw = w, sh = h;
+  if (w / h > alvo){ sw = h * alvo; sx = (w - sw) / 2; } else { sh = w / alvo; sy = (h - sh) / 2; }
+  const c = document.createElement('canvas'); c.width = 600; c.height = 800;
+  const g = c.getContext('2d');
+  if (espelhar){ g.translate(600, 0); g.scale(-1, 1); }
+  g.drawImage(fonte, sx, sy, sw, sh, 0, 0, 600, 800);
+  return c.toDataURL('image/jpeg', 0.86);
+}
+function mostrarPrevia(dataUrl){
+  FOTO = dataUrl;
+  $('#previa').src = dataUrl;
+  $('#s3').hidden = false; $('#envErro').hidden = true; $('#alternativa').hidden = true;
+  $('#s3').scrollIntoView({ behavior:'smooth' });
+}
+$('#disparar').onclick = () => {
+  const v = $('#video');
+  if (!stream || !v.videoWidth){ $('#arquivo').click(); return; }
+  mostrarPrevia(recortar3x4(v, v.videoWidth, v.videoHeight, frente));
+};
+$('#arquivo').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image();
+  img.onload = () => { mostrarPrevia(recortar3x4(img, img.naturalWidth, img.naturalHeight, false)); URL.revokeObjectURL(img.src); };
+  img.src = URL.createObjectURL(f);
+  e.target.value = '';
+};
+$('#refazer').onclick = () => { $('#s3').hidden = true; $('#s2').scrollIntoView({ behavior:'smooth' }); };
+
+/* ---------- envio ---------- */
+const nomeArquivo = () => semAcento(ESCOLHIDO.nome).toLowerCase()
+  .replace(/^(\d+º\s*)?(sd|cb|sgt|ten|cap|maj|tc|cel|ten cel|subten|st)\s+(pme\s+|bmt\s+|temp\s+)?/, '')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '_' + ESCOLHIDO.id + '.jpg';
+$('#enviar').onclick = async () => {
+  const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…';
+  try {
+    const r = await fetch(API_URL, { method:'POST', body: JSON.stringify({ action:'foto_upload', id:ESCOLHIDO.id, nome:ESCOLHIDO.nome, pelotao:ESCOLHIDO.pel, imagem:FOTO }) });
+    const j = await r.json();
+    if (!j.ok || !j.fotoApi) throw Object.assign(new Error(j.erro || 'envio indisponível'), { inativo: !j.fotoApi });
+    pararCamera();
+    ['#s2','#s3'].forEach(s => $(s).hidden = true);
+    $('#s4').hidden = false; $('#final').src = FOTO;
+    $('#finalTxt').innerHTML = `Foto de <b>${esc(ESCOLHIDO.nome)}</b> (${esc(ESCOLHIDO.pel)}) recebida pela CIA.<br>Ela aparece no Painel de Situação em até 30 minutos.`;
+    $('#s4').scrollIntoView({ behavior:'smooth' });
+  } catch(e){
+    if (e.inativo || /desconhecida/i.test(e.message)) mostrarAlternativa();
+    else { $('#envErro').hidden = false; $('#envErro').textContent = 'Não consegui enviar (' + e.message + '). Tente de novo ou use o WhatsApp.'; mostrarAlternativa(); }
+  } finally { b.disabled = false; b.textContent = 'Enviar para a CIA'; }
+};
+function mostrarAlternativa(){
+  $('#alternativa').hidden = false;
+  $('#baixar').href = FOTO; $('#baixar').download = nomeArquivo();
+}
+$('#compartilhar').onclick = async () => {
+  const texto = `Foto 3x4 para o Painel de Situação — ${ESCOLHIDO.nome} · ${ESCOLHIDO.pel} · Id ${ESCOLHIDO.id}`;
+  try {
+    const blob = await (await fetch(FOTO)).blob();
+    const arq = new File([blob], nomeArquivo(), { type:'image/jpeg' });
+    if (navigator.canShare && navigator.canShare({ files:[arq] })){ await navigator.share({ files:[arq], text:texto }); return; }
+  } catch(e){ if (e.name === 'AbortError') return; }
+  // Sem compartilhamento de arquivo: baixa a foto e abre a conversa da CIA
+  $('#baixar').click();
+  window.open(`https://wa.me/${WHATS_CIA}?text=${encodeURIComponent(texto + ' (foto anexada)')}`, '_blank', 'noopener');
+};
+$('#outra').onclick = () => location.reload();
+
+carregarEfetivo();
+</script>
+</body>
+</html>
