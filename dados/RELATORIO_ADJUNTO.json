@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-08T15:50:43.071Z",
+ "geradoEm": "2026-12-08T22:20:48.031Z",
  "periodo": {
   "inicio": "2026-12-07",
   "fim": "2026-12-08"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 37,
- "totalEmAndamento": 7,
- "totalPendentes": 7,
+ "totalFinalizadas": 39,
+ "totalEmAndamento": 12,
+ "totalPendentes": 12,
  "ocorrencias": [
   {
    "oc": "972765",
@@ -596,7 +596,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "973325",
@@ -610,7 +610,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "973338",
@@ -624,7 +624,105 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973390",
+   "data": "2026-12-08",
+   "hora": "14:47",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "IPANEMA",
+   "local": "AVENIDA: EDUARDO PRADO",
+   "viaturas": [
+    "ABT-0596"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973400",
+   "data": "2026-12-08",
+   "hora": "14:58",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "HUMAITÁ",
+   "local": "AV. PALMIRA GOBBI",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973402",
+   "data": "2026-12-08",
+   "hora": "14:59",
+   "tipo": "AUXÍLIOS/APOIOS",
+   "bairro": "CRISTAL",
+   "local": "RUA: CORONEL CLAUDINO",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973413",
+   "data": "2026-12-08",
+   "hora": "15:12",
+   "tipo": "SINISTRO DE TRÂNSITO",
+   "bairro": "LOMBA DO PINHEIRO ",
+   "local": "ESTRADA:  JOÃO DE OLIVEIRA REMIÃO",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973420",
+   "data": "2026-12-08",
+   "hora": "15:33",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "R. CONTINENTAL",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973439",
+   "data": "2026-12-08",
+   "hora": "16:29",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "SERRARIA",
+   "local": "CUSTODIO JOSE DE MELO",
+   "viaturas": [
+    "ABT-0596"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
    "situacao": "em andamento"
+  },
+  {
+   "oc": "973469",
+   "data": "2026-12-08",
+   "hora": "17:30",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "HUMAITÁ",
+   "local": "RUA JOÃO MACIEL",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
   }
  ]
 }
