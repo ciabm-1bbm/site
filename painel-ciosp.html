@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Painel COBOM — 1º BBM</title>
+<title>Painel Integrado de Gestão Operacional — 1º BBM / POA</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   PAINEL COBOM — 1º BBM
+   PAINEL INTEGRADO DE GESTÃO OPERACIONAL — 1º BBM / POA
    Alvo: TV 55" 1920x1080 via HDMI, modo quiosque, sem interação.
    Palco fixo de 1920x1080 escalado por transform: nunca há scroll.
    ============================================================ */
@@ -65,12 +65,12 @@ body{font-family:'Inter',sans-serif;color:var(--txt)}
 header{display:flex;align-items:center;gap:26px;padding-bottom:14px;border-bottom:2px solid var(--linha)}
 header img{height:64px}
 .titulo{flex:1}
-.titulo h1{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:700;letter-spacing:3px;line-height:1}
+.titulo h1{font-family:'Barlow Condensed',sans-serif;font-size:38px;font-weight:700;letter-spacing:2px;line-height:1}
 .titulo h1 b{color:var(--laranja)}
 .titulo h1{white-space:nowrap}
 /* Folha mais estreita (PC/notebook): título e relógio um pouco menores para o
    cabeçalho caber numa linha. Classe aplicada pelo script. */
-#palco.estreito .titulo h1{font-size:36px;letter-spacing:2px}
+#palco.estreito .titulo h1{font-size:30px;letter-spacing:1.5px}
 #palco.estreito .relogio .hora{font-size:60px}
 .titulo p{font-size:15px;color:var(--txt-fraco);letter-spacing:4px;text-transform:uppercase;margin-top:4px}
 
@@ -493,7 +493,7 @@ footer .velha{color:var(--ouro)}
   <header>
     <img src="https://github.com/ciabm-1bbm/site/blob/main/images/brasao_1BBM_PARA_site.png?raw=true" alt="">
     <div class="titulo">
-      <h1>COBOM · <b>1º BATALHÃO</b> DE BOMBEIROS MILITARES</h1>
+      <h1>PAINEL INTEGRADO DE GESTÃO OPERACIONAL · <b>1º BBM / POA</b></h1>
       <p>Panorama operacional do dia</p>
     </div>
     <div class="pulso" id="pulso">
