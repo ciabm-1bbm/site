@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-08T03:43:44.843Z",
+ "geradoEm": "2026-12-08T15:50:43.071Z",
  "periodo": {
   "inicio": "2026-12-07",
   "fim": "2026-12-08"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 33,
- "totalEmAndamento": 0,
- "totalPendentes": 0,
+ "totalFinalizadas": 37,
+ "totalEmAndamento": 7,
+ "totalPendentes": 7,
  "ocorrencias": [
   {
    "oc": "972765",
@@ -471,6 +471,160 @@
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
    "situacao": "finalizada"
+  },
+  {
+   "oc": "973210",
+   "data": "2026-12-08",
+   "hora": "03:31",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "COSTA E SILVA",
+   "local": "TV. DOIS",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973221",
+   "data": "2026-12-08",
+   "hora": "06:37",
+   "tipo": "INCÊNDIO",
+   "bairro": "PARTENON",
+   "local": "AV. BENTO GONÇALVES",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973223",
+   "data": "2026-12-08",
+   "hora": "06:48",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "NONOAI",
+   "local": "COSTA LIMA",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973226",
+   "data": "2026-12-08",
+   "hora": "07:01",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "CENTRO HISTÓRICO",
+   "local": "AV MAUA",
+   "viaturas": [
+    "EABS-08"
+   ],
+   "obm": "BBS / 2ª CIA / 1º PEL / AQUÁTICA",
+   "pelotao": "AQUÁTICA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973243",
+   "data": "2026-12-08",
+   "hora": "08:54",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "HUMAITÁ",
+   "local": "AVENIDA: PALMIRA GOBBI",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973268",
+   "data": "2026-12-08",
+   "hora": "10:17",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "MEDIANEIRA",
+   "local": "RUA NUNES",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973290",
+   "data": "2026-12-08",
+   "hora": "10:44",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "PETRÓPOLIS",
+   "local": "AV. CARLOS GOMES",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973318",
+   "data": "2026-12-08",
+   "hora": "11:35",
+   "tipo": "INCÊNDIO",
+   "bairro": "JARDIM ITU SABARÁ",
+   "local": "R. BARTOLOMEU DIAS",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973321",
+   "data": "2026-12-08",
+   "hora": "11:41",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "RUBEM BERTA",
+   "local": "TRAVESSA NILVA GARRIDO",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "973325",
+   "data": "2026-12-08",
+   "hora": "11:54",
+   "tipo": "PRODUTOS PERIGOSOS",
+   "bairro": "RESTINGA",
+   "local": "RUA DOS COQUEIROS",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973338",
+   "data": "2026-12-08",
+   "hora": "12:34",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "CENTRO",
+   "local": "R. GEN. VITORINO",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "em andamento"
   }
  ]
 }
