@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-07T18:27:26.718Z",
+ "geradoEm": "2026-12-08T00:29:33.086Z",
  "periodo": {
   "inicio": "2026-12-06",
   "fim": "2026-12-07"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 55,
- "totalEmAndamento": 6,
- "totalPendentes": 6,
+ "totalFinalizadas": 56,
+ "totalEmAndamento": 19,
+ "totalPendentes": 19,
  "ocorrencias": [
   {
    "oc": "972471",
@@ -806,7 +806,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "972953",
@@ -834,7 +834,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "972960",
@@ -859,6 +859,202 @@
    "local": "R CEL MASSOT",
    "viaturas": [
     "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "972987",
+   "data": "2026-12-07",
+   "hora": "15:47",
+   "tipo": "INCÊNDIO",
+   "bairro": "CAVALHADA",
+   "local": "AV. EDUARDO PRADO",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "972993",
+   "data": "2026-12-07",
+   "hora": "16:01",
+   "tipo": "INCÊNDIO",
+   "bairro": "SANTA TEREZA",
+   "local": "BANCO INGLÊS",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973010",
+   "data": "2026-12-07",
+   "hora": "16:41",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "NONOAI",
+   "local": "RUA GABRIEL MASCARELLO",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973040",
+   "data": "2026-12-07",
+   "hora": "17:37",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "RESTINGA",
+   "local": "R. CAP. PEDROSO",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973087",
+   "data": "2026-12-07",
+   "hora": "19:32",
+   "tipo": "INCÊNDIO",
+   "bairro": "CORONEL APARÍCIO BORGES",
+   "local": "R. VALDIR GUIMARÃES DOS SANTOS",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973089",
+   "data": "2026-12-07",
+   "hora": "19:34",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "FARROUPILHA",
+   "local": "AV. JOÃO PESSOA",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973107",
+   "data": "2026-12-07",
+   "hora": "19:53",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "PASSO DAREIA",
+   "local": "AV. BRASILIANO ÍNDIO DE MORAES",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973108",
+   "data": "2026-12-07",
+   "hora": "19:54",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "CENTRO HISTÓRICO",
+   "local": "RUA CHAVES BARCELLOS",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973110",
+   "data": "2026-12-07",
+   "hora": "19:58",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "SARANDI",
+   "local": "R. VINTE E QUATRO DE AGOSTO",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973119",
+   "data": "2026-12-07",
+   "hora": "20:13",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "NONOAI",
+   "local": "RUA GABRIEL MASCARELLO",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973122",
+   "data": "2026-12-07",
+   "hora": "20:16",
+   "tipo": "INCÊNDIO",
+   "bairro": "PARTENON",
+   "local": "R. NERO JOSÉ DA SILVA FILHO",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973135",
+   "data": "2026-12-07",
+   "hora": "20:26",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "R. CONTINENTAL",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973143",
+   "data": "2026-12-07",
+   "hora": "20:36",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "SARANDI",
+   "local": "R. GABRIEL FRANCO DA LUZ",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "973161",
+   "data": "2026-12-07",
+   "hora": "21:02",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "TERESÓPOLIS",
+   "local": "AV. TERESÓPOLIS",
+   "viaturas": [
+    "ABT-0594"
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
