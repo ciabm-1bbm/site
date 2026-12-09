@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-08T22:20:48.031Z",
+ "geradoEm": "2026-12-09T02:02:36.658Z",
  "periodo": {
   "inicio": "2026-12-07",
   "fim": "2026-12-08"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 39,
- "totalEmAndamento": 12,
- "totalPendentes": 12,
+ "totalFinalizadas": 47,
+ "totalEmAndamento": 14,
+ "totalPendentes": 14,
  "ocorrencias": [
   {
    "oc": "972765",
@@ -547,14 +547,14 @@
    "data": "2026-12-08",
    "hora": "10:17",
    "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "MEDIANEIRA",
-   "local": "RUA NUNES",
+   "bairro": "GLÓRIA",
+   "local": "NUNES",
    "viaturas": [
     "AR-0455"
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "973290",
@@ -590,13 +590,13 @@
    "hora": "11:41",
    "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
    "bairro": "RUBEM BERTA",
-   "local": "TRAVESSA NILVA GARRIDO",
+   "local": "NILVA GARRIDO",
    "viaturas": [
     "AR-0455"
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "973325",
@@ -638,7 +638,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "973400",
@@ -672,15 +672,15 @@
    "oc": "973413",
    "data": "2026-12-08",
    "hora": "15:12",
-   "tipo": "SINISTRO DE TRÂNSITO",
-   "bairro": "LOMBA DO PINHEIRO ",
-   "local": "ESTRADA:  JOÃO DE OLIVEIRA REMIÃO",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "ESTRADA JOAO DE OLIVEIRA REMIAO",
    "viaturas": [
     "AR-0455"
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "973420",
@@ -708,17 +708,158 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "973469",
    "data": "2026-12-08",
    "hora": "17:30",
    "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "HUMAITÁ",
-   "local": "RUA JOÃO MACIEL",
+   "bairro": "FARRAPOS",
+   "local": "JOÃO MOREIRA MACIEL",
    "viaturas": [
     "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973547",
+   "data": "2026-12-08",
+   "hora": "20:14",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "CENTRO",
+   "local": "LARGO JORNALISTA GLENIO PERES",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973550",
+   "data": "2026-12-08",
+   "hora": "20:18",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "CRISTO REDENTOR",
+   "local": "AV. FRANCISCO TREIN",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973560",
+   "data": "2026-12-08",
+   "hora": "20:47",
+   "tipo": "INCÊNDIO",
+   "bairro": "RESTINGA",
+   "local": "BISPO MARINO PRUDENCIO MOREIRA",
+   "viaturas": [
+    "ABT-0598",
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973561",
+   "data": "2026-12-08",
+   "hora": "20:49",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
+   "bairro": "CENTRO",
+   "local": "VOLUNTÁRIOS DA PÁTRIA",
+   "viaturas": [
+    "COBOM-DCCI"
+   ],
+   "obm": "1º BBM / COBOM-DCCI",
+   "pelotao": "COBOM-DCCI",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973564",
+   "data": "2026-12-08",
+   "hora": "20:56",
+   "tipo": "INCÊNDIO",
+   "bairro": "RESTINGA",
+   "local": "R. BISPO MARINO PRUDÊNCIO MOREIRA",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973572",
+   "data": "2026-12-08",
+   "hora": "21:13",
+   "tipo": "INCÊNDIO",
+   "bairro": "ARQUIPÉLAGO",
+   "local": "R. NOSSA SRA. APARECIDA,",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973575",
+   "data": "2026-12-08",
+   "hora": "21:20",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "SANTO ANTÔNIO",
+   "local": "OSCAR PEREIRA 1080",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973576",
+   "data": "2026-12-08",
+   "hora": "21:23",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "JARDIM SABARÁ",
+   "local": "AV. ALBERTO PASQUALINI",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973595",
+   "data": "2026-12-08",
+   "hora": "22:17",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "MORRO SANTANA",
+   "local": "AV. PROTÁSIO ALVES",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "973603",
+   "data": "2026-12-08",
+   "hora": "22:53",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "TERESÓPOLIS",
+   "local": "TERESÓPOLIS",
+   "viaturas": [
+    "ABT-0594"
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
