@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>/* App da TV (CIA1BBM-TV): monta a página como numa tela Full HD, não como celular */if(/CIA1BBM-TV/.test(navigator.userAgent)){document.querySelector('meta[name=viewport]').setAttribute('content','width=1920');document.documentElement.classList.add('app-tv');}</script>
     <title>Site da CIA - 1º BBM - CBMRS</title>
     
     <meta name="theme-color" content="#0d1117">
@@ -242,7 +243,10 @@
         footer { background: #0a0e14 !important; border-top: 1px solid var(--linha); }
         @media (prefers-reduced-motion: reduce) { .setor .flip-card-front > i::after, .setor .flip-card-front > i,
             .setor.aberto button.setor-cab, .destaque .flip-card-front { animation: none !important; } }
-    </style>
+            /* Controle remoto da TV: o card em foco fica bem marcado */
+        .shortcut-button:focus-visible, .setor-cab:focus-visible, .chip-setor:focus-visible, a:focus-visible {
+            outline: 3px solid #fff !important; outline-offset: 3px; box-shadow: 0 0 0 7px rgba(var(--rgb, 255,140,0), .55) !important; }
+</style>
 </head>
 <body class="text-white">
 
