@@ -702,9 +702,10 @@ const CONFIG = {
    Cores escolhidas para ler a três metros num fundo escuro: o verde
    institucional (#2E7D32) some na TV, então vai um tom mais aberto. */
 const GRUPOS = [
-  // Composição conforme o E193 (1º BBM / 1ª CIA / 1º..5º PEL; 2ª CIA / 1º..3º PEL).
-  { nome:"1ª CIA",      cor:"#EAB308", pelotoes:["AÇORIANOS","TERESÓPOLIS","ASSUNÇÃO","RESTINGA","BELÉM NOVO"] },
-  { nome:"2ª CIA",      cor:"#22C55E", pelotoes:["FLORESTA","PASSO D'AREIA","PARTENON"] },
+  // 4 pelotões por companhia: Teresópolis conta sempre na 2ª Cia (ajuste do
+  // quadro organizacional), mesmo que o E193 ainda o lance na 1ª Cia.
+  { nome:"1ª CIA",      cor:"#EAB308", pelotoes:["AÇORIANOS","ASSUNÇÃO","RESTINGA","BELÉM NOVO"] },
+  { nome:"2ª CIA",      cor:"#22C55E", pelotoes:["TERESÓPOLIS","FLORESTA","PASSO D'AREIA","PARTENON"] },
   { nome:"COORDENAÇÃO", cor:"#EF4444", pelotoes:["OFICIAL DE DIA","COBOM","CCOB"] }
 ];
 const COR_PELOTAO = {};

@@ -289,10 +289,11 @@ const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov'
 const MESES_NOME = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const PELOTOES = [
   {k:'ACORIANOS',n:'Açorianos',cia:1,re:/A[ÇC]ORIANOS/i},
-  {k:'TERESOPOLIS',n:'Teresópolis',cia:1,re:/TERES[ÓO]POLIS/i},
   {k:'ASSUNCAO',n:'Assunção',cia:1,re:/ASSUN[ÇC][ÃA]O(?!\s*DE\s*FUN)/i},
   {k:'RESTINGA',n:'Restinga',cia:1,re:/RESTINGA/i},
   {k:'BELEMNOVO',n:'Belém Novo',cia:1,re:/BEL[ÉE]M\s*NOVO/i},
+  // Teresópolis conta na 2ª Cia (4 pelotões por companhia).
+  {k:'TERESOPOLIS',n:'Teresópolis',cia:2,re:/TERES[ÓO]POLIS/i},
   {k:'FLORESTA',n:'Floresta',cia:2,re:/FLORESTA/i},
   {k:'PASSODAREIA',n:"Passo D'Areia",cia:2,re:/PASSO\s*D.?\s*AREIA/i},
   {k:'PARTENON',n:'Partenon',cia:2,re:/PARTENON/i},
@@ -1164,7 +1165,7 @@ async function baixarDoc(){const n=montarNota();const data='﻿'+docHTML(n.html)
 $$('#btnDoc,.js-doc').forEach(b=>b.addEventListener('click',baixarDoc));
 
 // ---------- quadro organizacional por abas ----------
-const QO_ABAS=[['BBM','1º BBM · SADM',v=>v.pel==='BBM'],['SC1','S.Cmdo 1ª Cia',v=>v.pel==='AR'&&/1ª/.test(v.grupo)],['ACORIANOS','Açorianos'],['TERESOPOLIS','Teresópolis'],['ASSUNCAO','Assunção'],['RESTINGA','Restinga'],['BELEMNOVO','Belém Novo'],['SC2','S.Cmdo 2ª Cia',v=>v.pel==='AR'&&/2ª/.test(v.grupo)],['FLORESTA','Floresta'],['PASSODAREIA',"Passo D'Areia"],['PARTENON','Partenon']].map(x=>({k:x[0],n:x[1],f:x[2]||(v=>v.pel===x[0])}));
+const QO_ABAS=[['BBM','1º BBM · SADM',v=>v.pel==='BBM'],['SC1','S.Cmdo 1ª Cia',v=>v.pel==='AR'&&/1ª/.test(v.grupo)],['ACORIANOS','Açorianos'],['ASSUNCAO','Assunção'],['RESTINGA','Restinga'],['BELEMNOVO','Belém Novo'],['SC2','S.Cmdo 2ª Cia',v=>v.pel==='AR'&&/2ª/.test(v.grupo)],['TERESOPOLIS','Teresópolis'],['FLORESTA','Floresta'],['PASSODAREIA',"Passo D'Areia"],['PARTENON','Partenon']].map(x=>({k:x[0],n:x[1],f:x[2]||(v=>v.pel===x[0])}));
 let qoAba='ACORIANOS';
 function movsVaga(n){return QS().itens.filter(i=>i.ok!==false&&(i.tipo==='DISP'||i.tipo==='ASSU')&&+i.vaga===+n).sort((a,b)=>(a.data||'').localeCompare(b.data||'')||(a.tipo==='DISP'?-1:1));}
 function afastTitular(v){if(!v.idTit)return '';const q=Q();
