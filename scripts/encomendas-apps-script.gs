@@ -91,6 +91,7 @@ function doGet(e) {
     if (p.action === 'parte_get') return out_(parteGet_(p));
     if (p.action === 'parte_list') return out_(parteList_(p));
     if (p.action === 'foto_mapa') return out_(fotoMapa_());
+    if (p.action === 'escala_mes') return out_(escalaMes_(p));
     return out_(listar_());
   } catch (err) {
     return out_({ ok: false, erro: String(err.message || err) });
@@ -486,4 +487,63 @@ function fotoMapa_() {
     if (r[0] && r[6] && String(r[5]).toUpperCase() !== 'NÃO') fotos[String(r[0])] = String(r[6]);
   });
   return { ok: true, fotoApi: true, fotos };
+}
+
+
+/* ======================================================================
+   RESUMO DE ESCALA — lê a "Escala Única" do mês (Drive da CIA) e devolve
+   os valores de cada aba visível. A página resumo-escala.html interpreta.
+   GET ?action=escala_mes&mes=2026-12
+   ====================================================================== */
+const MESES_ESCALA = ['JANEIRO','FEVEREIRO','MARÇO','ABRIL','MAIO','JUNHO','JULHO','AGOSTO','SETEMBRO','OUTUBRO','NOVEMBRO','DEZEMBRO'];
+
+function escalaMes_(p) {
+  const hoje = new Date();
+  const mes = /^\d{4}-\d{2}$/.test(p.mes || '') ? p.mes
+    : Utilities.formatDate(hoje, 'America/Sao_Paulo', 'yyyy-MM');
+  const cache = CacheService.getScriptCache();
+  const chave = 'escala_' + mes;
+  if (p.fresco !== '1') {
+    const c = lerCacheGrande_(cache, chave);
+    if (c) return c;
+  }
+  const ano = mes.slice(0, 4), nomeMes = MESES_ESCALA[Number(mes.slice(5)) - 1];
+  const q = "title contains 'ESCALA' and title contains '" + nomeMes + " " + ano + "' and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false";
+  const it = DriveApp.searchFiles(q);
+  let arq = null;
+  while (it.hasNext()) {
+    const f = it.next();
+    const t = f.getName().toUpperCase();
+    if (t.indexOf('CÓPIA') === 0 || t.indexOf('COPIA') === 0 || t.indexOf('ÚNICA') < 0 && t.indexOf('UNICA') < 0) continue;
+    if (!arq || f.getLastUpdated() > arq.getLastUpdated()) arq = f;
+  }
+  if (!arq) return { ok: false, erro: 'Escala Única de ' + nomeMes + ' ' + ano + ' não encontrada no Drive.' };
+  const ss = SpreadsheetApp.openById(arq.getId());
+  const abas = ss.getSheets().filter(sh => !sh.isSheetHidden()).map(sh => {
+    const r = sh.getDataRange();
+    return { nome: sh.getName(), valores: r.getDisplayValues() };
+  });
+  const res = { ok: true, mes: mes, titulo: arq.getName(), atualizado: arq.getLastUpdated().toISOString(),
+                lidoEm: new Date().toISOString(), abas: abas };
+  gravarCacheGrande_(cache, chave, res, 600);
+  return res;
+}
+
+// CacheService aceita até 100 KB por chave: divide em pedaços.
+function gravarCacheGrande_(cache, chave, obj, seg) {
+  try {
+    const txt = JSON.stringify(obj), n = Math.ceil(txt.length / 90000), m = {};
+    for (let i = 0; i < n; i++) m[chave + '_' + i] = txt.substr(i * 90000, 90000);
+    m[chave + '_n'] = String(n);
+    cache.putAll(m, seg);
+  } catch (e) {}
+}
+function lerCacheGrande_(cache, chave) {
+  try {
+    const n = Number(cache.get(chave + '_n') || 0); if (!n) return null;
+    const ks = []; for (let i = 0; i < n; i++) ks.push(chave + '_' + i);
+    const g = cache.getAll(ks); let txt = '';
+    for (const k of ks) { if (!g[k]) return null; txt += g[k]; }
+    return JSON.parse(txt);
+  } catch (e) { return null; }
 }
