@@ -488,6 +488,13 @@ body.parado{cursor:none}
   background:#0d1726;border:2px solid var(--laranja);border-radius:12px;padding:8px;
   box-shadow:0 18px 50px rgba(0,0,0,.7);text-align:center;font-family:'Inter',sans-serif}
 #zoom-foto.on{display:block}
+#zoom-foto{width:320px}
+#zoom-foto.sem-foto{width:260px}
+#zoom-foto .zq{margin-top:8px;padding-top:7px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+#zoom-foto .zq-t{flex-basis:100%;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#8fa3bd;margin-bottom:2px}
+#zoom-foto .zq span:not(.zq-t){font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px;background:rgba(249,115,22,.16);
+  border:1px solid rgba(249,115,22,.45);color:#fdba74}
+.militar[data-id]:not([data-id=""]){cursor:help}
 #zoom-foto img{display:block;width:300px;height:400px;object-fit:cover;border-radius:8px;background:#1b2636}
 #zoom-foto b{display:block;margin-top:7px;font-family:'Barlow Condensed',sans-serif;font-size:22px;
   font-weight:700;letter-spacing:1px;color:#fff}
@@ -1259,12 +1266,17 @@ let pendentesRel = [];
 /* Fotos 3x4: primeiro a do Drive (enviada pelo militar), depois a pasta do
    repositório (nome_id.jpg, depois id.jpg); sem foto, fica o boneco. */
 let fotosDrive = {}, ultimoFotos = 0;
+let qualifEfetivo = {};
 async function buscarFotos(){
   if (Date.now() - ultimoFotos < 30 * 60000) return;
   try {
     const j = await (await fetch(CONFIG.apiFotos + "&_=" + Date.now())).json();
     if (j && j.fotoApi) fotosDrive = j.fotos || {};
     ultimoFotos = Date.now();
+    try {
+      const q = await (await fetch(CONFIG.apiFotos.replace("foto_mapa", "qualif") + "&_=" + Date.now())).json();
+      if (q && q.ok && q.qualif) qualifEfetivo = q.qualif;
+    } catch(e){}
   } catch(e){ ultimoFotos = Date.now() - 25 * 60000; }   // tenta de novo em 5 min
 }
 function tagFoto(m){
@@ -1631,7 +1643,8 @@ function renderAndamento(oco){
     const cor = COR_NATUREZA[nat] || COR_NATUREZA["OUTROS"];
     const pels = [...new Set(o.vtrs.map(v => pelotaoDaVtr(v.prefixo)).filter(Boolean))];
     const sitV = v => SITUACOES[v.sit] || null;
-    return `<div class="oc-card" style="--c:${cor}">
+    const q = encodeURIComponent(String(o.endereco || "").replace(/\s*[—–-]\s*/g, ", ") + ", " + (o.municipio || "PORTO ALEGRE") + ", RS").replace(/'/g, "%27");
+    return `<div class="oc-card" style="--c:${cor};cursor:pointer" title="Abrir o endereço no Google Maps" onclick="window.open('https://www.google.com/maps/search/?api=1&query=${q}','_blank')">
       <div class="oc-top"><span class="num">#${o.numero}</span><span class="h">🕑 ${o.hora || ""}</span>
         <span class="sit" style="color:${o.situacao.cor}">${o.situacao.sinal} ${o.situacao.curto}</span></div>
       <div class="oc-tit"><span class="ic">${ICONE_NATUREZA[nat] || ICONE_NATUREZA["OUTROS"]}</span><span class="t">${o.natureza}</span></div>
@@ -1689,7 +1702,7 @@ function renderGuarnicoes(){
   }
   const fotosHtml = lista => `<div class="fotos">
             ${lista.map(m => `
-              <div class="militar" data-nome="${m.nome}" data-funcao="${m.funcao || ""}">
+              <div class="militar" data-nome="${m.nome}" data-funcao="${m.funcao || ""}" data-id="${idFuncional(m.id) ? m.id : ""}">
                 <div class="retrato">
                   ${SILHUETA}
                   ${idFuncional(m.id) ? tagFoto(m) : ""}
@@ -1759,11 +1772,18 @@ document.addEventListener("mouseover", ev => {
   const z = document.getElementById("zoom-foto") || document.body.appendChild(Object.assign(document.createElement("div"), { id: "zoom-foto" }));
   const mil = ev.target.closest && ev.target.closest("#tela-guarnicoes .militar");
   const img = mil && mil.querySelector(".retrato img");
-  if (!img){ z.classList.remove("on"); return; }
-  const alta = img.src.replace(/sz=w\d+/, "sz=w1000");
-  if (z.dataset.alvo !== alta){ z.dataset.alvo = alta;
-  z.innerHTML = `<img src="${alta}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${img.src}'"><b>${mil.dataset.nome}</b><i>${mil.dataset.funcao}</i>`; }
-  const r = mil.getBoundingClientRect(), L = 320, A = 470;
+  const q = mil && qualifEfetivo[mil.dataset.id];
+  if (!img && !q){ z.classList.remove("on"); return; }
+  const alta = img ? img.src.replace(/sz=w\d+/, "sz=w1000") : "";
+  const chave = (alta || "sem-foto") + "|" + (mil.dataset.id || mil.dataset.nome);
+  if (z.dataset.alvo !== chave){ z.dataset.alvo = chave;
+    const cursos = q && q.cursos && q.cursos.length
+      ? `<div class="zq"><span class="zq-t">Qualificações</span>${q.cursos.map(c => `<span>${c}</span>`).join("")}</div>`
+      : (q ? `<div class="zq"><span class="zq-t">Sem cursos na relação do efetivo</span></div>` : "");
+    z.classList.toggle("sem-foto", !img);
+    z.innerHTML = (img ? `<img src="${alta}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${img.src}'">` : "")
+      + `<b>${mil.dataset.nome}</b><i>${mil.dataset.funcao}</i>${cursos}`; }
+  const r = mil.getBoundingClientRect(), L = 320, A = z.offsetHeight || 470;
   let x = r.right + 12; if (x + L > innerWidth - 8) x = r.left - L - 12;
   let y = r.top + r.height / 2 - A / 2; y = Math.max(8, Math.min(innerHeight - A - 8, y));
   z.style.left = Math.max(8, x) + "px"; z.style.top = y + "px";
