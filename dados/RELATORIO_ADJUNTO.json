@@ -1,5676 +1,14 @@
 {
- "geradoEm": "2026-12-10T01:28:13.701Z",
+ "geradoEm": "2026-12-10T05:54:02.861Z",
  "periodo": {
-  "inicio": "2026-12-08",
-  "fim": "2026-12-09"
+  "inicio": "2026-12-09",
+  "fim": "2026-12-10"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 689,
- "totalEmAndamento": 7,
- "totalPendentes": 7,
+ "totalFinalizadas": 341,
+ "totalEmAndamento": 5,
+ "totalPendentes": 5,
  "ocorrencias": [
-  {
-   "oc": "973201",
-   "data": "2026-12-08",
-   "hora": "00:23",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "RUA TREZE DE MAIO",
-   "viaturas": [
-    "AR-350"
-   ],
-   "obm": "13º BBM / 2ª CIA / 3º PEL / SANTIAGO",
-   "pelotao": "SANTIAGO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973202",
-   "data": "2026-12-08",
-   "hora": "00:30",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "R. PRESIDENTE VARGAS",
-   "viaturas": [
-    "AR-1636"
-   ],
-   "obm": "12º BBM / 2ª CIA / 1º PEL / CRUZ ALTA",
-   "pelotao": "CRUZ ALTA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973203",
-   "data": "2026-12-08",
-   "hora": "00:36",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CAMPO DA BRAZINA",
-   "local": "CARLOS HENRIQUE KAUSTZMAN",
-   "viaturas": [
-    "AR-07"
-   ],
-   "obm": "2º BBM / SCAB / ARARICÁ",
-   "pelotao": "ARARICÁ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973204",
-   "data": "2026-12-08",
-   "hora": "01:35",
-   "tipo": "INCÊNDIO",
-   "bairro": "INTERIOR",
-   "local": "COMUNIDADE IMACULADA",
-   "viaturas": [
-    "ABT-7628"
-   ],
-   "obm": "7º BBM / 2ª CIA / 2º PEL / NONOAI",
-   "pelotao": "NONOAI",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973205",
-   "data": "2026-12-08",
-   "hora": "01:39",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "INTERIOR",
-   "local": "RS - 475",
-   "viaturas": [
-    "AR-1369",
-    "ABT-397"
-   ],
-   "obm": "7º BBM / 2ª CIA / 3º PEL / GETÚLIO VARGAS",
-   "pelotao": "GETÚLIO VARGAS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973206",
-   "data": "2026-12-08",
-   "hora": "02:00",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "MARIA CLARA",
-   "local": "ALBERTO MARTINS ORDY",
-   "viaturas": [
-    "AR-1373"
-   ],
-   "obm": "7º BBM / 2ª CIA / 1º PEL / 1º GR / ERECHIM",
-   "pelotao": "ERECHIM",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973207",
-   "data": "2026-12-08",
-   "hora": "02:04",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "IMIGRANTE",
-   "local": "HONORINO PANDOLFO",
-   "viaturas": [
-    "ABT-334"
-   ],
-   "obm": "5º BBM / 3ª CIA / 3º PEL / FARROUPILHA",
-   "pelotao": "FARROUPILHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973208",
-   "data": "2026-12-08",
-   "hora": "02:06",
-   "tipo": "INCÊNDIO",
-   "bairro": "DUNAS",
-   "local": "RUA EURICO KRAMER DE OLIVEIRA",
-   "viaturas": [
-    "ABT-7988"
-   ],
-   "obm": "3º BBM / 2ª CIA / 1º PEL / 3º GR / TRÊS VENDAS",
-   "pelotao": "TRÊS VENDAS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973209",
-   "data": "2026-12-08",
-   "hora": "02:51",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "TIRADENTES",
-   "viaturas": [
-    "AR-0477"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973210",
-   "data": "2026-12-08",
-   "hora": "03:31",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "COSTA E SILVA",
-   "local": "TV. DOIS",
-   "viaturas": [
-    "ABT-0600"
-   ],
-   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
-   "pelotao": "PASSO D`AREIA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973211",
-   "data": "2026-12-08",
-   "hora": "03:49",
-   "tipo": "INCÊNDIO",
-   "bairro": "NOAL",
-   "local": "RUA CAMARGO",
-   "viaturas": [
-    "ABT-1496"
-   ],
-   "obm": "4º BBM / 1ª CIA / 1º PEL / SANTA MARIA",
-   "pelotao": "SANTA MARIA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973212",
-   "data": "2026-12-08",
-   "hora": "03:54",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CIDADE ALTA",
-   "local": "DECIO CARDOSO CERPA",
-   "viaturas": [
-    "AR-7166"
-   ],
-   "obm": "13º BBM / 1ª CIA / 2º PEL / ALEGRETE",
-   "pelotao": "ALEGRETE",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973213",
-   "data": "2026-12-08",
-   "hora": "04:55",
-   "tipo": "INCÊNDIO",
-   "bairro": "SALGADO FILHO",
-   "local": "RUA CORONEL SEIXAS",
-   "viaturas": [
-    "ABT-1496"
-   ],
-   "obm": "4º BBM / 1ª CIA / 1º PEL / SANTA MARIA",
-   "pelotao": "SANTA MARIA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973214",
-   "data": "2026-12-08",
-   "hora": "04:58",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "VITORIA",
-   "local": "NOEL ROSA",
-   "viaturas": [
-    "AR-0433"
-   ],
-   "obm": "5º BBM / 1ª CIA / 5º PEL / VACARIA",
-   "pelotao": "VACARIA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973215",
-   "data": "2026-12-08",
-   "hora": "05:01",
-   "tipo": "INCÊNDIO",
-   "bairro": "CENTRO",
-   "local": "CORONEL SOARES",
-   "viaturas": [
-    "ABT-6462"
-   ],
-   "obm": "10º BBM / 2ª CIA / 3º PEL / SÃO GABRIEL",
-   "pelotao": "SÃO GABRIEL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973216",
-   "data": "2026-12-08",
-   "hora": "05:14",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "ALDEIA SÃO NICOLAU",
-   "local": "RUA A",
-   "viaturas": [
-    "AR-0468"
-   ],
-   "obm": "6º BBM / 1ª CIA / 2º PEL / 1º GR / RIO PARDO",
-   "pelotao": "RIO PARDO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973217",
-   "data": "2026-12-08",
-   "hora": "05:44",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "DESVIO RIZZO",
-   "local": "SEN. TEOTÔNIO VILÉLA",
-   "viaturas": [
-    "ABT-0467"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 1º GR / CAXIAS DO SUL",
-   "pelotao": "CAXIAS DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973218",
-   "data": "2026-12-08",
-   "hora": "05:50",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "TANCREDO NEVES",
-   "local": "AVENIDA PAULO LAUDA",
-   "viaturas": [
-    "AR-431"
-   ],
-   "obm": "4º BBM / 1ª CIA / 1º PEL / SANTA MARIA",
-   "pelotao": "SANTA MARIA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973219",
-   "data": "2026-12-08",
-   "hora": "06:18",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "FLORESTA",
-   "local": "OSCAR EVALDO BECKER",
-   "viaturas": [
-    "AR-0480"
-   ],
-   "obm": "2º BBM / 2ª CIA / 4º PEL / ESTÂNCIA VELHA",
-   "pelotao": "ESTÂNCIA VELHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973220",
-   "data": "2026-12-08",
-   "hora": "06:26",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "SÃO JOSÉ",
-   "local": "R. DR. CÂNDIDO MACHADO",
-   "viaturas": [
-    "ABT-0461"
-   ],
-   "obm": "12º BBM / 2ª CIA / 1º PEL / CRUZ ALTA",
-   "pelotao": "CRUZ ALTA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973221",
-   "data": "2026-12-08",
-   "hora": "06:37",
-   "tipo": "INCÊNDIO",
-   "bairro": "PARTENON",
-   "local": "AV. BENTO GONÇALVES",
-   "viaturas": [
-    "ABT-1363"
-   ],
-   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
-   "pelotao": "PARTENON",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973222",
-   "data": "2026-12-08",
-   "hora": "06:40",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CIPRIANO DE OLIVEIRA",
-   "local": "CIPRIANO DE OLIVEIRA",
-   "viaturas": [
-    "AR-10561"
-   ],
-   "obm": "6º BBM / 1ª CIA / 1º PEL / 4º GR / VERA CRUZ",
-   "pelotao": "VERA CRUZ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973223",
-   "data": "2026-12-08",
-   "hora": "06:48",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "NONOAI",
-   "local": "COSTA LIMA",
-   "viaturas": [
-    "ABT-0594"
-   ],
-   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
-   "pelotao": "TERESÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973224",
-   "data": "2026-12-08",
-   "hora": "06:49",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CENTRO",
-   "local": "RUA ORIANE",
-   "viaturas": [
-    "AR-07"
-   ],
-   "obm": "2º BBM / SCAB / ARARICÁ",
-   "pelotao": "ARARICÁ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973225",
-   "data": "2026-12-08",
-   "hora": "06:56",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "JARDIM IRACEMA",
-   "local": "PADRE LEONIR JOÃO DALL ALBA",
-   "viaturas": [
-    "ABT-0389"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 2º GR / ZONA NORTE",
-   "pelotao": "ZONA NORTE",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973226",
-   "data": "2026-12-08",
-   "hora": "07:01",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO HISTÓRICO",
-   "local": "AV MAUA",
-   "viaturas": [
-    "EABS-08"
-   ],
-   "obm": "BBS / 2ª CIA / 1º PEL / AQUÁTICA",
-   "pelotao": "AQUÁTICA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973227",
-   "data": "2026-12-08",
-   "hora": "07:05",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "PORTÃO VELHO",
-   "local": "RUA ANTÔNIO CARDOSO",
-   "viaturas": [
-    "AR-318"
-   ],
-   "obm": "2º BBM / 1ª CIA / 4º PEL / PORTÃO",
-   "pelotao": "PORTÃO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973228",
-   "data": "2026-12-08",
-   "hora": "07:06",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CENTRO",
-   "local": "RODOLFO BRENNER",
-   "viaturas": [
-    "ABT-05"
-   ],
-   "obm": "2º BBM / SCAB / ARARICÁ",
-   "pelotao": "ARARICÁ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973229",
-   "data": "2026-12-08",
-   "hora": "07:08",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "SÃO JOSÉ",
-   "local": "AVENIDA NOVA OLINDA",
-   "viaturas": [
-    "ABT-10307"
-   ],
-   "obm": "7º BBM / 1ª CIA / 3º PEL / PETRÓPOLIS",
-   "pelotao": "PETRÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973230",
-   "data": "2026-12-08",
-   "hora": "07:17",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "DOS GRINGOS",
-   "local": "AV INDENPENDENCIA",
-   "viaturas": [
-    "AR-386"
-   ],
-   "obm": "2º BBM / 2ª CIA / 3º PEL / CAMPO BOM",
-   "pelotao": "CAMPO BOM",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973231",
-   "data": "2026-12-08",
-   "hora": "07:20",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "DIDO",
-   "local": "RUA DOS ANDRADAS",
-   "viaturas": [
-    "AR-0477"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973232",
-   "data": "2026-12-08",
-   "hora": "07:20",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CENTRO",
-   "local": "CRISTOVÃO COLOMBO",
-   "viaturas": [
-    "AR-0469"
-   ],
-   "obm": "11º BBM / 2ª CIA / 1º PEL / SANTA ROSA",
-   "pelotao": "SANTA ROSA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973233",
-   "data": "2026-12-08",
-   "hora": "07:35",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "INTERIOR",
-   "local": "RS 441",
-   "viaturas": [
-    "AR-299",
-    "ABT-1324"
-   ],
-   "obm": "7º BBM / 1ª CIA / 4º PEL / GUAPORÉ",
-   "pelotao": "GUAPORÉ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973234",
-   "data": "2026-12-08",
-   "hora": "08:15",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "PINHALZINHO",
-   "local": "AV SANTO ANTONIO",
-   "viaturas": [
-    "ATP-1187"
-   ],
-   "obm": "7º BBM / 2ª CIA / 2º PEL / NONOAI",
-   "pelotao": "NONOAI",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973235",
-   "data": "2026-12-08",
-   "hora": "08:16",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "TENENTE BANDEIRA",
-   "local": "SIMÃO BROFFMAN",
-   "viaturas": [
-    "AR-7168"
-   ],
-   "obm": "10º BBM / 1ª CIA / 3º PEL / ROSÁRIO DO SUL",
-   "pelotao": "ROSÁRIO DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973236",
-   "data": "2026-12-08",
-   "hora": "08:18",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "RINCÃO DOS ILHÉUS",
-   "local": "RUA SAO CRISTOVAO",
-   "viaturas": [
-    "AR-0480"
-   ],
-   "obm": "2º BBM / 2ª CIA / 4º PEL / ESTÂNCIA VELHA",
-   "pelotao": "ESTÂNCIA VELHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973237",
-   "data": "2026-12-08",
-   "hora": "08:30",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "PRINCESA",
-   "local": "CEL CAMISÃO",
-   "viaturas": [
-    "ABT-656",
-    "ABT-9350"
-   ],
-   "obm": "7º BBM / 3ª CIA / 1º PEL / CARAZINHO",
-   "pelotao": "CARAZINHO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973238",
-   "data": "2026-12-08",
-   "hora": "08:33",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "BR 470",
-   "viaturas": [
-    "AR-0383"
-   ],
-   "obm": "5º BBM / 3ª CIA / 4º PEL / VERANÓPOLIS",
-   "pelotao": "VERANÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973239",
-   "data": "2026-12-08",
-   "hora": "08:39",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "SANTIAGO POMPEO",
-   "local": "BARÃO DO LADÁRIO",
-   "viaturas": [
-    "ABTS-1495"
-   ],
-   "obm": "13º BBM / 2ª CIA / 3º PEL / SANTIAGO",
-   "pelotao": "SANTIAGO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973240",
-   "data": "2026-12-08",
-   "hora": "08:44",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "SAO JORGE",
-   "local": "GUABIROBA",
-   "viaturas": [
-    "AR-318"
-   ],
-   "obm": "2º BBM / 1ª CIA / 4º PEL / PORTÃO",
-   "pelotao": "PORTÃO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973241",
-   "data": "2026-12-08",
-   "hora": "08:53",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "PACHECA",
-   "local": "AVENIDA OSCAR CRESPO",
-   "viaturas": [
-    "ATP-1190"
-   ],
-   "obm": "BBS / 2ª CIA / 2º PEL / MERGULHO",
-   "pelotao": "MERGULHO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973242",
-   "data": "2026-12-08",
-   "hora": "08:53",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "SANTO ANTÃO",
-   "local": "NELSON CARRARO",
-   "viaturas": [
-    "AR-0796"
-   ],
-   "obm": "5º BBM / 3ª CIA / 1º PEL / BENTO GONÇALVES",
-   "pelotao": "BENTO GONÇALVES",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973243",
-   "data": "2026-12-08",
-   "hora": "08:54",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "HUMAITÁ",
-   "local": "AVENIDA: PALMIRA GOBBI",
-   "viaturas": [
-    "ABT-0597"
-   ],
-   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
-   "pelotao": "FLORESTA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973244",
-   "data": "2026-12-08",
-   "hora": "09:11",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "GAL JOÃO MANOEL",
-   "viaturas": [
-    "AR-1636"
-   ],
-   "obm": "12º BBM / 2ª CIA / 1º PEL / CRUZ ALTA",
-   "pelotao": "CRUZ ALTA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973245",
-   "data": "2026-12-08",
-   "hora": "09:11",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CENTRO",
-   "local": "RUA TUPANCERETAN",
-   "viaturas": [
-    "ABT-531"
-   ],
-   "obm": "9º BBM / 1ª CIA / 1º PEL / TRAMANDAÍ",
-   "pelotao": "TRAMANDAÍ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973246",
-   "data": "2026-12-08",
-   "hora": "09:16",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "AV. GIACOMO CARNIEL",
-   "viaturas": [
-    "ABT-1497",
-    "AR-0443"
-   ],
-   "obm": "9º BBM / 1ª CIA / 2º PEL / CIDREIRA",
-   "pelotao": "CIDREIRA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973247",
-   "data": "2026-12-08",
-   "hora": "09:17",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "FAZENDA PIRES",
-   "local": "ADÃO PIRES CERVEIRA",
-   "viaturas": [
-    "ABT-0450"
-   ],
-   "obm": "2º BBM / 3ª CIA / 2º PEL / PAROBÉ",
-   "pelotao": "PAROBÉ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973248",
-   "data": "2026-12-08",
-   "hora": "09:20",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "DOS ESTADOS",
-   "local": "PERNAMBUCO",
-   "viaturas": [
-    "COBOM-ETL"
-   ],
-   "obm": "6º BBM / 2ª CIA / 2º PEL / ESTRELA",
-   "pelotao": "ESTRELA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973249",
-   "data": "2026-12-08",
-   "hora": "09:26",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "OSVALDO CRUZ",
-   "viaturas": [
-    "AR-0477"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973250",
-   "data": "2026-12-08",
-   "hora": "09:30",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "PORTO XV",
-   "local": "RUA TIRADENTES",
-   "viaturas": [
-    "ABT-0661"
-   ],
-   "obm": "6º BBM / 2ª CIA / 1º PEL / 3º GR / ENCANTADO",
-   "pelotao": "ENCANTADO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973251",
-   "data": "2026-12-08",
-   "hora": "09:31",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "AV PARAGUASSU",
-   "viaturas": [
-    "ABT-531"
-   ],
-   "obm": "9º BBM / 1ª CIA / 1º PEL / TRAMANDAÍ",
-   "pelotao": "TRAMANDAÍ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973252",
-   "data": "2026-12-08",
-   "hora": "09:39",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CENTRO",
-   "local": "OSVALDO ARANHA",
-   "viaturas": [
-    "ABT-1288"
-   ],
-   "obm": "6º BBM / 2ª CIA / 1º PEL / 1º GR / LAJEADO",
-   "pelotao": "LAJEADO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973253",
-   "data": "2026-12-08",
-   "hora": "09:39",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "MARECHAL RONDON",
-   "local": "SANTOS FERREIRA",
-   "viaturas": [
-    "ABT-0345"
-   ],
-   "obm": "8º BBM / 1ª CIA / 1º PEL / 1º GR / CANOAS",
-   "pelotao": "CANOAS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973254",
-   "data": "2026-12-08",
-   "hora": "09:40",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "RODOVIA",
-   "local": "VRS 223",
-   "viaturas": [
-    "AR-1604"
-   ],
-   "obm": "12º BBM / 2ª CIA / 2º PEL / IBIRUBÁ",
-   "pelotao": "IBIRUBÁ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973255",
-   "data": "2026-12-08",
-   "hora": "09:50",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CRISTAL",
-   "local": "SÃO JORGE",
-   "viaturas": [
-    "AR-0477"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973256",
-   "data": "2026-12-08",
-   "hora": "09:53",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "PAESE NOVO",
-   "local": "BERGAMO",
-   "viaturas": [
-    "ATP-C7055"
-   ],
-   "obm": "5º BBM / SCAB / ANTÔNIO PRADO",
-   "pelotao": "ANTÔNIO PRADO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973257",
-   "data": "2026-12-08",
-   "hora": "09:55",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "PARQUE DOS RODEIOS",
-   "local": "IRMÃ LORENZA",
-   "viaturas": [
-    "ABT-9468"
-   ],
-   "obm": "5º BBM / 1ª CIA / 5º PEL / VACARIA",
-   "pelotao": "VACARIA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973258",
-   "data": "2026-12-08",
-   "hora": "09:56",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "WALTER JOBIM",
-   "viaturas": [
-    "ABT-1367"
-   ],
-   "obm": "4º BBM / 1ª CIA / 5º PEL / SÃO PEDRO DO SUL",
-   "pelotao": "SÃO PEDRO DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973259",
-   "data": "2026-12-08",
-   "hora": "10:01",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "LINHA VINTE UM DE ABRIL",
-   "local": "ELISEU ORLANDINI",
-   "viaturas": [
-    "ABT-0661"
-   ],
-   "obm": "6º BBM / 2ª CIA / 1º PEL / 3º GR / ENCANTADO",
-   "pelotao": "ENCANTADO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973260",
-   "data": "2026-12-08",
-   "hora": "10:05",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO",
-   "local": "VINTE E CINCO DE JULHO",
-   "viaturas": [
-    "ABT-565"
-   ],
-   "obm": "2º BBM / 2ª CIA / 2º PEL / DOIS IRMÃOS",
-   "pelotao": "DOIS IRMÃOS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973261",
-   "data": "2026-12-08",
-   "hora": "10:06",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "PASQUALINI",
-   "local": "TROPEIROS",
-   "viaturas": [
-    "ABT-0525"
-   ],
-   "obm": "8º BBM / 1ª CIA / 3º PEL / SAPUCAIA DO SUL",
-   "pelotao": "SAPUCAIA DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973262",
-   "data": "2026-12-08",
-   "hora": "10:06",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "AV. FERNANDES BASTOS",
-   "viaturas": [
-    "AA-1607"
-   ],
-   "obm": "9º BBM / 1ª CIA / 1º PEL / TRAMANDAÍ",
-   "pelotao": "TRAMANDAÍ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973263",
-   "data": "2026-12-08",
-   "hora": "10:11",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "BARRINHA",
-   "local": "AV. GETULIO VARGAS",
-   "viaturas": [
-    "ABT-0535"
-   ],
-   "obm": "6º BBM / 3ª CIA / 4º PEL / SÃO LOURENÇO DO SUL",
-   "pelotao": "SÃO LOURENÇO DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973264",
-   "data": "2026-12-08",
-   "hora": "10:12",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "INTERIOR",
-   "local": "RUA SÃO FRANCISCO XAVIER, LINHA GLÓRIA",
-   "viaturas": [
-    "ABT-325"
-   ],
-   "obm": "6º BBM / 2ª CIA / 2º PEL / ESTRELA",
-   "pelotao": "ESTRELA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973265",
-   "data": "2026-12-08",
-   "hora": "10:13",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "SANTO ANTÔNIO",
-   "local": "BEIJAMIM CONSTANTINO",
-   "viaturas": [
-    "AR-0383"
-   ],
-   "obm": "5º BBM / 3ª CIA / 4º PEL / VERANÓPOLIS",
-   "pelotao": "VERANÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973266",
-   "data": "2026-12-08",
-   "hora": "10:13",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "FATIMA",
-   "local": "AFONSO PENA",
-   "viaturas": [
-    "ATP-1157"
-   ],
-   "obm": "12º BBM / 1ª CIA / 2º PEL / PANAMBI",
-   "pelotao": "PANAMBI",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973267",
-   "data": "2026-12-08",
-   "hora": "10:16",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "RESIDENCIAL AZALÉIA",
-   "local": "PANAMBI",
-   "viaturas": [
-    "ABT-0450"
-   ],
-   "obm": "2º BBM / 3ª CIA / 2º PEL / PAROBÉ",
-   "pelotao": "PAROBÉ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973268",
-   "data": "2026-12-08",
-   "hora": "10:17",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "GLÓRIA",
-   "local": "NUNES",
-   "viaturas": [
-    "AR-0455"
-   ],
-   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
-   "pelotao": "TERESÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973269",
-   "data": "2026-12-08",
-   "hora": "10:18",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "CENTRO",
-   "local": "RUA FREDERICO HERTER",
-   "viaturas": [
-    "ABT-9333"
-   ],
-   "obm": "4º BBM / 1ª CIA / 6º PEL / JULIO DE CASTILHOS",
-   "pelotao": "JULIO DE CASTILHOS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973270",
-   "data": "2026-12-08",
-   "hora": "10:25",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "COLINA",
-   "local": "NESTOR DE MOURA JARDIM",
-   "viaturas": [
-    "ABT-0391"
-   ],
-   "obm": "6º BBM / 3ª CIA / 1º PEL / GUAÍBA",
-   "pelotao": "GUAÍBA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973271",
-   "data": "2026-12-08",
-   "hora": "10:26",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "APARECIDA",
-   "local": "GENERAL HIPÓLITO",
-   "viaturas": [
-    "ATP-C7055"
-   ],
-   "obm": "5º BBM / SCAB / ANTÔNIO PRADO",
-   "pelotao": "ANTÔNIO PRADO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973272",
-   "data": "2026-12-08",
-   "hora": "10:26",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "URUGUAI",
-   "viaturas": [
-    "AR-0472"
-   ],
-   "obm": "11º BBM / 2ª CIA / 3º PEL / HORIZONTINA",
-   "pelotao": "HORIZONTINA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973273",
-   "data": "2026-12-08",
-   "hora": "10:27",
-   "tipo": "INCÊNDIO",
-   "bairro": "COLONIA NOVA",
-   "local": "RS 473",
-   "viaturas": [
-    "ACF-7952"
-   ],
-   "obm": "10º BBM / 2ª CIA / 1º PEL / BAGÉ",
-   "pelotao": "BAGÉ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973274",
-   "data": "2026-12-08",
-   "hora": "10:28",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO",
-   "local": "AV. DUQUE DE CAXIAS",
-   "viaturas": [
-    "ABT-4938"
-   ],
-   "obm": "11º BBM / 2ª CIA / 4º PEL / TRÊS PASSOS",
-   "pelotao": "TRÊS PASSOS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973275",
-   "data": "2026-12-08",
-   "hora": "10:29",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO",
-   "local": "JULIO DE CASTILHOS",
-   "viaturas": [
-    "ABT-9333"
-   ],
-   "obm": "4º BBM / 1ª CIA / 6º PEL / JULIO DE CASTILHOS",
-   "pelotao": "JULIO DE CASTILHOS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973276",
-   "data": "2026-12-08",
-   "hora": "10:30",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CASSINO",
-   "local": "JULIO DE CASTILHOS",
-   "viaturas": [
-    "ABT-9610"
-   ],
-   "obm": "3º BBM / 1ª CIA / 1º PEL / 3º GR / CASSINO",
-   "pelotao": "CASSINO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973277",
-   "data": "2026-12-08",
-   "hora": "10:30",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "JOSÉ ALCEBÍADES OLIVEIRA",
-   "local": "ANTUNES RIBAS",
-   "viaturas": [
-    "AR-0477"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973278",
-   "data": "2026-12-08",
-   "hora": "10:34",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "RAIANTE",
-   "local": "RUA LINDOIA",
-   "viaturas": [
-    "ABT-10327"
-   ],
-   "obm": "9º BBM / 3ª CIA / 3º PEL / ARROIO DO SAL",
-   "pelotao": "ARROIO DO SAL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973279",
-   "data": "2026-12-08",
-   "hora": "10:38",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "CENTRO",
-   "local": "RUA DAVI CANABARRO",
-   "viaturas": [
-    "ABT-0665"
-   ],
-   "obm": "11º BBM / 1ª CIA / 2º PEL / SÃO LUIZ GONZAGA",
-   "pelotao": "SÃO LUIZ GONZAGA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973280",
-   "data": "2026-12-08",
-   "hora": "10:38",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "JOSE MONTAURY",
-   "viaturas": [
-    "AR-0383"
-   ],
-   "obm": "5º BBM / 3ª CIA / 4º PEL / VERANÓPOLIS",
-   "pelotao": "VERANÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973281",
-   "data": "2026-12-08",
-   "hora": "10:38",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "JOSE MONTAURY",
-   "viaturas": [
-    "AR-0383"
-   ],
-   "obm": "5º BBM / 3ª CIA / 4º PEL / VERANÓPOLIS",
-   "pelotao": "VERANÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973284",
-   "data": "2026-12-08",
-   "hora": "10:38",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "JOSE MONTAURY",
-   "viaturas": [
-    "ABS-9451"
-   ],
-   "obm": "5º BBM / 3ª CIA / 4º PEL / VERANÓPOLIS",
-   "pelotao": "VERANÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973285",
-   "data": "2026-12-08",
-   "hora": "10:38",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "EXPEDICIONARIO ALMEIDA",
-   "viaturas": [
-    "ABT-1367"
-   ],
-   "obm": "4º BBM / 1ª CIA / 5º PEL / SÃO PEDRO DO SUL",
-   "pelotao": "SÃO PEDRO DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973286",
-   "data": "2026-12-08",
-   "hora": "10:39",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO",
-   "local": "GUILHERME SCHELL",
-   "viaturas": [
-    "AR-324"
-   ],
-   "obm": "8º BBM / 1ª CIA / 1º PEL / 1º GR / CANOAS",
-   "pelotao": "CANOAS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973287",
-   "data": "2026-12-08",
-   "hora": "10:41",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "EXPEDICIONARIO ALMEIDA",
-   "viaturas": [
-    "ABT-1367"
-   ],
-   "obm": "4º BBM / 1ª CIA / 5º PEL / SÃO PEDRO DO SUL",
-   "pelotao": "SÃO PEDRO DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973288",
-   "data": "2026-12-08",
-   "hora": "10:42",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "CONCEIÇÃO",
-   "local": "VICENTE HENRIQUE TORMAM",
-   "viaturas": [
-    "ABT-9350"
-   ],
-   "obm": "7º BBM / 3ª CIA / 1º PEL / CARAZINHO",
-   "pelotao": "CARAZINHO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973289",
-   "data": "2026-12-08",
-   "hora": "10:44",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "SETE DE SETEMBRO",
-   "viaturas": [
-    "ABT-1367"
-   ],
-   "obm": "4º BBM / 1ª CIA / 5º PEL / SÃO PEDRO DO SUL",
-   "pelotao": "SÃO PEDRO DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973290",
-   "data": "2026-12-08",
-   "hora": "10:44",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "PETRÓPOLIS",
-   "local": "AV. CARLOS GOMES",
-   "viaturas": [
-    "ABT-0600"
-   ],
-   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
-   "pelotao": "PASSO D`AREIA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973291",
-   "data": "2026-12-08",
-   "hora": "10:44",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "SITIO IPIRANGA",
-   "local": "RUA REGENCIA",
-   "viaturas": [
-    "ABT-0530"
-   ],
-   "obm": "8º BBM / 2ª CIA / 3º PEL / CACHOEIRINHA",
-   "pelotao": "CACHOEIRINHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973292",
-   "data": "2026-12-08",
-   "hora": "10:46",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "RUA PROFESSOR HENRIQUE POHL",
-   "viaturas": [
-    "AR-386"
-   ],
-   "obm": "2º BBM / 2ª CIA / 3º PEL / CAMPO BOM",
-   "pelotao": "CAMPO BOM",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973293",
-   "data": "2026-12-08",
-   "hora": "10:49",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "JOSÉ LOUREIRO DA SILVA",
-   "viaturas": [
-    "ABT-1350"
-   ],
-   "obm": "8º BBM / 2ª CIA / 1º PEL / GRAVATAÍ",
-   "pelotao": "GRAVATAÍ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973294",
-   "data": "2026-12-08",
-   "hora": "10:53",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "PRADO",
-   "local": "DR. HECTOR ACOSTA",
-   "viaturas": [
-    "AR-319"
-   ],
-   "obm": "10º BBM / 1ª CIA / 1º PEL / 1º GR / SANTANA DO LIVRAMENTO",
-   "pelotao": "SANTANA DO LIVRAMENTO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973295",
-   "data": "2026-12-08",
-   "hora": "10:55",
-   "tipo": "INCÊNDIO",
-   "bairro": "COXILHA",
-   "local": "CORNEL DE DEUS",
-   "viaturas": [
-    "ABT-10348"
-   ],
-   "obm": "3º BBM / 1ª CIA / 3º PEL / STA V. DO PALMAR",
-   "pelotao": "STA V. DO PALMAR",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973296",
-   "data": "2026-12-08",
-   "hora": "10:55",
-   "tipo": "INCÊNDIO",
-   "bairro": "CENTRO",
-   "local": "TAIMBÉ",
-   "viaturas": [
-    "ABTS-1499"
-   ],
-   "obm": "8º BBM / 2ª CIA / 2º PEL / ALVORADA",
-   "pelotao": "ALVORADA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973297",
-   "data": "2026-12-08",
-   "hora": "10:59",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "CENTRO",
-   "local": "EÇA DE QUEIROZ",
-   "viaturas": [
-    "COBOM-EV"
-   ],
-   "obm": "2º BBM / 2ª CIA / 4º PEL / ESTÂNCIA VELHA",
-   "pelotao": "ESTÂNCIA VELHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973298",
-   "data": "2026-12-08",
-   "hora": "11:00",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "SANTA MARTA",
-   "local": "GERONYMO LEMPEK",
-   "viaturas": [
-    "ABT-1272"
-   ],
-   "obm": "6º BBM / 3ª CIA / 3º PEL / CAMAQUÃ",
-   "pelotao": "CAMAQUÃ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973299",
-   "data": "2026-12-08",
-   "hora": "11:00",
-   "tipo": "INCÊNDIO",
-   "bairro": "CENTRO",
-   "local": "RUA UBATUBA",
-   "viaturas": [
-    "ABT-0661"
-   ],
-   "obm": "6º BBM / 2ª CIA / 1º PEL / 3º GR / ENCANTADO",
-   "pelotao": "ENCANTADO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973300",
-   "data": "2026-12-08",
-   "hora": "11:01",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "ORIENTAL",
-   "local": "RUA EMILIO TESCHE",
-   "viaturas": [
-    "AR-0471"
-   ],
-   "obm": "11º BBM / 2ª CIA / 5º PEL / TRÊS DE MAIO",
-   "pelotao": "TRÊS DE MAIO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973301",
-   "data": "2026-12-08",
-   "hora": "11:02",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "FLORES DA CUNHA",
-   "viaturas": [
-    "AR-1604"
-   ],
-   "obm": "12º BBM / 2ª CIA / 2º PEL / IBIRUBÁ",
-   "pelotao": "IBIRUBÁ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973302",
-   "data": "2026-12-08",
-   "hora": "11:05",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CENTRO",
-   "local": "HERNY HUGO DREHER",
-   "viaturas": [
-    "ABT-0624"
-   ],
-   "obm": "5º BBM / 3ª CIA / 1º PEL / BENTO GONÇALVES",
-   "pelotao": "BENTO GONÇALVES",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973303",
-   "data": "2026-12-08",
-   "hora": "11:06",
-   "tipo": "INCÊNDIO",
-   "bairro": "DISTRITO INDUSTRIAL 2",
-   "local": "RS 305",
-   "viaturas": [
-    "ABT-0559"
-   ],
-   "obm": "11º BBM / 2ª CIA / 3º PEL / HORIZONTINA",
-   "pelotao": "HORIZONTINA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973304",
-   "data": "2026-12-08",
-   "hora": "11:07",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "INTERIOR",
-   "local": "AV. LADISLAU ZIELAK",
-   "viaturas": [
-    "AR-1369",
-    "ABT-397"
-   ],
-   "obm": "7º BBM / 2ª CIA / 3º PEL / GETÚLIO VARGAS",
-   "pelotao": "GETÚLIO VARGAS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973305",
-   "data": "2026-12-08",
-   "hora": "11:09",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "UNIÃO",
-   "local": "AV. ERNESTO GERHARDT MATES",
-   "viaturas": [
-    "AR-0480"
-   ],
-   "obm": "2º BBM / 2ª CIA / 4º PEL / ESTÂNCIA VELHA",
-   "pelotao": "ESTÂNCIA VELHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973306",
-   "data": "2026-12-08",
-   "hora": "11:12",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CRUZEIRO",
-   "local": "TRAVESSAO SOLVERINO",
-   "viaturas": [
-    "ABT-0659"
-   ],
-   "obm": "5º BBM / 1ª CIA / 2º PEL / 1º GR / CRUZEIRO",
-   "pelotao": "CRUZEIRO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973307",
-   "data": "2026-12-08",
-   "hora": "11:15",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CENTRO",
-   "local": "24 DE MAIO",
-   "viaturas": [
-    "ABT-0466"
-   ],
-   "obm": "5º BBM / 3ª CIA / 4º PEL / VERANÓPOLIS",
-   "pelotao": "VERANÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973308",
-   "data": "2026-12-08",
-   "hora": "11:19",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "ARCO IRIS",
-   "local": "INTENDENTE KOELZER",
-   "viaturas": [
-    "AR-10561"
-   ],
-   "obm": "6º BBM / 1ª CIA / 1º PEL / 4º GR / VERA CRUZ",
-   "pelotao": "VERA CRUZ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973309",
-   "data": "2026-12-08",
-   "hora": "11:20",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CANOVA",
-   "local": "RUA CARLOS ENGLEITNER",
-   "viaturas": [
-    "AR-0479"
-   ],
-   "obm": "11º BBM / 2ª CIA / 2º PEL / GIRUÁ",
-   "pelotao": "GIRUÁ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973310",
-   "data": "2026-12-08",
-   "hora": "11:20",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "SANTA LUCIA",
-   "local": "FREDERICO GUERRA",
-   "viaturas": [
-    "ABT-0389"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 2º GR / ZONA NORTE",
-   "pelotao": "ZONA NORTE",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973311",
-   "data": "2026-12-08",
-   "hora": "11:22",
-   "tipo": "INCÊNDIO",
-   "bairro": "RURAL",
-   "local": "BR 285",
-   "viaturas": [
-    "ABT-9468"
-   ],
-   "obm": "5º BBM / 1ª CIA / 5º PEL / VACARIA",
-   "pelotao": "VACARIA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973312",
-   "data": "2026-12-08",
-   "hora": "11:23",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "PRADO",
-   "local": "MAL. CURADO",
-   "viaturas": [
-    "AR-319"
-   ],
-   "obm": "10º BBM / 1ª CIA / 1º PEL / 1º GR / SANTANA DO LIVRAMENTO",
-   "pelotao": "SANTANA DO LIVRAMENTO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973313",
-   "data": "2026-12-08",
-   "hora": "11:28",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTENARIO",
-   "local": "25 DE JULHO",
-   "viaturas": [
-    "ABT-1366"
-   ],
-   "obm": "2º BBM / 3ª CIA / 1º PEL / SAPIRANGA",
-   "pelotao": "SAPIRANGA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973314",
-   "data": "2026-12-08",
-   "hora": "11:29",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "JARDIM DAS ACÁCIAS",
-   "local": "RUA ALFREDO HENN",
-   "viaturas": [
-    "AR-0471"
-   ],
-   "obm": "11º BBM / 2ª CIA / 5º PEL / TRÊS DE MAIO",
-   "pelotao": "TRÊS DE MAIO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973315",
-   "data": "2026-12-08",
-   "hora": "11:31",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "BR 377",
-   "local": "BR 377",
-   "viaturas": [
-    "ABT-0461"
-   ],
-   "obm": "12º BBM / 2ª CIA / 1º PEL / CRUZ ALTA",
-   "pelotao": "CRUZ ALTA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973316",
-   "data": "2026-12-08",
-   "hora": "11:33",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CASTILHO",
-   "local": "BERNARDO PIRES",
-   "viaturas": [
-    "ABT-4939"
-   ],
-   "obm": "3º BBM / 2ª CIA / 1º PEL / 1º GR / PELOTAS",
-   "pelotao": "PELOTAS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973317",
-   "data": "2026-12-08",
-   "hora": "11:35",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "OPERÁRIA",
-   "local": "RUA BENJAMIN CONSTANT",
-   "viaturas": [
-    "AR-8150"
-   ],
-   "obm": "12º BBM / 3ª CIA / 2º PEL / PALMEIRA DAS MISSÕES",
-   "pelotao": "PALMEIRA DAS MISSÕES",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973318",
-   "data": "2026-12-08",
-   "hora": "11:35",
-   "tipo": "INCÊNDIO",
-   "bairro": "JARDIM ITU SABARÁ",
-   "local": "R. BARTOLOMEU DIAS",
-   "viaturas": [
-    "ABT-0600"
-   ],
-   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
-   "pelotao": "PASSO D`AREIA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973319",
-   "data": "2026-12-08",
-   "hora": "11:35",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "BORGES DE MEDEIROS",
-   "viaturas": [
-    "AR-0469"
-   ],
-   "obm": "11º BBM / 2ª CIA / 1º PEL / SANTA ROSA",
-   "pelotao": "SANTA ROSA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973320",
-   "data": "2026-12-08",
-   "hora": "11:37",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "PAULISTA",
-   "local": "RUA MARECHAL DEODORO",
-   "viaturas": [
-    "ABTS-1491"
-   ],
-   "obm": "2º BBM / 2ª CIA / 3º PEL / CAMPO BOM",
-   "pelotao": "CAMPO BOM",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973321",
-   "data": "2026-12-08",
-   "hora": "11:41",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "RUBEM BERTA",
-   "local": "NILVA GARRIDO",
-   "viaturas": [
-    "AR-0455"
-   ],
-   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
-   "pelotao": "TERESÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973322",
-   "data": "2026-12-08",
-   "hora": "11:44",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "CENTRO",
-   "local": "EUCLIDES DA CUNHA",
-   "viaturas": [
-    "AR-1373"
-   ],
-   "obm": "7º BBM / 2ª CIA / 1º PEL / 1º GR / ERECHIM",
-   "pelotao": "ERECHIM",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973323",
-   "data": "2026-12-08",
-   "hora": "11:45",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CENTRO",
-   "local": "PAPA JOÃO XXIII",
-   "viaturas": [
-    "ABT-334"
-   ],
-   "obm": "5º BBM / 3ª CIA / 3º PEL / FARROUPILHA",
-   "pelotao": "FARROUPILHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973324",
-   "data": "2026-12-08",
-   "hora": "11:47",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO",
-   "local": "PINHEIRO MACHADO",
-   "viaturas": [
-    "ABT-9333"
-   ],
-   "obm": "4º BBM / 1ª CIA / 6º PEL / JULIO DE CASTILHOS",
-   "pelotao": "JULIO DE CASTILHOS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973325",
-   "data": "2026-12-08",
-   "hora": "11:54",
-   "tipo": "PRODUTOS PERIGOSOS",
-   "bairro": "RESTINGA",
-   "local": "RUA DOS COQUEIROS",
-   "viaturas": [
-    "ABT-0598"
-   ],
-   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
-   "pelotao": "RESTINGA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973326",
-   "data": "2026-12-08",
-   "hora": "11:54",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "LUCIANO SANTANA",
-   "viaturas": [
-    "AR-0440"
-   ],
-   "obm": "6º BBM / 3ª CIA / 2º PEL / SÃO JERÔNIMO",
-   "pelotao": "SÃO JERÔNIMO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973327",
-   "data": "2026-12-08",
-   "hora": "11:57",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "SANTA CECÍLIA",
-   "local": "BISPO ATALÍCIO PITAN",
-   "viaturas": [
-    "ABT-1315"
-   ],
-   "obm": "8º BBM / 2ª CIA / 4º PEL / VIAMÃO",
-   "pelotao": "VIAMÃO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973328",
-   "data": "2026-12-08",
-   "hora": "12:00",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "BELA VISTA",
-   "local": "RUA PROFESSOR GERONIMO FERREIRA PORTO",
-   "viaturas": [
-    "ABT-0659"
-   ],
-   "obm": "5º BBM / 1ª CIA / 2º PEL / 1º GR / CRUZEIRO",
-   "pelotao": "CRUZEIRO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973329",
-   "data": "2026-12-08",
-   "hora": "12:07",
-   "tipo": "INCÊNDIO",
-   "bairro": "JARDIM CASTELO",
-   "local": "ESTRADA CAMINHO DO MEIO",
-   "viaturas": [
-    "ABTS-1499"
-   ],
-   "obm": "8º BBM / 2ª CIA / 2º PEL / ALVORADA",
-   "pelotao": "ALVORADA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973330",
-   "data": "2026-12-08",
-   "hora": "12:10",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "QUINTA",
-   "local": "CORONEL SALGADO",
-   "viaturas": [
-    "ABT-9610"
-   ],
-   "obm": "3º BBM / 1ª CIA / 1º PEL / 3º GR / CASSINO",
-   "pelotao": "CASSINO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973331",
-   "data": "2026-12-08",
-   "hora": "12:12",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "MISSÕES",
-   "local": "MARECHAL DEODORO",
-   "viaturas": [
-    "ABT-0459"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973332",
-   "data": "2026-12-08",
-   "hora": "12:15",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "SÃO FRANCISCO",
-   "local": "SERGIPE",
-   "viaturas": [
-    "AR-0472"
-   ],
-   "obm": "11º BBM / 2ª CIA / 3º PEL / HORIZONTINA",
-   "pelotao": "HORIZONTINA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973333",
-   "data": "2026-12-08",
-   "hora": "12:18",
-   "tipo": "INCÊNDIO",
-   "bairro": "ATLÂNTICO",
-   "local": "JOAÕ LORA",
-   "viaturas": [
-    "ABT-669"
-   ],
-   "obm": "7º BBM / 2ª CIA / 1º PEL / 1º GR / ERECHIM",
-   "pelotao": "ERECHIM",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973334",
-   "data": "2026-12-08",
-   "hora": "12:19",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "INTEGRAÇÃO",
-   "local": "AV CRUZEIRO DO SUL",
-   "viaturas": [
-    "AR-1740"
-   ],
-   "obm": "7º BBM / 1ª CIA / 1º PEL / PASSO FUNDO",
-   "pelotao": "PASSO FUNDO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973335",
-   "data": "2026-12-08",
-   "hora": "12:25",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "PACHECA",
-   "local": "ESTRADA DA PACHECA",
-   "viaturas": [
-    "ATP-1210",
-    "EIN-1381"
-   ],
-   "obm": "6º BBM / 3ª CIA / 3º PEL / CAMAQUÃ",
-   "pelotao": "CAMAQUÃ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973336",
-   "data": "2026-12-08",
-   "hora": "12:30",
-   "tipo": "INCÊNDIO",
-   "bairro": "CENTRO",
-   "local": "BARÃO DE CACAPAVA",
-   "viaturas": [
-    "ATM-10790"
-   ],
-   "obm": "4º BBM / 2ª CIA / 2º PEL / 1º GR / CAÇAPAVA DO SUL",
-   "pelotao": "CAÇAPAVA DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973337",
-   "data": "2026-12-08",
-   "hora": "12:32",
-   "tipo": "INCÊNDIO",
-   "bairro": "IPIRANGA",
-   "local": "VISCONDE RIBEIRO MAGALHÃES",
-   "viaturas": [
-    "ACF-7952",
-    "AT-7975"
-   ],
-   "obm": "10º BBM / 2ª CIA / 1º PEL / BAGÉ",
-   "pelotao": "BAGÉ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973338",
-   "data": "2026-12-08",
-   "hora": "12:34",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CENTRO",
-   "local": "R. GEN. VITORINO",
-   "viaturas": [
-    "ABT-0595"
-   ],
-   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
-   "pelotao": "AÇORIANOS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973339",
-   "data": "2026-12-08",
-   "hora": "12:38",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "JARDIM DO CEDRO",
-   "local": "CONDOMINIO RESIDENCIAL JARDIM CEDRO 2",
-   "viaturas": [
-    "AR-1370"
-   ],
-   "obm": "6º BBM / 2ª CIA / 2º PEL / ESTRELA",
-   "pelotao": "ESTRELA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973340",
-   "data": "2026-12-08",
-   "hora": "12:40",
-   "tipo": "INCÊNDIO",
-   "bairro": "TABATINGA",
-   "local": "JOÃO SALDANHA",
-   "viaturas": [
-    "ABF-1308"
-   ],
-   "obm": "10º BBM / 1ª CIA / 1º PEL / 2º GR / ARMOUR",
-   "pelotao": "ARMOUR",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973341",
-   "data": "2026-12-08",
-   "hora": "12:42",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CENTRO",
-   "local": "DUQUE DE CAXIAS",
-   "viaturas": [
-    "ABT-274"
-   ],
-   "obm": "11º BBM / 2ª CIA / 1º PEL / SANTA ROSA",
-   "pelotao": "SANTA ROSA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973342",
-   "data": "2026-12-08",
-   "hora": "12:46",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "FRANCKENTHAL",
-   "local": "ESTRADA FRANCKENTHAL",
-   "viaturas": [
-    "ABT-565"
-   ],
-   "obm": "2º BBM / 2ª CIA / 2º PEL / DOIS IRMÃOS",
-   "pelotao": "DOIS IRMÃOS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973343",
-   "data": "2026-12-08",
-   "hora": "12:48",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "FRAGATA",
-   "local": "CIDADE DE LISBOA",
-   "viaturas": [
-    "ABT-5938"
-   ],
-   "obm": "3º BBM / 2ª CIA / 1º PEL / 2º GR / FRAGATA",
-   "pelotao": "FRAGATA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973344",
-   "data": "2026-12-08",
-   "hora": "12:51",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "FAXINAL",
-   "local": "ESTRADA DO MAR",
-   "viaturas": [
-    "ABT-7990"
-   ],
-   "obm": "9º BBM / 3ª CIA / 1º PEL / TORRES",
-   "pelotao": "TORRES",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973345",
-   "data": "2026-12-08",
-   "hora": "12:55",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "RUA FIORAVANTE BONAMIGO",
-   "viaturas": [
-    "AR-C0125"
-   ],
-   "obm": "7º BBM / SCAB / CASCA",
-   "pelotao": "CASCA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973346",
-   "data": "2026-12-08",
-   "hora": "12:57",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "PRINCESA ISABEL",
-   "local": "APOLINARIO MARQUES DE SOUZA",
-   "viaturas": [
-    "AR-0440"
-   ],
-   "obm": "6º BBM / 3ª CIA / 2º PEL / SÃO JERÔNIMO",
-   "pelotao": "SÃO JERÔNIMO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973347",
-   "data": "2026-12-08",
-   "hora": "13:13",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "RUA BENJAMIN CONSTANT",
-   "viaturas": [
-    "AR-8150"
-   ],
-   "obm": "12º BBM / 3ª CIA / 2º PEL / PALMEIRA DAS MISSÕES",
-   "pelotao": "PALMEIRA DAS MISSÕES",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973348",
-   "data": "2026-12-08",
-   "hora": "13:14",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "IGARA",
-   "local": "ARAGUAIA",
-   "viaturas": [
-    "ABT-0345"
-   ],
-   "obm": "8º BBM / 1ª CIA / 1º PEL / 1º GR / CANOAS",
-   "pelotao": "CANOAS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973349",
-   "data": "2026-12-08",
-   "hora": "13:18",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "RUA SANTO ANTONIO",
-   "viaturas": [
-    "AR-0444"
-   ],
-   "obm": "9º BBM / 2ª CIA / 3º PEL / STO ANT. DA PATRULHA",
-   "pelotao": "STO ANT. DA PATRULHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973350",
-   "data": "2026-12-08",
-   "hora": "13:23",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "SANTA CRUZ",
-   "local": "DOM PEDRO II",
-   "viaturas": [
-    "AR-295"
-   ],
-   "obm": "8º BBM / 2ª CIA / 1º PEL / GRAVATAÍ",
-   "pelotao": "GRAVATAÍ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973351",
-   "data": "2026-12-08",
-   "hora": "13:25",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "PASSO DO PRÍNCIPE",
-   "local": "RUA DO ACAMPAMENTO",
-   "viaturas": [
-    "ACF-7952"
-   ],
-   "obm": "10º BBM / 2ª CIA / 1º PEL / BAGÉ",
-   "pelotao": "BAGÉ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973352",
-   "data": "2026-12-08",
-   "hora": "13:25",
-   "tipo": "INCÊNDIO",
-   "bairro": "SANTO ANTONIO",
-   "local": "RUA ARACI ILHA",
-   "viaturas": [
-    "ABT-1367"
-   ],
-   "obm": "4º BBM / 1ª CIA / 5º PEL / SÃO PEDRO DO SUL",
-   "pelotao": "SÃO PEDRO DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973353",
-   "data": "2026-12-08",
-   "hora": "13:27",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "FÁTIMA",
-   "local": "AVENIDA ARTHUR OSCAR",
-   "viaturas": [
-    "ATP-10556"
-   ],
-   "obm": "7º BBM / 1ª CIA / 4º PEL / GUAPORÉ",
-   "pelotao": "GUAPORÉ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973354",
-   "data": "2026-12-08",
-   "hora": "13:31",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "INDUSTRIAL",
-   "local": "SÃO LUIZ",
-   "viaturas": [
-    "ABT-660"
-   ],
-   "obm": "5º BBM / 1ª CIA / 4º PEL / SÃO MARCOS",
-   "pelotao": "SÃO MARCOS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973355",
-   "data": "2026-12-08",
-   "hora": "13:33",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "CENTRO",
-   "local": "DR LOURENÇO ZACCARO",
-   "viaturas": [
-    "ABT-5894"
-   ],
-   "obm": "8º BBM / 1ª CIA / 1º PEL / 3º GR / N. STA. RITA",
-   "pelotao": "N. STA. RITA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973356",
-   "data": "2026-12-08",
-   "hora": "13:34",
-   "tipo": "INCÊNDIO",
-   "bairro": "BOLAXA",
-   "local": "ENGENHEIRO SERGIO PERNIGOTTI",
-   "viaturas": [
-    "ABT-0560",
-    "ABT-9610"
-   ],
-   "obm": "3º BBM / 1ª CIA / 1º PEL / 1º GR / RIO GRANDE",
-   "pelotao": "RIO GRANDE",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973357",
-   "data": "2026-12-08",
-   "hora": "13:34",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "BORGHUETT",
-   "local": "FLORES DA CUNHA",
-   "viaturas": [
-    "AR-1328"
-   ],
-   "obm": "7º BBM / 3ª CIA / 1º PEL / CARAZINHO",
-   "pelotao": "CARAZINHO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973358",
-   "data": "2026-12-08",
-   "hora": "13:36",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "CORONEL SERAFIM PEREIRA",
-   "viaturas": [
-    "ABT-0525"
-   ],
-   "obm": "8º BBM / 1ª CIA / 3º PEL / SAPUCAIA DO SUL",
-   "pelotao": "SAPUCAIA DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973359",
-   "data": "2026-12-08",
-   "hora": "13:37",
-   "tipo": "INCÊNDIO",
-   "bairro": "ZONA NOVA SUL",
-   "local": "AVENIDA FLORES DA CUNHA",
-   "viaturas": [
-    "ABT-531"
-   ],
-   "obm": "9º BBM / 1ª CIA / 1º PEL / TRAMANDAÍ",
-   "pelotao": "TRAMANDAÍ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973360",
-   "data": "2026-12-08",
-   "hora": "13:37",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "SCHIRMER",
-   "local": "ERNANI DEBACO",
-   "viaturas": [
-    "AR-0477"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973361",
-   "data": "2026-12-08",
-   "hora": "13:39",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "FÁTIMA",
-   "local": "JUSTINA DONCATO SPADA",
-   "viaturas": [
-    "ABT-0389"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 2º GR / ZONA NORTE",
-   "pelotao": "ZONA NORTE",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973362",
-   "data": "2026-12-08",
-   "hora": "13:40",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "AV. MOSTARDEIRO",
-   "viaturas": [
-    "AR-0443"
-   ],
-   "obm": "9º BBM / 1ª CIA / 2º PEL / CIDREIRA",
-   "pelotao": "CIDREIRA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973363",
-   "data": "2026-12-08",
-   "hora": "13:40",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "RS 129",
-   "local": "RS 129",
-   "viaturas": [
-    "ABT-1324",
-    "AR-299"
-   ],
-   "obm": "7º BBM / 1ª CIA / 4º PEL / GUAPORÉ",
-   "pelotao": "GUAPORÉ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973364",
-   "data": "2026-12-08",
-   "hora": "13:42",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "INTERIOR",
-   "local": "ESTRADA FRANKENTHAL",
-   "viaturas": [
-    "ABC-793"
-   ],
-   "obm": "BBS / 1ª CIA / 2º PEL / CANIL",
-   "pelotao": "CANIL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973365",
-   "data": "2026-12-08",
-   "hora": "13:44",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "PROGRESSO",
-   "local": "PROFESSORA TEREZA MAURINA",
-   "viaturas": [
-    "ABT-660"
-   ],
-   "obm": "5º BBM / 1ª CIA / 4º PEL / SÃO MARCOS",
-   "pelotao": "SÃO MARCOS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973366",
-   "data": "2026-12-08",
-   "hora": "13:44",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "DESVIO RIZZO",
-   "local": "R. VER. OTTO SCHEIFLER,",
-   "viaturas": [
-    "ABT-0467"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 1º GR / CAXIAS DO SUL",
-   "pelotao": "CAXIAS DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973367",
-   "data": "2026-12-08",
-   "hora": "13:51",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "FAZENDA PIRES",
-   "local": "PROTÁSIO DA SILVA",
-   "viaturas": [
-    "ABT-0450"
-   ],
-   "obm": "2º BBM / 3ª CIA / 2º PEL / PAROBÉ",
-   "pelotao": "PAROBÉ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973368",
-   "data": "2026-12-08",
-   "hora": "13:52",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "PORTO DO CONDE",
-   "local": "ESTRADA VELHA DO BUTIA",
-   "viaturas": [
-    "AR-0440"
-   ],
-   "obm": "6º BBM / 3ª CIA / 2º PEL / SÃO JERÔNIMO",
-   "pelotao": "SÃO JERÔNIMO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973369",
-   "data": "2026-12-08",
-   "hora": "13:55",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "VILA FRANTZ",
-   "local": "RUA SANDRO MARQUES",
-   "viaturas": [
-    "ABT-0536"
-   ],
-   "obm": "6º BBM / 1ª CIA / 2º PEL / 1º GR / RIO PARDO",
-   "pelotao": "RIO PARDO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973370",
-   "data": "2026-12-08",
-   "hora": "13:56",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "AV. TENENTE PORTELA",
-   "viaturas": [
-    "ATP-1150"
-   ],
-   "obm": "11º BBM / 2ª CIA / 4º PEL / TRÊS PASSOS",
-   "pelotao": "TRÊS PASSOS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973371",
-   "data": "2026-12-08",
-   "hora": "14:04",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "ZONA SUL",
-   "local": "BR 290",
-   "viaturas": [
-    "ABT-6462"
-   ],
-   "obm": "10º BBM / 2ª CIA / 3º PEL / SÃO GABRIEL",
-   "pelotao": "SÃO GABRIEL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973372",
-   "data": "2026-12-08",
-   "hora": "14:09",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "DORNELLES",
-   "local": "GUILHERME SCHULTZ FILHO",
-   "viaturas": [
-    "AR-0477"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973373",
-   "data": "2026-12-08",
-   "hora": "14:11",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "VARZEA",
-   "local": "IRMÃO EMÍLIO",
-   "viaturas": [
-    "ABT-0464"
-   ],
-   "obm": "6º BBM / 1ª CIA / 1º PEL / 1º GR / SANTA CRUZ DO SUL",
-   "pelotao": "SANTA CRUZ DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973374",
-   "data": "2026-12-08",
-   "hora": "14:16",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "NOSSA SENHORA DO ROSÁRIO",
-   "local": "BORTOLO ZANROSSO",
-   "viaturas": [
-    "ABT-0389"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 2º GR / ZONA NORTE",
-   "pelotao": "ZONA NORTE",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973375",
-   "data": "2026-12-08",
-   "hora": "14:17",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "DE LAZZER",
-   "local": "BR116",
-   "viaturas": [
-    "ABT-0659"
-   ],
-   "obm": "5º BBM / 1ª CIA / 2º PEL / 1º GR / CRUZEIRO",
-   "pelotao": "CRUZEIRO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973376",
-   "data": "2026-12-08",
-   "hora": "14:18",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "VILA NOVA",
-   "local": "CEL SERAFIM FAGUNDES",
-   "viaturas": [
-    "ATP-1153"
-   ],
-   "obm": "12º BBM / 2ª CIA / 1º PEL / CRUZ ALTA",
-   "pelotao": "CRUZ ALTA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973377",
-   "data": "2026-12-08",
-   "hora": "14:18",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CHARQUEADAS",
-   "local": "ALEXANDRE PERETTI",
-   "viaturas": [
-    "ABT-0467"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 1º GR / CAXIAS DO SUL",
-   "pelotao": "CAXIAS DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973378",
-   "data": "2026-12-08",
-   "hora": "14:24",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "UNIVERSITARIO",
-   "local": "RIO DE JANEIRO",
-   "viaturas": [
-    "ABT-1288"
-   ],
-   "obm": "6º BBM / 2ª CIA / 1º PEL / 1º GR / LAJEADO",
-   "pelotao": "LAJEADO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973379",
-   "data": "2026-12-08",
-   "hora": "14:25",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO",
-   "local": "GENERAL PORTINHO",
-   "viaturas": [
-    "ABT-9333"
-   ],
-   "obm": "4º BBM / 1ª CIA / 6º PEL / JULIO DE CASTILHOS",
-   "pelotao": "JULIO DE CASTILHOS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973380",
-   "data": "2026-12-08",
-   "hora": "14:28",
-   "tipo": "PRODUTOS PERIGOSOS",
-   "bairro": "SAO JUDAS",
-   "local": "SILVIO DA SILVA TAVARES",
-   "viaturas": [
-    "AT-7975"
-   ],
-   "obm": "10º BBM / 2ª CIA / 1º PEL / BAGÉ",
-   "pelotao": "BAGÉ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973381",
-   "data": "2026-12-08",
-   "hora": "14:33",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "ARCO ÍRIS",
-   "local": "ADOLFO KEPLER JUNIOR",
-   "viaturas": [
-    "ATP-1157"
-   ],
-   "obm": "12º BBM / 1ª CIA / 2º PEL / PANAMBI",
-   "pelotao": "PANAMBI",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973382",
-   "data": "2026-12-08",
-   "hora": "14:33",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "CENTRO",
-   "local": "ANTÔNIO DOS ANJOS",
-   "viaturas": [
-    "ABT-5938"
-   ],
-   "obm": "3º BBM / 2ª CIA / 1º PEL / 2º GR / FRAGATA",
-   "pelotao": "FRAGATA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973383",
-   "data": "2026-12-08",
-   "hora": "14:34",
-   "tipo": "INCÊNDIO",
-   "bairro": "DISTRITO INDUSTRIAL",
-   "local": "471",
-   "viaturas": [
-    "ABT-0462"
-   ],
-   "obm": "6º BBM / 1ª CIA / 1º PEL / 2º GR / DISTRITO",
-   "pelotao": "DISTRITO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973384",
-   "data": "2026-12-08",
-   "hora": "14:34",
-   "tipo": "INCÊNDIO",
-   "bairro": "EXPOSIÇÃO",
-   "local": "DON JOSE BAREA",
-   "viaturas": [
-    "ABT-0659"
-   ],
-   "obm": "5º BBM / 1ª CIA / 2º PEL / 1º GR / CRUZEIRO",
-   "pelotao": "CRUZEIRO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973385",
-   "data": "2026-12-08",
-   "hora": "14:36",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CINQUENTENÁRIO",
-   "local": "RUA LUIZ VARONESE",
-   "viaturas": [
-    "ABT-0467"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 1º GR / CAXIAS DO SUL",
-   "pelotao": "CAXIAS DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973386",
-   "data": "2026-12-08",
-   "hora": "14:42",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "VILA BOM PRINCÍPIO",
-   "local": "FLORES DA CUNHA",
-   "viaturas": [
-    "ABT-0530"
-   ],
-   "obm": "8º BBM / 2ª CIA / 3º PEL / CACHOEIRINHA",
-   "pelotao": "CACHOEIRINHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973387",
-   "data": "2026-12-08",
-   "hora": "14:42",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO",
-   "local": "AV NAO ME TOQUE",
-   "viaturas": [
-    "ABT-531"
-   ],
-   "obm": "9º BBM / 1ª CIA / 1º PEL / TRAMANDAÍ",
-   "pelotao": "TRAMANDAÍ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973388",
-   "data": "2026-12-08",
-   "hora": "14:44",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CENTRO",
-   "local": "DOUTOR HOSVALDO HAMPE",
-   "viaturas": [
-    "ATP-C7055"
-   ],
-   "obm": "5º BBM / SCAB / ANTÔNIO PRADO",
-   "pelotao": "ANTÔNIO PRADO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973389",
-   "data": "2026-12-08",
-   "hora": "14:47",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "PENHA",
-   "local": "LEONI SILVELO",
-   "viaturas": [
-    "AR-1739"
-   ],
-   "obm": "12º BBM / 1ª CIA / 1º PEL / IJUÍ",
-   "pelotao": "IJUÍ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973390",
-   "data": "2026-12-08",
-   "hora": "14:47",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "IPANEMA",
-   "local": "AVENIDA: EDUARDO PRADO",
-   "viaturas": [
-    "ABT-0596"
-   ],
-   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
-   "pelotao": "ASSUNÇÃO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973391",
-   "data": "2026-12-08",
-   "hora": "14:47",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "INTERIOR",
-   "local": "LINHA ANITA",
-   "viaturas": [
-    "ABT-0661"
-   ],
-   "obm": "6º BBM / 2ª CIA / 1º PEL / 3º GR / ENCANTADO",
-   "pelotao": "ENCANTADO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973392",
-   "data": "2026-12-08",
-   "hora": "14:48",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO",
-   "local": "AV. OSVALDO ARANHA",
-   "viaturas": [
-    "ABT-0392"
-   ],
-   "obm": "5º BBM / 2ª CIA / 2º PEL / CANELA",
-   "pelotao": "CANELA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973393",
-   "data": "2026-12-08",
-   "hora": "14:49",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO",
-   "local": "GRÉCIA",
-   "viaturas": [
-    "ABT-0450"
-   ],
-   "obm": "2º BBM / 3ª CIA / 2º PEL / PAROBÉ",
-   "pelotao": "PAROBÉ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973394",
-   "data": "2026-12-08",
-   "hora": "14:52",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "CENTRO",
-   "local": "RUA VINTE DE SETEMBRO",
-   "viaturas": [
-    "COBOM-CXS"
-   ],
-   "obm": "5º BBM / COBOM-CX",
-   "pelotao": "COBOM-CX",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973395",
-   "data": "2026-12-08",
-   "hora": "14:53",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "CORONEL MARCOS DE ANDRADE",
-   "viaturas": [
-    "ABT-0391"
-   ],
-   "obm": "6º BBM / 3ª CIA / 1º PEL / GUAÍBA",
-   "pelotao": "GUAÍBA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973396",
-   "data": "2026-12-08",
-   "hora": "14:55",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "AGUAPES",
-   "local": "BR 101",
-   "viaturas": [
-    "ABT-528"
-   ],
-   "obm": "9º BBM / 2ª CIA / 2º PEL / OSÓRIO",
-   "pelotao": "OSÓRIO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973397",
-   "data": "2026-12-08",
-   "hora": "14:55",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "VITORIA",
-   "local": "RUA DA VITORIA",
-   "viaturas": [
-    "ABT-0389"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 2º GR / ZONA NORTE",
-   "pelotao": "ZONA NORTE",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973398",
-   "data": "2026-12-08",
-   "hora": "14:57",
-   "tipo": "INCÊNDIO",
-   "bairro": "CENTRO",
-   "local": "TV DO CARMO",
-   "viaturas": [
-    "ABT-0668"
-   ],
-   "obm": "2º BBM / 1ª CIA / 4º PEL / PORTÃO",
-   "pelotao": "PORTÃO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973399",
-   "data": "2026-12-08",
-   "hora": "14:57",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO",
-   "local": "RUA ARMINIO DA SILVA",
-   "viaturas": [
-    "AR-798"
-   ],
-   "obm": "7º BBM / 3ª CIA / 3º PEL / SARANDI",
-   "pelotao": "SARANDI",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973400",
-   "data": "2026-12-08",
-   "hora": "14:58",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "HUMAITÁ",
-   "local": "AV. PALMIRA GOBBI",
-   "viaturas": [
-    "ABT-0597"
-   ],
-   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
-   "pelotao": "FLORESTA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973401",
-   "data": "2026-12-08",
-   "hora": "14:58",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "ZIMPEL",
-   "local": "AVENIDA SANTO ÂNGELO",
-   "viaturas": [
-    "ABT-0452"
-   ],
-   "obm": "11º BBM / 2ª CIA / 2º PEL / GIRUÁ",
-   "pelotao": "GIRUÁ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973402",
-   "data": "2026-12-08",
-   "hora": "14:59",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CRISTAL",
-   "local": "RUA: CORONEL CLAUDINO",
-   "viaturas": [
-    "ABT-0595"
-   ],
-   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
-   "pelotao": "AÇORIANOS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973403",
-   "data": "2026-12-08",
-   "hora": "15:02",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "INTERIOR",
-   "local": "BR386",
-   "viaturas": [
-    "AR-798"
-   ],
-   "obm": "7º BBM / 3ª CIA / 3º PEL / SARANDI",
-   "pelotao": "SARANDI",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973404",
-   "data": "2026-12-08",
-   "hora": "15:02",
-   "tipo": "INCÊNDIO",
-   "bairro": "CENTRO",
-   "local": "MAUA",
-   "viaturas": [
-    "ABT-658"
-   ],
-   "obm": "6º BBM / 3ª CIA / 2º PEL / SÃO JERÔNIMO",
-   "pelotao": "SÃO JERÔNIMO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973405",
-   "data": "2026-12-08",
-   "hora": "15:04",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "INDUSTRIAL",
-   "local": "RSC 453",
-   "viaturas": [
-    "ABT-1348"
-   ],
-   "obm": "6º BBM / 2ª CIA / 3º PEL / VENÂNCIO AIRES",
-   "pelotao": "VENÂNCIO AIRES",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973406",
-   "data": "2026-12-08",
-   "hora": "15:05",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CENTRO",
-   "local": "RUA DO COMERCIO",
-   "viaturas": [
-    "ATP-9828"
-   ],
-   "obm": "12º BBM / 3ª CIA / 1º PEL / FREDERICO W.",
-   "pelotao": "FREDERICO W.",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973407",
-   "data": "2026-12-08",
-   "hora": "15:05",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "1º DE MAIO",
-   "local": "ÂNGELO BISSEGO",
-   "viaturas": [
-    "ABT-0467"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 1º GR / CAXIAS DO SUL",
-   "pelotao": "CAXIAS DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973408",
-   "data": "2026-12-08",
-   "hora": "15:06",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRAL PARQUE",
-   "local": "ARY ROSA DOS SANTOS",
-   "viaturas": [
-    "ABT-0530"
-   ],
-   "obm": "8º BBM / 2ª CIA / 3º PEL / CACHOEIRINHA",
-   "pelotao": "CACHOEIRINHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973409",
-   "data": "2026-12-08",
-   "hora": "15:07",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "GETÚLIO VARGAS",
-   "viaturas": [
-    "ATP-1219"
-   ],
-   "obm": "6º BBM / 3ª CIA / 2º PEL / SÃO JERÔNIMO",
-   "pelotao": "SÃO JERÔNIMO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973410",
-   "data": "2026-12-08",
-   "hora": "15:08",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "PARQUE DOS IMIGRANTES",
-   "local": "VITÓRIO VIERO",
-   "viaturas": [
-    "AR-0458",
-    "ABT-669"
-   ],
-   "obm": "7º BBM / 2ª CIA / 1º PEL / 1º GR / ERECHIM",
-   "pelotao": "ERECHIM",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973411",
-   "data": "2026-12-08",
-   "hora": "15:09",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "VILA DR ALVIMAR GARCES CABELEIRA",
-   "local": "TRAVESSA MANUA",
-   "viaturas": [
-    "ATM-1163"
-   ],
-   "obm": "13º BBM / 2ª CIA / 1º PEL / SÃO BORJA",
-   "pelotao": "SÃO BORJA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973412",
-   "data": "2026-12-08",
-   "hora": "15:11",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "AV 7 DE SETEMBRO",
-   "viaturas": [
-    "AT-7975"
-   ],
-   "obm": "10º BBM / 2ª CIA / 1º PEL / BAGÉ",
-   "pelotao": "BAGÉ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973413",
-   "data": "2026-12-08",
-   "hora": "15:12",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "LOMBA DO PINHEIRO",
-   "local": "ESTRADA JOAO DE OLIVEIRA REMIAO",
-   "viaturas": [
-    "AR-0455"
-   ],
-   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
-   "pelotao": "TERESÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973414",
-   "data": "2026-12-08",
-   "hora": "15:22",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "MADUREIRA",
-   "local": "DUQUE DE CAXIAS",
-   "viaturas": [
-    "ABT-0467"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 1º GR / CAXIAS DO SUL",
-   "pelotao": "CAXIAS DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973415",
-   "data": "2026-12-08",
-   "hora": "15:23",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "FRANCIOSI",
-   "local": "AVENIDA OSVALDO JÚLIO WERLANG",
-   "viaturas": [
-    "ABT-0454"
-   ],
-   "obm": "7º BBM / 3ª CIA / 2º PEL / TAPERA",
-   "pelotao": "TAPERA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973416",
-   "data": "2026-12-08",
-   "hora": "15:24",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "VILA JAGUARI",
-   "local": "ANDRADAS",
-   "viaturas": [
-    "ATM-1163"
-   ],
-   "obm": "13º BBM / 2ª CIA / 1º PEL / SÃO BORJA",
-   "pelotao": "SÃO BORJA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973417",
-   "data": "2026-12-08",
-   "hora": "15:25",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "BELA VISTA",
-   "local": "RUA PROFESSOR GERONIMO FERREIRA PORTO",
-   "viaturas": [
-    "ABT-0659"
-   ],
-   "obm": "5º BBM / 1ª CIA / 2º PEL / 1º GR / CRUZEIRO",
-   "pelotao": "CRUZEIRO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973418",
-   "data": "2026-12-08",
-   "hora": "15:29",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CENTRO SUL",
-   "local": "AVENIDA RIO BRANCO",
-   "viaturas": [
-    "ABT-0459"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973419",
-   "data": "2026-12-08",
-   "hora": "15:33",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "LINHA HERVAL",
-   "local": "LINHA HERVAL",
-   "viaturas": [
-    "AR-0473"
-   ],
-   "obm": "6º BBM / 2ª CIA / 3º PEL / VENÂNCIO AIRES",
-   "pelotao": "VENÂNCIO AIRES",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973420",
-   "data": "2026-12-08",
-   "hora": "15:33",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "LOMBA DO PINHEIRO",
-   "local": "R. CONTINENTAL",
-   "viaturas": [
-    "ABT-0598"
-   ],
-   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
-   "pelotao": "RESTINGA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973421",
-   "data": "2026-12-08",
-   "hora": "15:33",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "PRAÇA GETÚLIO VARGAS",
-   "viaturas": [
-    "ATP-0550"
-   ],
-   "obm": "10º BBM / 1ª CIA / 1º PEL / 1º GR / SANTANA DO LIVRAMENTO",
-   "pelotao": "SANTANA DO LIVRAMENTO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973422",
-   "data": "2026-12-08",
-   "hora": "15:34",
-   "tipo": "INCÊNDIO",
-   "bairro": "INTERIOR",
-   "local": "AV PIRAPO",
-   "viaturas": [
-    "ABT-0665"
-   ],
-   "obm": "11º BBM / 1ª CIA / 2º PEL / SÃO LUIZ GONZAGA",
-   "pelotao": "SÃO LUIZ GONZAGA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973423",
-   "data": "2026-12-08",
-   "hora": "15:35",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "BOA VISTA",
-   "local": "TRAVESSA KURTZ",
-   "viaturas": [
-    "ABT-0464"
-   ],
-   "obm": "6º BBM / 1ª CIA / 1º PEL / 1º GR / SANTA CRUZ DO SUL",
-   "pelotao": "SANTA CRUZ DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973424",
-   "data": "2026-12-08",
-   "hora": "15:41",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "RS 135",
-   "local": "RS 135",
-   "viaturas": [
-    "ABT-397",
-    "AR-1369"
-   ],
-   "obm": "7º BBM / 2ª CIA / 3º PEL / GETÚLIO VARGAS",
-   "pelotao": "GETÚLIO VARGAS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973425",
-   "data": "2026-12-08",
-   "hora": "15:41",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CENTRO",
-   "local": "DA REPUBLICA",
-   "viaturas": [
-    "AR-8150"
-   ],
-   "obm": "12º BBM / 3ª CIA / 2º PEL / PALMEIRA DAS MISSÕES",
-   "pelotao": "PALMEIRA DAS MISSÕES",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973426",
-   "data": "2026-12-08",
-   "hora": "15:42",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "HERMANY",
-   "local": "LEOPOLDO JOST",
-   "viaturas": [
-    "AR-1604"
-   ],
-   "obm": "12º BBM / 2ª CIA / 2º PEL / IBIRUBÁ",
-   "pelotao": "IBIRUBÁ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973427",
-   "data": "2026-12-08",
-   "hora": "15:43",
-   "tipo": "PRODUTOS PERIGOSOS",
-   "bairro": "VERA CRUZ",
-   "local": "GELSON RIBEIRO",
-   "viaturas": [
-    "ABT-10307"
-   ],
-   "obm": "7º BBM / 1ª CIA / 3º PEL / PETRÓPOLIS",
-   "pelotao": "PETRÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973428",
-   "data": "2026-12-08",
-   "hora": "15:44",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "VILA DR ALVIMAR GARCES CABELEIRA",
-   "local": "TRAVESSA MANUA",
-   "viaturas": [
-    "ATM-1163"
-   ],
-   "obm": "13º BBM / 2ª CIA / 1º PEL / SÃO BORJA",
-   "pelotao": "SÃO BORJA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973429",
-   "data": "2026-12-08",
-   "hora": "15:47",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "BOI MORTO",
-   "local": "ESTRADA JUCA MONTEIRO",
-   "viaturas": [
-    "ABT-1496"
-   ],
-   "obm": "4º BBM / 1ª CIA / 1º PEL / SANTA MARIA",
-   "pelotao": "SANTA MARIA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973430",
-   "data": "2026-12-08",
-   "hora": "15:49",
-   "tipo": "INCÊNDIO",
-   "bairro": "INTERIOR",
-   "local": "PASSO DA MANGUEIRA",
-   "viaturas": [
-    "ABT-0462"
-   ],
-   "obm": "6º BBM / 1ª CIA / 1º PEL / 2º GR / DISTRITO",
-   "pelotao": "DISTRITO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973431",
-   "data": "2026-12-08",
-   "hora": "15:52",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "AMARAL",
-   "local": "SALGADO FILHO",
-   "viaturas": [
-    "AR-8150"
-   ],
-   "obm": "12º BBM / 3ª CIA / 2º PEL / PALMEIRA DAS MISSÕES",
-   "pelotao": "PALMEIRA DAS MISSÕES",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973432",
-   "data": "2026-12-08",
-   "hora": "15:59",
-   "tipo": "INCÊNDIO",
-   "bairro": "BECKER",
-   "local": "ROSA LUIZA",
-   "viaturas": [
-    "ABT-0667"
-   ],
-   "obm": "12º BBM / 1ª CIA / 2º PEL / PANAMBI",
-   "pelotao": "PANAMBI",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973433",
-   "data": "2026-12-08",
-   "hora": "16:01",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "JOSE CARLOS SORIANO",
-   "local": "RUA GETULIO VARGAS",
-   "viaturas": [
-    "AR-7167"
-   ],
-   "obm": "10º BBM / 1ª CIA / 2º PEL / QUARAÍ",
-   "pelotao": "QUARAÍ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973434",
-   "data": "2026-12-08",
-   "hora": "16:08",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CENTRO",
-   "local": "ADYLES AMPESSAM",
-   "viaturas": [
-    "ATP-C7055"
-   ],
-   "obm": "5º BBM / SCAB / ANTÔNIO PRADO",
-   "pelotao": "ANTÔNIO PRADO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973435",
-   "data": "2026-12-08",
-   "hora": "16:12",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "SANTA LÚCIA",
-   "local": "R. GUIDO ARNHOLD",
-   "viaturas": [
-    "AR-386"
-   ],
-   "obm": "2º BBM / 2ª CIA / 3º PEL / CAMPO BOM",
-   "pelotao": "CAMPO BOM",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973436",
-   "data": "2026-12-08",
-   "hora": "16:12",
-   "tipo": "INCÊNDIO",
-   "bairro": "BR290",
-   "local": "BR 290",
-   "viaturas": [
-    "ABT-0537"
-   ],
-   "obm": "13º BBM / 1ª CIA / 1º PEL / 1º GR / URUGUAIANA",
-   "pelotao": "URUGUAIANA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973437",
-   "data": "2026-12-08",
-   "hora": "16:13",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO",
-   "local": "RUA CARLOS GOMES DE ABREU",
-   "viaturas": [
-    "ABT-9333"
-   ],
-   "obm": "4º BBM / 1ª CIA / 6º PEL / JULIO DE CASTILHOS",
-   "pelotao": "JULIO DE CASTILHOS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973438",
-   "data": "2026-12-08",
-   "hora": "16:22",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CENTRO",
-   "local": "RS 324",
-   "viaturas": [
-    "ATP-1187",
-    "AR-9408"
-   ],
-   "obm": "7º BBM / 2ª CIA / 2º PEL / NONOAI",
-   "pelotao": "NONOAI",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973439",
-   "data": "2026-12-08",
-   "hora": "16:29",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "SERRARIA",
-   "local": "CUSTODIO JOSE DE MELO",
-   "viaturas": [
-    "ABT-0596"
-   ],
-   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
-   "pelotao": "ASSUNÇÃO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973440",
-   "data": "2026-12-08",
-   "hora": "16:29",
-   "tipo": "INCÊNDIO",
-   "bairro": "VILA SANTA MARIA",
-   "local": "ASPIRANTE JENNER",
-   "viaturas": [
-    "ABT-9351"
-   ],
-   "obm": "7º BBM / 1ª CIA / 3º PEL / PETRÓPOLIS",
-   "pelotao": "PETRÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973441",
-   "data": "2026-12-08",
-   "hora": "16:30",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "PLANALTO",
-   "local": "REMO ANTONIO TOMAZZONI",
-   "viaturas": [
-    "ABT-0659"
-   ],
-   "obm": "5º BBM / 1ª CIA / 2º PEL / 1º GR / CRUZEIRO",
-   "pelotao": "CRUZEIRO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973442",
-   "data": "2026-12-08",
-   "hora": "16:33",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "PARQUE DE MATRIZ",
-   "local": "TERESA POLIS",
-   "viaturas": [
-    "ABT-0530"
-   ],
-   "obm": "8º BBM / 2ª CIA / 3º PEL / CACHOEIRINHA",
-   "pelotao": "CACHOEIRINHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973443",
-   "data": "2026-12-08",
-   "hora": "16:36",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "CABO CHARÃO",
-   "viaturas": [
-    "ATP-0550"
-   ],
-   "obm": "10º BBM / 1ª CIA / 1º PEL / 1º GR / SANTANA DO LIVRAMENTO",
-   "pelotao": "SANTANA DO LIVRAMENTO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973444",
-   "data": "2026-12-08",
-   "hora": "16:39",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "PARQUE DE MATRIZ",
-   "local": "MONTEIRO LOBATO",
-   "viaturas": [
-    "ABT-0530"
-   ],
-   "obm": "8º BBM / 2ª CIA / 3º PEL / CACHOEIRINHA",
-   "pelotao": "CACHOEIRINHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973445",
-   "data": "2026-12-08",
-   "hora": "16:44",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "DISTRITO INDUSTRIAL",
-   "local": "RSC 287",
-   "viaturas": [
-    "ABT-0395"
-   ],
-   "obm": "6º BBM / 1ª CIA / 1º PEL / 4º GR / VERA CRUZ",
-   "pelotao": "VERA CRUZ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973446",
-   "data": "2026-12-08",
-   "hora": "16:46",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CENTRO",
-   "local": "MARECHAL FLORIANO",
-   "viaturas": [
-    "ABT-0459"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973447",
-   "data": "2026-12-08",
-   "hora": "16:47",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "SAO JORGE",
-   "local": "SÉRGIO LUIZ DA ROSA",
-   "viaturas": [
-    "AR-318"
-   ],
-   "obm": "2º BBM / 1ª CIA / 4º PEL / PORTÃO",
-   "pelotao": "PORTÃO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973448",
-   "data": "2026-12-08",
-   "hora": "16:51",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "LINHA PICADINHA",
-   "local": "ANGELO DALLAPICOLA",
-   "viaturas": [
-    "ABT-0459"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973449",
-   "data": "2026-12-08",
-   "hora": "16:56",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CANOVA",
-   "local": "BORGES DE MEDEIROS",
-   "viaturas": [
-    "AR-0479"
-   ],
-   "obm": "11º BBM / 2ª CIA / 2º PEL / GIRUÁ",
-   "pelotao": "GIRUÁ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973450",
-   "data": "2026-12-08",
-   "hora": "16:59",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "BELA VISTA",
-   "local": "AUGUSTO SILVEIRA DE MORAES",
-   "viaturas": [
-    "ABT-1348"
-   ],
-   "obm": "6º BBM / 2ª CIA / 3º PEL / VENÂNCIO AIRES",
-   "pelotao": "VENÂNCIO AIRES",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973451",
-   "data": "2026-12-08",
-   "hora": "17:01",
-   "tipo": "INCÊNDIO",
-   "bairro": "INTERIOR",
-   "local": "ESQUINA TUCUNDUVA",
-   "viaturas": [
-    "ABT-0559"
-   ],
-   "obm": "11º BBM / 2ª CIA / 3º PEL / HORIZONTINA",
-   "pelotao": "HORIZONTINA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973452",
-   "data": "2026-12-08",
-   "hora": "17:06",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "ULYSSES GUIMARÃES",
-   "local": "ADÃO ORIBES DA SILVEIRA",
-   "viaturas": [
-    "ABT-7132"
-   ],
-   "obm": "13º BBM / 1ª CIA / 2º PEL / ALEGRETE",
-   "pelotao": "ALEGRETE",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973453",
-   "data": "2026-12-08",
-   "hora": "17:06",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "VILA ELSA",
-   "local": "RS 118",
-   "viaturas": [
-    "ABT-1315"
-   ],
-   "obm": "8º BBM / 2ª CIA / 4º PEL / VIAMÃO",
-   "pelotao": "VIAMÃO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973454",
-   "data": "2026-12-08",
-   "hora": "17:06",
-   "tipo": "INCÊNDIO",
-   "bairro": "INTERIOR",
-   "local": "BR 386",
-   "viaturas": [
-    "ABTS-1494"
-   ],
-   "obm": "7º BBM / 3ª CIA / 3º PEL / SARANDI",
-   "pelotao": "SARANDI",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973455",
-   "data": "2026-12-08",
-   "hora": "17:06",
-   "tipo": "PRODUTOS PERIGOSOS",
-   "bairro": "PETROPOLIS",
-   "local": "OTAVIO ROCHA",
-   "viaturas": [
-    "ABT-9351"
-   ],
-   "obm": "7º BBM / 1ª CIA / 3º PEL / PETRÓPOLIS",
-   "pelotao": "PETRÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973456",
-   "data": "2026-12-08",
-   "hora": "17:09",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "INTERIOR",
-   "local": "BR 285",
-   "viaturas": [
-    "ABT-0459",
-    "AR-0477"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973457",
-   "data": "2026-12-08",
-   "hora": "17:12",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "PROGRESSO",
-   "local": "AV. BRASIL",
-   "viaturas": [
-    "AR-1604"
-   ],
-   "obm": "12º BBM / 2ª CIA / 2º PEL / IBIRUBÁ",
-   "pelotao": "IBIRUBÁ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973458",
-   "data": "2026-12-08",
-   "hora": "17:14",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "CENTRO",
-   "local": "DUQUE DE CAXIAS",
-   "viaturas": [
-    "COBOM-SLV"
-   ],
-   "obm": "10º BBM / 1ª CIA / 1º PEL / 1º GR / SANTANA DO LIVRAMENTO",
-   "pelotao": "SANTANA DO LIVRAMENTO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973459",
-   "data": "2026-12-08",
-   "hora": "17:15",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "R. HERMANN FAULHABER",
-   "viaturas": [
-    "ATP-1157"
-   ],
-   "obm": "12º BBM / 1ª CIA / 2º PEL / PANAMBI",
-   "pelotao": "PANAMBI",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973460",
-   "data": "2026-12-08",
-   "hora": "17:15",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "AUXILIADORA",
-   "local": "RUA RENE FAGUNDES MOTA",
-   "viaturas": [
-    "ABT-274"
-   ],
-   "obm": "11º BBM / 2ª CIA / 1º PEL / SANTA ROSA",
-   "pelotao": "SANTA ROSA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973461",
-   "data": "2026-12-08",
-   "hora": "17:16",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CENTRO",
-   "local": "OLAVO BILAC",
-   "viaturas": [
-    "ABT-0467"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 1º GR / CAXIAS DO SUL",
-   "pelotao": "CAXIAS DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973462",
-   "data": "2026-12-08",
-   "hora": "17:16",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CASAGRANDE",
-   "local": "VEREADOR FLORIANO PETERSEN",
-   "viaturas": [
-    "AR-261"
-   ],
-   "obm": "5º BBM / 2ª CIA / 1º PEL / GRAMADO",
-   "pelotao": "GRAMADO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973463",
-   "data": "2026-12-08",
-   "hora": "17:17",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "ATLÂNTIDA SUL",
-   "local": "CANANEIA",
-   "viaturas": [
-    "ABT-528"
-   ],
-   "obm": "9º BBM / 2ª CIA / 2º PEL / OSÓRIO",
-   "pelotao": "OSÓRIO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973464",
-   "data": "2026-12-08",
-   "hora": "17:26",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "SÃO JOSÉ",
-   "local": "CRUZ DE SOUZA",
-   "viaturas": [
-    "AR-1740"
-   ],
-   "obm": "7º BBM / 1ª CIA / 1º PEL / PASSO FUNDO",
-   "pelotao": "PASSO FUNDO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973465",
-   "data": "2026-12-08",
-   "hora": "17:26",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "KM 5 VILA PARAISO",
-   "local": "OLAVO ABDON FUNK",
-   "viaturas": [
-    "ABTS-1489"
-   ],
-   "obm": "10º BBM / 1ª CIA / 1º PEL / 1º GR / SANTANA DO LIVRAMENTO",
-   "pelotao": "SANTANA DO LIVRAMENTO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973466",
-   "data": "2026-12-08",
-   "hora": "17:27",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "JARDIM DAS ACÁCIAS",
-   "local": "RUA FERNANDO FERRARI",
-   "viaturas": [
-    "ABT-1317"
-   ],
-   "obm": "11º BBM / 2ª CIA / 5º PEL / TRÊS DE MAIO",
-   "pelotao": "TRÊS DE MAIO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973467",
-   "data": "2026-12-08",
-   "hora": "17:27",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CENTRO",
-   "local": "RUA GERALDO PEREIRA",
-   "viaturas": [
-    "ABT-325"
-   ],
-   "obm": "6º BBM / 2ª CIA / 2º PEL / ESTRELA",
-   "pelotao": "ESTRELA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973468",
-   "data": "2026-12-08",
-   "hora": "17:29",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "ZATT",
-   "local": "JOAO DOMINGOS POLLY",
-   "viaturas": [
-    "ABT-0624"
-   ],
-   "obm": "5º BBM / 3ª CIA / 1º PEL / BENTO GONÇALVES",
-   "pelotao": "BENTO GONÇALVES",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973469",
-   "data": "2026-12-08",
-   "hora": "17:30",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "FARRAPOS",
-   "local": "JOÃO MOREIRA MACIEL",
-   "viaturas": [
-    "AR-0455"
-   ],
-   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
-   "pelotao": "TERESÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973470",
-   "data": "2026-12-08",
-   "hora": "17:38",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "ADROALDO RODRIGUES",
-   "local": "CORONEL SABINO DE ARAUJO",
-   "viaturas": [
-    "AR-7168"
-   ],
-   "obm": "10º BBM / 1ª CIA / 3º PEL / ROSÁRIO DO SUL",
-   "pelotao": "ROSÁRIO DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973471",
-   "data": "2026-12-08",
-   "hora": "17:43",
-   "tipo": "INCÊNDIO",
-   "bairro": "VILA AUGUSTA",
-   "local": "ESTRADA CAMINHO DO MEIO",
-   "viaturas": [
-    "ABT-1315"
-   ],
-   "obm": "8º BBM / 2ª CIA / 4º PEL / VIAMÃO",
-   "pelotao": "VIAMÃO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973472",
-   "data": "2026-12-08",
-   "hora": "17:47",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "GRUTA",
-   "local": "AV SENADOR PINHEIRO MACHADO",
-   "viaturas": [
-    "ABT-0665"
-   ],
-   "obm": "11º BBM / 1ª CIA / 2º PEL / SÃO LUIZ GONZAGA",
-   "pelotao": "SÃO LUIZ GONZAGA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973473",
-   "data": "2026-12-08",
-   "hora": "17:51",
-   "tipo": "INCÊNDIO",
-   "bairro": "ZONA RURAL",
-   "local": "BR 293",
-   "viaturas": [
-    "ATP-0647"
-   ],
-   "obm": "10º BBM / 2ª CIA / 2º PEL / DOM PEDRITO",
-   "pelotao": "DOM PEDRITO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973474",
-   "data": "2026-12-08",
-   "hora": "17:54",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CHARQUEADAS",
-   "local": "ALEXANDE PERETTI",
-   "viaturas": [
-    "ABT-0467"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 1º GR / CAXIAS DO SUL",
-   "pelotao": "CAXIAS DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973475",
-   "data": "2026-12-08",
-   "hora": "17:55",
-   "tipo": "INCÊNDIO",
-   "bairro": "INTERIOR",
-   "local": "ESTRADA MUNICIPAL PASTOR GEORG ALBERT ZIEGLER",
-   "viaturas": [
-    "ABT-274"
-   ],
-   "obm": "11º BBM / 2ª CIA / 1º PEL / SANTA ROSA",
-   "pelotao": "SANTA ROSA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973476",
-   "data": "2026-12-08",
-   "hora": "17:57",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "CENTRO",
-   "local": "FLORIANO PEIXOTO",
-   "viaturas": [
-    "ABT-1367"
-   ],
-   "obm": "4º BBM / 1ª CIA / 5º PEL / SÃO PEDRO DO SUL",
-   "pelotao": "SÃO PEDRO DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973477",
-   "data": "2026-12-08",
-   "hora": "18:01",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "JARDIM APARECIDA",
-   "local": "AJ RENNER",
-   "viaturas": [
-    "ABTS-1499"
-   ],
-   "obm": "8º BBM / 2ª CIA / 2º PEL / ALVORADA",
-   "pelotao": "ALVORADA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973478",
-   "data": "2026-12-08",
-   "hora": "18:02",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "COLINAS VERDES",
-   "local": "BENTO ORNI KLENKLAUF",
-   "viaturas": [
-    "AR-0480"
-   ],
-   "obm": "2º BBM / 2ª CIA / 4º PEL / ESTÂNCIA VELHA",
-   "pelotao": "ESTÂNCIA VELHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973479",
-   "data": "2026-12-08",
-   "hora": "18:04",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CENTRO",
-   "local": "ALBERTO TORRES",
-   "viaturas": [
-    "ABT-1288"
-   ],
-   "obm": "6º BBM / 2ª CIA / 1º PEL / 1º GR / LAJEADO",
-   "pelotao": "LAJEADO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973480",
-   "data": "2026-12-08",
-   "hora": "18:05",
-   "tipo": "INCÊNDIO",
-   "bairro": "RURAL",
-   "local": "BR 116",
-   "viaturas": [
-    "ABT-0755"
-   ],
-   "obm": "3º BBM / 2ª CIA / 2º PEL / JAGUARÃO",
-   "pelotao": "JAGUARÃO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973481",
-   "data": "2026-12-08",
-   "hora": "18:09",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "EVARISTO",
-   "local": "ARLINDO DE FRAGA",
-   "viaturas": [
-    "AR-0444"
-   ],
-   "obm": "9º BBM / 2ª CIA / 3º PEL / STO ANT. DA PATRULHA",
-   "pelotao": "STO ANT. DA PATRULHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973482",
-   "data": "2026-12-08",
-   "hora": "18:10",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "DISTRITO INDUSTRIAL RITTER",
-   "local": "FREDERICO AUGUSTO RITTER",
-   "viaturas": [
-    "AR-321"
-   ],
-   "obm": "8º BBM / 2ª CIA / 3º PEL / CACHOEIRINHA",
-   "pelotao": "CACHOEIRINHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973483",
-   "data": "2026-12-08",
-   "hora": "18:11",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CENTRO",
-   "local": "THAMIR DE FREITAS LOPES",
-   "viaturas": [
-    "ABT-657"
-   ],
-   "obm": "6º BBM / 1ª CIA / 2º PEL / 4º GR / ENCRUZILHADA DO SUL",
-   "pelotao": "ENCRUZILHADA DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973484",
-   "data": "2026-12-08",
-   "hora": "18:12",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "SANTA CATARINA",
-   "local": "MATTEO GIANELLA",
-   "viaturas": [
-    "ABT-0467"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 1º GR / CAXIAS DO SUL",
-   "pelotao": "CAXIAS DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973485",
-   "data": "2026-12-08",
-   "hora": "18:13",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "APARECIDA",
-   "local": "JATOBÁ",
-   "viaturas": [
-    "ABTS-1499"
-   ],
-   "obm": "8º BBM / 2ª CIA / 2º PEL / ALVORADA",
-   "pelotao": "ALVORADA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973486",
-   "data": "2026-12-08",
-   "hora": "18:15",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "INTERIOR",
-   "local": "ESTRADA DO RADAR",
-   "viaturas": [
-    "AR-350"
-   ],
-   "obm": "13º BBM / 2ª CIA / 3º PEL / SANTIAGO",
-   "pelotao": "SANTIAGO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973487",
-   "data": "2026-12-08",
-   "hora": "18:19",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "PLANALTO",
-   "local": "AV MARCOPOLO",
-   "viaturas": [
-    "ABT-0659"
-   ],
-   "obm": "5º BBM / 1ª CIA / 2º PEL / 1º GR / CRUZEIRO",
-   "pelotao": "CRUZEIRO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973488",
-   "data": "2026-12-08",
-   "hora": "18:21",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "BOQUEIRÃO",
-   "local": "ERS 265",
-   "viaturas": [
-    "ABT-0535"
-   ],
-   "obm": "6º BBM / 3ª CIA / 4º PEL / SÃO LOURENÇO DO SUL",
-   "pelotao": "SÃO LOURENÇO DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973489",
-   "data": "2026-12-08",
-   "hora": "18:21",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "FOGÃO GAÚCHO",
-   "local": "EDMUNDO SAFT",
-   "viaturas": [
-    "ABTS-1493"
-   ],
-   "obm": "5º BBM / 2ª CIA / 3º PEL / TAQUARA",
-   "pelotao": "TAQUARA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973490",
-   "data": "2026-12-08",
-   "hora": "18:22",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "LOTEAMENTO ALEXANDRE ZACCHIA",
-   "local": "RUA HELIO GONÇALVES",
-   "viaturas": [
-    "AR-1740"
-   ],
-   "obm": "7º BBM / 1ª CIA / 1º PEL / PASSO FUNDO",
-   "pelotao": "PASSO FUNDO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973491",
-   "data": "2026-12-08",
-   "hora": "18:22",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "TIARAJÚ",
-   "local": "AV GEN MALLET",
-   "viaturas": [
-    "AT-7975"
-   ],
-   "obm": "10º BBM / 2ª CIA / 1º PEL / BAGÉ",
-   "pelotao": "BAGÉ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973492",
-   "data": "2026-12-08",
-   "hora": "18:25",
-   "tipo": "INCÊNDIO",
-   "bairro": "CENTRO",
-   "local": "AV PRESIDENTE KENNEDY",
-   "viaturas": [
-    "ABT-0667"
-   ],
-   "obm": "12º BBM / 1ª CIA / 2º PEL / PANAMBI",
-   "pelotao": "PANAMBI",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973493",
-   "data": "2026-12-08",
-   "hora": "18:27",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "GENTIL",
-   "local": "BR 470",
-   "viaturas": [
-    "AR-1672"
-   ],
-   "obm": "5º BBM / 3ª CIA / 5º PEL / LAGOA VERMELHA",
-   "pelotao": "LAGOA VERMELHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973494",
-   "data": "2026-12-08",
-   "hora": "18:30",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "ELIZABETH",
-   "local": "CHIQUINHA DE AZEVEDO",
-   "viaturas": [
-    "ATP-1646"
-   ],
-   "obm": "5º BBM / 3ª CIA / 3º PEL / FARROUPILHA",
-   "pelotao": "FARROUPILHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973495",
-   "data": "2026-12-08",
-   "hora": "18:31",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "RINCAO DO CASCALHO",
-   "local": "RS 240",
-   "viaturas": [
-    "AR-318"
-   ],
-   "obm": "2º BBM / 1ª CIA / 4º PEL / PORTÃO",
-   "pelotao": "PORTÃO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973496",
-   "data": "2026-12-08",
-   "hora": "18:32",
-   "tipo": "INCÊNDIO",
-   "bairro": "DUQUE DE CAXIAS",
-   "local": "RUA MONSENHRO WOLSKI",
-   "viaturas": [
-    "ABT-0665"
-   ],
-   "obm": "11º BBM / 1ª CIA / 2º PEL / SÃO LUIZ GONZAGA",
-   "pelotao": "SÃO LUIZ GONZAGA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973497",
-   "data": "2026-12-08",
-   "hora": "18:33",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CENTRO",
-   "local": "13 DE MAIO",
-   "viaturas": [
-    "ABT-0537"
-   ],
-   "obm": "13º BBM / 1ª CIA / 1º PEL / 1º GR / URUGUAIANA",
-   "pelotao": "URUGUAIANA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973498",
-   "data": "2026-12-08",
-   "hora": "18:34",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "NOSSA SENHORA DA SAÚDE",
-   "local": "VER REMO MARCUCI",
-   "viaturas": [
-    "ABT-0389"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 2º GR / ZONA NORTE",
-   "pelotao": "ZONA NORTE",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973499",
-   "data": "2026-12-08",
-   "hora": "18:37",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO",
-   "local": "ANTÔNIO SILVEIRA",
-   "viaturas": [
-    "ATP-0546"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 1º GR / CAXIAS DO SUL",
-   "pelotao": "CAXIAS DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973500",
-   "data": "2026-12-08",
-   "hora": "18:37",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "VILA ITALIANA",
-   "local": "ALBINO FLECK",
-   "viaturas": [
-    "ABT-1288"
-   ],
-   "obm": "6º BBM / 2ª CIA / 1º PEL / 1º GR / LAJEADO",
-   "pelotao": "LAJEADO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973501",
-   "data": "2026-12-08",
-   "hora": "18:38",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CALIFÓRNIA",
-   "local": "DOS MARINHEIROS",
-   "viaturas": [
-    "ABT-5894"
-   ],
-   "obm": "8º BBM / 1ª CIA / 1º PEL / 3º GR / N. STA. RITA",
-   "pelotao": "N. STA. RITA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973502",
-   "data": "2026-12-08",
-   "hora": "18:38",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "ARTIDOR ORTIZ",
-   "local": "VENEZUELA",
-   "viaturas": [
-    "AR-7168"
-   ],
-   "obm": "10º BBM / 1ª CIA / 3º PEL / ROSÁRIO DO SUL",
-   "pelotao": "ROSÁRIO DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973503",
-   "data": "2026-12-08",
-   "hora": "18:38",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "SITIO SÃO JOSÉ",
-   "local": "CEL. ACRÍSIO MARTINS PRATES - SÍTIO SÃO JOSÉ",
-   "viaturas": [
-    "ABT-1315"
-   ],
-   "obm": "8º BBM / 2ª CIA / 4º PEL / VIAMÃO",
-   "pelotao": "VIAMÃO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973504",
-   "data": "2026-12-08",
-   "hora": "18:40",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "VIEGAS",
-   "local": "RUA JOSÉ JÚLIO CENTENO COUTINHO",
-   "viaturas": [
-    "ABT-1272"
-   ],
-   "obm": "6º BBM / 3ª CIA / 3º PEL / CAMAQUÃ",
-   "pelotao": "CAMAQUÃ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973505",
-   "data": "2026-12-08",
-   "hora": "18:40",
-   "tipo": "INCÊNDIO",
-   "bairro": "CENTRO",
-   "local": "URUGUAI",
-   "viaturas": [
-    "ABT-669"
-   ],
-   "obm": "7º BBM / 2ª CIA / 1º PEL / 1º GR / ERECHIM",
-   "pelotao": "ERECHIM",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973506",
-   "data": "2026-12-08",
-   "hora": "18:43",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "BOTUCARAÍ",
-   "local": "BR 386",
-   "viaturas": [
-    "AR-1372"
-   ],
-   "obm": "7º BBM / 1ª CIA / 5º PEL / SOLEDADE",
-   "pelotao": "SOLEDADE",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973507",
-   "data": "2026-12-08",
-   "hora": "18:47",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CENTRO",
-   "local": "ASSIS BRASIL",
-   "viaturas": [
-    "AR-0796"
-   ],
-   "obm": "5º BBM / 3ª CIA / 1º PEL / BENTO GONÇALVES",
-   "pelotao": "BENTO GONÇALVES",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973508",
-   "data": "2026-12-08",
-   "hora": "18:47",
-   "tipo": "VISTORIA DE SEG. CONTRA. INC",
-   "bairro": "CENTRO",
-   "local": "SERAFIM DORNELLES VARGAS,",
-   "viaturas": [
-    "ABT-564"
-   ],
-   "obm": "13º BBM / 2ª CIA / 1º PEL / SÃO BORJA",
-   "pelotao": "SÃO BORJA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973509",
-   "data": "2026-12-08",
-   "hora": "18:50",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "PLANLTO",
-   "local": "RUA IPIRANGA",
-   "viaturas": [
-    "AR-C4320"
-   ],
-   "obm": "7º BBM / SCAB / SERAFINA CORRÊA",
-   "pelotao": "SERAFINA CORRÊA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973510",
-   "data": "2026-12-08",
-   "hora": "18:50",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "GAÚCHO",
-   "local": "DOMINGOS VERÍSSIMO",
-   "viaturas": [
-    "ATP-0546"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 1º GR / CAXIAS DO SUL",
-   "pelotao": "CAXIAS DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973511",
-   "data": "2026-12-08",
-   "hora": "18:57",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "COSTA DA SERRA",
-   "local": "COSTA DA SERRA",
-   "viaturas": [
-    "ABT-1387"
-   ],
-   "obm": "2º BBM / 1ª CIA / 2º PEL / MONTENEGRO",
-   "pelotao": "MONTENEGRO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973512",
-   "data": "2026-12-08",
-   "hora": "18:57",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "FELDMANN",
-   "local": "NOVA PRATA",
-   "viaturas": [
-    "AR-0474"
-   ],
-   "obm": "2º BBM / 2ª CIA / 5º PEL / IVOTI",
-   "pelotao": "IVOTI",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973513",
-   "data": "2026-12-08",
-   "hora": "18:58",
-   "tipo": "INCÊNDIO",
-   "bairro": "NOVA TRAMANDAÍ",
-   "local": "RUA PIAIU",
-   "viaturas": [
-    "ABT-531"
-   ],
-   "obm": "9º BBM / 1ª CIA / 1º PEL / TRAMANDAÍ",
-   "pelotao": "TRAMANDAÍ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973514",
-   "data": "2026-12-08",
-   "hora": "19:04",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CENTRO",
-   "local": "RUA GOMES FREIRE DE ANDRADE",
-   "viaturas": [
-    "ABT-0536"
-   ],
-   "obm": "6º BBM / 1ª CIA / 2º PEL / 1º GR / RIO PARDO",
-   "pelotao": "RIO PARDO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973515",
-   "data": "2026-12-08",
-   "hora": "19:08",
-   "tipo": "INCÊNDIO",
-   "bairro": "INTERIOR",
-   "local": "ANGELO SANTINELI",
-   "viaturas": [
-    "ABT-7628"
-   ],
-   "obm": "7º BBM / 2ª CIA / 2º PEL / NONOAI",
-   "pelotao": "NONOAI",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973516",
-   "data": "2026-12-08",
-   "hora": "19:12",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "RINCÃO DA SERRA",
-   "local": "ALTAMIRO SILVA",
-   "viaturas": [
-    "ABT-0395"
-   ],
-   "obm": "6º BBM / 1ª CIA / 1º PEL / 4º GR / VERA CRUZ",
-   "pelotao": "VERA CRUZ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973517",
-   "data": "2026-12-08",
-   "hora": "19:12",
-   "tipo": "INCÊNDIO",
-   "bairro": "CENTRO",
-   "local": "AV. FAUSTO BORBA PRATES",
-   "viaturas": [
-    "ABT-1497",
-    "AR-0443"
-   ],
-   "obm": "9º BBM / 1ª CIA / 2º PEL / CIDREIRA",
-   "pelotao": "CIDREIRA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973518",
-   "data": "2026-12-08",
-   "hora": "19:15",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "PROGRESSO",
-   "local": "PROFESSORA TEREZA MAURINA",
-   "viaturas": [
-    "ABT-660",
-    "AR-1629"
-   ],
-   "obm": "5º BBM / 1ª CIA / 4º PEL / SÃO MARCOS",
-   "pelotao": "SÃO MARCOS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973519",
-   "data": "2026-12-08",
-   "hora": "19:17",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "CENTRO",
-   "local": "ANDRADAS",
-   "viaturas": [
-    "ABF-1308"
-   ],
-   "obm": "10º BBM / 1ª CIA / 1º PEL / 2º GR / ARMOUR",
-   "pelotao": "ARMOUR",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973520",
-   "data": "2026-12-08",
-   "hora": "19:17",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "SANTA MARIA",
-   "local": "JOSÉ BONIFÁCIO",
-   "viaturas": [
-    "ABT-9334"
-   ],
-   "obm": "10º BBM / 2ª CIA / 2º PEL / DOM PEDRITO",
-   "pelotao": "DOM PEDRITO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973521",
-   "data": "2026-12-08",
-   "hora": "19:18",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "SÃO LUIZ DA 6º LEGUA",
-   "local": "HILARIO JOSE BOFF",
-   "viaturas": [
-    "ABT-0659"
-   ],
-   "obm": "5º BBM / 1ª CIA / 2º PEL / 1º GR / CRUZEIRO",
-   "pelotao": "CRUZEIRO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973522",
-   "data": "2026-12-08",
-   "hora": "19:18",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "QUATRO COLÔNIAS",
-   "local": "HELMUTH BAUER",
-   "viaturas": [
-    "ABTS-1491"
-   ],
-   "obm": "2º BBM / 2ª CIA / 3º PEL / CAMPO BOM",
-   "pelotao": "CAMPO BOM",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973523",
-   "data": "2026-12-08",
-   "hora": "19:22",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "VILA MARIA JOSÉ",
-   "local": "ANGELO TRINDADE",
-   "viaturas": [
-    "ABT-0560"
-   ],
-   "obm": "3º BBM / 1ª CIA / 1º PEL / 1º GR / RIO GRANDE",
-   "pelotao": "RIO GRANDE",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973524",
-   "data": "2026-12-08",
-   "hora": "19:24",
-   "tipo": "INCÊNDIO",
-   "bairro": "PEDRAS BRANCAS",
-   "local": "RUA DANTON GARRASTAZU",
-   "viaturas": [
-    "AT-7975"
-   ],
-   "obm": "10º BBM / 2ª CIA / 1º PEL / BAGÉ",
-   "pelotao": "BAGÉ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973525",
-   "data": "2026-12-08",
-   "hora": "19:26",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "RUA 13 DE MAIO",
-   "viaturas": [
-    "AR-1605"
-   ],
-   "obm": "11º BBM / 1ª CIA / 2º PEL / SÃO LUIZ GONZAGA",
-   "pelotao": "SÃO LUIZ GONZAGA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973526",
-   "data": "2026-12-08",
-   "hora": "19:27",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CASSINO",
-   "local": "HENRIQUE BULLE",
-   "viaturas": [
-    "ABT-9610"
-   ],
-   "obm": "3º BBM / 1ª CIA / 1º PEL / 3º GR / CASSINO",
-   "pelotao": "CASSINO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973527",
-   "data": "2026-12-08",
-   "hora": "19:29",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "OURO VERDE",
-   "local": "ENG ISAÍAS M NASSIF",
-   "viaturas": [
-    "AR-8150"
-   ],
-   "obm": "12º BBM / 3ª CIA / 2º PEL / PALMEIRA DAS MISSÕES",
-   "pelotao": "PALMEIRA DAS MISSÕES",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973528",
-   "data": "2026-12-08",
-   "hora": "19:30",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO NORTE",
-   "local": "CARLOS GOMES",
-   "viaturas": [
-    "AR-0477"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973529",
-   "data": "2026-12-08",
-   "hora": "19:32",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "JUSCELINO KUBISTCHEK",
-   "local": "RUA SUL",
-   "viaturas": [
-    "ABT-1496"
-   ],
-   "obm": "4º BBM / 1ª CIA / 1º PEL / SANTA MARIA",
-   "pelotao": "SANTA MARIA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973530",
-   "data": "2026-12-08",
-   "hora": "19:32",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "BALNEARIO",
-   "local": "RUA PRINCESA ISABEL",
-   "viaturas": [
-    "ABT-0535"
-   ],
-   "obm": "6º BBM / 3ª CIA / 4º PEL / SÃO LOURENÇO DO SUL",
-   "pelotao": "SÃO LOURENÇO DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973531",
-   "data": "2026-12-08",
-   "hora": "19:41",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CONCEIÇÃO",
-   "local": "LUIZ TOMEDI",
-   "viaturas": [
-    "AR-0796"
-   ],
-   "obm": "5º BBM / 3ª CIA / 1º PEL / BENTO GONÇALVES",
-   "pelotao": "BENTO GONÇALVES",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973532",
-   "data": "2026-12-08",
-   "hora": "19:41",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "DIETTRICH",
-   "local": "ARNO ARTHUR STAUB",
-   "viaturas": [
-    "ABT-1348"
-   ],
-   "obm": "6º BBM / 2ª CIA / 3º PEL / VENÂNCIO AIRES",
-   "pelotao": "VENÂNCIO AIRES",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973533",
-   "data": "2026-12-08",
-   "hora": "19:42",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "INDUSTRIAL",
-   "local": "SÃO LUIZ",
-   "viaturas": [
-    "ABT-660",
-    "AR-1629"
-   ],
-   "obm": "5º BBM / 1ª CIA / 4º PEL / SÃO MARCOS",
-   "pelotao": "SÃO MARCOS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973534",
-   "data": "2026-12-08",
-   "hora": "19:45",
-   "tipo": "INCÊNDIO",
-   "bairro": "BOLAXA",
-   "local": "ENGENHEIRO SERGIO PERNIGOTTI",
-   "viaturas": [
-    "ABT-9610"
-   ],
-   "obm": "3º BBM / 1ª CIA / 1º PEL / 3º GR / CASSINO",
-   "pelotao": "CASSINO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973535",
-   "data": "2026-12-08",
-   "hora": "19:50",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO",
-   "local": "AMARO SOUTO",
-   "viaturas": [
-    "ABT-1490"
-   ],
-   "obm": "10º BBM / 1ª CIA / 3º PEL / ROSÁRIO DO SUL",
-   "pelotao": "ROSÁRIO DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973536",
-   "data": "2026-12-08",
-   "hora": "19:51",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "ANA NERY",
-   "local": "SOLEDADE",
-   "viaturas": [
-    "ABT-0462"
-   ],
-   "obm": "6º BBM / 1ª CIA / 1º PEL / 2º GR / DISTRITO",
-   "pelotao": "DISTRITO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973537",
-   "data": "2026-12-08",
-   "hora": "19:51",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "IGARA",
-   "local": "ARAGUAIA",
-   "viaturas": [
-    "ABT-0345"
-   ],
-   "obm": "8º BBM / 1ª CIA / 1º PEL / 1º GR / CANOAS",
-   "pelotao": "CANOAS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973538",
-   "data": "2026-12-08",
-   "hora": "19:52",
-   "tipo": "INCÊNDIO",
-   "bairro": "REI DO PEIXE",
-   "local": "RUA RODRIGUES ALVES",
-   "viaturas": [
-    "ABF-1311"
-   ],
-   "obm": "9º BBM / 1ª CIA / 2º PEL / 3º GR / BALNEÁRIO PINHAL",
-   "pelotao": "BALNEÁRIO PINHAL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973539",
-   "data": "2026-12-08",
-   "hora": "19:54",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "DIAMANTINO",
-   "local": "AMADIO PERINI",
-   "viaturas": [
-    "ABT-0659"
-   ],
-   "obm": "5º BBM / 1ª CIA / 2º PEL / 1º GR / CRUZEIRO",
-   "pelotao": "CRUZEIRO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973540",
-   "data": "2026-12-08",
-   "hora": "19:56",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CENTRO",
-   "local": "RIO BRANCO",
-   "viaturas": [
-    "ABT-1490"
-   ],
-   "obm": "10º BBM / 1ª CIA / 3º PEL / ROSÁRIO DO SUL",
-   "pelotao": "ROSÁRIO DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973541",
-   "data": "2026-12-08",
-   "hora": "19:58",
-   "tipo": "INCÊNDIO",
-   "bairro": "SAO BENTO",
-   "local": "ROSINHA FOCACIA",
-   "viaturas": [
-    "ABT-6462"
-   ],
-   "obm": "10º BBM / 2ª CIA / 3º PEL / SÃO GABRIEL",
-   "pelotao": "SÃO GABRIEL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973542",
-   "data": "2026-12-08",
-   "hora": "20:05",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CENTRO",
-   "local": "RUA DOS TRABABALHADORES",
-   "viaturas": [
-    "ABT-9334"
-   ],
-   "obm": "10º BBM / 2ª CIA / 2º PEL / DOM PEDRITO",
-   "pelotao": "DOM PEDRITO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973543",
-   "data": "2026-12-08",
-   "hora": "20:05",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "PASSO DO PRÍNCIPE",
-   "local": "RUA DO ACAMPAMENTO",
-   "viaturas": [
-    "AT-7975"
-   ],
-   "obm": "10º BBM / 2ª CIA / 1º PEL / BAGÉ",
-   "pelotao": "BAGÉ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973544",
-   "data": "2026-12-08",
-   "hora": "20:08",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "PIRATINI",
-   "local": "RUA PEDRO ALVARES CABRAL",
-   "viaturas": [
-    "ABTS-1499"
-   ],
-   "obm": "8º BBM / 2ª CIA / 2º PEL / ALVORADA",
-   "pelotao": "ALVORADA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973545",
-   "data": "2026-12-08",
-   "hora": "20:08",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "PASSO DA CRUZ",
-   "local": "RS 401",
-   "viaturas": [
-    "AR-0440"
-   ],
-   "obm": "6º BBM / 3ª CIA / 2º PEL / SÃO JERÔNIMO",
-   "pelotao": "SÃO JERÔNIMO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973546",
-   "data": "2026-12-08",
-   "hora": "20:11",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "NOVA ESPERANÇA",
-   "local": "GENERAL CANABARRO",
-   "viaturas": [
-    "ABT-0537"
-   ],
-   "obm": "13º BBM / 1ª CIA / 1º PEL / 1º GR / URUGUAIANA",
-   "pelotao": "URUGUAIANA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973547",
-   "data": "2026-12-08",
-   "hora": "20:14",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "JORNALISTA GLÊNIO PERES",
-   "viaturas": [
-    "AR-0455"
-   ],
-   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
-   "pelotao": "TERESÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973548",
-   "data": "2026-12-08",
-   "hora": "20:15",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "PEDRAS BRANCAS",
-   "local": "ESTRADA D",
-   "viaturas": [
-    "ABT-0391"
-   ],
-   "obm": "6º BBM / 3ª CIA / 1º PEL / GUAÍBA",
-   "pelotao": "GUAÍBA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973549",
-   "data": "2026-12-08",
-   "hora": "20:17",
-   "tipo": "INCÊNDIO",
-   "bairro": "PASSO DOS RAMOS",
-   "local": "JOSE JUVENAL SOARES",
-   "viaturas": [
-    "ABT-591"
-   ],
-   "obm": "9º BBM / 2ª CIA / 3º PEL / STO ANT. DA PATRULHA",
-   "pelotao": "STO ANT. DA PATRULHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973550",
-   "data": "2026-12-08",
-   "hora": "20:18",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CRISTO REDENTOR",
-   "local": "AV. FRANCISCO TREIN",
-   "viaturas": [
-    "ABT-0600"
-   ],
-   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
-   "pelotao": "PASSO D`AREIA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973551",
-   "data": "2026-12-08",
-   "hora": "20:18",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "APARECIDA",
-   "local": "RUA PRESIDENTE DUTRA",
-   "viaturas": [
-    "ABTS-1499"
-   ],
-   "obm": "8º BBM / 2ª CIA / 2º PEL / ALVORADA",
-   "pelotao": "ALVORADA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973552",
-   "data": "2026-12-08",
-   "hora": "20:19",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CINQUENTENÁRIO",
-   "local": "RUA LUIS VERONESE",
-   "viaturas": [
-    "ABT-0467"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 1º GR / CAXIAS DO SUL",
-   "pelotao": "CAXIAS DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973553",
-   "data": "2026-12-08",
-   "hora": "20:19",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "VILA NOVA",
-   "local": "PADRE GUSMÃO",
-   "viaturas": [
-    "ABT-9350"
-   ],
-   "obm": "7º BBM / 3ª CIA / 1º PEL / CARAZINHO",
-   "pelotao": "CARAZINHO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973554",
-   "data": "2026-12-08",
-   "hora": "20:20",
-   "tipo": "INCÊNDIO",
-   "bairro": "PANAZZOLO",
-   "local": "LUIS ANTUNES",
-   "viaturas": [
-    "ABT-0389"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 2º GR / ZONA NORTE",
-   "pelotao": "ZONA NORTE",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973555",
-   "data": "2026-12-08",
-   "hora": "20:21",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "INTERIOR",
-   "local": "SALTINHO BELA VISTA",
-   "viaturas": [
-    "ATP-1187"
-   ],
-   "obm": "7º BBM / 2ª CIA / 2º PEL / NONOAI",
-   "pelotao": "NONOAI",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973556",
-   "data": "2026-12-08",
-   "hora": "20:30",
-   "tipo": "TROTE",
-   "bairro": "VILA LUIZA",
-   "local": "GUILHERME KURTZ",
-   "viaturas": [
-    "ABT-0463"
-   ],
-   "obm": "7º BBM / 1ª CIA / 1º PEL / PASSO FUNDO",
-   "pelotao": "PASSO FUNDO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973557",
-   "data": "2026-12-08",
-   "hora": "20:31",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CENTRO",
-   "local": "DINIZ DIAS",
-   "viaturas": [
-    "ATP-1156"
-   ],
-   "obm": "12º BBM / 2ª CIA / 2º PEL / IBIRUBÁ",
-   "pelotao": "IBIRUBÁ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973558",
-   "data": "2026-12-08",
-   "hora": "20:34",
-   "tipo": "INCÊNDIO",
-   "bairro": "LINHA SÃO MARCOS",
-   "local": "VALDÁSTICO",
-   "viaturas": [
-    "ABT-0661"
-   ],
-   "obm": "6º BBM / 2ª CIA / 1º PEL / 3º GR / ENCANTADO",
-   "pelotao": "ENCANTADO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973559",
-   "data": "2026-12-08",
-   "hora": "20:36",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "DAHNE DE ABREU",
-   "viaturas": [
-    "AR-0472"
-   ],
-   "obm": "11º BBM / 2ª CIA / 3º PEL / HORIZONTINA",
-   "pelotao": "HORIZONTINA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973560",
-   "data": "2026-12-08",
-   "hora": "20:47",
-   "tipo": "INCÊNDIO",
-   "bairro": "RESTINGA",
-   "local": "BISPO MARINO PRUDENCIO MOREIRA",
-   "viaturas": [
-    "ABT-0598",
-    "ABT-0594"
-   ],
-   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
-   "pelotao": "RESTINGA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973561",
-   "data": "2026-12-08",
-   "hora": "20:49",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "CENTRO",
-   "local": "VOLUNTÁRIOS DA PÁTRIA",
-   "viaturas": [
-    "COBOM-DCCI"
-   ],
-   "obm": "1º BBM / COBOM-DCCI",
-   "pelotao": "COBOM-DCCI",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973562",
-   "data": "2026-12-08",
-   "hora": "20:52",
-   "tipo": "INCÊNDIO",
-   "bairro": "INTERIOR",
-   "local": "BR 290, KM 600",
-   "viaturas": [
-    "ABT-7132"
-   ],
-   "obm": "13º BBM / 1ª CIA / 2º PEL / ALEGRETE",
-   "pelotao": "ALEGRETE",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973563",
-   "data": "2026-12-08",
-   "hora": "20:53",
-   "tipo": "INCÊNDIO",
-   "bairro": "MARIANI",
-   "local": "AV. ANGILO SCOLA",
-   "viaturas": [
-    "ABT-0467"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 1º GR / CAXIAS DO SUL",
-   "pelotao": "CAXIAS DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973564",
-   "data": "2026-12-08",
-   "hora": "20:56",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "RESTINGA",
-   "local": "R. BISPO MARINO PRUDÊNCIO MOREIRA",
-   "viaturas": [
-    "ABT-0599"
-   ],
-   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
-   "pelotao": "BELÉM NOVO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973565",
-   "data": "2026-12-08",
-   "hora": "21:02",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CASTELARIN",
-   "local": "GENERAL ANTONIO NETO",
-   "viaturas": [
-    "AR-0477"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973566",
-   "data": "2026-12-08",
-   "hora": "21:04",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "BELA VISTA",
-   "local": "ESTRADA DA CHARQUEADA",
-   "viaturas": [
-    "ABT-0755"
-   ],
-   "obm": "3º BBM / 2ª CIA / 2º PEL / JAGUARÃO",
-   "pelotao": "JAGUARÃO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973567",
-   "data": "2026-12-08",
-   "hora": "21:05",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO",
-   "local": "SAO JOAO",
-   "viaturas": [
-    "ABT-0665"
-   ],
-   "obm": "11º BBM / 1ª CIA / 2º PEL / SÃO LUIZ GONZAGA",
-   "pelotao": "SÃO LUIZ GONZAGA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973568",
-   "data": "2026-12-08",
-   "hora": "21:05",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "ANTONIO SOUZA FRANCO",
-   "viaturas": [
-    "AR-0440"
-   ],
-   "obm": "6º BBM / 3ª CIA / 2º PEL / SÃO JERÔNIMO",
-   "pelotao": "SÃO JERÔNIMO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973569",
-   "data": "2026-12-08",
-   "hora": "21:06",
-   "tipo": "INCÊNDIO",
-   "bairro": "CENTRO",
-   "local": "AV. FAUSTO BORBA PRATES",
-   "viaturas": [
-    "ABT-1497"
-   ],
-   "obm": "9º BBM / 1ª CIA / 2º PEL / CIDREIRA",
-   "pelotao": "CIDREIRA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973570",
-   "data": "2026-12-08",
-   "hora": "21:09",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "SANTO INÁCIO",
-   "local": "RUA PADRE ANTONIO VIEIRA",
-   "viaturas": [
-    "ABT-1271"
-   ],
-   "obm": "8º BBM / 1ª CIA / 2º PEL / ESTEIO",
-   "pelotao": "ESTEIO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973571",
-   "data": "2026-12-08",
-   "hora": "21:09",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CENTRO",
-   "local": "RUACHUELO",
-   "viaturas": [
-    "ABT-564"
-   ],
-   "obm": "13º BBM / 2ª CIA / 1º PEL / SÃO BORJA",
-   "pelotao": "SÃO BORJA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973572",
-   "data": "2026-12-08",
-   "hora": "21:13",
-   "tipo": "INCÊNDIO",
-   "bairro": "ARQUIPÉLAGO",
-   "local": "NOSSA SENHORA APARECIDA",
-   "viaturas": [
-    "ABT-0597"
-   ],
-   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
-   "pelotao": "FLORESTA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973573",
-   "data": "2026-12-08",
-   "hora": "21:16",
-   "tipo": "INCÊNDIO",
-   "bairro": "CENTRO",
-   "local": "15 DE NOVEMBRO",
-   "viaturas": [
-    "ABT-9468",
-    "AT-4946"
-   ],
-   "obm": "5º BBM / 1ª CIA / 5º PEL / VACARIA",
-   "pelotao": "VACARIA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973574",
-   "data": "2026-12-08",
-   "hora": "21:19",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "CENTRO",
-   "local": "7 DE SETEMBRO",
-   "viaturas": [
-    "AR-7167"
-   ],
-   "obm": "10º BBM / 1ª CIA / 2º PEL / QUARAÍ",
-   "pelotao": "QUARAÍ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973575",
-   "data": "2026-12-08",
-   "hora": "21:20",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "SANTO ANTÔNIO",
-   "local": "OSCAR PEREIRA 1080",
-   "viaturas": [
-    "ABT-0595"
-   ],
-   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
-   "pelotao": "AÇORIANOS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973576",
-   "data": "2026-12-08",
-   "hora": "21:23",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "JARDIM SABARÁ",
-   "local": "AV. ALBERTO PASQUALINI",
-   "viaturas": [
-    "ABT-0600"
-   ],
-   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
-   "pelotao": "PASSO D`AREIA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973577",
-   "data": "2026-12-08",
-   "hora": "21:30",
-   "tipo": "INCÊNDIO",
-   "bairro": "MARECHAL RONDON",
-   "local": "AV. GETÚLIO VARGAS",
-   "viaturas": [
-    "ABT-0345"
-   ],
-   "obm": "8º BBM / 1ª CIA / 1º PEL / 1º GR / CANOAS",
-   "pelotao": "CANOAS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973578",
-   "data": "2026-12-08",
-   "hora": "21:30",
-   "tipo": "INCÊNDIO",
-   "bairro": "WILSON",
-   "local": "JOÃO SALDANHA",
-   "viaturas": [
-    "ABTS-1489"
-   ],
-   "obm": "10º BBM / 1ª CIA / 1º PEL / 1º GR / SANTANA DO LIVRAMENTO",
-   "pelotao": "SANTANA DO LIVRAMENTO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973579",
-   "data": "2026-12-08",
-   "hora": "21:36",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "COHAB II",
-   "local": "WALDEMAR DRESSLER",
-   "viaturas": [
-    "ABT-0537"
-   ],
-   "obm": "13º BBM / 1ª CIA / 1º PEL / 1º GR / URUGUAIANA",
-   "pelotao": "URUGUAIANA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973580",
-   "data": "2026-12-08",
-   "hora": "21:38",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "UNIVERSITÁRIO",
-   "local": "AVELINO TALINI",
-   "viaturas": [
-    "ABT-1288"
-   ],
-   "obm": "6º BBM / 2ª CIA / 1º PEL / 1º GR / LAJEADO",
-   "pelotao": "LAJEADO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973581",
-   "data": "2026-12-08",
-   "hora": "21:40",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "PANAZZOLO",
-   "local": "ALFREDO FLORES",
-   "viaturas": [
-    "ABT-0467"
-   ],
-   "obm": "5º BBM / 1ª CIA / 1º PEL / 1º GR / CAXIAS DO SUL",
-   "pelotao": "CAXIAS DO SUL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973582",
-   "data": "2026-12-08",
-   "hora": "21:43",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "SANTA ISABEL",
-   "local": "RUA AFONSO SILVA",
-   "viaturas": [
-    "ABT-1315"
-   ],
-   "obm": "8º BBM / 2ª CIA / 4º PEL / VIAMÃO",
-   "pelotao": "VIAMÃO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973583",
-   "data": "2026-12-08",
-   "hora": "21:48",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "PARQUE TAMANDARÉ",
-   "local": "AV. OSMUNDO REUPERT",
-   "viaturas": [
-    "ABT-1271"
-   ],
-   "obm": "8º BBM / 1ª CIA / 2º PEL / ESTEIO",
-   "pelotao": "ESTEIO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973584",
-   "data": "2026-12-08",
-   "hora": "21:48",
-   "tipo": "INCÊNDIO",
-   "bairro": "CENTRO",
-   "local": "RUI FONSECA",
-   "viaturas": [
-    "ABT-1350"
-   ],
-   "obm": "8º BBM / 2ª CIA / 1º PEL / GRAVATAÍ",
-   "pelotao": "GRAVATAÍ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973585",
-   "data": "2026-12-08",
-   "hora": "21:50",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "RUA DARTAGNAN TUBINO",
-   "viaturas": [
-    "AR-7167"
-   ],
-   "obm": "10º BBM / 1ª CIA / 2º PEL / QUARAÍ",
-   "pelotao": "QUARAÍ",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973586",
-   "data": "2026-12-08",
-   "hora": "21:52",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "SÃO TOMÉ",
-   "local": "RUA PIRACICABA",
-   "viaturas": [
-    "ABT-1315"
-   ],
-   "obm": "8º BBM / 2ª CIA / 4º PEL / VIAMÃO",
-   "pelotao": "VIAMÃO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973587",
-   "data": "2026-12-08",
-   "hora": "21:52",
-   "tipo": "INCÊNDIO",
-   "bairro": "PIPPI",
-   "local": "DOUTOR ANTAO ASSIS",
-   "viaturas": [
-    "ABT-0459"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973588",
-   "data": "2026-12-08",
-   "hora": "21:53",
-   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
-   "bairro": "CENTRO",
-   "local": "INDEPENDÊNCIA",
-   "viaturas": [
-    "COBOM-PF"
-   ],
-   "obm": "7º BBM / 1ª CIA / 1º PEL / PASSO FUNDO",
-   "pelotao": "PASSO FUNDO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973589",
-   "data": "2026-12-08",
-   "hora": "21:55",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO",
-   "local": "RUA ERNESTO ALVES",
-   "viaturas": [
-    "ABTS-1492"
-   ],
-   "obm": "5º BBM / 1ª CIA / 3º PEL / FLORES DA CUNHA",
-   "pelotao": "FLORES DA CUNHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973590",
-   "data": "2026-12-08",
-   "hora": "21:58",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "VILA JAGUARI",
-   "local": "SÃO JOÃO",
-   "viaturas": [
-    "ABT-564"
-   ],
-   "obm": "13º BBM / 2ª CIA / 1º PEL / SÃO BORJA",
-   "pelotao": "SÃO BORJA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973591",
-   "data": "2026-12-08",
-   "hora": "21:58",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "ZONA SUL",
-   "local": "DACIO DE ASSIS BRASIL",
-   "viaturas": [
-    "ABT-6462"
-   ],
-   "obm": "10º BBM / 2ª CIA / 3º PEL / SÃO GABRIEL",
-   "pelotao": "SÃO GABRIEL",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973592",
-   "data": "2026-12-08",
-   "hora": "22:05",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "SÃO CRISTOVÃO",
-   "local": "SANTOS DUMONT",
-   "viaturas": [
-    "AR-0458"
-   ],
-   "obm": "7º BBM / 2ª CIA / 1º PEL / 1º GR / ERECHIM",
-   "pelotao": "ERECHIM",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973593",
-   "data": "2026-12-08",
-   "hora": "22:07",
-   "tipo": "INCÊNDIO",
-   "bairro": "INTERIOR",
-   "local": "BR 285",
-   "viaturas": [
-    "ABT-9350",
-    "ABT-10763"
-   ],
-   "obm": "7º BBM / 3ª CIA / 1º PEL / CARAZINHO",
-   "pelotao": "CARAZINHO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973594",
-   "data": "2026-12-08",
-   "hora": "22:16",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "MARIA RITTER",
-   "local": "EDEVALDO BONES",
-   "viaturas": [
-    "ABT-0459"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973595",
-   "data": "2026-12-08",
-   "hora": "22:17",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "MORRO SANTANA",
-   "local": "AV. PROTÁSIO ALVES",
-   "viaturas": [
-    "ABT-1363"
-   ],
-   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
-   "pelotao": "PARTENON",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973596",
-   "data": "2026-12-08",
-   "hora": "22:17",
-   "tipo": "INCÊNDIO",
-   "bairro": "CENTRO",
-   "local": "AV. SENADOR PINHEIRO MACHADO",
-   "viaturas": [
-    "ABT-0665"
-   ],
-   "obm": "11º BBM / 1ª CIA / 2º PEL / SÃO LUIZ GONZAGA",
-   "pelotao": "SÃO LUIZ GONZAGA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973597",
-   "data": "2026-12-08",
-   "hora": "22:18",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO SUL",
-   "local": "AVENIDA BRASIL",
-   "viaturas": [
-    "AR-0477"
-   ],
-   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
-   "pelotao": "SANTO ÂNGELO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973598",
-   "data": "2026-12-08",
-   "hora": "22:19",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "VARZEA GRANDE",
-   "local": "RS 115",
-   "viaturas": [
-    "AR-261"
-   ],
-   "obm": "5º BBM / 2ª CIA / 1º PEL / GRAMADO",
-   "pelotao": "GRAMADO",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973599",
-   "data": "2026-12-08",
-   "hora": "22:25",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "CENTRO",
-   "local": "AV JOÃO MUNIZ REIS",
-   "viaturas": [
-    "ATP-1154"
-   ],
-   "obm": "12º BBM / 3ª CIA / 1º PEL / FREDERICO W.",
-   "pelotao": "FREDERICO W.",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973600",
-   "data": "2026-12-08",
-   "hora": "22:34",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "IPANEMA",
-   "local": "RSC 453",
-   "viaturas": [
-    "AR-0384",
-    "ABT-334"
-   ],
-   "obm": "5º BBM / 3ª CIA / 3º PEL / FARROUPILHA",
-   "pelotao": "FARROUPILHA",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973601",
-   "data": "2026-12-08",
-   "hora": "22:50",
-   "tipo": "INCÊNDIO",
-   "bairro": "CENTRO",
-   "local": "R. ALBINO FERNANDO HOLZBACH",
-   "viaturas": [
-    "ABT-397"
-   ],
-   "obm": "7º BBM / 2ª CIA / 3º PEL / GETÚLIO VARGAS",
-   "pelotao": "GETÚLIO VARGAS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973602",
-   "data": "2026-12-08",
-   "hora": "22:51",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
-   "bairro": "CENTRO",
-   "local": "ROCHA POMBO",
-   "viaturas": [
-    "AR-0458"
-   ],
-   "obm": "7º BBM / 2ª CIA / 1º PEL / 1º GR / ERECHIM",
-   "pelotao": "ERECHIM",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973603",
-   "data": "2026-12-08",
-   "hora": "22:53",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "TERESÓPOLIS",
-   "local": "TERESÓPOLIS",
-   "viaturas": [
-    "ABT-0594"
-   ],
-   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
-   "pelotao": "TERESÓPOLIS",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973604",
-   "data": "2026-12-08",
-   "hora": "23:07",
-   "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO",
-   "local": "R. DR. EDGARDO PEREIRA VELHO",
-   "viaturas": [
-    "AR-425"
-   ],
-   "obm": "3º BBM / 1ª CIA / 2º PEL / SÃO JOSÉ DO NORTE",
-   "pelotao": "SÃO JOSÉ DO NORTE",
-   "situacao": "finalizada"
-  },
-  {
-   "oc": "973605",
-   "data": "2026-12-08",
-   "hora": "23:41",
-   "tipo": "INCÊNDIO",
-   "bairro": "SANTO ANTÔNIO",
-   "local": "DUQUE DE CAXIAS",
-   "viaturas": [
-    "ABT-0625"
-   ],
-   "obm": "4º BBM / 2ª CIA / 1º PEL / 1º GR / CACHOEIRA DO SUL",
-   "pelotao": "CACHOEIRA DO SUL",
-   "situacao": "finalizada"
-  },
   {
    "oc": "973606",
    "data": "2026-12-09",
@@ -6920,6 +1258,20 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "973699",
+   "data": "2026-12-09",
+   "hora": "10:41",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "CENTRO",
+   "local": "R. MONSENHOR SCALABRINI",
+   "viaturas": [
+    "AR-1323"
+   ],
+   "obm": "6º BBM / 2ª CIA / 1º PEL / 3º GR / ENCANTADO",
+   "pelotao": "ENCANTADO",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "973700",
    "data": "2026-12-09",
    "hora": "10:43",
@@ -7284,6 +1636,20 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "973726",
+   "data": "2026-12-09",
+   "hora": "12:27",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "CENTRO",
+   "local": "MARCÍLIO DIAS",
+   "viaturas": [
+    "AA-1607"
+   ],
+   "obm": "9º BBM / 1ª CIA / 1º PEL / TRAMANDAÍ",
+   "pelotao": "TRAMANDAÍ",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "973727",
    "data": "2026-12-09",
    "hora": "12:29",
@@ -7323,6 +1689,20 @@
    ],
    "obm": "5º BBM / 3ª CIA / 5º PEL / LAGOA VERMELHA",
    "pelotao": "LAGOA VERMELHA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973732",
+   "data": "2026-12-09",
+   "hora": "13:04",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "DUNAS",
+   "local": "R. TRINTA",
+   "viaturas": [
+    "ABT-7988"
+   ],
+   "obm": "3º BBM / 2ª CIA / 1º PEL / 3º GR / TRÊS VENDAS",
+   "pelotao": "TRÊS VENDAS",
    "situacao": "finalizada"
   },
   {
@@ -7421,6 +1801,20 @@
    ],
    "obm": "11º BBM / 2ª CIA / 4º PEL / TRÊS PASSOS",
    "pelotao": "TRÊS PASSOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973741",
+   "data": "2026-12-09",
+   "hora": "13:28",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "AREAL",
+   "local": "AV. DOMINGOS DE ALMEIDA",
+   "viaturas": [
+    "ABT-7988"
+   ],
+   "obm": "3º BBM / 2ª CIA / 1º PEL / 3º GR / TRÊS VENDAS",
+   "pelotao": "TRÊS VENDAS",
    "situacao": "finalizada"
   },
   {
@@ -7606,6 +2000,20 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "973756",
+   "data": "2026-12-09",
+   "hora": "14:00",
+   "tipo": "VISTORIA DE SEG. CONTRA. INC",
+   "bairro": "PLANALTO",
+   "local": "MARCELINO CHAMPAGNAT",
+   "viaturas": [
+    "AR-299"
+   ],
+   "obm": "7º BBM / 1ª CIA / 4º PEL / GUAPORÉ",
+   "pelotao": "GUAPORÉ",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "973757",
    "data": "2026-12-09",
    "hora": "14:00",
@@ -7715,6 +2123,34 @@
    ],
    "obm": "8º BBM / 2ª CIA / 4º PEL / VIAMÃO",
    "pelotao": "VIAMÃO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973765",
+   "data": "2026-12-09",
+   "hora": "14:16",
+   "tipo": "VISTORIA DE SEG. CONTRA. INC",
+   "bairro": "CENTRO",
+   "local": "RUA DUQUE DE CAXIAS",
+   "viaturas": [
+    "ATP-0550"
+   ],
+   "obm": "10º BBM / 1ª CIA / 1º PEL / 1º GR / SANTANA DO LIVRAMENTO",
+   "pelotao": "SANTANA DO LIVRAMENTO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973766",
+   "data": "2026-12-09",
+   "hora": "14:17",
+   "tipo": "VISTORIA DE SEG. CONTRA. INC",
+   "bairro": "CENTRO",
+   "local": "AV. ALMIRANTE TAMANDARÉ",
+   "viaturas": [
+    "ATP-0550"
+   ],
+   "obm": "10º BBM / 1ª CIA / 1º PEL / 1º GR / SANTANA DO LIVRAMENTO",
+   "pelotao": "SANTANA DO LIVRAMENTO",
    "situacao": "finalizada"
   },
   {
@@ -7883,6 +2319,20 @@
    ],
    "obm": "2º BBM / 2ª CIA / 4º PEL / ESTÂNCIA VELHA",
    "pelotao": "ESTÂNCIA VELHA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973780",
+   "data": "2026-12-09",
+   "hora": "14:56",
+   "tipo": "VISTORIA DE SEG. CONTRA. INC",
+   "bairro": "CENTRO",
+   "local": "NILZA COSTA GODOY",
+   "viaturas": [
+    "AA-1607"
+   ],
+   "obm": "9º BBM / 1ª CIA / 1º PEL / TRAMANDAÍ",
+   "pelotao": "TRAMANDAÍ",
    "situacao": "finalizada"
   },
   {
@@ -8489,6 +2939,20 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "973825",
+   "data": "2026-12-09",
+   "hora": "16:23",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "PLANALTO",
+   "local": "RUA DR FELIX ENGEL FILHO",
+   "viaturas": [
+    "ABT-1324"
+   ],
+   "obm": "7º BBM / 1ª CIA / 4º PEL / GUAPORÉ",
+   "pelotao": "GUAPORÉ",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "973826",
    "data": "2026-12-09",
    "hora": "16:25",
@@ -8981,6 +3445,34 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "973865",
+   "data": "2026-12-09",
+   "hora": "17:50",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "CRUZEIRO DO SUL",
+   "local": "AV. FERNADES BASTOS",
+   "viaturas": [
+    "AA-1607"
+   ],
+   "obm": "9º BBM / 1ª CIA / 1º PEL / TRAMANDAÍ",
+   "pelotao": "TRAMANDAÍ",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973866",
+   "data": "2026-12-09",
+   "hora": "17:52",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "CIDADE ALTA",
+   "local": "IVO JOSÉ DE BARCELOS",
+   "viaturas": [
+    "AR-0440"
+   ],
+   "obm": "6º BBM / 3ª CIA / 2º PEL / SÃO JERÔNIMO",
+   "pelotao": "SÃO JERÔNIMO",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "973867",
    "data": "2026-12-09",
    "hora": "17:56",
@@ -9009,6 +3501,20 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "973869",
+   "data": "2026-12-09",
+   "hora": "17:59",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "DITZ",
+   "local": "MANOEL OLIVEIRA",
+   "viaturas": [
+    "ATP-0551"
+   ],
+   "obm": "11º BBM / 1ª CIA / 1º PEL / 1º GR / SANTO ÂNGELO",
+   "pelotao": "SANTO ÂNGELO",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "973870",
    "data": "2026-12-09",
    "hora": "18:01",
@@ -9034,6 +3540,20 @@
    ],
    "obm": "4º BBM / 1ª CIA / 6º PEL / JULIO DE CASTILHOS",
    "pelotao": "JULIO DE CASTILHOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973873",
+   "data": "2026-12-09",
+   "hora": "18:03",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "RIO BRANCO",
+   "local": "ERNANI AGUIAR CORREA",
+   "viaturas": [
+    "ABT-0659"
+   ],
+   "obm": "5º BBM / 1ª CIA / 2º PEL / 1º GR / CRUZEIRO",
+   "pelotao": "CRUZEIRO",
    "situacao": "finalizada"
   },
   {
@@ -9317,6 +3837,20 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "973897",
+   "data": "2026-12-09",
+   "hora": "19:06",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "PLANALTO",
+   "local": "JOÃO ORESTES FAORO",
+   "viaturas": [
+    "ABT-0659"
+   ],
+   "obm": "5º BBM / 1ª CIA / 2º PEL / 1º GR / CRUZEIRO",
+   "pelotao": "CRUZEIRO",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "973898",
    "data": "2026-12-09",
    "hora": "19:10",
@@ -9342,6 +3876,20 @@
    ],
    "obm": "5º BBM / 1ª CIA / 4º PEL / SÃO MARCOS",
    "pelotao": "SÃO MARCOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973901",
+   "data": "2026-12-09",
+   "hora": "19:25",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "CARLOS HUMBERTO",
+   "local": "ZICO ALMEIDA",
+   "viaturas": [
+    "AR-350"
+   ],
+   "obm": "13º BBM / 2ª CIA / 3º PEL / SANTIAGO",
+   "pelotao": "SANTIAGO",
    "situacao": "finalizada"
   },
   {
@@ -9371,6 +3919,20 @@
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
    "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973904",
+   "data": "2026-12-09",
+   "hora": "19:30",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "BARRA DA FORQUETA",
+   "local": "SÃO MIGUEL",
+   "viaturas": [
+    "ABT-1288"
+   ],
+   "obm": "6º BBM / 2ª CIA / 1º PEL / 1º GR / LAJEADO",
+   "pelotao": "LAJEADO",
+   "situacao": "finalizada"
   },
   {
    "oc": "973905",
@@ -9429,6 +3991,20 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "973910",
+   "data": "2026-12-09",
+   "hora": "19:53",
+   "tipo": "INCÊNDIO",
+   "bairro": "BELA VISTA",
+   "local": "RODOLFO ROBERTO SCHROEDER FILHO",
+   "viaturas": [
+    "ABT-1288"
+   ],
+   "obm": "6º BBM / 2ª CIA / 1º PEL / 1º GR / LAJEADO",
+   "pelotao": "LAJEADO",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "973911",
    "data": "2026-12-09",
    "hora": "19:56",
@@ -9440,6 +4016,34 @@
    ],
    "obm": "6º BBM / 1ª CIA / 2º PEL / 1º GR / RIO PARDO",
    "pelotao": "RIO PARDO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973912",
+   "data": "2026-12-09",
+   "hora": "19:56",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "CENTRO",
+   "local": "AV. EXPEDICIONARIO",
+   "viaturas": [
+    "AR-798"
+   ],
+   "obm": "7º BBM / 3ª CIA / 3º PEL / SARANDI",
+   "pelotao": "SARANDI",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973914",
+   "data": "2026-12-09",
+   "hora": "19:59",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "CENTRO",
+   "local": "RUA ERNESTO ALVES",
+   "viaturas": [
+    "ABT-0462"
+   ],
+   "obm": "6º BBM / 1ª CIA / 1º PEL / 2º GR / DISTRITO",
+   "pelotao": "DISTRITO",
    "situacao": "finalizada"
   },
   {
@@ -9499,6 +4103,34 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "973920",
+   "data": "2026-12-09",
+   "hora": "20:12",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "JARDIM ALVORADA",
+   "local": "LEONIDAS DE BARROS",
+   "viaturas": [
+    "ABTS-1489"
+   ],
+   "obm": "10º BBM / 1ª CIA / 1º PEL / 1º GR / SANTANA DO LIVRAMENTO",
+   "pelotao": "SANTANA DO LIVRAMENTO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973921",
+   "data": "2026-12-09",
+   "hora": "20:16",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "RURAL",
+   "local": "BR 293",
+   "viaturas": [
+    "ATP-1143"
+   ],
+   "obm": "10º BBM / 1ª CIA / 2º PEL / QUARAÍ",
+   "pelotao": "QUARAÍ",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "973922",
    "data": "2026-12-09",
    "hora": "20:18",
@@ -9524,6 +4156,20 @@
    ],
    "obm": "11º BBM / 2ª CIA / 4º PEL / TRÊS PASSOS",
    "pelotao": "TRÊS PASSOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973925",
+   "data": "2026-12-09",
+   "hora": "20:19",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "INTERIOR",
+   "local": "ERS 129",
+   "viaturas": [
+    "AR-299"
+   ],
+   "obm": "7º BBM / 1ª CIA / 4º PEL / GUAPORÉ",
+   "pelotao": "GUAPORÉ",
    "situacao": "finalizada"
   },
   {
@@ -9555,6 +4201,20 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "973928",
+   "data": "2026-12-09",
+   "hora": "20:25",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "VILA RODRIGUES",
+   "local": "CAMPOS SALES",
+   "viaturas": [
+    "ABT-0463"
+   ],
+   "obm": "7º BBM / 1ª CIA / 1º PEL / PASSO FUNDO",
+   "pelotao": "PASSO FUNDO",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "973930",
    "data": "2026-12-09",
    "hora": "20:28",
@@ -9583,6 +4243,48 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "973932",
+   "data": "2026-12-09",
+   "hora": "20:31",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "DUNAS",
+   "local": "R. TRINTA",
+   "viaturas": [
+    "ABT-7988"
+   ],
+   "obm": "3º BBM / 2ª CIA / 1º PEL / 3º GR / TRÊS VENDAS",
+   "pelotao": "TRÊS VENDAS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973934",
+   "data": "2026-12-09",
+   "hora": "20:36",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "NOSSA SRª DE LOURDES",
+   "local": "HUMBERTO DE CAMPOS",
+   "viaturas": [
+    "ABT-0659"
+   ],
+   "obm": "5º BBM / 1ª CIA / 2º PEL / 1º GR / CRUZEIRO",
+   "pelotao": "CRUZEIRO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973935",
+   "data": "2026-12-09",
+   "hora": "20:37",
+   "tipo": "INCÊNDIO",
+   "bairro": "VILA CRUZEIRO",
+   "local": "CAMPO SALES",
+   "viaturas": [
+    "ABT-0463"
+   ],
+   "obm": "7º BBM / 1ª CIA / 1º PEL / PASSO FUNDO",
+   "pelotao": "PASSO FUNDO",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "973936",
    "data": "2026-12-09",
    "hora": "20:37",
@@ -9594,6 +4296,20 @@
    ],
    "obm": "4º BBM / 1ª CIA / 3º PEL / CAMOBI",
    "pelotao": "CAMOBI",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973937",
+   "data": "2026-12-09",
+   "hora": "20:38",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "CASSINO",
+   "local": "RUA ANTÔNIO BAPTISTA DAS NEVES",
+   "viaturas": [
+    "ABT-9610"
+   ],
+   "obm": "3º BBM / 1ª CIA / 1º PEL / 3º GR / CASSINO",
+   "pelotao": "CASSINO",
    "situacao": "finalizada"
   },
   {
@@ -9622,6 +4338,20 @@
    ],
    "obm": "8º BBM / 2ª CIA / 1º PEL / GRAVATAÍ",
    "pelotao": "GRAVATAÍ",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973941",
+   "data": "2026-12-09",
+   "hora": "20:48",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "TRES VENDAS",
+   "local": "R. RUDI BONOW",
+   "viaturas": [
+    "ABT-4939"
+   ],
+   "obm": "3º BBM / 2ª CIA / 1º PEL / 1º GR / PELOTAS",
+   "pelotao": "PELOTAS",
    "situacao": "finalizada"
   },
   {
@@ -9723,6 +4453,34 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "973949",
+   "data": "2026-12-09",
+   "hora": "21:12",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "PETRÓPOLIS",
+   "local": "ALDO LOCATELI",
+   "viaturas": [
+    "ABT-0659"
+   ],
+   "obm": "5º BBM / 1ª CIA / 2º PEL / 1º GR / CRUZEIRO",
+   "pelotao": "CRUZEIRO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973950",
+   "data": "2026-12-09",
+   "hora": "21:13",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "CASSINO",
+   "local": "RUA JAGUARÃO",
+   "viaturas": [
+    "ABT-9610"
+   ],
+   "obm": "3º BBM / 1ª CIA / 1º PEL / 3º GR / CASSINO",
+   "pelotao": "CASSINO",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "973951",
    "data": "2026-12-09",
    "hora": "21:24",
@@ -9737,10 +4495,94 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "973952",
+   "data": "2026-12-09",
+   "hora": "21:26",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "CENTRO",
+   "local": "GENERAL OSÓRIO",
+   "viaturas": [
+    "ABT-0755"
+   ],
+   "obm": "3º BBM / 2ª CIA / 2º PEL / JAGUARÃO",
+   "pelotao": "JAGUARÃO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973953",
+   "data": "2026-12-09",
+   "hora": "21:34",
+   "tipo": "VISTORIA DE SEG. CONTRA. INC",
+   "bairro": "CENTRO",
+   "local": "RUA ITALO REALI",
+   "viaturas": [
+    "ABT-1288"
+   ],
+   "obm": "6º BBM / 2ª CIA / 1º PEL / 1º GR / LAJEADO",
+   "pelotao": "LAJEADO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973954",
+   "data": "2026-12-09",
+   "hora": "21:39",
+   "tipo": "INCÊNDIO",
+   "bairro": "NOVA AMERICANA",
+   "local": "WENCESLAU FONTOURA",
+   "viaturas": [
+    "ABTS-1499"
+   ],
+   "obm": "8º BBM / 2ª CIA / 2º PEL / ALVORADA",
+   "pelotao": "ALVORADA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973955",
+   "data": "2026-12-09",
+   "hora": "21:41",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "SANTA TEREZINHA",
+   "local": "BERNARDINO ÂNGELO",
+   "viaturas": [
+    "ABT-9334"
+   ],
+   "obm": "10º BBM / 2ª CIA / 2º PEL / DOM PEDRITO",
+   "pelotao": "DOM PEDRITO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973956",
+   "data": "2026-12-09",
+   "hora": "21:42",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "DISTRITO INDUSTRIAL",
+   "local": "MANOEL JOSÉ DO NASCIMENTO",
+   "viaturas": [
+    "ABT-0530"
+   ],
+   "obm": "8º BBM / 2ª CIA / 3º PEL / CACHOEIRINHA",
+   "pelotao": "CACHOEIRINHA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973957",
+   "data": "2026-12-09",
+   "hora": "21:43",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "UNIVERSITÁRIO",
+   "local": "RUA BOA ESPERANÇA",
+   "viaturas": [
+    "ABT-0464"
+   ],
+   "obm": "6º BBM / 1ª CIA / 1º PEL / 1º GR / SANTA CRUZ DO SUL",
+   "pelotao": "SANTA CRUZ DO SUL",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "973959",
    "data": "2026-12-09",
    "hora": "21:45",
-   "tipo": "AUXÍLIOS/APOIOS",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
    "bairro": "PASSO DAREIA",
    "local": "R. SANTA ROSA",
    "viaturas": [
@@ -9748,7 +4590,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "973960",
@@ -9762,13 +4604,55 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "973963",
+   "data": "2026-12-09",
+   "hora": "22:04",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
+   "bairro": "TRES VENDAS",
+   "local": "R. DR. JOSÉ CORRÊA, 114 - TRES VENDAS, PELOTAS - RS, 96065-780",
+   "viaturas": [
+    "ABT-7988"
+   ],
+   "obm": "3º BBM / 2ª CIA / 1º PEL / 3º GR / TRÊS VENDAS",
+   "pelotao": "TRÊS VENDAS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973964",
+   "data": "2026-12-09",
+   "hora": "22:05",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "VIVER BEM",
+   "local": "PRIMAVERA",
+   "viaturas": [
+    "ABT-0462"
+   ],
+   "obm": "6º BBM / 1ª CIA / 1º PEL / 2º GR / DISTRITO",
+   "pelotao": "DISTRITO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973965",
+   "data": "2026-12-09",
+   "hora": "22:06",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "CENTRO",
+   "local": "MAX FRANKE",
+   "viaturas": [
+    "AR-1739"
+   ],
+   "obm": "12º BBM / 1ª CIA / 1º PEL / IJUÍ",
+   "pelotao": "IJUÍ",
+   "situacao": "finalizada"
   },
   {
    "oc": "973967",
    "data": "2026-12-09",
    "hora": "22:15",
-   "tipo": "SINISTRO DE TRÂNSITO",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
    "bairro": "TERESÓPOLIS",
    "local": "AV. TERESÓPOLIS",
    "viaturas": [
@@ -9776,7 +4660,203 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973968",
+   "data": "2026-12-09",
+   "hora": "22:30",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "MARGARIDA",
+   "local": "RUA LUIZA GEISS",
+   "viaturas": [
+    "ABT-0462"
+   ],
+   "obm": "6º BBM / 1ª CIA / 1º PEL / 2º GR / DISTRITO",
+   "pelotao": "DISTRITO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973969",
+   "data": "2026-12-09",
+   "hora": "22:40",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "CENTRO",
+   "local": "ARTHUR OSCAR",
+   "viaturas": [
+    "AR-C4320"
+   ],
+   "obm": "7º BBM / SCAB / SERAFINA CORRÊA",
+   "pelotao": "SERAFINA CORRÊA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973970",
+   "data": "2026-12-09",
+   "hora": "22:43",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "VERENA",
+   "local": "RUA PROFESSOR WILKE",
+   "viaturas": [
+    "ABT-0464"
+   ],
+   "obm": "6º BBM / 1ª CIA / 1º PEL / 1º GR / SANTA CRUZ DO SUL",
+   "pelotao": "SANTA CRUZ DO SUL",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973972",
+   "data": "2026-12-09",
+   "hora": "23:02",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "NEI PEREIRA",
+   "local": "FLORES DA CUNHA",
+   "viaturas": [
+    "AR-350"
+   ],
+   "obm": "13º BBM / 2ª CIA / 3º PEL / SANTIAGO",
+   "pelotao": "SANTIAGO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973973",
+   "data": "2026-12-09",
+   "hora": "23:05",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "CENTRO",
+   "local": "RUA DR. JOSÉ LUÍS DE FREITAS",
+   "viaturas": [
+    "ABT-1289"
+   ],
+   "obm": "2º BBM / 1ª CIA / 5º PEL / TRIUNFO",
+   "pelotao": "TRIUNFO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973974",
+   "data": "2026-12-09",
+   "hora": "23:25",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "RS324",
+   "local": "RS324",
+   "viaturas": [
+    "ABT-4940"
+   ],
+   "obm": "7º BBM / SCAB / CASCA",
+   "pelotao": "CASCA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973975",
+   "data": "2026-12-09",
+   "hora": "23:28",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "INDEPENDÊNCIA",
+   "local": "AVENIDA INDEPENDÊNCIA",
+   "viaturas": [
+    "ABT-0464"
+   ],
+   "obm": "6º BBM / 1ª CIA / 1º PEL / 1º GR / SANTA CRUZ DO SUL",
+   "pelotao": "SANTA CRUZ DO SUL",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973976",
+   "data": "2026-12-09",
+   "hora": "23:29",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "CENTRO",
+   "local": "MOREIRA CESAR",
+   "viaturas": [
+    "ABT-9334"
+   ],
+   "obm": "10º BBM / 2ª CIA / 2º PEL / DOM PEDRITO",
+   "pelotao": "DOM PEDRITO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973977",
+   "data": "2026-12-09",
+   "hora": "23:31",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "SANTA TEREZINHA",
+   "local": "ALAN KARDEC",
+   "viaturas": [
+    "ABT-9334"
+   ],
+   "obm": "10º BBM / 2ª CIA / 2º PEL / DOM PEDRITO",
+   "pelotao": "DOM PEDRITO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973978",
+   "data": "2026-12-09",
+   "hora": "23:33",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "CENTRO",
+   "local": "SÃO LUIZ",
+   "viaturas": [
+    "ABT-274"
+   ],
+   "obm": "11º BBM / 2ª CIA / 1º PEL / SANTA ROSA",
+   "pelotao": "SANTA ROSA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973979",
+   "data": "2026-12-09",
+   "hora": "23:37",
+   "tipo": "INCÊNDIO",
+   "bairro": "DOIS IRMÃOS",
+   "local": "ASSIS BRASIL",
+   "viaturas": [
+    "ABT-4934"
+   ],
+   "obm": "10º BBM / 2ª CIA / 1º PEL / BAGÉ",
+   "pelotao": "BAGÉ",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973980",
+   "data": "2026-12-09",
+   "hora": "23:42",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "CENTRO",
+   "local": "25 DE JULHO",
+   "viaturas": [
+    "AR-C4320"
+   ],
+   "obm": "7º BBM / SCAB / SERAFINA CORRÊA",
+   "pelotao": "SERAFINA CORRÊA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973981",
+   "data": "2026-12-09",
+   "hora": "23:42",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "JARCELINO RAMOS",
+   "local": "RUA ERNESTO ALVES C 13 DE MAIO",
+   "viaturas": [
+    "ABT-0467"
+   ],
+   "obm": "5º BBM / 1ª CIA / 1º PEL / 1º GR / CAXIAS DO SUL",
+   "pelotao": "CAXIAS DO SUL",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "973990",
+   "data": "2026-12-10",
+   "hora": "01:11",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "OPERÁRIA",
+   "local": "SETE DE SETEMBRO",
+   "viaturas": [
+    "AR-8150"
+   ],
+   "obm": "12º BBM / 3ª CIA / 2º PEL / PALMEIRA DAS MISSÕES",
+   "pelotao": "PALMEIRA DAS MISSÕES",
+   "situacao": "finalizada"
   }
  ]
 }
