@@ -265,7 +265,7 @@ function tipoSituacao(t){
   const s = semAcento(t);
   if (/FERIAS/.test(s)) return { nome:'Férias', cor:'#22c55e' };
   if (/VERAO/.test(s)) return { nome:'Op. Verão', cor:'#f59e0b' };
-  if (/CEDID/.test(s)) return { nome:'Cedido', cor:'#a78bfa' };
+  if (/CEDID|CESSAO/.test(s)) return { nome:'Cedido', cor:'#a78bfa' };
   if (/CONVOC/.test(s)) return { nome:'Convocação', cor:'#38bdf8' };
   if (/AFAST|LTS|LICEN/.test(s)) return { nome:'Afastamento', cor:'#ef5350' };
   if (/TROCA/.test(s)) return { nome:'Troca', cor:'#94a3b8' };
@@ -286,7 +286,7 @@ function diasDoPeriodo(txt, ano, mes, nd){
     if (ra > 0 || rb < 0) return { dias: [], exato: true };
     return { dias: faixa(ra < 0 ? 1 : +m[1], rb > 0 ? nd : +m[3]), exato: true };
   }
-  m = t.match(/(?:A PARTIR D[EO]|DESDE)\s*(\d{1,2})(?:\/(\d{1,2}))?/);
+  m = t.match(/(?:A PARTIR(?: D[EO])?|DESDE)\s*(\d{1,2})(?:\/(\d{1,2}))?/);
   if (m){ const r = m[2] ? rel(+m[2]) : 0; return { dias: r > 0 ? [] : faixa(r < 0 ? 1 : +m[1], nd), exato: true }; }
   m = t.match(/\bATE\s*(\d{1,2})(?:\/(\d{1,2}))?/);
   if (m){ const r = m[2] ? rel(+m[2]) : 0; return { dias: r < 0 ? [] : faixa(1, r > 0 ? nd : +m[1]), exato: true }; }
