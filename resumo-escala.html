@@ -217,12 +217,21 @@ function chaveNome(nome){
   while (pal.length > 1 && (RANKS.has(pal[0]) || /^\d+$/.test(pal[0]))) pal.shift();
   return pal.filter(p => !RANKS.has(p) || pal.length === 1).join(' ').trim();
 }
+const RX_HORA = /\(?\b(\d{1,2})\s*(?:H|HS)?\s*(?:[xX]|-|ÀS|AS)\s*(\d{1,2})\s*(?:H|HS)?\b\)?/i;
 function limparNome(v){
-  const obs = (v.match(/\(([^)]*)\)/) || [])[1] || '';
-  const h = v.match(/\b(\d{1,2})\s*[xX]\s*(\d{1,2})\b/);
-  const nome = v.replace(/\([^)]*\)/g, ' ').replace(/\b\d{1,2}\s*[xX]\s*\d{1,2}\b/, ' ').replace(/\s+/g, ' ').trim();
+  let t = String(v || '');
+  const h = t.match(RX_HORA);
+  if (h) t = t.replace(h[0], ' ');
+  let obs = (t.match(/\(([^)]*)\)/) || [])[1] || '';
+  t = t.replace(/\([^)]*\)/g, ' ');
+  // "Bravo 11: Sd Cosme", "Auto Escada: Sd Roger"
+  const pre = t.match(/^\s*([^:]{2,30}):\s*(.+)$/);
+  if (pre){ obs = (obs ? obs + ' · ' : '') + pre[1].trim(); t = pre[2]; }
+  const nome = t.replace(/\s+/g, ' ').trim();
   return { nome, obs: obs.trim(), ini: h ? +h[1] : null, fim: h ? +h[2] : null };
 }
+const RX_POSTO = /^\s*(\d\s*[º°ªo]?\s*)?(SGT|SD|SDT|BMT|CAP|TEN|MAJ|TC|CEL|ST|SUBTEN|ASP|CB)\b/i;
+const RX_TITULO = /F[EÉ]RIAS|VER[AÃ]O|CEDID|CESS[AÃ]O|AFASTAMENT|OUTROS|CONVOCA|TROCA|ADJUNTO|RECERTIF|LICEN[CÇ]|DISPENS|CURSO/i;
 function horasEntre(a, b){ let d = b - a; if (d <= 0) d += 24; return d; }
 function horasDoTurno(txt){
   const m = semAcento(txt).match(/(\d{1,2})\s*(?::\d{2})?\s*H?[AS]?\s*(?:AS|A|X|-)\s*(\d{1,2})/);
@@ -281,6 +290,7 @@ function lerAba(nomeAba, valores, ano, mes){
   const servicos = [], situacoes = [];
   const V = valores.map(r => Array.from({ length: 9 }, (_, i) => String(r[i] ?? '').trim()));
   const rotulo = i => semAcento(V[i][0]);
+  const usadas = new Set();
 
   for (let i = 0; i < V.length; i++){
     if (!/^DIA\s*\/?\s*MES/.test(rotulo(i))) continue;
@@ -300,12 +310,15 @@ function lerAba(nomeAba, valores, ano, mes){
       for (let c = 0; c < 8; c++){
         const v = V[j][c + 1];
         if (!v || !dias[c]) continue;
+        const partes = porPessoa ? [v] : v.split(/\n+/).map(x => x.trim()).filter(Boolean);
+        for (const parte of partes){
         let nome, codigo = '';
-        if (porPessoa){ nome = rot; codigo = v; }
-        else nome = v;
+        if (porPessoa){ nome = rot; codigo = parte; }
+        else nome = parte;
         const L = limparNome(nome);
         const chave = chaveNome(L.nome);
         if (!chave || /^(FOLGA|-+|X)$/.test(chave)) continue;
+        usadas.add(j);
         // horas: horário no nome (08x20) > horas no rótulo (24h) > turno da coluna
         let ini = null, fim = null, h = null, turno = '';
         const rotH = rot.match(/\((\d{1,2})\s*H\)/i);
@@ -323,36 +336,59 @@ function lerAba(nomeAba, valores, ano, mes){
           codigo, turno, horas: porPessoa ? null : h,
           vtr: vtrDoRotulo(rot) || VTR_PADRAO[chAba] || ''
         });
+        }
       }
       i = Math.max(i, j - 1);
     }
   }
 
   // Quadros de férias / operação verão / cedidos / afastamentos / outros.
+  // Cada pelotão monta de um jeito: lemos coluna a coluna (A–F). Título define
+  // o tipo; nome com posto é um militar; a célula ao lado (B, D, F) é o período.
   const vistos = new Set();
-  for (let i = 1; i < V.length; i++){
-    if (rotulo(i) !== 'NOME') continue;
-    const tit = [0, 2, 4].map(p => V[i - 1][p]);
-    let vazias = 0;
-    for (let j = i + 1; j < V.length; j++){
-      const r = rotulo(j);
-      if (/^VISTO|^DIA\s*\/?\s*MES|^ESTADO DO/.test(r) || /ESTADO DO RIO/.test(semAcento(V[j][2]))) break;
-      if (!V[j].slice(0, 6).some(Boolean)){ if (++vazias >= 3) break; continue; }
-      vazias = 0;
-      [0, 2, 4].forEach((p, k) => {
-        const a = V[j][p], b = V[j][p + 1];
-        if (!a || semAcento(a) === 'NOME') return;
-        if (j + 1 < V.length && semAcento(V[j + 1][p]) === 'NOME'){ tit[k] = a; return; }
-        const L = limparNome(a), chave = chaveNome(L.nome);
-        if (!chave) return;
-        const tp = tipoSituacao(tit[k]);
-        const id = tp.nome + '|' + chave + '|' + b;
-        if (vistos.has(id)) return; vistos.add(id);
-        const per = diasDoPeriodo(b, ano, mes, nd);
-        if (!per.dias.length) return;
-        situacoes.push({ pelotao, grupo, tipo: tp.nome, cor: tp.cor, titulo: tit[k], nome: L.nome, chave, periodo: b, dias: per.dias, exato: per.exato });
-      });
+  const ehTitulo = v => v && RX_TITULO.test(v) && !RX_POSTO.test(v);
+  const ehCab = v => /^(NOME|PERIODO|DATA|DATA\/HORA)\s*$/.test(semAcento(v));
+  const addSit = (tit, nomeBruto, periodo) => {
+    const L = limparNome(nomeBruto);
+    const nomes = RX_POSTO.test(L.nome) ? [L.nome] : L.nome.split(/\s+E\s+|,\s*/i).map(x => x.trim()).filter(Boolean);
+    for (const nm of nomes){
+      const chave = chaveNome(nm);
+      if (!chave || chave.length < 3) continue;
+      const tp = tipoSituacao(L.obs && RX_TITULO.test(L.obs) ? L.obs : tit);
+      const RXP = /\d{1,2}(?:\/\d{1,2})?\s*(?:a|à|até|ao)\s+\d.*$/i;
+      const per = periodo || ((tit || '').match(RXP) || [''])[0] || (L.obs.match(RXP) || [''])[0];
+      const id = tp.nome + '|' + chave + '|' + per;
+      if (vistos.has(id)) continue; vistos.add(id);
+      const d = diasDoPeriodo(per, ano, mes, nd);
+      if (!d.dias.length) continue;
+      situacoes.push({ pelotao, grupo, tipo: tp.nome, cor: tp.cor, titulo: tit, nome: nm, chave,
+        periodo: per || (L.obs && !RX_TITULO.test(L.obs) ? L.obs : '') || 'no mês', dias: d.dias, exato: d.exato });
     }
+  };
+  for (let i = 0; i < V.length; i++){
+    if (usadas.has(i) || !ehTitulo(V[i][0]) || /^DIA|^TURNO/.test(rotulo(i))) continue;
+    const tit = Array(6).fill('');
+    let j = i;
+    for (; j < V.length; j++){
+      const r = rotulo(j);
+      if (j > i && (/^VISTO|^DIA\s*\/?\s*MES/.test(r) || /ESTADO DO RIO|SECRETARIA/.test(semAcento(V[j][2])))) break;
+      if (usadas.has(j)) break;
+      const linha = V[j].slice(0, 6);
+      const usado = Array(6).fill(false);
+      for (let c = 0; c < 6; c++){
+        const v = linha[c];
+        if (!v || usado[c] || ehCab(v)) continue;
+        if (ehTitulo(v)){ tit[c] = v; if (c % 2 === 0 && !linha[c + 1]) tit[c + 1] = ''; continue; }
+        if (/^OBSERVA/.test(semAcento(v))) continue;
+        // período ao lado (coluna ímpar), se não for outro militar
+        let per = '';
+        if (c % 2 === 0 && linha[c + 1] && !RX_POSTO.test(linha[c + 1]) && !ehTitulo(linha[c + 1])){ per = linha[c + 1]; usado[c + 1] = true; }
+        const titulo = tit[c] || tit[c - (c % 2)] || tit[c - 1] || '';
+        if (!titulo && !RX_POSTO.test(v)) continue;
+        addSit(titulo, v, per);
+      }
+    }
+    i = j - 1;
   }
   return { pelotao, grupo, servicos, situacoes };
 }
