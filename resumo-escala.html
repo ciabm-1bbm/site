@@ -86,13 +86,24 @@ h2{font-family:'Oswald',sans-serif;font-size:16px;font-weight:500;text-transform
   background:color-mix(in srgb,var(--tc) 22%,transparent);color:var(--tc);border:1px solid color-mix(in srgb,var(--tc) 50%,transparent)}
 
 /* visão do mês: tabela como a planilha */
-.tab-wrap{overflow:auto;border:1px solid var(--line2);border-radius:10px;margin-top:9px;max-height:70vh}
-table.mes{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
-table.mes th,table.mes td{padding:5px 7px;border-bottom:1px solid var(--line2);border-right:1px solid var(--line2);white-space:nowrap;text-align:center}
-table.mes thead th{position:sticky;top:0;background:#0e2147;z-index:2;font-weight:600}
-table.mes thead th small{display:block;font-size:10.5px;color:var(--mut);font-weight:500;text-transform:uppercase}
-table.mes th.rot,table.mes td.rot{position:sticky;left:0;background:#0e2147;z-index:1;text-align:left;font-size:12px;color:#d9b54a;
-  text-transform:uppercase;font-weight:600;max-width:150px;white-space:normal;line-height:1.15}
+.tab-wrap{overflow:auto;border:1px solid var(--line2);border-radius:10px;margin-top:6px}
+table.mes{border-collapse:separate;border-spacing:0;font-size:10px;width:100%;min-width:1180px;table-layout:fixed}
+table.mes col.c-rot{width:86px}
+table.mes th,table.mes td{padding:2px 1px;border-bottom:1px solid var(--line2);border-right:1px solid var(--line2);text-align:center;
+  line-height:1.1;overflow:hidden}
+table.mes thead th{position:sticky;top:0;background:#0e2147;z-index:2;font-weight:600;font-size:11px;padding:3px 1px}
+table.mes thead th small{display:block;font-size:9px;color:var(--mut);font-weight:500;text-transform:uppercase}
+table.mes th.rot,table.mes td.rot{position:sticky;left:0;background:#0e2147;z-index:1;text-align:left;font-size:10px;color:#d9b54a;
+  text-transform:uppercase;font-weight:600;padding:2px 5px;line-height:1.1}
+table.mes td.rot small{font-size:9px}
+table.mes td.cel span{padding:1px 0}
+table.mes td.cel .militar-link{white-space:nowrap;overflow:hidden;border-bottom:0}
+table.mes td.cel span + span{border-top:1px dashed var(--line2)}
+table.mes td.cel small{display:block;font-size:8.5px}
+.pel.compacto{padding:9px 10px}
+.pel.compacto h3{font-size:15px}
+.pel.compacto .fora{font-size:11.5px;line-height:1.6}
+.pel.compacto .fora .tag{font-size:9.5px;padding:1px 5px}
 table.mes thead th.rot{z-index:3}
 table.mes th.fds{background:#132a52}
 table.mes .hoje{background:rgba(56,189,248,.14) !important}
@@ -260,26 +271,43 @@ function tipoSituacao(t){
   if (/TROCA/.test(s)) return { nome:'Troca', cor:'#94a3b8' };
   return { nome: t ? t.charAt(0) + t.slice(1).toLowerCase() : 'Outros', cor:'#94a3b8' };
 }
+const MES_ABREV = {JAN:1,FEV:2,MAR:3,ABR:4,MAI:5,JUN:6,JUL:7,AGO:8,SET:9,OUT:10,NOV:11,DEZ:12};
 function diasDoPeriodo(txt, ano, mes, nd){
-  const t = semAcento(txt);
+  let t = semAcento(txt).replace(/APARTIR/g, 'A PARTIR')
+    .replace(/(\d{1,2})\s*(?:DE\s+)?(JAN|FEV|MAR|ABR|MAI|JUN|JUL|AGO|SET|OUT|NOV|DEZ)[A-Z]*/g, (_, d, m) => d + '/' + MES_ABREV[m]);
   const todos = () => Array.from({ length: nd }, (_, i) => i + 1);
   const faixa = (a, b) => { const r = []; for (let d = Math.max(1, a); d <= Math.min(nd, b); d++) r.push(d); return r; };
+  // posição de um mês em relação ao mês da escala (-1 antes, 0 mesmo, 1 depois)
+  const rel = m => { let k = m - mes; if (k > 6) k -= 12; if (k < -6) k += 12; return Math.sign(k); };
   let m = t.match(/(\d{1,2})(?:\/(\d{1,2}))?(?:\/\d{2,4})?\s*(?:A|ATE|AO)\s+(\d{1,2})(?:\/(\d{1,2}))?/);
   if (m){
-    let a = +m[1], b = +m[3];
     const ma = m[2] ? +m[2] : null, mb = m[4] ? +m[4] : (ma || null);
-    if (ma && ma !== mes) a = (ma < mes || (ma === 12 && mes === 1)) ? 1 : 99;
-    if (mb && mb !== mes) b = (mb > mes || (mb === 1 && mes === 12)) ? nd : 0;
-    return { dias: faixa(a, b), exato: true };
+    const ra = ma ? rel(ma) : 0, rb = mb ? rel(mb) : 0;
+    if (ra > 0 || rb < 0) return { dias: [], exato: true };
+    return { dias: faixa(ra < 0 ? 1 : +m[1], rb > 0 ? nd : +m[3]), exato: true };
   }
-  m = t.match(/(?:A PARTIR D[EO]|DESDE)\s*(\d{1,2})/);
-  if (m) return { dias: faixa(+m[1], nd), exato: true };
-  m = t.match(/\bATE\s*(\d{1,2})/);
-  if (m) return { dias: faixa(1, +m[1]), exato: true };
+  m = t.match(/(?:A PARTIR D[EO]|DESDE)\s*(\d{1,2})(?:\/(\d{1,2}))?/);
+  if (m){ const r = m[2] ? rel(+m[2]) : 0; return { dias: r > 0 ? [] : faixa(r < 0 ? 1 : +m[1], nd), exato: true }; }
+  m = t.match(/\bATE\s*(\d{1,2})(?:\/(\d{1,2}))?/);
+  if (m){ const r = m[2] ? rel(+m[2]) : 0; return { dias: r < 0 ? [] : faixa(1, r > 0 ? nd : +m[1]), exato: true }; }
   m = t.match(/\b(\d{1,2})\/(\d{1,2})/);
   if (m && +m[2] === mes) return { dias: [+m[1]], exato: true };
   return { dias: todos(), exato: false };
 }
+
+// Nome em caixa normal para leitura: "2º SGT CHRISTMANN" -> "2º Sgt Christmann"
+function bonito(n){
+  const t = String(n || '');
+  if (t !== t.toUpperCase()) return t;
+  return t.toLowerCase().replace(/(^|[\s.(\/-])([a-zà-ú])/g, (x, a, b) => a + b.toUpperCase())
+    .replace(/\b(Pme|Bmt|Qpbm|Abt|Aem|Ar|At)\b/g, x => x.toUpperCase());
+}
+// Nome sem posto, com acentos: "2ºSgt Kanofre" -> "Kanofre"
+const curto = s => {
+  let t = bonito(s.nome).replace(/^\s*\d+\s*[º°ª]?\s*/, '');
+  for (let k = 0; k < 4; k++) t = t.replace(/^(Sgt|Sd|Sdt|BMT|Cap|Ten|Maj|Cel|St|Cb|Asp|PME|Temp)\b\.?\s*/i, '');
+  return t.split(' ').slice(0, 2).join(' ') || s.nome;
+};
 
 /* --------------------------------------------- leitura de uma aba da planilha */
 function lerAba(nomeAba, valores, ano, mes){
@@ -332,7 +360,7 @@ function lerAba(nomeAba, valores, ano, mes){
         servicos.push({
           dia: dias[c], pelotao, grupo, funcao: porPessoa ? (codigo || 'Escalado') : funcaoCurta(rot),
           rotulo: porPessoa ? 'Tenentes' : rot, linha: porPessoa ? 'TEN' : ordem + '|' + rot,
-          nome: porPessoa ? L.nome : L.nome, chave, obs: L.obs + (codigo && porPessoa ? '' : ''),
+          nome: bonito(L.nome), chave, obs: L.obs + (codigo && porPessoa ? '' : ''),
           codigo, turno, horas: porPessoa ? null : h,
           vtr: vtrDoRotulo(rot) || VTR_PADRAO[chAba] || ''
         });
@@ -356,23 +384,24 @@ function lerAba(nomeAba, valores, ano, mes){
       if (!chave || chave.length < 3) continue;
       const tp = tipoSituacao(L.obs && RX_TITULO.test(L.obs) ? L.obs : tit);
       const RXP = /\d{1,2}(?:\/\d{1,2})?\s*(?:a|à|até|ao)\s+\d.*$/i;
-      const per = periodo || ((tit || '').match(RXP) || [''])[0] || (L.obs.match(RXP) || [''])[0];
+      const per = periodo || (/\d/.test(L.obs) ? L.obs : '') || ((tit || '').match(RXP) || [''])[0];
       const id = tp.nome + '|' + chave + '|' + per;
       if (vistos.has(id)) continue; vistos.add(id);
       const d = diasDoPeriodo(per, ano, mes, nd);
       if (!d.dias.length) continue;
-      situacoes.push({ pelotao, grupo, tipo: tp.nome, cor: tp.cor, titulo: tit, nome: nm, chave,
+      situacoes.push({ pelotao, grupo, tipo: tp.nome, cor: tp.cor, titulo: tit, nome: bonito(nm), chave,
         periodo: per || (L.obs && !RX_TITULO.test(L.obs) ? L.obs : '') || 'no mês', dias: d.dias, exato: d.exato });
     }
   };
   for (let i = 0; i < V.length; i++){
-    if (usadas.has(i) || !ehTitulo(V[i][0]) || /^DIA|^TURNO/.test(rotulo(i))) continue;
+    if (usadas.has(i) || !/F[EÉ]RIAS|VER[AÃ]O|CEDID|CESS[AÃ]O|AFASTAMENT|OUTROS|CONVOCA/i.test(V[i][0]) || RX_POSTO.test(V[i][0])) continue;
     const tit = Array(6).fill('');
     let j = i;
     for (; j < V.length; j++){
       const r = rotulo(j);
       if (j > i && (/^VISTO|^DIA\s*\/?\s*MES/.test(r) || /ESTADO DO RIO|SECRETARIA/.test(semAcento(V[j][2])))) break;
       if (usadas.has(j)) break;
+      if (/^OBSERVA/.test(r)) continue;
       const linha = V[j].slice(0, 6);
       const usado = Array(6).fill(false);
       for (let c = 0; c < 6; c++){
@@ -590,15 +619,20 @@ function renderMes(){
     const cab = `<tr><th class="rot">Função</th>${dias.map(d => `<th class="${[0,6].includes(diaSemana(d)) ? 'fds' : ''} ${ehHoje(d) ? 'hoje' : ''}"><small>${SEMANA[diaSemana(d)]}</small>${d}</th>`).join('')}</tr>`;
     const corpo = linhas.map(l => `<tr><td class="rot">${esc(l.rot)}${l.vtr && abas.length && new Set(sv.map(s => s.vtr)).size > 1 ? `<br><small style="color:var(--mut)">${esc(l.vtr)}</small>` : ''}</td>${dias.map(d => {
         const cel = sv.filter(s => s.dia === d && (l.pessoa ? s.chave === l.pessoa : s.linha + '|' + s.vtr === l.k));
-        return `<td class="cel ${ehHoje(d) ? 'hoje' : ''}">${cel.map(s => `<span>${l.pessoa ? esc(s.codigo) : nomeLink(s)}${s.turno && s.turno !== '08h às 08h' && !l.pessoa ? ` <small style="color:var(--azul)">${esc(s.turno.replace(' às ', '–'))}</small>` : ''}</span>`).join('')}</td>`;
+        return `<td class="cel ${ehHoje(d) ? 'hoje' : ''}">${cel.map(s => `<span>${l.pessoa ? esc(s.codigo) : `<span class="militar-link" data-ch="${esc(s.chave)}" data-nm="${esc(s.nome)}" title="${esc(s.nome)}">${esc(curto(s))}</span>`}${s.turno && s.turno !== '08h às 08h' && !l.pessoa ? `<small style="color:var(--azul)">${esc(s.turno.replace(/h às /, '–').replace(/h$/, ''))}</small>` : ''}</span>`).join('')}</td>`;
       }).join('')}</tr>`).join('');
     const sit = st.situacoes.filter(x => x.pelotao === a.pelotao);
-    const sitHtml = sit.length ? `<div class="fora" style="margin-top:10px">${sit.map(x => `<span class="tag" style="--tc:${x.cor}">${esc(x.tipo)}</span> ${nomeLink(x)} <small>${esc(x.periodo)}</small>`).join(' &nbsp; ')}</div>` : '';
-    return `<div class="pel" style="--c:${COR_PEL[a.grupo]};margin-bottom:12px"><h3>${esc(a.pelotao)}<small>${a.grupo}</small></h3>
-      <div class="tab-wrap"><table class="mes"><thead>${cab}</thead><tbody>${corpo}</tbody></table></div>${sitHtml}</div>`;
+    const sitHtml = sit.length ? `<div class="fora" style="margin-top:7px">${sit.map(x => `<span class="tag" style="--tc:${x.cor}">${esc(x.tipo)}</span> ${nomeLink(x)} <small>${esc(x.periodo)}</small>`).join(' &nbsp; ')}</div>` : '';
+    return `<div class="pel compacto" style="--c:${COR_PEL[a.grupo]};margin-bottom:10px"><h3>${esc(a.pelotao)}<small>${a.grupo}</small></h3>
+      <div class="tab-wrap"><table class="mes"><colgroup><col class="c-rot">${dias.map(() => '<col>').join('')}</colgroup><thead>${cab}</thead><tbody>${corpo}</tbody></table></div>${sitHtml}</div>`;
   }).join('');
   $('#vMes').innerHTML = html || '<div class="card vazio">Nada escalado com esses filtros.</div>';
-  document.querySelectorAll('.tab-wrap').forEach(w => { const h = w.querySelector('th.hoje'); if (h) w.scrollLeft = Math.max(0, h.offsetLeft - 160); });
+  // Nome que não cabe na coluna: diminui a letra em vez de quebrar a palavra.
+  requestAnimationFrame(() => document.querySelectorAll('#vMes td.cel .militar-link').forEach(el => {
+    let t = 10, k = 0;
+    while (el.scrollWidth > el.clientWidth + 0.5 && t > 7 && k++ < 10){ t -= 0.5; el.style.fontSize = t + 'px'; }
+    if (el.scrollWidth > el.clientWidth + 0.5){ el.style.whiteSpace = 'normal'; el.style.overflowWrap = 'anywhere'; }
+  }));
 }
 
 function renderMilitar(){
