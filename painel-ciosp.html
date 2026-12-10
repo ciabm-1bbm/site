@@ -335,7 +335,7 @@ body.parado{cursor:none}
 .duplo{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .duplo .col-nat + .col-nat{border-left:1px solid var(--linha);padding-left:20px}
 .col-nat{display:flex;flex-direction:column;min-height:0}
-.sub-cab{flex:none;font-size:9.5px;font-weight:700;letter-spacing:1.6px;
+.sub-cab{flex:none;font-size:9.5px;font-weight:600;letter-spacing:1.6px;
   text-transform:uppercase;color:var(--txt-fraco);padding-bottom:3px;margin-bottom:3px;
   border-bottom:1px solid var(--linha)}
 .col-nat{display:flex;flex-direction:column;min-height:0}
@@ -359,12 +359,12 @@ body.parado{cursor:none}
    fica fraco — a cor forte é o dado, não o fundo. */
 .linha-nat{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(24px,.55fr) 26px;
   align-items:center;gap:7px}
-.linha-nat .rot{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;
-  letter-spacing:.2px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.linha-nat .rot{font-family:'Inter',sans-serif;font-size:11.5px;font-weight:400;
+  letter-spacing:.3px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .linha-nat .trilha{height:7px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
 .linha-nat .trilha i{display:block;height:100%;border-radius:3px;background:var(--c);
   box-shadow:0 0 7px color-mix(in srgb, var(--c) 60%, transparent);transition:width .6s ease}
-.linha-nat .val{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;
+.linha-nat .val{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;
   text-align:right;font-variant-numeric:tabular-nums;color:var(--c);line-height:1.2}
 /* Só as do dia abrem detalhe: para o mês, listar guarnição de 700 ocorrências
    não diria nada útil. */
@@ -467,13 +467,32 @@ body.parado{cursor:none}
 
 /* ─── Guarnições por companhia ─────────────────────────────────────────── */
 .cias{flex:1;min-height:0;display:flex;gap:10px}
-.cia{min-width:0;display:flex;gap:8px;border-radius:10px;padding:6px 8px 6px 6px;
+.cia{min-width:0;display:flex;flex-direction:column;gap:6px;border-radius:10px;padding:5px 6px 6px;
   background:linear-gradient(180deg,color-mix(in srgb,var(--cia) 13%,transparent),color-mix(in srgb,var(--cia) 4%,transparent));
   border:1px solid color-mix(in srgb,var(--cia) 45%,transparent)}
-.cia-rot{flex:none;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:3px;
-  color:var(--cia);background:color-mix(in srgb,var(--cia) 18%,transparent);border-radius:6px;padding:6px 3px}
-.cia .grade-guarnicoes{flex:1;min-width:0}
+.cia-rot{flex:none;text-align:center;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:4px;line-height:1.2;
+  color:var(--cia);background:color-mix(in srgb,var(--cia) 18%,transparent);border-radius:6px;padding:2px 6px}
+.cia .grade-guarnicoes{flex:1;min-width:0;min-height:0}
+/* Guarnições separadas por viatura dentro do mesmo pelotão. */
+.subgus{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.subgu{min-height:0;display:flex;flex-direction:column;position:relative;
+  border:2px solid var(--sg);border-radius:8px;padding:9px 4px 4px;
+  background:color-mix(in srgb,var(--sg) 7%,transparent)}
+.sg-rot{position:absolute;top:-8px;left:8px;padding:0 5px;border-radius:4px;
+  font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.6px;
+  color:#0b1220;background:var(--sg);line-height:1.4;white-space:nowrap}
+/* Foto ampliada ao passar o mouse. */
+.militar:has(img){cursor:zoom-in}
+#zoom-foto{position:fixed;z-index:9999;pointer-events:none;display:none;
+  background:#0d1726;border:2px solid var(--laranja);border-radius:12px;padding:8px;
+  box-shadow:0 18px 50px rgba(0,0,0,.7);text-align:center;font-family:'Inter',sans-serif}
+#zoom-foto.on{display:block}
+#zoom-foto img{display:block;width:300px;height:400px;object-fit:cover;border-radius:8px;background:#1b2636}
+#zoom-foto b{display:block;margin-top:7px;font-family:'Barlow Condensed',sans-serif;font-size:22px;
+  font-weight:700;letter-spacing:1px;color:#fff}
+#zoom-foto i{display:block;font-style:normal;font-family:'Barlow Condensed',sans-serif;font-size:16px;
+  font-weight:600;letter-spacing:1px;color:#C9A227;text-transform:uppercase}
 .cia .card-guarnicao{background:color-mix(in srgb,var(--cia) 7%,var(--bg-card))}
 
 /* ─── Guarnições com foto ──────────────────────────────────────────────
@@ -1668,13 +1687,9 @@ function renderGuarnicoes(){
       <span>Nenhum militar da 1ª ou 2ª Cia consta de serviço no turno corrente.</span></div>`;
     return;
   }
-  const cardHtml = c => `
-        <div class="card-guarnicao" style="--cor:${c.cor}">
-          <h3>${c.pelotao}</h3>
-          <div class="vtr">${c.vtrs.join(" · ") || "sem viatura"}</div>
-          <div class="fotos">
-            ${c.militares.slice(0, 10).map(m => `
-              <div class="militar">
+  const fotosHtml = lista => `<div class="fotos">
+            ${lista.map(m => `
+              <div class="militar" data-nome="${m.nome}" data-funcao="${m.funcao || ""}">
                 <div class="retrato">
                   ${SILHUETA}
                   ${idFuncional(m.id) ? tagFoto(m) : ""}
@@ -1682,23 +1697,79 @@ function renderGuarnicoes(){
                 <div class="nm">${m.nome}</div>
                 <div class="fn">${m.funcao}</div>
               </div>`).join("")}
-          </div>
+          </div>`;
+  const cardHtml = c => {
+    const lista = ordenarGuarnicao(c.militares).slice(0, 10);
+    const partes = dividirPorViatura(lista);
+    const corpo = partes.length > 1
+      ? `<div class="subgus">${partes.map(p => `
+          <div class="subgu" style="--sg:${p.cor};flex:1 1 0">
+            <span class="sg-rot">${p.rotulo}</span>${fotosHtml(p.militares)}</div>`).join("")}</div>`
+      : fotosHtml(lista);
+    return `
+        <div class="card-guarnicao" style="--cor:${c.cor}">
+          <h3>${c.pelotao}</h3>
+          <div class="vtr">${c.vtrs.join(" · ") || "sem viatura"}</div>
+          ${corpo}
         </div>`;
+  };
   // Uma faixa por companhia, cada uma com a sua cor; a largura acompanha o
   // número de pelotões (5 na 1ª, 3 na 2ª).
   const cias = GRUPOS.filter(g => GRUPOS_COM_FOTO.includes(g.nome))
     .map(g => ({ g, cs: cards.filter(c => g.pelotoes.includes(c.pelotao)) })).filter(x => x.cs.length);
   tela.innerHTML = `<div class="cias">${cias.map(({ g, cs }) => `
-    <div class="cia" style="--cia:${g.cor};flex:${cs.length} 1 0">
+    <div class="cia" style="--cia:${g.cor};flex:${cs.reduce((t, c) => t + 2 + Math.min(c.militares.length, 10), 0)} 1 0">
       <div class="cia-rot">${g.nome}</div>
-      <div class="grade-guarnicoes" style="grid-template-columns:repeat(${cs.length},minmax(0,1fr))">${cs.map(cardHtml).join("")}</div>
+      <div class="grade-guarnicoes" style="grid-template-columns:${cs.map(c => `minmax(0,${2 + Math.min(c.militares.length, 10)}fr)`).join(" ")}">${cs.map(cardHtml).join("")}</div>
     </div>`).join("")}</div>`;
   requestAnimationFrame(ajustarFotos);
+}
+
+/* Ordem da guarnição: CG, depois COV, depois linha (e demais funções). */
+function pesoFuncao(f){
+  f = (f || "").toUpperCase();
+  if (/\bCG\b|COMANDANTE/.test(f)) return 0;
+  if (/\bCOV\b|CONDUTOR|MOTORISTA/.test(f)) return 1;
+  if (/LINHA/.test(f)) return 2;
+  return 3;
+}
+function ordenarGuarnicao(lista){
+  return lista.map((m, i) => ({ m, i }))
+    .sort((a, b) => pesoFuncao(a.m.funcao) - pesoFuncao(b.m.funcao) || a.i - b.i)
+    .map(x => x.m);
+}
+/* Pelotão com ABT e com outras viaturas (Açorianos: AEM e AT) mostra cada
+   guarnição dentro de um contorno de cor própria. */
+function dividirPorViatura(lista){
+  const ehAbt = m => m.vtrs.some(v => /^ABT/i.test(v));
+  const abt = lista.filter(ehAbt), outros = lista.filter(m => !ehAbt(m));
+  if (!abt.length || !outros.length) return [{ militares: lista }];
+  const vtrsDe = l => [...new Set(l.flatMap(m => m.vtrs))].join(" · ");
+  return [
+    { rotulo: vtrsDe(abt), cor: "#F97316", militares: abt },
+    { rotulo: vtrsDe(outros), cor: "#38BDF8", militares: outros },
+  ];
 }
 
 /* Foto do maior tamanho que caiba no card: testa de 1 a N colunas e fica
    com a que deixa o retrato mais largo sem estourar a altura. Depois encolhe
    a fonte de cada nome até ele caber inteiro numa linha. */
+// Zoom da foto: cópia em alta resolução num quadro flutuante ao lado.
+document.addEventListener("mouseover", ev => {
+  const z = document.getElementById("zoom-foto") || document.body.appendChild(Object.assign(document.createElement("div"), { id: "zoom-foto" }));
+  const mil = ev.target.closest && ev.target.closest("#tela-guarnicoes .militar");
+  const img = mil && mil.querySelector(".retrato img");
+  if (!img){ z.classList.remove("on"); return; }
+  const alta = img.src.replace(/sz=w\d+/, "sz=w1000");
+  if (z.dataset.alvo !== alta){ z.dataset.alvo = alta;
+  z.innerHTML = `<img src="${alta}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${img.src}'"><b>${mil.dataset.nome}</b><i>${mil.dataset.funcao}</i>`; }
+  const r = mil.getBoundingClientRect(), L = 320, A = 470;
+  let x = r.right + 12; if (x + L > innerWidth - 8) x = r.left - L - 12;
+  let y = r.top + r.height / 2 - A / 2; y = Math.max(8, Math.min(innerHeight - A - 8, y));
+  z.style.left = Math.max(8, x) + "px"; z.style.top = y + "px";
+  z.classList.add("on");
+});
+
 function ajustarFotos(){
   document.querySelectorAll("#tela-guarnicoes .fotos").forEach(f => {
     const n = f.children.length; if (!n) return;
