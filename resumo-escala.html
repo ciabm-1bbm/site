@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1730">
+<title>Resumo de Escala · 1º BBM</title>
+<link rel="icon" href="images/brasao_1BBM_PARA_site.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1730;--card:#132a52;--card2:#10244a;--line:rgba(212,165,55,.25);--line2:rgba(255,255,255,.08);
+  --gold:#d4a537;--gold2:#f0c75e;--txt:#e9eef7;--mut:#9fb0cc;--ok:#3ccf8e;--bad:#ef5350;--azul:#38bdf8;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+body{font-family:'Barlow',system-ui,sans-serif;background:linear-gradient(180deg,#0a1730,#081226) fixed;color:var(--txt);
+  min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);
+  background:rgba(10,23,48,.96);position:sticky;top:0;z-index:20;backdrop-filter:blur(6px)}
+header img{height:42px}
+header h1{font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;text-transform:uppercase;line-height:1.05;letter-spacing:.02em}
+header h1 span{color:var(--gold)}
+header p{font-size:12.5px;color:var(--mut)}
+.mesnav{margin-left:auto;display:flex;align-items:center;gap:6px}
+.mesnav button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#0c1d3d;cursor:pointer;font-size:18px}
+.mesnav b{font-family:'Oswald',sans-serif;font-weight:500;font-size:16px;text-transform:uppercase;min-width:128px;text-align:center}
+main{max-width:1500px;margin:0 auto;padding:14px 16px 40px}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line2);border-radius:var(--r);padding:14px;margin-bottom:14px}
+h2{font-family:'Oswald',sans-serif;font-size:16px;font-weight:500;text-transform:uppercase;color:var(--gold);letter-spacing:.03em}
+
+/* filtros */
+.filtros{display:grid;grid-template-columns:minmax(240px,2fr) repeat(2,minmax(150px,1fr)) auto;gap:10px;align-items:end}
+.campo label{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.campo input,.campo select{width:100%;background:#0c1d3d;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:16px}
+.campo input:focus,.campo select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.busca{position:relative}
+.sug{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#0c1d3d;border:1px solid var(--line);border-radius:12px;
+  max-height:300px;overflow:auto;z-index:30;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.sug button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:transparent;border:0;
+  border-bottom:1px solid var(--line2);padding:10px 12px;cursor:pointer;font-size:15px}
+.sug button:hover,.sug button.ativo{background:rgba(212,165,55,.12)}
+.sug small{color:var(--mut);font-size:12.5px;text-align:right}
+.seg{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.seg button{background:#0c1d3d;border:0;padding:10px 16px;cursor:pointer;font-weight:600;font-size:15px;color:var(--mut)}
+.seg button.on{background:var(--gold);color:var(--navy)}
+.status{font-size:13px;color:var(--mut);margin-top:10px}
+.status.erro{color:#ffb4a8}
+
+/* seletor de dia */
+.dias{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity}
+.dias button{flex:none;scroll-snap-align:center;min-width:48px;padding:6px 4px;border-radius:11px;border:1px solid var(--line2);
+  background:#0c1d3d;cursor:pointer;text-align:center;line-height:1.1}
+.dias button small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase}
+.dias button b{font-family:'Oswald',sans-serif;font-size:19px;font-weight:500}
+.dias button.hoje{border-color:var(--azul)}
+.dias button.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.dias button.on small{color:var(--navy)}
+.dia-tit{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+.dia-tit h2{font-size:19px}
+.dia-tit span{color:var(--mut);font-size:14px}
+
+/* cartões por pelotão (visão do dia) */
+.grade-pel{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.pel{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line2);border-left:4px solid var(--c,var(--gold));
+  border-radius:var(--r);padding:12px 13px}
+.pel h3{font-family:'Oswald',sans-serif;font-weight:500;font-size:17px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.pel h3 small{margin-left:auto;font-family:'Barlow',sans-serif;font-size:12px;color:var(--mut);text-transform:none;font-weight:600}
+.vtr-bloco{margin-top:9px;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.vtr-bloco .vt{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--navy);background:var(--vc,var(--gold));padding:3px 9px}
+.lin{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:6px 9px;border-top:1px solid var(--line2);font-size:15px;align-items:center}
+.lin:first-of-type{border-top:0}
+.lin .f{font-size:12px;color:#d9b54a;text-transform:uppercase;font-weight:600;letter-spacing:.03em;line-height:1.15}
+.lin .n{font-weight:600}
+.lin .n i{font-style:normal;font-weight:500;font-size:12.5px;color:var(--azul);margin-left:6px}
+.lin .n em{font-style:normal;font-weight:500;font-size:12.5px;color:var(--mut);margin-left:6px}
+.militar-link{cursor:pointer;border-bottom:1px dotted rgba(255,255,255,.25)}
+.militar-link:hover{color:var(--gold2)}
+.fora{margin-top:9px;font-size:13px;color:var(--mut);line-height:1.45}
+.fora b{color:var(--txt);font-weight:600}
+.vazio{color:var(--mut);font-size:14px;padding:6px 2px}
+
+/* etiquetas de situação */
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:6px;
+  background:color-mix(in srgb,var(--tc) 22%,transparent);color:var(--tc);border:1px solid color-mix(in srgb,var(--tc) 50%,transparent)}
+
+/* visão do mês: tabela como a planilha */
+.tab-wrap{overflow:auto;border:1px solid var(--line2);border-radius:10px;margin-top:9px;max-height:70vh}
+table.mes{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+table.mes th,table.mes td{padding:5px 7px;border-bottom:1px solid var(--line2);border-right:1px solid var(--line2);white-space:nowrap;text-align:center}
+table.mes thead th{position:sticky;top:0;background:#0e2147;z-index:2;font-weight:600}
+table.mes thead th small{display:block;font-size:10.5px;color:var(--mut);font-weight:500;text-transform:uppercase}
+table.mes th.rot,table.mes td.rot{position:sticky;left:0;background:#0e2147;z-index:1;text-align:left;font-size:12px;color:#d9b54a;
+  text-transform:uppercase;font-weight:600;max-width:150px;white-space:normal;line-height:1.15}
+table.mes thead th.rot{z-index:3}
+table.mes th.fds{background:#132a52}
+table.mes .hoje{background:rgba(56,189,248,.14) !important}
+table.mes td.cel{font-weight:500}
+table.mes td.cel span{display:block}
+
+/* visão do militar */
+.mil-cab{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mil-cab .nome{font-family:'Oswald',sans-serif;font-size:24px;font-weight:500;text-transform:uppercase}
+.mil-cab .sub{color:var(--mut);font-size:14px}
+.mil-cab .x{margin-left:auto;background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--mut)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0 4px}
+.num{background:#0c1d3d;border:1px solid var(--line2);border-radius:12px;padding:10px 12px}
+.num b{font-family:'Oswald',sans-serif;font-size:28px;font-weight:500;color:var(--gold2);line-height:1}
+.num span{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:3px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}
+.cal .sem{font-size:11.5px;color:var(--mut);text-transform:uppercase;text-align:center;font-weight:600;padding-bottom:2px}
+.cal .d{min-height:86px;background:#0c1d3d;border:1px solid var(--line2);border-radius:10px;padding:5px 6px;font-size:12.5px;line-height:1.2;overflow:hidden}
+.cal .d .nr{font-family:'Oswald',sans-serif;font-size:15px;color:var(--mut)}
+.cal .d.hoje{border-color:var(--azul)}
+.cal .d.sv{background:linear-gradient(180deg,rgba(212,165,55,.22),rgba(212,165,55,.08));border-color:rgba(212,165,55,.6)}
+.cal .d.sv .nr{color:var(--gold2)}
+.cal .d .s{margin-top:3px;font-weight:600}
+.cal .d .s small{display:block;font-weight:500;color:var(--mut);font-size:11.5px}
+.cal .d .tag{margin-top:3px;font-size:10px;padding:1px 5px}
+.cal .d.vz{background:transparent;border:0}
+.lista-sv{margin-top:14px;display:grid;gap:6px}
+.lista-sv div{display:grid;grid-template-columns:112px 1fr auto;gap:10px;align-items:center;background:#0c1d3d;border:1px solid var(--line2);
+  border-radius:10px;padding:8px 11px;font-size:14.5px}
+.lista-sv div b{font-family:'Oswald',sans-serif;font-weight:500}
+.lista-sv div small{color:var(--mut)}
+.aviso{font-size:13px;color:var(--mut);margin-top:10px;line-height:1.45}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:20px 10px 30px}
+footer b{color:var(--gold)}
+
+@media (max-width:820px){
+  .filtros{grid-template-columns:1fr 1fr}
+  .filtros .busca{grid-column:1/-1}
+  .filtros .seg{grid-column:1/-1}
+  .seg button{flex:1}
+  header h1{font-size:17px}
+  header p{display:none}
+  .mesnav b{min-width:92px;font-size:14px}
+  .cal .d{min-height:64px;font-size:11px;padding:4px}
+  .cal .d .s small{display:none}
+  .lista-sv div{grid-template-columns:86px 1fr;}
+  .lista-sv div small:last-child{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="images/brasao_1BBM_PARA_site.png" alt="1º BBM">
+  <div>
+    <h1>Resumo de <span>Escala</span></h1>
+    <p id="fonte">Escala Única do mês · 1º BBM</p>
+  </div>
+  <div class="mesnav">
+    <button id="mesAnt" aria-label="Mês anterior">‹</button>
+    <b id="mesNome">—</b>
+    <button id="mesProx" aria-label="Próximo mês">›</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="filtros">
+      <div class="campo busca">
+        <label for="q">Militar</label>
+        <input id="q" type="search" autocomplete="off" placeholder="Id Funcional ou nome de guerra">
+        <div class="sug" id="sug" hidden></div>
+      </div>
+      <div class="campo">
+        <label for="fPel">Pelotão</label>
+        <select id="fPel"><option value="">Todos</option></select>
+      </div>
+      <div class="campo">
+        <label for="fVtr">Viatura</label>
+        <select id="fVtr"><option value="">Todas</option></select>
+      </div>
+      <div class="seg" id="modo">
+        <button data-m="dia" class="on">Dia</button>
+        <button data-m="mes">Mês</button>
+      </div>
+    </div>
+    <div class="status" id="status">Carregando a escala…</div>
+  </section>
+
+  <section id="vMilitar" class="card" hidden></section>
+  <section id="vDia" hidden></section>
+  <section id="vMes" hidden></section>
+</main>
+
+<footer>Resumo de Escala · fonte: Escala Única do mês (Drive da CIA) · desenvolvido por <b>Sd Medeiros</b></footer>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbxb0W3yHmoSMO81a43A3SEKhqOyBMftCoNg6vRgheysXcor9x44e7P5x7CoZiUrqam7NQ/exec';
+const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const SEMANA = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const semAcento = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+
+// Viatura de cada aba quando a linha da escala não diz qual é.
+const VTR_PADRAO = {
+  'ACORIANOS':'ABT-0595', 'ASSUNCAO':'ABT-0596', 'RESTINGA':'ABT-0598', 'BELEM NOVO':'ABT-0599',
+  'TERESOPOLIS':'ABT-0594', 'FLORESTA':'ABT-0597', "PASSO D'AREIA":'ABT-0600', 'PARTENON':'ABT-1363',
+  'AEM + AT':'AEM-0482 / AT-1590', 'AUTO RESGATE':'AR-0455'
+};
+const GRUPO = {
+  'ACORIANOS':'1ª Cia', 'ASSUNCAO':'1ª Cia', 'RESTINGA':'1ª Cia', 'BELEM NOVO':'1ª Cia', 'AEM + AT':'1ª Cia',
+  'TERESOPOLIS':'2ª Cia', 'FLORESTA':'2ª Cia', "PASSO D'AREIA":'2ª Cia', 'PARTENON':'2ª Cia', 'AUTO RESGATE':'2ª Cia'
+};
+const COR_PEL = {'1ª Cia':'#EAB308', '2ª Cia':'#22C55E', 'Administrativo':'#38BDF8'};
+const COR_VTR = v => /^AEM|^AT/.test(v) ? '#38BDF8' : /^AR/.test(v) ? '#a78bfa' : /^ABT/.test(v) ? '#F97316' : '#94a3b8';
+
+const RANKS = new Set(['SGT','TEN','CAP','MAJ','TC','TEN CEL','CEL','SD','SDT','BMT','ST','SUBTEN','ASP','PME','QPBM','QOEM','QTBM','TEMP','CB','AL','AUX']);
+function chaveNome(nome){
+  let t = semAcento(nome).replace(/\(.*?\)/g, ' ').replace(/\b\d{1,2}\s*[X]\s*\d{1,2}\b/g, ' ')
+    .replace(/\d+\s*[º°ªO]?(?=\s*[A-Z])/g, ' ').replace(/[º°ª.]/g, ' ');
+  const pal = t.split(/\s+/).filter(Boolean);
+  while (pal.length > 1 && (RANKS.has(pal[0]) || /^\d+$/.test(pal[0]))) pal.shift();
+  return pal.filter(p => !RANKS.has(p) || pal.length === 1).join(' ').trim();
+}
+function limparNome(v){
+  const obs = (v.match(/\(([^)]*)\)/) || [])[1] || '';
+  const h = v.match(/\b(\d{1,2})\s*[xX]\s*(\d{1,2})\b/);
+  const nome = v.replace(/\([^)]*\)/g, ' ').replace(/\b\d{1,2}\s*[xX]\s*\d{1,2}\b/, ' ').replace(/\s+/g, ' ').trim();
+  return { nome, obs: obs.trim(), ini: h ? +h[1] : null, fim: h ? +h[2] : null };
+}
+function horasEntre(a, b){ let d = b - a; if (d <= 0) d += 24; return d; }
+function horasDoTurno(txt){
+  const m = semAcento(txt).match(/(\d{1,2})\s*(?::\d{2})?\s*H?[AS]?\s*(?:AS|A|X|-)\s*(\d{1,2})/);
+  return m ? { ini: +m[1], fim: +m[2], h: horasEntre(+m[1], +m[2]) } : null;
+}
+function vtrDoRotulo(rot){
+  const m = semAcento(rot).match(/\b(ABTF|ABT|AEM|AT|AR|ASE|AUT|UR|ATP)\s*-?\s*(\d{2,4})\b/);
+  return m ? m[1] + '-' + m[2].padStart(4, '0') : '';
+}
+function funcaoCurta(rot){
+  const t = semAcento(rot);
+  if (/CMT|COMANDANTE/.test(t)) return 'Cmt Gu';
+  if (/COV/.test(t) && /RESGAT/.test(t)) return 'COV/Resg';
+  if (/COV/.test(t)) return 'COV';
+  if (/RESGAT/.test(t)) return 'Resgatista';
+  if (/COMBAT|LINHA/.test(t)) return 'Combatente';
+  return rot.replace(/\(.*?\)/g, '').replace(/\b(ABTF?|AEM|AT|AR)\s*\d+/i, '').trim() || rot;
+}
+function tipoSituacao(t){
+  const s = semAcento(t);
+  if (/FERIAS/.test(s)) return { nome:'Férias', cor:'#22c55e' };
+  if (/VERAO/.test(s)) return { nome:'Op. Verão', cor:'#f59e0b' };
+  if (/CEDID/.test(s)) return { nome:'Cedido', cor:'#a78bfa' };
+  if (/CONVOC/.test(s)) return { nome:'Convocação', cor:'#38bdf8' };
+  if (/AFAST|LTS|LICEN/.test(s)) return { nome:'Afastamento', cor:'#ef5350' };
+  if (/TROCA/.test(s)) return { nome:'Troca', cor:'#94a3b8' };
+  return { nome: t ? t.charAt(0) + t.slice(1).toLowerCase() : 'Outros', cor:'#94a3b8' };
+}
+function diasDoPeriodo(txt, ano, mes, nd){
+  const t = semAcento(txt);
+  const todos = () => Array.from({ length: nd }, (_, i) => i + 1);
+  const faixa = (a, b) => { const r = []; for (let d = Math.max(1, a); d <= Math.min(nd, b); d++) r.push(d); return r; };
+  let m = t.match(/(\d{1,2})(?:\/(\d{1,2}))?(?:\/\d{2,4})?\s*(?:A|ATE|AO)\s+(\d{1,2})(?:\/(\d{1,2}))?/);
+  if (m){
+    let a = +m[1], b = +m[3];
+    const ma = m[2] ? +m[2] : null, mb = m[4] ? +m[4] : (ma || null);
+    if (ma && ma !== mes) a = (ma < mes || (ma === 12 && mes === 1)) ? 1 : 99;
+    if (mb && mb !== mes) b = (mb > mes || (mb === 1 && mes === 12)) ? nd : 0;
+    return { dias: faixa(a, b), exato: true };
+  }
+  m = t.match(/(?:A PARTIR D[EO]|DESDE)\s*(\d{1,2})/);
+  if (m) return { dias: faixa(+m[1], nd), exato: true };
+  m = t.match(/\bATE\s*(\d{1,2})/);
+  if (m) return { dias: faixa(1, +m[1]), exato: true };
+  m = t.match(/\b(\d{1,2})\/(\d{1,2})/);
+  if (m && +m[2] === mes) return { dias: [+m[1]], exato: true };
+  return { dias: todos(), exato: false };
+}
+
+/* --------------------------------------------- leitura de uma aba da planilha */
+function lerAba(nomeAba, valores, ano, mes){
+  const nd = new Date(ano, mes, 0).getDate();
+  const chAba = semAcento(nomeAba).trim();
+  const pelotao = nomeAba.trim();
+  const grupo = GRUPO[chAba] || 'Administrativo';
+  const servicos = [], situacoes = [];
+  const V = valores.map(r => Array.from({ length: 9 }, (_, i) => String(r[i] ?? '').trim()));
+  const rotulo = i => semAcento(V[i][0]);
+
+  for (let i = 0; i < V.length; i++){
+    if (!/^DIA\s*\/?\s*MES/.test(rotulo(i))) continue;
+    const dias = V[i].slice(1, 9).map(s => {
+      const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      return m && +m[2] === mes && +m[3] === ano ? +m[1] : null;
+    });
+    let turnos = Array(8).fill(''), porPessoa = false, ordem = 0;
+    for (let j = i + 1; j < V.length && j < i + 40; j++){
+      const r = rotulo(j);
+      if (/^OBSERVA|^DIA\s*\/?\s*MES|^VISTO|^FERIAS|^OPERACAO|^NOME$/.test(r)) break;
+      if (/^DIA SEMANA/.test(r)) continue;
+      if (/^TURNO|^N[º°O]?\.?$/.test(r)){ turnos = V[j].slice(1, 9); porPessoa = !/^TURNO/.test(r); continue; }
+      if (!V[j].some(Boolean)) continue;
+      ordem++;
+      const rot = V[j][0];
+      for (let c = 0; c < 8; c++){
+        const v = V[j][c + 1];
+        if (!v || !dias[c]) continue;
+        let nome, codigo = '';
+        if (porPessoa){ nome = rot; codigo = v; }
+        else nome = v;
+        const L = limparNome(nome);
+        const chave = chaveNome(L.nome);
+        if (!chave || /^(FOLGA|-+|X)$/.test(chave)) continue;
+        // horas: horário no nome (08x20) > horas no rótulo (24h) > turno da coluna
+        let ini = null, fim = null, h = null, turno = '';
+        const rotH = rot.match(/\((\d{1,2})\s*H\)/i);
+        const tc = horasDoTurno(turnos[c]);
+        if (L.ini !== null){ ini = L.ini; fim = L.fim; h = horasEntre(ini, fim); }
+        else if (rotH){ h = +rotH[1]; if (tc && tc.h === h){ ini = tc.ini; fim = tc.fim; } }
+        else if (tc){ ini = tc.ini; fim = tc.fim; h = tc.h; }
+        if (ini !== null) turno = String(ini).padStart(2, '0') + 'h às ' + String(fim).padStart(2, '0') + 'h';
+        else if (h) turno = h + 'h';
+        else if (turnos[c]) turno = turnos[c];
+        servicos.push({
+          dia: dias[c], pelotao, grupo, funcao: porPessoa ? (codigo || 'Escalado') : funcaoCurta(rot),
+          rotulo: porPessoa ? 'Tenentes' : rot, linha: porPessoa ? 'TEN' : ordem + '|' + rot,
+          nome: porPessoa ? L.nome : L.nome, chave, obs: L.obs + (codigo && porPessoa ? '' : ''),
+          codigo, turno, horas: porPessoa ? null : h,
+          vtr: vtrDoRotulo(rot) || VTR_PADRAO[chAba] || ''
+        });
+      }
+      i = Math.max(i, j - 1);
+    }
+  }
+
+  // Quadros de férias / operação verão / cedidos / afastamentos / outros.
+  const vistos = new Set();
+  for (let i = 1; i < V.length; i++){
+    if (rotulo(i) !== 'NOME') continue;
+    const tit = [0, 2, 4].map(p => V[i - 1][p]);
+    let vazias = 0;
+    for (let j = i + 1; j < V.length; j++){
+      const r = rotulo(j);
+      if (/^VISTO|^DIA\s*\/?\s*MES|^ESTADO DO/.test(r) || /ESTADO DO RIO/.test(semAcento(V[j][2]))) break;
+      if (!V[j].slice(0, 6).some(Boolean)){ if (++vazias >= 3) break; continue; }
+      vazias = 0;
+      [0, 2, 4].forEach((p, k) => {
+        const a = V[j][p], b = V[j][p + 1];
+        if (!a || semAcento(a) === 'NOME') return;
+        if (j + 1 < V.length && semAcento(V[j + 1][p]) === 'NOME'){ tit[k] = a; return; }
+        const L = limparNome(a), chave = chaveNome(L.nome);
+        if (!chave) return;
+        const tp = tipoSituacao(tit[k]);
+        const id = tp.nome + '|' + chave + '|' + b;
+        if (vistos.has(id)) return; vistos.add(id);
+        const per = diasDoPeriodo(b, ano, mes, nd);
+        if (!per.dias.length) return;
+        situacoes.push({ pelotao, grupo, tipo: tp.nome, cor: tp.cor, titulo: tit[k], nome: L.nome, chave, periodo: b, dias: per.dias, exato: per.exato });
+      });
+    }
+  }
+  return { pelotao, grupo, servicos, situacoes };
+}
+
+/* --------------------------------------------- estado e dados */
+const hoje = new Date();
+const st = {
+  ano: hoje.getFullYear(), mes: hoje.getMonth() + 1, dia: hoje.getDate(),
+  modo: 'dia', pel: '', vtr: '', militar: null,
+  abas: [], servicos: [], situacoes: [], efetivo: [], meta: null
+};
+const nDias = () => new Date(st.ano, st.mes, 0).getDate();
+const chaveMes = () => st.ano + '-' + String(st.mes).padStart(2, '0');
+const ehHoje = d => st.ano === hoje.getFullYear() && st.mes === hoje.getMonth() + 1 && d === hoje.getDate();
+const diaSemana = d => new Date(st.ano, st.mes - 1, d).getDay();
+
+async function carregarEfetivo(){
+  try {
+    const html = await (await fetch('index.html', { cache: 'no-store' })).text();
+    const m = html.match(/efetivoAniversarios\s*=\s*(\{[\s\S]*?\n\s*\});/);
+    const obj = Function('return ' + m[1])();
+    st.efetivo = Object.entries(obj).map(([id, v]) => ({ id, nome: v.nomeGuerra, pel: v.pelotao || '', chave: chaveNome(v.nomeGuerra) }));
+  } catch(e){ st.efetivo = []; }
+}
+
+async function carregarEscala(fresco){
+  const k = 'resumoEscala_' + chaveMes();
+  $('#status').className = 'status';
+  $('#status').textContent = 'Carregando a escala de ' + MESES[st.mes - 1] + '…';
+  let dados = null, doCache = false;
+  try {
+    const r = await fetch(API_URL + '?action=escala_mes&mes=' + chaveMes() + (fresco ? '&fresco=1' : '') + '&t=' + Date.now());
+    const j = await r.json();
+    if (j && j.ok && j.abas) { dados = j; try { localStorage.setItem(k, JSON.stringify(j)); } catch(e){} }
+    else if (j && j.erro) $('#status').dataset.erro = j.erro;
+  } catch(e){}
+  if (!dados){
+    try { const r = await fetch('dados/escala-unica/' + chaveMes() + '.json', { cache: 'no-store' }); if (r.ok) dados = await r.json(); } catch(e){}
+  }
+  if (!dados){
+    try { const c = localStorage.getItem(k); if (c){ dados = JSON.parse(c); doCache = true; } } catch(e){}
+  }
+  if (!dados){
+    st.servicos = []; st.situacoes = []; st.abas = []; st.meta = null;
+    $('#status').className = 'status erro';
+    $('#status').textContent = ($('#status').dataset.erro || 'Não foi possível ler a Escala Única de ' + MESES[st.mes - 1] + ' ' + st.ano + '.') +
+      ' Se for o mês atual, confira se o Apps Script das encomendas foi atualizado com a função do Resumo de Escala.';
+    delete $('#status').dataset.erro;
+    montarFiltros(); render(); return;
+  }
+  st.meta = dados;
+  st.abas = dados.abas.map(a => lerAba(a.nome, a.valores, st.ano, st.mes)).filter(a => a.servicos.length || a.situacoes.length);
+  st.servicos = st.abas.flatMap(a => a.servicos);
+  st.situacoes = st.abas.flatMap(a => a.situacoes);
+  const at = dados.atualizado ? new Date(dados.atualizado) : null;
+  $('#fonte').textContent = (dados.titulo || 'Escala Única') + (at ? ' · editada em ' + at.toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }) : '');
+  $('#status').textContent = st.servicos.length + ' serviços e ' + st.situacoes.length + ' registros de férias, operação verão, cedidos e afastamentos em ' + st.abas.length + ' escalas' + (doCache ? ' (cópia salva neste aparelho — sem conexão com a planilha)' : '') + '.';
+  montarFiltros(); render();
+}
+
+function montarFiltros(){
+  const sel = $('#fPel'), atual = st.pel;
+  const grupos = {};
+  st.abas.forEach(a => (grupos[a.grupo] = grupos[a.grupo] || []).push(a.pelotao));
+  sel.innerHTML = '<option value="">Todos</option>' + ['1ª Cia', '2ª Cia', 'Administrativo'].filter(g => grupos[g])
+    .map(g => `<optgroup label="${g}">${grupos[g].map(p => `<option${p === atual ? ' selected' : ''}>${esc(p)}</option>`).join('')}</optgroup>`).join('');
+  if (!st.abas.some(a => a.pelotao === atual)) st.pel = '';
+  const vtrs = [...new Set(st.servicos.filter(s => !st.pel || s.pelotao === st.pel).map(s => s.vtr).filter(Boolean))].sort();
+  $('#fVtr').innerHTML = '<option value="">Todas</option>' + vtrs.map(v => `<option${v === st.vtr ? ' selected' : ''}>${esc(v)}</option>`).join('');
+  if (!vtrs.includes(st.vtr)) st.vtr = '';
+}
+
+/* --------------------------------------------- busca de militar */
+function candidatos(q){
+  const t = semAcento(q).trim();
+  if (!t) return [];
+  const so = t.replace(/\D/g, '');
+  const mapa = new Map();
+  const add = (chave, nome, extra) => {
+    if (!chave) return;
+    const c = mapa.get(chave) || { chave, nome, id: '', pels: new Set() };
+    if (extra.id) c.id = extra.id;
+    if (extra.pel) c.pels.add(extra.pel);
+    if (extra.nomeEfetivo) c.nome = extra.nomeEfetivo;
+    mapa.set(chave, c);
+  };
+  st.servicos.concat(st.situacoes).forEach(s => add(s.chave, s.nome, { pel: s.pelotao }));
+  st.efetivo.forEach(e => { if (mapa.has(e.chave) || so) add(e.chave, e.nome, { id: e.id, nomeEfetivo: e.nome }); });
+  // Id Funcional: só pelo número
+  if (so.length >= 3 && so.length === t.replace(/\s/g, '').length)
+    return [...mapa.values()].filter(c => c.id && c.id.startsWith(so)).slice(0, 30);
+  return [...mapa.values()].filter(c => c.chave.includes(t) || semAcento(c.nome).includes(t))
+    .sort((a, b) => (a.chave.startsWith(t) ? 0 : 1) - (b.chave.startsWith(t) ? 0 : 1) || a.chave.localeCompare(b.chave))
+    .slice(0, 30);
+}
+function mostrarSug(){
+  const lst = candidatos($('#q').value);
+  const box = $('#sug');
+  if (!$('#q').value.trim()){ box.hidden = true; return; }
+  box.innerHTML = lst.length
+    ? lst.map((c, i) => `<button data-i="${i}"${i === 0 ? ' class="ativo"' : ''}><span>${esc(c.nome)}${c.id ? ' <small style="color:var(--gold)">· ' + c.id + '</small>' : ''}</span><small>${esc([...c.pels].join(', ') || 'sem escala no mês')}</small></button>`).join('')
+    : '<div class="vazio" style="padding:10px 12px">Ninguém encontrado na escala deste mês.</div>';
+  box.hidden = false;
+  box.querySelectorAll('button').forEach(b => b.onmousedown = ev => { ev.preventDefault(); escolherMilitar(lst[+b.dataset.i]); });
+  box._lista = lst;
+}
+function escolherMilitar(c){
+  if (!c) return;
+  st.militar = { chave: c.chave, nome: c.nome, id: c.id || (st.efetivo.find(e => e.chave === c.chave) || {}).id || '' };
+  $('#q').value = c.nome; $('#sug').hidden = true; $('#q').blur();
+  history.replaceState(null, '', '#m=' + encodeURIComponent(c.chave));
+  render();
+  $('#vMilitar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function limparMilitar(){
+  st.militar = null; $('#q').value = '';
+  history.replaceState(null, '', location.pathname);
+  render();
+}
+
+/* --------------------------------------------- renderização */
+const filtrados = () => st.servicos.filter(s => (!st.pel || s.pelotao === st.pel) && (!st.vtr || s.vtr === st.vtr));
+const nomeLink = s => `<span class="militar-link" data-ch="${esc(s.chave)}" data-nm="${esc(s.nome)}">${esc(s.nome)}</span>`;
+
+function render(){
+  $('#mesNome').textContent = MESES[st.mes - 1] + ' ' + st.ano;
+  document.querySelectorAll('#modo button').forEach(b => b.classList.toggle('on', b.dataset.m === st.modo));
+  $('#vMilitar').hidden = !st.militar;
+  $('#vDia').hidden = !!st.militar || st.modo !== 'dia';
+  $('#vMes').hidden = !!st.militar || st.modo !== 'mes';
+  if (st.militar) renderMilitar();
+  else if (st.modo === 'dia') renderDia();
+  else renderMes();
+  document.querySelectorAll('.militar-link').forEach(el => el.onclick = () => escolherMilitar({ chave: el.dataset.ch, nome: el.dataset.nm }));
+}
+
+function abasVisiveis(){
+  return st.abas.filter(a => !st.pel || a.pelotao === st.pel)
+    .filter(a => !st.vtr || a.servicos.some(s => s.vtr === st.vtr));
+}
+
+function renderDia(){
+  const nd = nDias();
+  if (st.dia > nd) st.dia = nd;
+  const botoes = Array.from({ length: nd }, (_, i) => i + 1).map(d =>
+    `<button data-d="${d}" class="${d === st.dia ? 'on' : ''} ${ehHoje(d) ? 'hoje' : ''}"><small>${SEMANA[diaSemana(d)]}</small><b>${d}</b></button>`).join('');
+  const lista = filtrados().filter(s => s.dia === st.dia);
+  const abas = abasVisiveis();
+  const dt = new Date(st.ano, st.mes - 1, st.dia);
+  const cards = abas.map(a => {
+    const sv = lista.filter(s => s.pelotao === a.pelotao);
+    const porVtr = {};
+    sv.forEach(s => (porVtr[s.vtr || '—'] = porVtr[s.vtr || '—'] || []).push(s));
+    const blocos = Object.entries(porVtr).map(([v, l]) => `
+      <div class="vtr-bloco" style="--vc:${COR_VTR(v)}">
+        ${v !== '—' ? `<div class="vt">${esc(v)}</div>` : ''}
+        ${l.map(s => `<div class="lin"><div class="f">${esc(s.funcao)}</div>
+          <div class="n">${nomeLink(s)}${s.turno && s.turno !== '08h às 08h' ? `<i>${esc(s.turno)}</i>` : ''}${s.obs ? `<em>(${esc(s.obs)})</em>` : ''}</div></div>`).join('')}
+      </div>`).join('');
+    const fora = st.situacoes.filter(x => x.pelotao === a.pelotao && x.dias.includes(st.dia));
+    const porTipo = {};
+    fora.forEach(x => (porTipo[x.tipo] = porTipo[x.tipo] || { cor: x.cor, nomes: [] }).nomes.push(x));
+    const foraHtml = Object.keys(porTipo).length ? `<div class="fora">${Object.entries(porTipo).map(([t, o]) =>
+      `<span class="tag" style="--tc:${o.cor}">${esc(t)}</span> ${o.nomes.map(x => nomeLink(x) + (x.exato ? '' : ` <small>(${esc(x.periodo)})</small>`)).join(', ')}`).join('<br>')}</div>` : '';
+    if (!sv.length && !foraHtml) return '';
+    const total = new Set(sv.map(s => s.chave)).size;
+    return `<div class="pel" style="--c:${COR_PEL[a.grupo]}"><h3>${esc(a.pelotao)}<small>${total ? total + ' escalado' + (total > 1 ? 's' : '') : 'sem escalados'}</small></h3>
+      ${blocos || '<div class="vazio">Ninguém escalado neste dia.</div>'}${foraHtml}</div>`;
+  }).filter(Boolean).join('');
+  $('#vDia').innerHTML = `<div class="card">
+      <div class="dias" id="dias">${botoes}</div>
+      <div class="dia-tit"><h2>${dt.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' })}</h2>
+        <span>${ehHoje(st.dia) ? 'hoje · ' : ''}${new Set(lista.map(s => s.chave)).size} militares escalados</span></div>
+      <div class="grade-pel">${cards || '<div class="vazio">Nada escalado com esses filtros.</div>'}</div>
+    </div>`;
+  document.querySelectorAll('#dias button').forEach(b => b.onclick = () => { st.dia = +b.dataset.d; renderDia(); bindLinks(); });
+  const on = document.querySelector('#dias button.on');
+  if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+function bindLinks(){
+  document.querySelectorAll('.militar-link').forEach(el => el.onclick = () => escolherMilitar({ chave: el.dataset.ch, nome: el.dataset.nm }));
+}
+
+function renderMes(){
+  const nd = nDias();
+  const dias = Array.from({ length: nd }, (_, i) => i + 1);
+  const abas = abasVisiveis();
+  const lista = filtrados();
+  const html = abas.map(a => {
+    const sv = lista.filter(s => s.pelotao === a.pelotao);
+    if (!sv.length) return '';
+    // Uma linha da tabela para cada linha da planilha (Cmt Gu, COV, Combatente…).
+    const linhas = [];
+    sv.forEach(s => { if (!linhas.find(l => l.k === s.linha + '|' + s.vtr)) linhas.push({ k: s.linha + '|' + s.vtr, rot: s.funcao, vtr: s.vtr, pessoa: s.linha === 'TEN' ? s.chave : null, nome: s.nome }); });
+    if (linhas.some(l => l.pessoa)){ // Tenentes: uma linha por militar
+      linhas.length = 0;
+      [...new Set(sv.map(s => s.chave))].forEach(ch => linhas.push({ k: ch, pessoa: ch, rot: sv.find(s => s.chave === ch).nome }));
+    }
+    const cab = `<tr><th class="rot">Função</th>${dias.map(d => `<th class="${[0,6].includes(diaSemana(d)) ? 'fds' : ''} ${ehHoje(d) ? 'hoje' : ''}"><small>${SEMANA[diaSemana(d)]}</small>${d}</th>`).join('')}</tr>`;
+    const corpo = linhas.map(l => `<tr><td class="rot">${esc(l.rot)}${l.vtr && abas.length && new Set(sv.map(s => s.vtr)).size > 1 ? `<br><small style="color:var(--mut)">${esc(l.vtr)}</small>` : ''}</td>${dias.map(d => {
+        const cel = sv.filter(s => s.dia === d && (l.pessoa ? s.chave === l.pessoa : s.linha + '|' + s.vtr === l.k));
+        return `<td class="cel ${ehHoje(d) ? 'hoje' : ''}">${cel.map(s => `<span>${l.pessoa ? esc(s.codigo) : nomeLink(s)}${s.turno && s.turno !== '08h às 08h' && !l.pessoa ? ` <small style="color:var(--azul)">${esc(s.turno.replace(' às ', '–'))}</small>` : ''}</span>`).join('')}</td>`;
+      }).join('')}</tr>`).join('');
+    const sit = st.situacoes.filter(x => x.pelotao === a.pelotao);
+    const sitHtml = sit.length ? `<div class="fora" style="margin-top:10px">${sit.map(x => `<span class="tag" style="--tc:${x.cor}">${esc(x.tipo)}</span> ${nomeLink(x)} <small>${esc(x.periodo)}</small>`).join(' &nbsp; ')}</div>` : '';
+    return `<div class="pel" style="--c:${COR_PEL[a.grupo]};margin-bottom:12px"><h3>${esc(a.pelotao)}<small>${a.grupo}</small></h3>
+      <div class="tab-wrap"><table class="mes"><thead>${cab}</thead><tbody>${corpo}</tbody></table></div>${sitHtml}</div>`;
+  }).join('');
+  $('#vMes').innerHTML = html || '<div class="card vazio">Nada escalado com esses filtros.</div>';
+  document.querySelectorAll('.tab-wrap').forEach(w => { const h = w.querySelector('th.hoje'); if (h) w.scrollLeft = Math.max(0, h.offsetLeft - 160); });
+}
+
+function renderMilitar(){
+  const m = st.militar, nd = nDias();
+  const sv = st.servicos.filter(s => s.chave === m.chave).sort((a, b) => a.dia - b.dia);
+  const sit = st.situacoes.filter(s => s.chave === m.chave);
+  const pels = [...new Set(sv.map(s => s.pelotao).concat(sit.map(s => s.pelotao)))];
+  const ef = st.efetivo.find(e => e.chave === m.chave);
+  const horas = sv.reduce((t, s) => t + (s.horas || 0), 0);
+  const diasSv = new Set(sv.map(s => s.dia)).size;
+  const diasSit = {};
+  sit.forEach(x => diasSit[x.tipo] = (diasSit[x.tipo] || 0) + x.dias.length);
+  const vtrs = [...new Set(sv.map(s => s.vtr).filter(Boolean))];
+
+  const pri = diaSemana(1); // domingo = 0; a grade começa na segunda
+  const vaziasAntes = (pri + 6) % 7;
+  let cal = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(d => `<div class="sem">${d}</div>`).join('');
+  cal += Array(vaziasAntes).fill('<div class="d vz"></div>').join('');
+  for (let d = 1; d <= nd; d++){
+    const s = sv.filter(x => x.dia === d);
+    const x = sit.filter(y => y.dias.includes(d));
+    cal += `<div class="d ${s.length ? 'sv' : ''} ${ehHoje(d) ? 'hoje' : ''}"><div class="nr">${d}</div>
+      ${s.map(y => `<div class="s">${esc(y.codigo || y.funcao)}${y.turno && y.turno !== '08h às 08h' ? ' · ' + esc(y.turno.replace(' às ', '–')) : y.horas === 24 ? ' · 24h' : ''}<small>${esc(y.vtr || y.pelotao)}</small></div>`).join('')}
+      ${x.map(y => `<span class="tag" style="--tc:${y.cor}">${esc(y.tipo)}</span>`).join(' ')}</div>`;
+  }
+  const listaSv = sv.map(s => {
+    const dt = new Date(st.ano, st.mes - 1, s.dia);
+    return `<div><b>${String(s.dia).padStart(2, '0')}/${String(st.mes).padStart(2, '0')} ${SEMANA[dt.getDay()]}</b>
+      <span>${esc(s.codigo ? 'Sobreaviso/escala: ' + s.codigo : s.funcao)} · ${esc(s.pelotao)}${s.vtr ? ' · ' + esc(s.vtr) : ''}${s.obs ? ' (' + esc(s.obs) + ')' : ''}</span>
+      <small>${esc(s.turno || '')}${s.horas ? ' · ' + s.horas + 'h' : ''}</small></div>`;
+  }).join('');
+  const listaSit = sit.map(x => `<div><b><span class="tag" style="--tc:${x.cor}">${esc(x.tipo)}</span></b>
+      <span>${esc(x.periodo || 'no mês')} · ${esc(x.pelotao)}</span><small>${x.exato ? x.dias.length + ' dia' + (x.dias.length > 1 ? 's' : '') + ' no mês' : 'período sem datas'}</small></div>`).join('');
+
+  $('#vMilitar').innerHTML = `
+    <div class="mil-cab">
+      <div><div class="nome">${esc(ef ? ef.nome : m.nome)}</div>
+        <div class="sub">${m.id || (ef && ef.id) ? 'Id ' + esc(m.id || ef.id) + ' · ' : ''}${esc(pels.join(', ') || (ef ? ef.pel : '') || 'sem lançamentos neste mês')}</div></div>
+      <button class="x" id="limpar">✕ Limpar</button>
+    </div>
+    <div class="nums">
+      <div class="num"><b>${diasSv}</b><span>Dias escalados</span></div>
+      <div class="num"><b>${horas}h</b><span>Horas previstas</span></div>
+      ${Object.entries(diasSit).map(([t, n]) => `<div class="num"><b>${n}</b><span>Dias de ${esc(t)}</span></div>`).join('')}
+      ${vtrs.length ? `<div class="num"><b style="font-size:18px">${esc(vtrs.join(' · '))}</b><span>Viatura${vtrs.length > 1 ? 's' : ''}</span></div>` : ''}
+    </div>
+    <div class="cal">${cal}</div>
+    ${sv.length ? `<h2 style="margin-top:16px">Serviços escalados</h2><div class="lista-sv">${listaSv}</div>` : ''}
+    ${sit.length ? `<h2 style="margin-top:16px">Férias, operação verão, cedências e afastamentos</h2><div class="lista-sv">${listaSit}</div>` : ''}
+    ${!sv.length && !sit.length ? '<p class="aviso">Nenhum lançamento com esse nome na Escala Única deste mês. Confira a grafia do nome de guerra.</p>' : ''}
+    <p class="aviso">A escala é a previsão do mês: trocas de serviço não aparecem aqui (ficam no controle de trocas do pelotão). Horas contadas pelo turno de cada serviço.</p>`;
+  $('#limpar').onclick = limparMilitar;
+}
+
+/* --------------------------------------------- eventos */
+$('#q').addEventListener('input', mostrarSug);
+$('#q').addEventListener('focus', mostrarSug);
+$('#q').addEventListener('blur', () => setTimeout(() => $('#sug').hidden = true, 150));
+$('#q').addEventListener('keydown', ev => {
+  if (ev.key === 'Enter'){ const l = $('#sug')._lista; if (l && l.length) escolherMilitar(l[0]); }
+  if (ev.key === 'Escape'){ $('#sug').hidden = true; }
+});
+$('#q').addEventListener('search', () => { if (!$('#q').value) limparMilitar(); });
+$('#fPel').onchange = () => { st.pel = $('#fPel').value; st.vtr = ''; st.militar = null; $('#q').value = ''; montarFiltros(); render(); };
+$('#fVtr').onchange = () => { st.vtr = $('#fVtr').value; st.militar = null; $('#q').value = ''; render(); };
+document.querySelectorAll('#modo button').forEach(b => b.onclick = () => { st.modo = b.dataset.m; st.militar = null; $('#q').value = ''; render(); });
+function mudarMes(delta){
+  let m = st.mes + delta, a = st.ano;
+  if (m < 1){ m = 12; a--; } if (m > 12){ m = 1; a++; }
+  st.mes = m; st.ano = a;
+  st.dia = (a === hoje.getFullYear() && m === hoje.getMonth() + 1) ? hoje.getDate() : 1;
+  carregarEscala();
+}
+$('#mesAnt').onclick = () => mudarMes(-1);
+$('#mesProx').onclick = () => mudarMes(1);
+
+(async () => {
+  await carregarEfetivo();
+  await carregarEscala();
+  const h = decodeURIComponent((location.hash.match(/m=([^&]+)/) || [])[1] || '');
+  if (h){ const c = candidatos(h)[0]; if (c) escolherMilitar(c); }
+})();
+</script>
+</body>
+</html>
