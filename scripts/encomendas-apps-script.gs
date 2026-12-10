@@ -92,6 +92,7 @@ function doGet(e) {
     if (p.action === 'parte_list') return out_(parteList_(p));
     if (p.action === 'foto_mapa') return out_(fotoMapa_());
     if (p.action === 'escala_mes') return out_(escalaMes_(p));
+    if (p.action === 'qualif') return out_(qualifEfetivo_(p));
     return out_(listar_());
   } catch (err) {
     return out_({ ok: false, erro: String(err.message || err) });
@@ -546,4 +547,55 @@ function lerCacheGrande_(cache, chave) {
     for (const k of ks) { if (!g[k]) return null; txt += g[k]; }
     return JSON.parse(txt);
   } catch (e) { return null; }
+}
+
+
+/* ======================================================================
+   QUALIFICAÇÕES DO EFETIVO — aba "TOTAL 1º BBM" da planilha Efetivo CiaBM.
+   Devolve, por Id Funcional, os cursos marcados (GV, FR², AEM, CSALT…).
+   GET ?action=qualif
+   ====================================================================== */
+const PLANILHA_EFETIVO = '1EKA3PJRVFwwPOyjOg_RNlm6aTQQRBZbaMWXPTmnQmxw';
+const ROTULO_CURSO = {
+  'GV': 'Guarda-Vidas', 'FR²': 'FR²', 'AEM': 'COV AEM', 'TREIN. COV': 'Trein. COV',
+  'OP. 25/26': 'Op. Verão 25/26', 'VEICULAR': 'Resgate Veicular', 'RESGAT': 'Resgate',
+  'AERÓDROMO': 'Aeródromo'
+};
+function qualifEfetivo_(p) {
+  const cache = CacheService.getScriptCache();
+  if (p.fresco !== '1') { const c = lerCacheGrande_(cache, 'qualif'); if (c) return c; }
+  const ss = SpreadsheetApp.openById(PLANILHA_EFETIVO);
+  const sh = ss.getSheets().filter(s => /TOTAL/i.test(s.getName()) && /BBM/i.test(s.getName()))[0];
+  if (!sh) return { ok: false, erro: 'Aba TOTAL 1º BBM não encontrada.' };
+  const v = sh.getDataRange().getDisplayValues();
+  let h = -1;
+  for (let i = 0; i < Math.min(v.length, 15); i++) if (v[i].some(x => /^ID FUNC/i.test(String(x).trim()))) { h = i; break; }
+  if (h < 0) return { ok: false, erro: 'Cabeçalho "ID FUNC" não encontrado.' };
+  const cab = v[h].map(x => String(x).trim());
+  const col = re => cab.findIndex(x => re.test(x));
+  const cId = col(/^ID FUNC/i), cPel = col(/^PELOT/i), cPg = col(/^P\/G/i), cNome = col(/^NOME$/i), cFun = col(/^FUN[CÇ][AÃ]O/i);
+  const cCnh = col(/^CNH$/i);
+  const cursosDe = [];
+  for (let c = cFun + 1; c < cab.length; c++) if (cab[c]) cursosDe.push(c);
+  const out = {};
+  for (let i = h + 1; i < v.length; i++) {
+    const id = String(v[i][cId] || '').replace(/\D/g, '');
+    if (id.length !== 7) continue;
+    const fun = String(v[i][cFun] || '').trim();
+    const cursos = [];
+    if (/^COV/i.test(fun)) cursos.push('COV ABT');
+    cursosDe.forEach(c => {
+      const val = String(v[i][c] || '').trim();
+      if (!val || val === '-' || /^N[AÃ]O$/i.test(val)) return;
+      const k = cab[c].toUpperCase();
+      const rot = ROTULO_CURSO[k] || cab[c];
+      if (c === cCnh) { cursos.push('CNH ' + val); return; }
+      const igual = val.toUpperCase() === k || /^SIM$/i.test(val);
+      cursos.push(igual ? rot : rot + ' (' + val + ')');
+    });
+    out[id] = { pg: v[i][cPg] || '', nome: String(v[i][cNome] || '').trim(), pelotao: v[i][cPel] || '', funcao: fun, cursos: cursos };
+  }
+  const res = { ok: true, lidoEm: new Date().toISOString(), qualif: out };
+  gravarCacheGrande_(cache, 'qualif', res, 1800);
+  return res;
 }
