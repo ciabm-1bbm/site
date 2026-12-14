@@ -1926,8 +1926,16 @@ function pelotaoDaVtr(prefixo){
   const k = chaveVtr(prefixo);
   for (const pel in estado.pelotoes)
     if ((estado.pelotoes[pel] || []).some(g => g.vtr && chaveVtr(g.vtr) === k)) return pel;
+  // Viatura que não está na escala de hoje (troca, baixa, reserva): pelotão de origem.
+  for (const pel in VTR_FIXA) if (VTR_FIXA[pel].some(v => chaveVtr(v) === k)) return pel;
   return null;
 }
+const VTR_FIXA = {
+  "AÇORIANOS": ["ABT-0595", "AEM-0482", "AT-1590", "AT-0671", "AT-0672"],
+  "ASSUNÇÃO": ["ABT-0596"], "RESTINGA": ["ABT-0598"], "BELÉM NOVO": ["ABT-0599"],
+  "TERESÓPOLIS": ["ABT-0594", "AR-0455", "AR-1628"], "FLORESTA": ["ABT-0597", "ABT-1364"],
+  "PASSO D'AREIA": ["ABT-0600"], "PARTENON": ["ABT-1363"]
+};
 
 /* Quem atendeu as ocorrências de uma natureza hoje, agrupado por pelotão. */
 function montarBalaoNatureza(nat){
