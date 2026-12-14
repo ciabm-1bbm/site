@@ -156,7 +156,7 @@ footer b{color:var(--gold)}
 //  600x800. O Painel de Situação busca as fotos publicadas (foto_mapa).
 // ===========================================================================
 const API_URL = 'https://script.google.com/macros/s/AKfycbxb0W3yHmoSMO81a43A3SEKhqOyBMftCoNg6vRgheysXcor9x44e7P5x7CoZiUrqam7NQ/exec';
-const WHATS_CIA = '5555984423613';
+const WHATS_CIA = '';  // sem número fixo: o militar escolhe o contato no WhatsApp
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const semAcento = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
@@ -303,7 +303,7 @@ $('#compartilhar').onclick = async () => {
   } catch(e){ if (e.name === 'AbortError') return; }
   // Sem compartilhamento de arquivo: baixa a foto e abre a conversa da CIA
   $('#baixar').click();
-  window.open(`https://wa.me/${WHATS_CIA}?text=${encodeURIComponent(texto + ' (foto anexada)')}`, '_blank', 'noopener');
+  window.open(`https://wa.me/?text=${encodeURIComponent(texto + ' (foto anexada)')}`, '_blank', 'noopener');
 };
 $('#outra').onclick = () => location.reload();
 
