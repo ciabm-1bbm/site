@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1730">
+<title>Acesso restrito · CIA 1º BBM</title>
+<link rel="icon" href="images/brasao_1BBM_PARA_site.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+  font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#e9eef7;background:radial-gradient(circle at 50% 0%,#16305e,#081226 70%)}
+.cx{width:100%;max-width:380px;background:linear-gradient(180deg,#132a52,#0e2147);border:1px solid rgba(212,165,55,.3);
+  border-radius:18px;padding:28px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+img{height:86px;margin-bottom:10px}
+h1{font-size:19px;text-transform:uppercase;letter-spacing:.04em}
+h1 span{color:#d4a537}
+p{font-size:13.5px;color:#9fb0cc;margin:6px 0 20px;line-height:1.4}
+label{display:block;text-align:left;font-size:12px;color:#9fb0cc;text-transform:uppercase;letter-spacing:.06em;margin:12px 0 4px}
+input{width:100%;padding:12px 14px;font-size:17px;border-radius:11px;border:1px solid rgba(212,165,55,.35);background:#0a1a38;color:#fff}
+input:focus{outline:2px solid #d4a537;outline-offset:1px}
+button{margin-top:20px;width:100%;padding:13px;font-size:16px;font-weight:700;border:0;border-radius:11px;background:#d4a537;color:#0a1730;cursor:pointer}
+.erro{color:#ffb4a8;font-size:13.5px;margin-top:12px;min-height:18px}
+small{display:block;margin-top:18px;color:#6f82a3;font-size:11.5px}
+</style>
+</head>
+<body>
+<form class="cx" id="f" autocomplete="on">
+  <img src="images/brasao_1BBM_PARA_site.png" alt="1º BBM">
+  <h1>Acesso <span>restrito</span></h1>
+  <p>Site da CIA · uso exclusivo do efetivo do 1º BBM.</p>
+  <label for="id">Id Funcional</label>
+  <input id="id" name="username" inputmode="numeric" maxlength="7" autocomplete="username" required>
+  <label for="s">Senha</label>
+  <input id="s" name="password" type="password" autocomplete="current-password" required>
+  <button type="submit">Entrar</button>
+  <div class="erro" id="erro"></div>
+  <small>Acesso registrado neste aparelho por 30 dias.</small>
+</form>
+<script>
+const HASH = 'ebe97999c2d2d3c9e08066822d30f74bac8e3df2cbf6223291b87da204253409';
+// Apoio de outras OBMs que aparece na escala, mas não é efetivo do 1º BBM.
+const FORA = new Set(['3698777', '3736466', '4914562', '4982401']);
+async function sha256(t){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+async function efetivo(){
+  const html = await (await fetch('index.html', { cache: 'no-store' })).text();
+  const m = html.match(/efetivoAniversarios\s*=\s*(\{[\s\S]*?\n\s*\});/);
+  return Function('return ' + m[1])();
+}
+document.getElementById('f').onsubmit = async ev => {
+  ev.preventDefault();
+  const erro = document.getElementById('erro'); erro.textContent = '';
+  const id = document.getElementById('id').value.replace(/\D/g, '');
+  const s = document.getElementById('s').value;
+  try {
+    const ef = await efetivo();
+    if ((await sha256(s)) !== HASH || !ef[id] || FORA.has(id)) { erro.textContent = 'Id Funcional ou senha incorretos.'; return; }
+    localStorage.setItem('cia1bbm_acesso', JSON.stringify({ ok: 'ebe97999c2d2', id, exp: Date.now() + 30 * 864e5 }));
+    const volta = new URLSearchParams(location.search).get('volta');
+    location.replace(volta && volta.startsWith('/') ? volta : 'index.html');
+  } catch (e) { erro.textContent = 'Não foi possível validar agora. Tente de novo.'; }
+};
+</script>
+</body>
+</html>

@@ -93,6 +93,7 @@ function doGet(e) {
     if (p.action === 'foto_mapa') return out_(fotoMapa_());
     if (p.action === 'escala_mes') return out_(escalaMes_(p));
     if (p.action === 'qualif') return out_(qualifEfetivo_(p));
+    if (p.action === 'foto_dados') return out_(fotoDados_(p));
     return out_(listar_());
   } catch (err) {
     return out_({ ok: false, erro: String(err.message || err) });
@@ -471,7 +472,7 @@ function fotoUpload_(d) {
     if (i >= 0 && rows[i][6]) { try { DriveApp.getFileById(String(rows[i][6])).setTrashed(true); } catch (e) {} }
     const blob = Utilities.newBlob(Utilities.base64Decode(b64), 'image/jpeg', arq);
     const file = pasta.createFile(blob);
-    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    // Foto fica PRIVADA no Drive; o painel recebe a imagem pelo próprio script (foto_dados).
     const linha = [id, nome, pel, new Date(), file.getUrl(), i >= 0 ? (rows[i][5] || 'SIM') : 'SIM', file.getId()];
     if (i >= 0) sh.getRange(i + 2, 1, 1, linha.length).setValues([linha]);
     else sh.appendRow(linha);
@@ -598,4 +599,65 @@ function qualifEfetivo_(p) {
   const res = { ok: true, lidoEm: new Date().toISOString(), qualif: out };
   gravarCacheGrande_(cache, 'qualif', res, 1800);
   return res;
+}
+
+
+/* ======================================================================
+   FOTOS PRIVADAS — devolve as fotos pedidas como data URL, para o painel
+   mostrar sem o arquivo precisar estar público no Drive.
+   GET ?action=foto_dados&ids=1234567,2345678   (até 40 por chamada)
+   ====================================================================== */
+function fotoDados_(p) {
+  const mapa = fotoMapa_().fotos;
+  const ids = String(p.ids || '').split(',').map(x => x.replace(/\D/g, '')).filter(x => x.length === 7).slice(0, 40);
+  const cache = CacheService.getScriptCache();
+  const out = {};
+  ids.forEach(id => {
+    if (!mapa[id]) return;
+    const k = 'fd_' + id + '_' + mapa[id].slice(-6);
+    const c = cache.get(k);
+    if (c) { out[id] = c; return; }
+    try {
+      const blob = DriveApp.getFileById(mapa[id]).getBlob();
+      const url = 'data:' + (blob.getContentType() || 'image/jpeg') + ';base64,' + Utilities.base64Encode(blob.getBytes());
+      out[id] = url;
+      if (url.length < 95000) cache.put(k, url, 21600);
+    } catch (e) {}
+  });
+  return { ok: true, fotos: out };
+}
+
+/* ======================================================================
+   TRANCAR O DRIVE DA CIA — tira o compartilhamento "qualquer pessoa com o
+   link" de todos os arquivos e pastas desta conta. Quem foi adicionado por
+   e-mail continua com acesso.
+   1) Rode listarPublicos()  -> só lista (veja em Execuções / Registros).
+   2) Rode trancarDrive()    -> tranca. Se passar de ~5 min ele para e
+      agenda a continuação sozinho até terminar.
+   ====================================================================== */
+function listarPublicos() {
+  const q = "(visibility = 'anyoneWithLink' or visibility = 'anyoneCanFind') and 'me' in owners and trashed = false";
+  let n = 0;
+  [DriveApp.searchFolders(q), DriveApp.searchFiles(q)].forEach(it => {
+    while (it.hasNext()) { const f = it.next(); n++; Logger.log(f.getName() + '  ->  ' + f.getUrl()); }
+  });
+  Logger.log('TOTAL público por link: ' + n);
+}
+
+function trancarDrive() {
+  const inicio = Date.now();
+  const q = "(visibility = 'anyoneWithLink' or visibility = 'anyoneCanFind') and 'me' in owners and trashed = false";
+  let n = 0, erros = 0, acabou = true;
+  for (const it of [DriveApp.searchFolders(q), DriveApp.searchFiles(q)]) {
+    while (it.hasNext()) {
+      if (Date.now() - inicio > 300000) { acabou = false; break; }
+      const f = it.next();
+      try { f.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE); n++; }
+      catch (e) { erros++; Logger.log('Falhou: ' + f.getName() + ' — ' + e.message); }
+    }
+    if (!acabou) break;
+  }
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'trancarDrive').forEach(t => ScriptApp.deleteTrigger(t));
+  if (!acabou) ScriptApp.newTrigger('trancarDrive').timeBased().after(60000).create();
+  Logger.log((acabou ? 'CONCLUÍDO. ' : 'Parcial, continua em 1 min. ') + 'Trancados: ' + n + ' · erros: ' + erros);
 }
