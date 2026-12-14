@@ -661,3 +661,43 @@ function trancarDrive() {
   if (!acabou) ScriptApp.newTrigger('trancarDrive').timeBased().after(60000).create();
   Logger.log((acabou ? 'CONCLUÍDO. ' : 'Parcial, continua em 1 min. ') + 'Trancados: ' + n + ' · erros: ' + erros);
 }
+
+
+/* ----------------------------------------------------------------------
+   trancarDrive2 — para arquivos em DRIVE COMPARTILHADO (onde o DriveApp dá
+   "Acesso negado"). Usa a API do Drive: no editor, em "Serviços" (+),
+   adicione "Drive API" (identificador Drive, versão v3) antes de rodar.
+   Remove só a permissão "qualquer pessoa com o link"; quem foi adicionado
+   por e-mail continua. Para itens que herdam o link de uma pasta, remove
+   na pasta (e os de dentro deixam de ter acesso por link junto).
+   ---------------------------------------------------------------------- */
+function trancarDrive2() {
+  const inicio = Date.now();
+  let token = PropertiesService.getScriptProperties().getProperty('trancar_token') || null;
+  let n = 0, herdados = 0, erros = 0, acabou = false;
+  do {
+    const r = Drive.Files.list({
+      q: "visibility = 'anyoneWithLink' or visibility = 'anyoneCanFind'",
+      corpora: 'allDrives', includeItemsFromAllDrives: true, supportsAllDrives: true,
+      pageSize: 100, pageToken: token, fields: 'nextPageToken, files(id, name)'
+    });
+    (r.files || []).forEach(f => {
+      try {
+        const ps = Drive.Permissions.list(f.id, { supportsAllDrives: true, fields: 'permissions(id,type,permissionDetails)' }).permissions || [];
+        ps.filter(p => p.type === 'anyone').forEach(p => {
+          const herdado = (p.permissionDetails || []).length && p.permissionDetails.every(d => d.inherited);
+          if (herdado) { herdados++; return; }
+          Drive.Permissions.remove(f.id, p.id, { supportsAllDrives: true });
+          n++;
+        });
+      } catch (e) { erros++; Logger.log('Falhou: ' + f.name + ' — ' + e.message); }
+    });
+    token = r.nextPageToken || null;
+    if (!token) acabou = true;
+  } while (token && Date.now() - inicio < 300000);
+  const props = PropertiesService.getScriptProperties();
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'trancarDrive2').forEach(t => ScriptApp.deleteTrigger(t));
+  if (acabou) props.deleteProperty('trancar_token');
+  else { props.setProperty('trancar_token', token); ScriptApp.newTrigger('trancarDrive2').timeBased().after(60000).create(); }
+  Logger.log((acabou ? 'CONCLUÍDO. ' : 'Parcial, continua em 1 min. ') + 'Links removidos: ' + n + ' · herdados (somem quando a pasta-mãe for trancada): ' + herdados + ' · erros: ' + erros);
+}
