@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script src="auth.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>/* App da TV (CIA1BBM-TV): monta a página como numa tela Full HD, não como celular */if(/CIA1BBM-TV/.test(navigator.userAgent)){document.querySelector('meta[name=viewport]').setAttribute('content','width=1920');document.documentElement.classList.add('app-tv');}</script>
@@ -757,6 +758,8 @@
             <p id="contador-acessos" class="contador hidden" title="Visitas ao portal (uma por sessão do navegador)">
                 <i class="fas fa-eye"></i> <b id="acessos-total">—</b> acessos · <b id="acessos-hoje">—</b> hoje
             </p>
+            <p class="mt-1">Conectado como Id <b id="usuario-id"></b> · <a href="#" onclick="ciaSair();return false;" class="text-cbmrs-light-blue hover:underline">Sair</a></p>
+            <script>document.getElementById('usuario-id').textContent = window.CIA_USUARIO || '';</script>
             <p class="mt-1">
                 Para demais assuntos acesse a
                 <a href="https://www.bombeiros.rs.gov.br/inicial" target="_blank" class="text-cbmrs-light-blue hover:underline">Página do CBMRS na Internet.</a>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script src="auth.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>/* App da TV (CIA1BBM-TV): monta a página como numa tela Full HD, não como celular */if(/CIA1BBM-TV/.test(navigator.userAgent)){document.querySelector('meta[name=viewport]').setAttribute('content','width=1920');document.documentElement.classList.add('app-tv');}</script>
@@ -1279,7 +1280,26 @@ async function buscarFotos(){
     } catch(e){}
   } catch(e){ ultimoFotos = Date.now() - 25 * 60000; }   // tenta de novo em 5 min
 }
+// Fotos privadas: vêm do script como data URL (o arquivo no Drive não é mais público).
+let fotosDados = {}, buscandoDados = false;
+async function buscarFotosDados(){
+  if (buscandoDados) return;
+  const ids = [...new Set([...document.querySelectorAll('#tela-guarnicoes .militar')].map(el => el.dataset.id).filter(Boolean))]
+    .filter(id => fotosDrive[id] && !fotosDados[id]);
+  if (!ids.length) return;
+  buscandoDados = true;
+  try {
+    for (let i = 0; i < ids.length; i += 20){
+      const j = await (await fetch(CONFIG.apiFotos.replace("foto_mapa", "foto_dados") + "&ids=" + ids.slice(i, i + 20).join(",") + "&_=" + Date.now())).json();
+      if (j && j.fotos) Object.assign(fotosDados, j.fotos);
+    }
+    renderGuarnicoes();
+    ajustarConteudo();
+  } catch(e){}
+  buscandoDados = false;
+}
 function tagFoto(m){
+  if (fotosDados[m.id]) return `<img src="${fotosDados[m.id]}" alt="">`;
   const repo1 = `${CONFIG.urlFotos}${nomeArquivo(m.nome)}_${m.id}.jpg`, repo2 = `${CONFIG.urlFotos}${m.id}.jpg`;
   const fila = fotosDrive[m.id] ? [`https://drive.google.com/thumbnail?id=${fotosDrive[m.id]}&sz=w400`, repo1, repo2] : [repo1, repo2];
   return `<img src="${fila[0]}" data-fila="${fila.slice(1).join("|")}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="const f=(this.dataset.fila||'').split('|').filter(Boolean);if(f.length){this.dataset.fila=f.slice(1).join('|');this.src=f[0];}else{this.remove();}">`;
@@ -2253,6 +2273,7 @@ async function buscarDados(){
   renderPanorama();
   renderGuarnicoes();
   ajustarConteudo();   // o conteúdo mudou de tamanho; refaz o encaixe
+  buscarFotosDados();
 
   // ── Estado da leitura ─────────────────────────────────────────────────
   // Dizer QUAL fonte falhou e por quê. "Sem sinal" sozinho não permite
