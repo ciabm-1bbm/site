@@ -59,7 +59,7 @@ document.getElementById('f').onsubmit = async ev => {
   try {
     const ef = await efetivo();
     if ((await sha256(s)) !== HASH || !ef[id] || FORA.has(id)) { erro.textContent = 'Id Funcional ou senha incorretos.'; return; }
-    localStorage.setItem('cia1bbm_acesso', JSON.stringify({ ok: 'ebe97999c2d2', id, exp: Date.now() + 30 * 864e5 }));
+    localStorage.setItem('cia1bbm_acesso', JSON.stringify({ ok: 'ebe97999c2d2-v2', id, exp: Date.now() + 30 * 864e5 }));
     const volta = new URLSearchParams(location.search).get('volta');
     location.replace(volta && volta.startsWith('/') ? volta : 'index.html');
   } catch (e) { erro.textContent = 'Não foi possível validar agora. Tente de novo.'; }
