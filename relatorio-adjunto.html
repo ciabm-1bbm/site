@@ -160,7 +160,7 @@ details.eq textarea{border:0;border-top:1px solid var(--line2);border-radius:0 0
 // ---------------------------------------------------------------------------
 const URL_DADOS = 'dados/RELATORIO_ADJUNTO.json';
 // Coletor contínuo (a cada 10 min) publica aqui; o arquivo do site fica de reserva.
-const URL_AO_VIVO = 'https://raw.githubusercontent.com/ciabm-1bbm/site2027/ao-vivo-adjunto/dados/RELATORIO_ADJUNTO.json';
+const URL_AO_VIVO = 'https://raw.githubusercontent.com/ciabm-1bbm/site/ao-vivo-adjunto/dados/RELATORIO_ADJUNTO.json';
 async function lerDadosMaisNovos(){
   const ler = u => fetch(u + '?t=' + Date.now(), { cache:'no-store' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   const res = await Promise.allSettled([ler(URL_AO_VIVO), ler(URL_DADOS)]);
