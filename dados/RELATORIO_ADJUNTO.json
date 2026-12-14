@@ -1,11 +1,11 @@
 {
- "geradoEm": "2026-12-14T02:07:43.652Z",
+ "geradoEm": "2026-12-14T02:27:20.152Z",
  "periodo": {
   "inicio": "2026-12-12",
   "fim": "2026-12-13"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 596,
+ "totalFinalizadas": 598,
  "totalEmAndamento": 7,
  "totalPendentes": 7,
  "ocorrencias": [
@@ -8273,7 +8273,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "975443",
@@ -8431,6 +8431,20 @@
    "situacao": "em andamento"
   },
   {
+   "oc": "975461",
+   "data": "2026-12-13",
+   "hora": "22:30",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
+   "bairro": "RS 357",
+   "local": "RS 357",
+   "viaturas": [
+    "ABT-7991"
+   ],
+   "obm": "4º BBM / 2ª CIA / 2º PEL / 1º GR / CAÇAPAVA DO SUL",
+   "pelotao": "CAÇAPAVA DO SUL",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "975462",
    "data": "2026-12-13",
    "hora": "22:38",
@@ -8456,7 +8470,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "975466",
@@ -8471,6 +8485,20 @@
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
    "situacao": "em andamento"
+  },
+  {
+   "oc": "975468",
+   "data": "2026-12-13",
+   "hora": "23:10",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "CRISTAL",
+   "local": "DONA CRISTINA",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
   }
  ]
 }
