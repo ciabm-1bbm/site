@@ -6,7 +6,7 @@
   var raiz = (document.currentScript && document.currentScript.src || '').replace(/auth\.js.*$/, '');
   var a = null;
   try { a = JSON.parse(localStorage.getItem(CHAVE) || 'null'); } catch (e) {}
-  var ok = a && a.ok === 'ebe97999c2d2' && /^\d{7}$/.test(a.id) && a.exp > Date.now();
+  var ok = a && a.ok === 'ebe97999c2d2-v2' && /^\d{7}$/.test(a.id) && a.exp > Date.now();
   if (!ok) {
     document.documentElement.style.display = 'none';
     location.replace(raiz + 'login.html?volta=' + encodeURIComponent(location.pathname + location.search + location.hash));
