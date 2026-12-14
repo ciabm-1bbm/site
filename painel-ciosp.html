@@ -58,7 +58,7 @@ body{font-family:'Inter',sans-serif;color:var(--txt)}
 }
 #palco::before{
   content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:url('https://github.com/ciabm-1bbm/site2027/blob/main/images/brasao_1BBM_PARA_site.png?raw=true') center/620px no-repeat;
+  background:url('https://github.com/ciabm-1bbm/site/blob/main/images/brasao_1BBM_PARA_site.png?raw=true') center/620px no-repeat;
   opacity:.05;filter:grayscale(100%);
 }
 #palco > *{position:relative;z-index:1}
@@ -566,7 +566,7 @@ footer .velha{color:var(--ouro)}
 <div id="viewport"><div id="palco">
 
   <header>
-    <img src="https://github.com/ciabm-1bbm/site2027/blob/main/images/brasao_1BBM_PARA_site.png?raw=true" alt="">
+    <img src="https://github.com/ciabm-1bbm/site/blob/main/images/brasao_1BBM_PARA_site.png?raw=true" alt="">
     <div class="titulo">
       <h1>PAINEL INTEGRADO DE GESTÃO OPERACIONAL · <b>1º BBM / POA</b></h1>
       <p>Panorama operacional do dia</p>
@@ -697,15 +697,15 @@ const CONFIG = {
   // Desde dez/2026 o oc.php exige login; o coletor monitor-aodc.js (repositório
   // guarnicao) lê a página a cada ~30 s e publica este JSON no branch "ao-vivo".
   // Lido pelo raw.githubusercontent.com para não depender do GitHub Pages.
-  espelhoOcorrencias: "https://raw.githubusercontent.com/ciabm-1bbm/site2027/ao-vivo/dados/AODC_ATIVAS.json",
+  espelhoOcorrencias: "https://raw.githubusercontent.com/ciabm-1bbm/site/ao-vivo/dados/AODC_ATIVAS.json",
 
   // Consolidado mensal de ocorrências — mesmo repositório da página de estatísticas
-  repoDados: "https://raw.githubusercontent.com/ciabm-1bbm/site2027/main",
+  repoDados: "https://raw.githubusercontent.com/ciabm-1bbm/site/main",
   // Exportação CSV do E193 › Relatórios › Mapa › Calor BBM, filtrada no 1º BBM,
   // do dia 1 até hoje. É a fonte preferida: já vem filtrada e alcança o dia.
   arquivoMesAtual: "dados/PAINEL_MES_ATUAL.csv",
   // Coletor contínuo (a cada 10 min); o arquivo do main fica de reserva.
-  mesAoVivo: "https://raw.githubusercontent.com/ciabm-1bbm/site2027/ao-vivo-adjunto/dados/PAINEL_MES_ATUAL.csv",
+  mesAoVivo: "https://raw.githubusercontent.com/ciabm-1bbm/site/ao-vivo-adjunto/dados/PAINEL_MES_ATUAL.csv",
 
   // Pasta com os 3x4. Nome do arquivo = ID funcional (7 dígitos) + .jpg
   // Pasta das fotos 3x4. O painel tenta dois nomes de arquivo, nesta ordem:
@@ -713,7 +713,7 @@ const CONFIG = {
   //   2) idfuncional.jpg                (ex.: 2822130.jpg)
   // Assim vale o nome que for mais prático de organizar, e a matrícula
   // sozinha continua funcionando como rede de segurança.
-  urlFotos: "https://raw.githubusercontent.com/ciabm-1bbm/site2027/main/images/fotos-ciosp/",
+  urlFotos: "https://raw.githubusercontent.com/ciabm-1bbm/site/main/images/fotos-ciosp/",
   // Fotos enviadas pelo próprio militar (foto-3x4.html) ficam no Drive da CIA;
   // a planilha devolve { Id Funcional: id do arquivo }. Vale mais que a pasta acima.
   apiFotos: "https://script.google.com/macros/s/AKfycbxb0W3yHmoSMO81a43A3SEKhqOyBMftCoNg6vRgheysXcor9x44e7P5x7CoZiUrqam7NQ/exec?action=foto_mapa",
@@ -1306,7 +1306,7 @@ function tagFoto(m){
 }
 
 async function buscarPendentesRel(){
-  const urls = ["https://raw.githubusercontent.com/ciabm-1bbm/site2027/ao-vivo-adjunto/dados/RELATORIO_ADJUNTO.json", "dados/RELATORIO_ADJUNTO.json"];
+  const urls = ["https://raw.githubusercontent.com/ciabm-1bbm/site/ao-vivo-adjunto/dados/RELATORIO_ADJUNTO.json", "dados/RELATORIO_ADJUNTO.json"];
   let melhor = null;
   for (const u of urls){
     try {
