@@ -102,8 +102,8 @@ footer.cred b{color:var(--gold)}
 .pd .alt td.k{width:46mm;font-weight:bold;padding-left:6mm}
 .pd .ass{width:100%;border-collapse:collapse;margin-top:10mm}
 .pd .fim{page-break-inside:avoid;break-inside:avoid}
-.pd .ass td{width:33%;text-align:center;vertical-align:top;padding:0 2mm;font-size:10.5pt}
-.pd .ass .linha{border-top:1px solid #000;padding-top:1.2mm;margin:0 2mm}
+.pd .ass td{width:100%;text-align:center;vertical-align:top;padding:0 2mm;font-size:10.5pt}
+.pd .ass .linha{border-top:1px solid #000;padding-top:1.2mm;margin:0 45mm}
 .pd .ass small{font-size:9pt}
 .pd p.ln{margin:2.2mm 0 .8mm}
 .pd .rod{margin-top:3mm;border-top:1px solid #777;padding-top:1.5mm;font-size:8.5pt;color:#444;text-align:center}
@@ -485,8 +485,6 @@ function desenhar(){
   <p class="rec">Eu, ${esc(adj)}${x.idFuncional ? `, Id. Funcional ${esc(x.idFuncional)}` : ''}, efetuei o serviço de Adjunto ao Oficial de Serviço e passei todas as alterações e ordens em vigor ao ${esc(x.recebeu || '________________________')}.</p>
   <table class="ass"><tr>
     <td><div class="linha">${esc(adj)}<br><small>Adjunto ao Oficial de Serviço${x.idFuncional ? '<br>Id. Funcional ' + esc(x.idFuncional) : ''}</small></div></td>
-    <td><div class="linha">${esc(x.recebeu || ' ')}<br><small>Adjunto que recebeu o serviço</small></div></td>
-    <td><div class="linha">Visto: ${esc(x.oficial || ' ')}<br><small>Oficial Coordenador Operacional</small></div></td>
   </tr></table></div>
   <div class="rod">Documento gerado pelo Sistema da CIA – 1º BBM · dados da escala do E193 · ${esc(br(new Date()))}</div>`;
   $('#prevInfo').textContent = 'Parte nº ' + x.numero;
