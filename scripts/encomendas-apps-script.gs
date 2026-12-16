@@ -443,7 +443,7 @@ function abaFotos_() {
       .setFontWeight('bold').setBackground('#0b1a33').setFontColor('#d4a537');
     sh.setFrozenRows(1);
     sh.getRange('D:D').setNumberFormat('dd/MM/yyyy HH:mm');
-    sh.getRange('F2:F').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['SIM', 'NÃO']).build());
+    sh.getRange('F2:F').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['SIM', 'NÃO', 'TRANSFERIDO']).build());
     sh.setColumnWidths(1, CAB_FOTOS.length, 160);
   }
   return sh;
@@ -486,7 +486,7 @@ function fotoMapa_() {
   const n = sh.getLastRow() - 1;
   const fotos = {};
   if (n > 0) sh.getRange(2, 1, n, CAB_FOTOS.length).getValues().forEach(r => {
-    if (r[0] && r[6] && String(r[5]).toUpperCase() !== 'NÃO') fotos[String(r[0])] = String(r[6]);
+    if (r[0] && r[6] && !['NÃO', 'TRANSFERIDO'].includes(String(r[5]).toUpperCase())) fotos[String(r[0])] = String(r[6]);
   });
   return { ok: true, fotoApi: true, fotos };
 }
@@ -700,4 +700,63 @@ function trancarDrive2() {
   if (acabou) props.deleteProperty('trancar_token');
   else { props.setProperty('trancar_token', token); ScriptApp.newTrigger('trancarDrive2').timeBased().after(60000).create(); }
   Logger.log((acabou ? 'CONCLUÍDO. ' : 'Parcial, continua em 1 min. ') + 'Links removidos: ' + n + ' · herdados (somem quando a pasta-mãe for trancada): ' + herdados + ' · erros: ' + erros);
+}
+
+
+/* ======================================================================
+   TRANSFERIDOS — quem sai da aba "TOTAL 1º BBM" da planilha do efetivo
+   tem a foto movida para "Fotos 3x4 - 1º BBM / TRANSFERIDOS DO 1º BBM" e
+   fica marcado como TRANSFERIDO na aba Fotos 3x4 (sai do painel). Se voltar
+   para a TOTAL, a foto volta para a pasta principal com Publicar = SIM.
+   Rode organizarFotosTransferidos() uma vez e depois agendarTransferidos()
+   para rodar sozinho todo dia às 6h.
+   ====================================================================== */
+const PASTA_TRANSFERIDOS = '1H9xlKdRr6Ki2mKomvLH2rSBJsYDlr46A';
+// Apoio de outras OBMs que aparece na escala do 1º BBM: não mexer.
+const FOTOS_APOIO = ['3698777', '3736466', '4914562', '4982401'];
+
+function idsEfetivoAtual_() {
+  const ss = SpreadsheetApp.openById(PLANILHA_EFETIVO);
+  const sh = ss.getSheets().filter(s => /TOTAL/i.test(s.getName()) && /BBM/i.test(s.getName()))[0];
+  const v = sh.getDataRange().getDisplayValues();
+  let h = -1;
+  for (let i = 0; i < Math.min(v.length, 15); i++) if (v[i].some(x => /^ID FUNC/i.test(String(x).trim()))) { h = i; break; }
+  const c = v[h].findIndex(x => /^ID FUNC/i.test(String(x).trim()));
+  const ids = new Set();
+  for (let i = h + 1; i < v.length; i++) { const id = String(v[i][c] || '').replace(/\D/g, ''); if (id.length === 7) ids.add(id); }
+  return ids;
+}
+
+function organizarFotosTransferidos() {
+  const efetivo = idsEfetivoAtual_();
+  if (efetivo.size < 100) throw new Error('Aba TOTAL com poucos Ids (' + efetivo.size + '): nada foi movido por segurança.');
+  const principal = pastaFotos_(), transf = DriveApp.getFolderById(PASTA_TRANSFERIDOS);
+  const sh = abaFotos_(), n = sh.getLastRow() - 1;
+  if (n < 1) return;
+  sh.getRange('F2:F').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['SIM', 'NÃO', 'TRANSFERIDO']).build());
+  const rows = sh.getRange(2, 1, n, CAB_FOTOS.length).getValues();
+  let saiu = 0, voltou = 0;
+  rows.forEach((r, i) => {
+    const id = String(r[0]).replace(/\D/g, ''), arq = String(r[6] || '');
+    if (!id || !arq || FOTOS_APOIO.includes(id)) return;
+    const pub = String(r[5]).toUpperCase();
+    try {
+      if (!efetivo.has(id) && pub !== 'TRANSFERIDO') {
+        DriveApp.getFileById(arq).moveTo(transf);
+        sh.getRange(i + 2, 6).setValue('TRANSFERIDO'); saiu++;
+        Logger.log('Transferido: ' + r[1] + ' (' + id + ')');
+      } else if (efetivo.has(id) && pub === 'TRANSFERIDO') {
+        DriveApp.getFileById(arq).moveTo(principal);
+        sh.getRange(i + 2, 6).setValue('SIM'); voltou++;
+        Logger.log('Voltou ao efetivo: ' + r[1] + ' (' + id + ')');
+      }
+    } catch (e) { Logger.log('Falhou ' + r[1] + ': ' + e.message); }
+  });
+  Logger.log('Concluído. Movidos para TRANSFERIDOS: ' + saiu + ' · voltaram: ' + voltou);
+}
+
+function agendarTransferidos() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'organizarFotosTransferidos').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('organizarFotosTransferidos').timeBased().everyDays(1).atHour(6).create();
+  Logger.log('Agendado: todo dia às 6h.');
 }
