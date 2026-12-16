@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-16T18:14:49.939Z",
+ "geradoEm": "2026-12-16T20:16:24.688Z",
  "periodo": {
   "inicio": "2026-12-15",
   "fim": "2026-12-16"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 33,
- "totalEmAndamento": 11,
- "totalPendentes": 10,
+ "totalFinalizadas": 34,
+ "totalEmAndamento": 14,
+ "totalPendentes": 14,
  "ocorrencias": [
   {
    "oc": "976506",
@@ -581,7 +581,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977142",
@@ -595,21 +595,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "em andamento"
-  },
-  {
-   "oc": "977147",
-   "data": "2026-12-16",
-   "hora": "14:52",
-   "tipo": "DIVERSOS",
-   "bairro": "PARTENON",
-   "local": "",
-   "viaturas": [
-    "ABTS-866"
-   ],
-   "obm": "TERRESTRE",
-   "pelotao": "TERRESTRE",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "977153",
@@ -623,6 +609,77 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977168",
+   "data": "2026-12-16",
+   "hora": "15:28",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "ESPIRITO",
+   "local": "RUA CUSTÓDIO JOSÉ DE MELO",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977187",
+   "data": "2026-12-16",
+   "hora": "16:08",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "CENTRO",
+   "local": "RUA SIQUEIRA CAMPOS",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977199",
+   "data": "2026-12-16",
+   "hora": "16:38",
+   "tipo": "INCÊNDIO",
+   "bairro": "CRISTAL",
+   "local": "RUA FLÓRIDA",
+   "viaturas": [
+    "ABT-0594",
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "977207",
+   "data": "2026-12-16",
+   "hora": "16:55",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "SARANDI",
+   "local": "AV ASSIS BRASIL",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "977211",
+   "data": "2026-12-16",
+   "hora": "17:06",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "RESTINGA",
+   "local": "RUA CASABLANCA",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
    "situacao": "em andamento"
   }
  ]
