@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-17T17:12:37.441Z",
+ "geradoEm": "2026-12-17T19:14:50.555Z",
  "periodo": {
   "inicio": "2026-12-16",
   "fim": "2026-12-17"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 52,
- "totalEmAndamento": 7,
- "totalPendentes": 7,
+ "totalFinalizadas": 55,
+ "totalEmAndamento": 8,
+ "totalPendentes": 8,
  "ocorrencias": [
   {
    "oc": "976940",
@@ -697,7 +697,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977469",
@@ -739,7 +739,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977489",
@@ -781,7 +781,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "977532",
@@ -796,7 +796,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977540",
@@ -839,6 +839,62 @@
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
    "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977626",
+   "data": "2026-12-17",
+   "hora": "14:26",
+   "tipo": "AUXÍLIOS/APOIOS",
+   "bairro": "PETRÓPOLIS",
+   "local": "AVENIDA: PROTASIO ALVES",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977641",
+   "data": "2026-12-17",
+   "hora": "14:49",
+   "tipo": "INCÊNDIO",
+   "bairro": "RESTINGA",
+   "local": "RUA ALBERTO HOFFMANN",
+   "viaturas": [
+    "ABT-1364"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977653",
+   "data": "2026-12-17",
+   "hora": "15:03",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "SARANDI",
+   "local": "AVENIDA:  ASSIS BRASIL",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977694",
+   "data": "2026-12-17",
+   "hora": "15:52",
+   "tipo": "INCÊNDIO",
+   "bairro": "RESTINGA",
+   "local": "ESTRADA CHACARA DO BANCO",
+   "viaturas": [
+    "ABT-1364"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "em andamento"
   }
  ]
 }
