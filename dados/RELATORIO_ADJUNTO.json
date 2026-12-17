@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-17T19:14:50.555Z",
+ "geradoEm": "2026-12-17T22:59:23.845Z",
  "periodo": {
   "inicio": "2026-12-16",
   "fim": "2026-12-17"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 55,
- "totalEmAndamento": 8,
- "totalPendentes": 8,
+ "totalFinalizadas": 57,
+ "totalEmAndamento": 13,
+ "totalPendentes": 13,
  "ocorrencias": [
   {
    "oc": "976940",
@@ -824,7 +824,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "977591",
@@ -866,7 +866,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977653",
@@ -894,6 +894,104 @@
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "977726",
+   "data": "2026-12-17",
+   "hora": "16:35",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "PETRÓPOLIS",
+   "local": "AVENIDA DOUTOR NILO PEÇANHA",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977740",
+   "data": "2026-12-17",
+   "hora": "17:06",
+   "tipo": "PRODUTOS PERIGOSOS",
+   "bairro": "SANTA CECÍLIA",
+   "local": "RUA DONA EUGENIA",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977754",
+   "data": "2026-12-17",
+   "hora": "17:26",
+   "tipo": "INCÊNDIO",
+   "bairro": "CAMAQUÃ",
+   "local": "ALAMADA SETE",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977761",
+   "data": "2026-12-17",
+   "hora": "17:49",
+   "tipo": "SINISTRO DE TRÂNSITO",
+   "bairro": "VILA NOVA",
+   "local": "AVENIDA: JOÃO SALOMONI",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977793",
+   "data": "2026-12-17",
+   "hora": "18:57",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "CENTRO",
+   "local": "PRAÇA DOM FELICIANO",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "977805",
+   "data": "2026-12-17",
+   "hora": "19:17",
+   "tipo": "INCÊNDIO",
+   "bairro": "JARDIM PROTÁSIO ALVES",
+   "local": "R. PRIMAVERA",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "977817",
+   "data": "2026-12-17",
+   "hora": "19:45",
+   "tipo": "PRODUTOS PERIGOSOS",
+   "bairro": "CENTRO HISTÓRICO",
+   "local": "R. RIACHUELO",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
    "situacao": "em andamento"
   }
  ]
