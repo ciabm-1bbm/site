@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-16T20:16:24.688Z",
+ "geradoEm": "2026-12-17T00:31:49.212Z",
  "periodo": {
   "inicio": "2026-12-15",
   "fim": "2026-12-16"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 34,
- "totalEmAndamento": 14,
- "totalPendentes": 14,
+ "totalFinalizadas": 40,
+ "totalEmAndamento": 20,
+ "totalPendentes": 20,
  "ocorrencias": [
   {
    "oc": "976506",
@@ -455,7 +455,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977004",
@@ -483,7 +483,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977015",
@@ -511,7 +511,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977039",
@@ -623,7 +623,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977187",
@@ -652,7 +652,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "977207",
@@ -666,13 +666,13 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "977211",
    "data": "2026-12-16",
    "hora": "17:06",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
    "bairro": "RESTINGA",
    "local": "RUA CASABLANCA",
    "viaturas": [
@@ -680,6 +680,174 @@
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "977241",
+   "data": "2026-12-16",
+   "hora": "18:08",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "FARRAPOS",
+   "local": "RUA SELMA DE OLIVEIRA",
+   "viaturas": [
+    "ABT-1364"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977242",
+   "data": "2026-12-16",
+   "hora": "18:10",
+   "tipo": "INCÊNDIO",
+   "bairro": "RESTINGA",
+   "local": "RUA JACQUES YVES COSTEAU",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977243",
+   "data": "2026-12-16",
+   "hora": "18:12",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "PETRÓPOLIS",
+   "local": "RUA CURUVELO",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977253",
+   "data": "2026-12-16",
+   "hora": "18:45",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "RESTINGA",
+   "local": "CASABLANCA",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977269",
+   "data": "2026-12-16",
+   "hora": "19:20",
+   "tipo": "SINISTRO DE TRÂNSITO",
+   "bairro": "NONOAI",
+   "local": "AV. NONOAI",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977282",
+   "data": "2026-12-16",
+   "hora": "19:35",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "GUARUJÁ",
+   "local": "R. JACIPUIA",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977301",
+   "data": "2026-12-16",
+   "hora": "20:14",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "JARDIM CARVALHO",
+   "local": "AV. SARGENTO MANOEL RAYMUNDO SOARES",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977307",
+   "data": "2026-12-16",
+   "hora": "20:19",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "TERESÓPOLIS",
+   "local": "AV. BELÉM",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977317",
+   "data": "2026-12-16",
+   "hora": "20:29",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
+   "bairro": "CENTRO",
+   "local": "VOLUNTÁRIOS DA PÁTRIA",
+   "viaturas": [
+    "COBOM-DCCI"
+   ],
+   "obm": "1º BBM / COBOM-DCCI",
+   "pelotao": "COBOM-DCCI",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "977320",
+   "data": "2026-12-16",
+   "hora": "20:34",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "SANTA TEREZA",
+   "local": "RUA JACOB ISAKE ZYLBERSZTEJN",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "977338",
+   "data": "2026-12-16",
+   "hora": "21:00",
+   "tipo": "AUXÍLIOS/APOIOS",
+   "bairro": "MENINO DEUS",
+   "local": "AV. ÉRICO VERÍSSIMO",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977350",
+   "data": "2026-12-16",
+   "hora": "21:20",
+   "tipo": "SINISTRO DE TRÂNSITO",
+   "bairro": "CENTRO",
+   "local": "R. DR. FLORES",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
    "situacao": "em andamento"
   }
  ]
