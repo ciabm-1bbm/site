@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-17T13:40:04.755Z",
+ "geradoEm": "2026-12-17T17:12:37.441Z",
  "periodo": {
   "inicio": "2026-12-16",
   "fim": "2026-12-17"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 48,
- "totalEmAndamento": 6,
- "totalPendentes": 6,
+ "totalFinalizadas": 52,
+ "totalEmAndamento": 7,
+ "totalPendentes": 7,
  "ocorrencias": [
   {
    "oc": "976940",
@@ -711,7 +711,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977476",
@@ -725,7 +725,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "977483",
@@ -739,7 +739,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "977489",
@@ -753,7 +753,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "977493",
@@ -767,7 +767,78 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977531",
+   "data": "2026-12-17",
+   "hora": "10:47",
+   "tipo": "INCÊNDIO",
+   "bairro": "SARANDI",
+   "local": "AVENIDA ASSIS BRASIL",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
    "situacao": "em andamento"
+  },
+  {
+   "oc": "977532",
+   "data": "2026-12-17",
+   "hora": "10:48",
+   "tipo": "INCÊNDIO",
+   "bairro": "FLORESTA",
+   "local": "RUA PERDIGÃO",
+   "viaturas": [
+    "ABT-0595",
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977540",
+   "data": "2026-12-17",
+   "hora": "11:00",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "FARRAPOS",
+   "local": "RUA: SELMA DE OLIVEIRA",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "977577",
+   "data": "2026-12-17",
+   "hora": "12:36",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "RUA BERLIM",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "977591",
+   "data": "2026-12-17",
+   "hora": "13:29",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "JARDIM CARVALHO",
+   "local": "RUA 1",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
   }
  ]
 }
