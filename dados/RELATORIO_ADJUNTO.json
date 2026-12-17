@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-17T03:13:02.798Z",
+ "geradoEm": "2026-12-17T06:26:57.744Z",
  "periodo": {
   "inicio": "2026-12-16",
   "fim": "2026-12-17"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 23,
- "totalEmAndamento": 18,
- "totalPendentes": 18,
+ "totalFinalizadas": 25,
+ "totalEmAndamento": 19,
+ "totalPendentes": 19,
  "ocorrencias": [
   {
    "oc": "976940",
@@ -372,7 +372,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977242",
@@ -554,7 +554,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977376",
@@ -583,6 +583,48 @@
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
    "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977399",
+   "data": "2026-12-17",
+   "hora": "00:59",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "TERESÓPOLIS",
+   "local": "R. COSTA LIMA",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977407",
+   "data": "2026-12-17",
+   "hora": "01:58",
+   "tipo": "SINISTRO DE TRÂNSITO",
+   "bairro": "BELA VISTA",
+   "local": "AV. CEL. LUCAS DE OLIVEIRA",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977411",
+   "data": "2026-12-17",
+   "hora": "03:01",
+   "tipo": "SINISTRO DE TRÂNSITO",
+   "bairro": "CAVALHADA",
+   "local": "AV. CAVALHADA",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
   }
  ]
 }
