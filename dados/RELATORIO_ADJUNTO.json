@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-18T16:27:59.606Z",
+ "geradoEm": "2026-12-18T16:44:51.155Z",
  "periodo": {
   "inicio": "2026-12-17",
   "fim": "2026-12-18"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 33,
- "totalEmAndamento": 10,
- "totalPendentes": 10,
+ "totalFinalizadas": 35,
+ "totalEmAndamento": 9,
+ "totalPendentes": 9,
  "ocorrencias": [
   {
    "oc": "977399",
@@ -294,6 +294,20 @@
    "situacao": "finalizada"
   },
   {
+   "oc": "977653",
+   "data": "2026-12-17",
+   "hora": "15:03",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "SARANDI",
+   "local": "AVENIDA: ASSIS BRASIL",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
    "oc": "977694",
    "data": "2026-12-17",
    "hora": "15:52",
@@ -319,7 +333,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977740",
