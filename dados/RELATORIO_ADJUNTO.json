@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-17T22:59:23.845Z",
+ "geradoEm": "2026-12-18T02:12:16.276Z",
  "periodo": {
   "inicio": "2026-12-16",
   "fim": "2026-12-17"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 57,
- "totalEmAndamento": 13,
- "totalPendentes": 13,
+ "totalFinalizadas": 66,
+ "totalEmAndamento": 11,
+ "totalPendentes": 11,
  "ocorrencias": [
   {
    "oc": "976940",
@@ -838,7 +838,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977626",
@@ -922,7 +922,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977754",
@@ -936,7 +936,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977761",
@@ -964,7 +964,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "977805",
@@ -978,7 +978,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "977817",
@@ -992,7 +992,105 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "977849",
+   "data": "2026-12-17",
+   "hora": "20:31",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "JARDIM CARVALHO",
+   "local": "R. 1",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "977856",
+   "data": "2026-12-17",
+   "hora": "20:38",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "VILA IPIRANGA",
+   "local": "R. ALBERTO SILVA",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977858",
+   "data": "2026-12-17",
+   "hora": "20:39",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "PRAIA DE BELAS",
+   "local": "R. AURELIANO DE FIGUEIREDO PINTO",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "977865",
+   "data": "2026-12-17",
+   "hora": "20:46",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "MORRO SANTANA",
+   "local": "R. ALBERT ROBERTS JUNIOR",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "977866",
+   "data": "2026-12-17",
+   "hora": "20:48",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "PETRÓPOLIS",
+   "local": "AVENIDA DOUTOR NILO PEÇANHA",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "977876",
+   "data": "2026-12-17",
+   "hora": "21:22",
+   "tipo": "INCÊNDIO",
+   "bairro": "SANTA MARIA GORETTI",
+   "local": "AV. RIO SÃO GONÇALO",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "977882",
+   "data": "2026-12-17",
+   "hora": "21:39",
+   "tipo": "AUXÍLIOS/APOIOS",
+   "bairro": "RUBEM BERTA",
+   "local": "R. ME. CLARA",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
   }
  ]
 }
