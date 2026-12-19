@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-19T13:30:56.537Z",
+ "geradoEm": "2026-12-19T15:51:32.737Z",
  "periodo": {
   "inicio": "2026-12-18",
   "fim": "2026-12-19"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 40,
- "totalEmAndamento": 10,
- "totalPendentes": 10,
+ "totalFinalizadas": 43,
+ "totalEmAndamento": 14,
+ "totalPendentes": 14,
  "ocorrencias": [
   {
    "oc": "977916",
@@ -624,7 +624,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978479",
@@ -638,7 +638,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "978481",
@@ -667,7 +667,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "978491",
@@ -695,7 +695,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "978514",
@@ -709,6 +709,104 @@
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978525",
+   "data": "2026-12-19",
+   "hora": "10:42",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "NONOAI",
+   "local": "COSTA LIMA",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "978529",
+   "data": "2026-12-19",
+   "hora": "10:52",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "BOM FIM",
+   "local": "AV. CAUDURO",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978533",
+   "data": "2026-12-19",
+   "hora": "11:00",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "BELÉM VELHO",
+   "local": "ESTR. ANTÔNIO BORGES",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978546",
+   "data": "2026-12-19",
+   "hora": "11:28",
+   "tipo": "INCÊNDIO",
+   "bairro": "CRISTO REDENTOR",
+   "local": "ADÃO BAINO",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978550",
+   "data": "2026-12-19",
+   "hora": "11:41",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "RESTINGA",
+   "local": "R. DR. ARNO HORN",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978558",
+   "data": "2026-12-19",
+   "hora": "12:05",
+   "tipo": "SINISTRO DE TRÂNSITO",
+   "bairro": "VILA NOVA",
+   "local": "ESTR. CRISTIANO KRAEMER",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978567",
+   "data": "2026-12-19",
+   "hora": "12:44",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "VILA NOVA",
+   "local": "ESTR. JOÃO PASSUELO",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
    "situacao": "em andamento"
   }
  ]
