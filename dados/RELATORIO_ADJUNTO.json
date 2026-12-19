@@ -1,11 +1,11 @@
 {
- "geradoEm": "2026-12-18T20:46:00.135Z",
+ "geradoEm": "2026-12-19T00:50:54.800Z",
  "periodo": {
   "inicio": "2026-12-17",
   "fim": "2026-12-18"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 35,
+ "totalFinalizadas": 42,
  "totalEmAndamento": 18,
  "totalPendentes": 18,
  "ocorrencias": [
@@ -487,7 +487,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977876",
@@ -507,7 +507,7 @@
    "oc": "977882",
    "data": "2026-12-17",
    "hora": "21:39",
-   "tipo": "AUXÍLIOS/APOIOS",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
    "bairro": "RUBEM BERTA",
    "local": "R. ME. CLARA",
    "viaturas": [
@@ -515,7 +515,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "977916",
@@ -613,7 +613,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978046",
@@ -711,7 +711,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978156",
@@ -739,20 +739,118 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "978206",
    "data": "2026-12-18",
    "hora": "17:35",
-   "tipo": "SINISTRO DE TRÂNSITO",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
    "bairro": "GLORIA",
-   "local": "AVENIDA:  PROFESSOR OSCAR PEREIRA",
+   "local": "AVENIDA: PROFESSOR OSCAR PEREIRA",
    "viaturas": [
     "ABT-0594"
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "978262",
+   "data": "2026-12-18",
+   "hora": "19:18",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "FLORESTA",
+   "local": "AV CRISTÓVÃO COLOMBO",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978266",
+   "data": "2026-12-18",
+   "hora": "19:21",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "IPANEMA",
+   "local": "DOUTOR JOAO PALOMBINI",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978291",
+   "data": "2026-12-18",
+   "hora": "20:04",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
+   "bairro": "CENTRO",
+   "local": "VOLUNTÁRIOS DA PÁTRIA",
+   "viaturas": [
+    "COBOM-DCCI"
+   ],
+   "obm": "1º BBM / COBOM-DCCI",
+   "pelotao": "COBOM-DCCI",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "978320",
+   "data": "2026-12-18",
+   "hora": "20:44",
+   "tipo": "INCÊNDIO",
+   "bairro": "ARQUIPÉLAGO",
+   "local": "BR 116",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "978330",
+   "data": "2026-12-18",
+   "hora": "21:07",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
+   "bairro": "CENTRO",
+   "local": "VOLUNTÁRIOS DA PÁTRIA",
+   "viaturas": [
+    "COBOM-DCCI"
+   ],
+   "obm": "1º BBM / COBOM-DCCI",
+   "pelotao": "COBOM-DCCI",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "978331",
+   "data": "2026-12-18",
+   "hora": "21:10",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "MÁRIO QUINTANA",
+   "local": "R. CARMINE SEVERINO,",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "978333",
+   "data": "2026-12-18",
+   "hora": "21:13",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "MORRO SANTANA",
+   "local": "RUA NEY DA GAMA AHRENDS",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
    "situacao": "em andamento"
   }
  ]
