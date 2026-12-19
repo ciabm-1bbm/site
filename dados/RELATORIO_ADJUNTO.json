@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-19T15:51:32.737Z",
+ "geradoEm": "2026-12-19T17:49:21.732Z",
  "periodo": {
   "inicio": "2026-12-18",
   "fim": "2026-12-19"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 43,
- "totalEmAndamento": 14,
- "totalPendentes": 14,
+ "totalFinalizadas": 44,
+ "totalEmAndamento": 15,
+ "totalPendentes": 15,
  "ocorrencias": [
   {
    "oc": "977916",
@@ -582,7 +582,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978461",
@@ -681,7 +681,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "978509",
@@ -807,6 +807,34 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "978592",
+   "data": "2026-12-19",
+   "hora": "14:00",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "MONT SERRAT",
+   "local": "R. DR. FREIRE ALEMÃO",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "978594",
+   "data": "2026-12-19",
+   "hora": "14:07",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "LAMI",
+   "local": "R. LUIZ CORRÊA DA SILVA",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
    "situacao": "em andamento"
   }
  ]
