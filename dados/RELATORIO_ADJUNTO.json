@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-19T00:50:54.800Z",
+ "geradoEm": "2026-12-19T02:00:58.752Z",
  "periodo": {
   "inicio": "2026-12-17",
   "fim": "2026-12-18"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 42,
- "totalEmAndamento": 18,
- "totalPendentes": 18,
+ "totalFinalizadas": 43,
+ "totalEmAndamento": 23,
+ "totalPendentes": 23,
  "ocorrencias": [
   {
    "oc": "977399",
@@ -809,7 +809,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "978330",
@@ -837,7 +837,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "978333",
@@ -851,6 +851,90 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978353",
+   "data": "2026-12-18",
+   "hora": "21:43",
+   "tipo": "INCÊNDIO",
+   "bairro": "VILA JARDIM",
+   "local": "AV PRAZERES",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978364",
+   "data": "2026-12-18",
+   "hora": "22:02",
+   "tipo": "SINISTRO DE TRÂNSITO",
+   "bairro": "SANTO ANTÔNIO",
+   "local": "RUA TEIXEIRA DE FREITAS",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978365",
+   "data": "2026-12-18",
+   "hora": "22:04",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "MEDIANEIRA",
+   "local": "RUA CAIEIRA",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "978376",
+   "data": "2026-12-18",
+   "hora": "22:29",
+   "tipo": "INCÊNDIO",
+   "bairro": "CIDADE BAIXA",
+   "local": "R. DA REPÚBLICA",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978384",
+   "data": "2026-12-18",
+   "hora": "22:55",
+   "tipo": "DIVERSOS",
+   "bairro": "RESTINGA",
+   "local": "RUA BEIRA MATO",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978385",
+   "data": "2026-12-18",
+   "hora": "22:57",
+   "tipo": "INCÊNDIO",
+   "bairro": "RESTINGA",
+   "local": "AV. EDGAR PÍRES DE CASTRO",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
    "situacao": "em andamento"
   }
  ]
