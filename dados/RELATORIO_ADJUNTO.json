@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-19T06:49:00.150Z",
+ "geradoEm": "2026-12-19T13:30:56.537Z",
  "periodo": {
   "inicio": "2026-12-18",
   "fim": "2026-12-19"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 26,
- "totalEmAndamento": 11,
- "totalPendentes": 11,
+ "totalFinalizadas": 40,
+ "totalEmAndamento": 10,
+ "totalPendentes": 10,
  "ocorrencias": [
   {
    "oc": "977916",
@@ -133,21 +133,21 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978075",
    "data": "2026-12-18",
    "hora": "13:57",
    "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "LOMBA DO PINHEIRO",
-   "local": "ESTRADA DO RINCAO",
+   "bairro": "RESTINGA",
+   "local": "DO RINCÃO",
    "viaturas": [
     "ABT-1364"
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978078",
@@ -273,7 +273,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978291",
@@ -301,7 +301,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978330",
@@ -405,29 +405,29 @@
    "oc": "978384",
    "data": "2026-12-18",
    "hora": "22:55",
-   "tipo": "DIVERSOS",
-   "bairro": "RESTINGA",
-   "local": "RUA BEIRA MATO",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "BEIRA MATO",
    "viaturas": [
     "ABT-0598"
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978385",
    "data": "2026-12-18",
    "hora": "22:57",
-   "tipo": "INCÊNDIO",
-   "bairro": "RESTINGA",
-   "local": "AV. EDGAR PÍRES DE CASTRO",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
+   "bairro": "HÍPICA",
+   "local": "AV. EDGAR PIRES DE CASTRO",
    "viaturas": [
     "ABT-0598"
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978396",
@@ -455,7 +455,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978416",
@@ -463,19 +463,19 @@
    "hora": "00:46",
    "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
    "bairro": "CRISTAL",
-   "local": "RUA BUTUI",
+   "local": "BUTUÍ",
    "viaturas": [
     "AR-1628"
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978426",
    "data": "2026-12-19",
    "hora": "01:59",
-   "tipo": "AUXÍLIOS/APOIOS",
+   "tipo": "AÇÕES PREVENTIVAS",
    "bairro": "FLORESTA",
    "local": "AV. CRISTÓVÃO COLOMBO",
    "viaturas": [
@@ -483,7 +483,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978431",
@@ -491,13 +491,13 @@
    "hora": "02:21",
    "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
    "bairro": "LOMBA DO PINHEIRO",
-   "local": "R. ORIXAS DE ODE E OTIM",
+   "local": "ARTHUR ALBERTO ZANELA",
    "viaturas": [
     "AR-1628"
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978435",
@@ -519,7 +519,191 @@
    "hora": "03:08",
    "tipo": "INCÊNDIO",
    "bairro": "RESTINGA",
-   "local": "AC. C",
+   "local": "AC C",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "978444",
+   "data": "2026-12-19",
+   "hora": "04:49",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "SANTANA",
+   "local": "RUA RAMIRO BARCELOS",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "978451",
+   "data": "2026-12-19",
+   "hora": "06:24",
+   "tipo": "INCÊNDIO",
+   "bairro": "VILA NOVA",
+   "local": "RUA MÁRIO SOBROZA",
+   "viaturas": [
+    "ABT-0594",
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "978455",
+   "data": "2026-12-19",
+   "hora": "07:38",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "VILA IPIRANGA",
+   "local": "DAS CARAVELAS",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "978460",
+   "data": "2026-12-19",
+   "hora": "08:10",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "PETRÓPOLIS",
+   "local": "AV. SOLEDADE",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978461",
+   "data": "2026-12-19",
+   "hora": "08:12",
+   "tipo": "AUXÍLIOS/APOIOS",
+   "bairro": "JARDIM CARVALHO",
+   "local": "COMENDADOR EDUARDO SECCO",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978463",
+   "data": "2026-12-19",
+   "hora": "08:17",
+   "tipo": "AUXÍLIOS/APOIOS",
+   "bairro": "RESTINGA",
+   "local": "R. CAROLINA",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978474",
+   "data": "2026-12-19",
+   "hora": "08:38",
+   "tipo": "INCÊNDIO",
+   "bairro": "PRAIA DE BELAS",
+   "local": "PRAIA DE BELAS",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978479",
+   "data": "2026-12-19",
+   "hora": "08:52",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "SANTO ANTÔNIO",
+   "local": "VOLTAIRE PIRES",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "978481",
+   "data": "2026-12-19",
+   "hora": "08:56",
+   "tipo": "AUXÍLIOS/APOIOS",
+   "bairro": "BELÉM VELHO",
+   "local": "PAULO RIBEIRO BITENCOURT",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978484",
+   "data": "2026-12-19",
+   "hora": "09:02",
+   "tipo": "INCÊNDIO",
+   "bairro": "BOM FIM",
+   "local": "AV. OSVALDO ARANHA",
+   "viaturas": [
+    "ABT-0595",
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "978491",
+   "data": "2026-12-19",
+   "hora": "09:24",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "SERRARIA",
+   "local": "R. CUSTODIO JOSE DE MELO",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "978509",
+   "data": "2026-12-19",
+   "hora": "10:09",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "LAMI",
+   "local": "R. MAURO VIÊIRA",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "978514",
+   "data": "2026-12-19",
+   "hora": "10:15",
+   "tipo": "AUXÍLIOS/APOIOS",
+   "bairro": "HÍPICA",
+   "local": "DARCY DE BASTOS GERMANN",
    "viaturas": [
     "ABT-0598"
    ],
