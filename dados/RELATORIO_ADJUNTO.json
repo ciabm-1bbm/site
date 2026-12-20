@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-20T13:40:30.855Z",
+ "geradoEm": "2026-12-20T16:05:25.836Z",
  "periodo": {
   "inicio": "2026-12-19",
   "fim": "2026-12-20"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 45,
- "totalEmAndamento": 8,
- "totalPendentes": 7,
+ "totalFinalizadas": 47,
+ "totalEmAndamento": 9,
+ "totalPendentes": 8,
  "ocorrencias": [
   {
    "oc": "978408",
@@ -589,7 +589,7 @@
    "oc": "978710",
    "data": "2026-12-19",
    "hora": "18:33",
-   "tipo": "DIVERSOS",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
    "bairro": "RESTINGA",
    "local": "JACQUES YVES COSTEAU",
    "viaturas": [
@@ -598,7 +598,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978770",
@@ -684,7 +684,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "978874",
@@ -738,7 +738,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "978921",
@@ -752,6 +752,48 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978940",
+   "data": "2026-12-20",
+   "hora": "11:06",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "RUA PEDRO ÁLVARES CABRAL",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "978949",
+   "data": "2026-12-20",
+   "hora": "11:37",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "ESPÍRITO SANTO",
+   "local": "AV. JUCA BATISTA",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "978965",
+   "data": "2026-12-20",
+   "hora": "12:49",
+   "tipo": "INCÊNDIO",
+   "bairro": "BOM JESUS",
+   "local": "RUA VINTE E OITO",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
    "situacao": "em andamento"
   }
  ]
