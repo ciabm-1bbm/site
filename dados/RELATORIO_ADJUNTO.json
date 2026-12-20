@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-20T06:56:27.891Z",
+ "geradoEm": "2026-12-20T13:40:30.855Z",
  "periodo": {
   "inicio": "2026-12-19",
   "fim": "2026-12-20"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 35,
- "totalEmAndamento": 11,
- "totalPendentes": 11,
+ "totalFinalizadas": 45,
+ "totalEmAndamento": 8,
+ "totalPendentes": 7,
  "ocorrencias": [
   {
    "oc": "978408",
@@ -154,7 +154,7 @@
    "oc": "978461",
    "data": "2026-12-19",
    "hora": "08:12",
-   "tipo": "AUXÍLIOS/APOIOS",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
    "bairro": "JARDIM CARVALHO",
    "local": "COMENDADOR EDUARDO SECCO",
    "viaturas": [
@@ -162,7 +162,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978463",
@@ -210,7 +210,7 @@
    "oc": "978481",
    "data": "2026-12-19",
    "hora": "08:56",
-   "tipo": "AUXÍLIOS/APOIOS",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
    "bairro": "BELÉM VELHO",
    "local": "PAULO RIBEIRO BITENCOURT",
    "viaturas": [
@@ -218,7 +218,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978484",
@@ -261,7 +261,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978514",
@@ -317,7 +317,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978546",
@@ -401,7 +401,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978619",
@@ -421,7 +421,7 @@
    "oc": "978637",
    "data": "2026-12-19",
    "hora": "16:13",
-   "tipo": "DIVERSOS",
+   "tipo": "AÇÕES PREVENTIVAS",
    "bairro": "BOM JESUS",
    "local": "R. PIO X",
    "viaturas": [
@@ -429,7 +429,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978648",
@@ -555,7 +555,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978703",
@@ -591,7 +591,7 @@
    "hora": "18:33",
    "tipo": "DIVERSOS",
    "bairro": "RESTINGA",
-   "local": "JOÃO ANTÔNIO DA SILVEIRA",
+   "local": "JACQUES YVES COSTEAU",
    "viaturas": [
     "ABT-1365",
     "AR-1628"
@@ -612,7 +612,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978773",
@@ -646,7 +646,7 @@
    "oc": "978843",
    "data": "2026-12-20",
    "hora": "02:47",
-   "tipo": "AUXÍLIOS/APOIOS",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
    "bairro": "RUBEM BERTA",
    "local": "AV. BERNARDINO S PASTORIZA",
    "viaturas": [
@@ -654,7 +654,105 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "978851",
+   "data": "2026-12-20",
+   "hora": "04:44",
+   "tipo": "INCÊNDIO",
+   "bairro": "BOM JESUS",
+   "local": "RUA TREZE",
+   "viaturas": [
+    "ABT-0594",
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "978870",
+   "data": "2026-12-20",
+   "hora": "07:53",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "JARDIM CARVALHO",
+   "local": "AV. UIRAPURU",
+   "viaturas": [
+    "ABT-0594",
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "978874",
+   "data": "2026-12-20",
+   "hora": "08:10",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "CENTRO HISTÓRICO",
+   "local": "",
+   "viaturas": [],
+   "obm": "",
+   "pelotao": "",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "978876",
+   "data": "2026-12-20",
+   "hora": "08:20",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "SARANDI",
+   "local": "RUA ZEFERINO DIAS",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
    "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978889",
+   "data": "2026-12-20",
+   "hora": "09:03",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "PARTENON",
+   "local": "RUA JOSÉ RODRIGUES SOBRAL",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "978908",
+   "data": "2026-12-20",
+   "hora": "09:45",
+   "tipo": "DIVERSOS",
+   "bairro": "BOM JESUS",
+   "local": "R. TREZE",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "978921",
+   "data": "2026-12-20",
+   "hora": "10:17",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "MENINO DEUS",
+   "local": "RUA VICENTE",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
   }
  ]
 }
