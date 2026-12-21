@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-21T02:00:24.446Z",
+ "geradoEm": "2026-12-21T02:29:58.768Z",
  "periodo": {
   "inicio": "2026-12-19",
   "fim": "2026-12-20"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 60,
- "totalEmAndamento": 28,
- "totalPendentes": 28,
+ "totalFinalizadas": 61,
+ "totalEmAndamento": 29,
+ "totalPendentes": 29,
  "ocorrencias": [
   {
    "oc": "978408",
@@ -853,7 +853,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "979004",
@@ -1231,7 +1231,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "979226",
@@ -1245,6 +1245,34 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979230",
+   "data": "2026-12-20",
+   "hora": "23:12",
+   "tipo": "INCÊNDIO",
+   "bairro": "PASSO DAREIA",
+   "local": "UMBU",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "979231",
+   "data": "2026-12-20",
+   "hora": "23:16",
+   "tipo": "INCÊNDIO",
+   "bairro": "SÃO JOSÉ",
+   "local": "RUA SÃO GUILHERME",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
    "situacao": "em andamento"
   }
  ]
