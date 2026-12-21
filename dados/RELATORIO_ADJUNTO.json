@@ -1,11 +1,11 @@
 {
- "geradoEm": "2026-12-21T19:21:15.453Z",
+ "geradoEm": "2026-12-21T20:12:15.882Z",
  "periodo": {
   "inicio": "2026-12-20",
   "fim": "2026-12-21"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 51,
+ "totalFinalizadas": 52,
  "totalEmAndamento": 15,
  "totalPendentes": 15,
  "ocorrencias": [
@@ -768,7 +768,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "979319",
@@ -936,6 +936,20 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "979503",
+   "data": "2026-12-21",
+   "hora": "16:37",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "BOM JESUS",
+   "local": "RUA: ALÁ",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
    "situacao": "em andamento"
   }
  ]
