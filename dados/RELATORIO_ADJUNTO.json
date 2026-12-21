@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-21T09:27:56.576Z",
+ "geradoEm": "2026-12-21T19:21:15.453Z",
  "periodo": {
   "inicio": "2026-12-20",
   "fim": "2026-12-21"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 43,
- "totalEmAndamento": 4,
- "totalPendentes": 4,
+ "totalFinalizadas": 51,
+ "totalEmAndamento": 15,
+ "totalPendentes": 15,
  "ocorrencias": [
   {
    "oc": "978829",
@@ -65,7 +65,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978876",
@@ -149,7 +149,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "978965",
@@ -584,7 +584,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "979215",
@@ -668,7 +668,275 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "979276",
+   "data": "2026-12-21",
+   "hora": "06:50",
+   "tipo": "INCÊNDIO",
+   "bairro": "BELA VISTA",
+   "local": "RUA CORONEL BORDINI",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "979287",
+   "data": "2026-12-21",
+   "hora": "08:06",
+   "tipo": "INCÊNDIO",
+   "bairro": "SANTA TEREZA",
+   "local": "RUA CRUZEIRO DO SUL",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
    "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979295",
+   "data": "2026-12-21",
+   "hora": "08:39",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "JARDIM CARVALHO",
+   "local": "AVENIDA: UIRAPURU",
+   "viaturas": [
+    "AEM-0482",
+    "ABT-0594",
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "979296",
+   "data": "2026-12-21",
+   "hora": "08:40",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "VILA IPIRANGA",
+   "local": "RUA PADRE ALOIS KADES",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979303",
+   "data": "2026-12-21",
+   "hora": "08:56",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "CAVALHADA",
+   "local": "RUA MODESTO PEREIRA PINTO",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "979309",
+   "data": "2026-12-21",
+   "hora": "09:13",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "VILA IPIRANGA",
+   "local": "RUA GASTON ENGLERT",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979312",
+   "data": "2026-12-21",
+   "hora": "09:18",
+   "tipo": "INCÊNDIO",
+   "bairro": "HUMAITÁ",
+   "local": "AVENIDA CLÓVIS PAIM GRIVOT",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979319",
+   "data": "2026-12-21",
+   "hora": "09:41",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "SANTA TEREZA",
+   "local": "ACESSO DAS ARAUCÁRIAS",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979329",
+   "data": "2026-12-21",
+   "hora": "09:57",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "NONOAI",
+   "local": "RUA: FREDERICO ETZBERGER",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979334",
+   "data": "2026-12-21",
+   "hora": "10:07",
+   "tipo": "SINISTRO DE TRÂNSITO",
+   "bairro": "PASSO DAREIA",
+   "local": "RUA ROQUE CALAGE",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979338",
+   "data": "2026-12-21",
+   "hora": "10:16",
+   "tipo": "AUXÍLIOS/APOIOS",
+   "bairro": "AZENHA",
+   "local": "AV IPIRANGA",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979350",
+   "data": "2026-12-21",
+   "hora": "10:38",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "ABERTA DOS MORROS",
+   "local": "RUA DORIVAL CASTILHOS MACHADO",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979401",
+   "data": "2026-12-21",
+   "hora": "13:21",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "MEDIANEIRA",
+   "local": "RUA: GENERAL GOMES CARNEIRO",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979413",
+   "data": "2026-12-21",
+   "hora": "13:47",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "FARRAPOS",
+   "local": "RUA: DEPUTADO JOÃO CARUSO",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979437",
+   "data": "2026-12-21",
+   "hora": "14:19",
+   "tipo": "INCÊNDIO",
+   "bairro": "MONT SERRAT",
+   "local": "RUA: ANITA GARIBALDI",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "979460",
+   "data": "2026-12-21",
+   "hora": "15:06",
+   "tipo": "AUXÍLIOS/APOIOS",
+   "bairro": "BELA VISTA",
+   "local": "RUA: JARAGUA",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979488",
+   "data": "2026-12-21",
+   "hora": "16:08",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "BOM JESUS",
+   "local": "RUA BOM JESUS",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "979494",
+   "data": "2026-12-21",
+   "hora": "16:15",
+   "tipo": "INCÊNDIO",
+   "bairro": "CIDADE BAIXA",
+   "local": "LIMA E SILVA",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "979495",
+   "data": "2026-12-21",
+   "hora": "16:17",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "SERRARIA",
+   "local": "ALAMEDA  SETE",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "em andamento"
   }
  ]
 }
