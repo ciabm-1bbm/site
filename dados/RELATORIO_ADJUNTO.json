@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-22T17:14:12.254Z",
+ "geradoEm": "2026-12-22T17:57:53.756Z",
  "periodo": {
   "inicio": "2026-12-21",
   "fim": "2026-12-22"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
  "totalFinalizadas": 33,
- "totalEmAndamento": 9,
- "totalPendentes": 9,
+ "totalEmAndamento": 10,
+ "totalPendentes": 10,
  "ocorrencias": [
   {
    "oc": "979238",
@@ -541,7 +541,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "979866",
@@ -583,7 +583,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "979900",
@@ -597,6 +597,20 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979909",
+   "data": "2026-12-22",
+   "hora": "14:20",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "JARDIM CARVALHO",
+   "local": "UIRAPURU",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
    "situacao": "em andamento"
   }
  ]
