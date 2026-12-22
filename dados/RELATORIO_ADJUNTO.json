@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-22T09:25:30.490Z",
+ "geradoEm": "2026-12-22T17:14:12.254Z",
  "periodo": {
   "inicio": "2026-12-21",
   "fim": "2026-12-22"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 27,
- "totalEmAndamento": 5,
- "totalPendentes": 5,
+ "totalFinalizadas": 33,
+ "totalEmAndamento": 9,
+ "totalPendentes": 9,
  "ocorrencias": [
   {
    "oc": "979238",
@@ -149,13 +149,13 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "979334",
    "data": "2026-12-21",
    "hora": "10:07",
-   "tipo": "SINISTRO DE TRÂNSITO",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
    "bairro": "PASSO DAREIA",
    "local": "RUA ROQUE CALAGE",
    "viaturas": [
@@ -163,7 +163,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "979338",
@@ -183,7 +183,7 @@
    "oc": "979350",
    "data": "2026-12-21",
    "hora": "10:38",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "tipo": "AÇÕES PREVENTIVAS",
    "bairro": "ABERTA DOS MORROS",
    "local": "RUA DORIVAL CASTILHOS MACHADO",
    "viaturas": [
@@ -191,7 +191,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "979401",
@@ -365,15 +365,15 @@
    "oc": "979634",
    "data": "2026-12-21",
    "hora": "20:30",
-   "tipo": "SINISTRO DE TRÂNSITO",
-   "bairro": "NONOAI",
-   "local": "R. SEPÉ TIARAJU",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "TERESÓPOLIS",
+   "local": "SEPÉ TIARAJU",
    "viaturas": [
     "AR-1628"
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "979661",
@@ -443,7 +443,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "979712",
@@ -458,6 +458,146 @@
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
    "situacao": "finalizada"
+  },
+  {
+   "oc": "979776",
+   "data": "2026-12-22",
+   "hora": "09:09",
+   "tipo": "INCÊNDIO",
+   "bairro": "HÍPICA",
+   "local": "PEDRO FARIA",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979781",
+   "data": "2026-12-22",
+   "hora": "09:19",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "MEDIANEIRA",
+   "local": "GENERAL GOMES CARNEIRO",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979786",
+   "data": "2026-12-22",
+   "hora": "09:28",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "CAROL",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979792",
+   "data": "2026-12-22",
+   "hora": "09:40",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "VILA NOVA",
+   "local": "MONTE CRISTO",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "979852",
+   "data": "2026-12-22",
+   "hora": "11:29",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "AUXILIADORA",
+   "local": "EUDORO BERLINK",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979862",
+   "data": "2026-12-22",
+   "hora": "12:38",
+   "tipo": "AUXÍLIOS/APOIOS",
+   "bairro": "GLÓRIA",
+   "local": "DA GRUTA",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "979866",
+   "data": "2026-12-22",
+   "hora": "12:42",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "JARDIM DO SALSO",
+   "local": "PROFESSOR PEDRO SANTA HELENA",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979885",
+   "data": "2026-12-22",
+   "hora": "13:46",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "TERESÓPOLIS",
+   "local": "RUA OTÁVIO DE FARIA, 52",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "979887",
+   "data": "2026-12-22",
+   "hora": "13:48",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "FARRAPOS",
+   "local": "TANCREDO NEVES",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "979900",
+   "data": "2026-12-22",
+   "hora": "14:05",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "TERESÓPOLIS",
+   "local": "OTÁVIO DE FARIA",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
   }
  ]
 }
