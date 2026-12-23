@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-23T10:42:24.586Z",
+ "geradoEm": "2026-12-23T17:57:54.442Z",
  "periodo": {
   "inicio": "2026-12-22",
   "fim": "2026-12-23"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 33,
- "totalEmAndamento": 4,
- "totalPendentes": 4,
+ "totalFinalizadas": 42,
+ "totalEmAndamento": 3,
+ "totalPendentes": 3,
  "ocorrencias": [
   {
    "oc": "979776",
@@ -77,13 +77,13 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "979862",
    "data": "2026-12-22",
    "hora": "12:38",
-   "tipo": "AUXÍLIOS/APOIOS",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
    "bairro": "GLÓRIA",
    "local": "DA GRUTA",
    "viaturas": [
@@ -91,7 +91,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "979866",
@@ -511,7 +511,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "980230",
@@ -519,12 +519,125 @@
    "hora": "07:30",
    "tipo": "INCÊNDIO",
    "bairro": "SANTA ROSA DE LIMA",
-   "local": "AVENIDA : BERNARDINO SOLVEIRA  AMORIM",
+   "local": "AVENIDA : BERNARDINO SOLVEIRA AMORIM",
    "viaturas": [
     "ABT-0600"
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980236",
+   "data": "2026-12-23",
+   "hora": "08:28",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "JARDIM DONA LEOPOLDINA",
+   "local": "RUA: EGYDIO PEDRO FLACH",
+   "viaturas": [
+    "ABT-0597",
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980239",
+   "data": "2026-12-23",
+   "hora": "08:35",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "JARDIM CARVALHO",
+   "local": "RUA: UIRAPURU",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "980264",
+   "data": "2026-12-23",
+   "hora": "09:26",
+   "tipo": "INCÊNDIO",
+   "bairro": "FLORESTA",
+   "local": "CRISTOVAO COLOMBO",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980303",
+   "data": "2026-12-23",
+   "hora": "10:39",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "SANTA ROSA DE LIMA",
+   "local": "RUA: DOM HELDER CAMARA",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980304",
+   "data": "2026-12-23",
+   "hora": "10:41",
+   "tipo": "INCÊNDIO",
+   "bairro": "PARTENON",
+   "local": "RUA: EUCLIDES DA CUNHA",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "980333",
+   "data": "2026-12-23",
+   "hora": "11:55",
+   "tipo": "INCÊNDIO",
+   "bairro": "COSTA E SILVA",
+   "local": "AVENIDA: BALTAZAR DE OLIVEIRA GARCIA",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980351",
+   "data": "2026-12-23",
+   "hora": "13:04",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "RESTINGA",
+   "local": "RUA: SÃO PEDRO",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980405",
+   "data": "2026-12-23",
+   "hora": "14:42",
+   "tipo": "INCÊNDIO",
+   "bairro": "RIO BRANCO",
+   "local": "AVENIDA: PROTASIO ALVES",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
    "situacao": "em andamento"
   }
  ]
