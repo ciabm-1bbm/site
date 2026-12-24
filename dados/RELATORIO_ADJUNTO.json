@@ -1,11 +1,11 @@
 {
- "geradoEm": "2026-12-24T03:11:58.871Z",
+ "geradoEm": "2026-12-24T03:37:18.360Z",
  "periodo": {
   "inicio": "2026-12-23",
   "fim": "2026-12-24"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 23,
+ "totalFinalizadas": 24,
  "totalEmAndamento": 7,
  "totalPendentes": 7,
  "ocorrencias": [
@@ -414,7 +414,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "980606",
@@ -428,6 +428,20 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "980615",
+   "data": "2026-12-24",
+   "hora": "00:36",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "HUMAITÁ",
+   "local": "RODOVIA DOUTOR FÁBIO ANDRÉ KOFF, PORTO ALEGRE/RS",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
    "situacao": "em andamento"
   }
  ]
