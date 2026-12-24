@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-24T17:41:23.063Z",
+ "geradoEm": "2026-12-24T19:08:01.328Z",
  "periodo": {
   "inicio": "2026-12-23",
   "fim": "2026-12-24"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 44,
- "totalEmAndamento": 16,
- "totalPendentes": 16,
+ "totalFinalizadas": 45,
+ "totalEmAndamento": 18,
+ "totalPendentes": 18,
  "ocorrencias": [
   {
    "oc": "980206",
@@ -698,7 +698,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "980733",
@@ -769,7 +769,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "980789",
@@ -783,7 +783,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "980794",
@@ -839,7 +839,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "980834",
@@ -853,6 +853,48 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "980858",
+   "data": "2026-12-24",
+   "hora": "14:44",
+   "tipo": "INCÊNDIO",
+   "bairro": "RIO BRANCO",
+   "local": "SÃO MANOEL",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "980868",
+   "data": "2026-12-24",
+   "hora": "14:54",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "CASCATA",
+   "local": "MENINO DEUS",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "980882",
+   "data": "2026-12-24",
+   "hora": "15:11",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "PARQUE SANTA FÉ",
+   "local": "JOÃO FERREIRA JARDIM",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
    "situacao": "em andamento"
   }
  ]
