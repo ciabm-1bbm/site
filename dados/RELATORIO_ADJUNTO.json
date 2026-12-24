@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-24T03:37:18.360Z",
+ "geradoEm": "2026-12-24T11:51:43.777Z",
  "periodo": {
   "inicio": "2026-12-23",
   "fim": "2026-12-24"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 24,
- "totalEmAndamento": 7,
- "totalPendentes": 7,
+ "totalFinalizadas": 44,
+ "totalEmAndamento": 1,
+ "totalPendentes": 1,
  "ocorrencias": [
   {
    "oc": "980206",
@@ -204,21 +204,21 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "980416",
    "data": "2026-12-23",
    "hora": "15:15",
    "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
-   "bairro": "VILA NOVA ",
+   "bairro": "VILA NOVA",
    "local": "RUA: CARLOS SUPERTI",
    "viaturas": [
     "ABT-0599"
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "980419",
@@ -274,7 +274,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "980453",
@@ -350,7 +350,7 @@
    "oc": "980519",
    "data": "2026-12-23",
    "hora": "19:06",
-   "tipo": "AUXÍLIOS/APOIOS",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
    "bairro": "JARDIM DONA LEOPOLDINA",
    "local": "RUA: EGYDIO PEDRO FLACH",
    "viaturas": [
@@ -358,7 +358,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "980522",
@@ -392,7 +392,7 @@
    "oc": "980579",
    "data": "2026-12-23",
    "hora": "21:18",
-   "tipo": "SINISTRO DE TRÂNSITO",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
    "bairro": "SÃO JOSÉ",
    "local": "R. 9 DE JUNHO",
    "viaturas": [
@@ -400,7 +400,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "980599",
@@ -420,7 +420,7 @@
    "oc": "980606",
    "data": "2026-12-23",
    "hora": "23:40",
-   "tipo": "SINISTRO DE TRÂNSITO",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
    "bairro": "GLÓRIA",
    "local": "AV. PROF. OSCAR PEREIRA",
    "viaturas": [
@@ -428,7 +428,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "980615",
@@ -442,7 +442,206 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980616",
+   "data": "2026-12-24",
+   "hora": "00:43",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "RUBEM BERTA",
+   "local": "R. NOSSA SRA. DE FÁTIMA",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980618",
+   "data": "2026-12-24",
+   "hora": "00:50",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "PARTENON",
+   "local": "R. ROCHA PITA, 16 - PARTENON",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980619",
+   "data": "2026-12-24",
+   "hora": "01:08",
+   "tipo": "INCÊNDIO",
+   "bairro": "VILA NOVA",
+   "local": "R. CARLOS SUPERTI",
+   "viaturas": [
+    "AT-1590",
+    "ABT-0594",
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980620",
+   "data": "2026-12-24",
+   "hora": "01:13",
+   "tipo": "INCÊNDIO",
+   "bairro": "RIO BRANCO",
+   "local": "RUA DONA LAURA",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980622",
+   "data": "2026-12-24",
+   "hora": "01:41",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "ABERTA DOS MORROS",
+   "local": "AV. JUCA BATISTA",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980624",
+   "data": "2026-12-24",
+   "hora": "01:46",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "JARDIM ITU SABARÁ",
+   "local": "R. DR. OTÁVIO SANTOS",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980626",
+   "data": "2026-12-24",
+   "hora": "02:10",
+   "tipo": "INCÊNDIO",
+   "bairro": "MOINHOS DE VENTO",
+   "local": "R. DR. FLORÊNCIO YGARTUA",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980629",
+   "data": "2026-12-24",
+   "hora": "03:06",
+   "tipo": "INCÊNDIO",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "ESTR. JOÃO DE OLIVEIRA REMIÃO",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980631",
+   "data": "2026-12-24",
+   "hora": "04:01",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "CAVALHADA",
+   "local": "JUCA BATISTA",
+   "viaturas": [
+    "ABT-0599",
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980634",
+   "data": "2026-12-24",
+   "hora": "04:23",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
+   "bairro": "CENTRO",
+   "local": "VOLUNTÁRIOS DA PÁTRIA",
+   "viaturas": [
+    "COBOM-DCCI"
+   ],
+   "obm": "1º BBM / COBOM-DCCI",
+   "pelotao": "COBOM-DCCI",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980642",
+   "data": "2026-12-24",
+   "hora": "06:03",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
+   "bairro": "CENTRO",
+   "local": "VOLUNTÁRIOS DA PÁTRIA",
+   "viaturas": [
+    "COBOM-DCCI"
+   ],
+   "obm": "1º BBM / COBOM-DCCI",
+   "pelotao": "COBOM-DCCI",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980643",
+   "data": "2026-12-24",
+   "hora": "06:08",
+   "tipo": "INCÊNDIO",
+   "bairro": "NAVEGANTES",
+   "local": "AVENIDA PRESIDENTE FRANKLIN ROOSEVELT",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980645",
+   "data": "2026-12-24",
+   "hora": "06:18",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "CAVALHADA",
+   "local": "ESTR. JOÃO VEDANA",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "980652",
+   "data": "2026-12-24",
+   "hora": "08:05",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "JARDIM ITU",
+   "local": "ANTÔNIO SABER",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
   }
  ]
 }
