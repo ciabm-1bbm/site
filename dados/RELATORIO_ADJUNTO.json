@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-25T17:40:58.726Z",
+ "geradoEm": "2026-12-25T20:47:20.713Z",
  "periodo": {
   "inicio": "2026-12-24",
   "fim": "2026-12-25"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 50,
- "totalEmAndamento": 6,
- "totalPendentes": 6,
+ "totalFinalizadas": 53,
+ "totalEmAndamento": 10,
+ "totalPendentes": 10,
  "ocorrencias": [
   {
    "oc": "980615",
@@ -712,7 +712,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "981156",
@@ -746,7 +746,7 @@
    "oc": "981166",
    "data": "2026-12-25",
    "hora": "10:06",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
    "bairro": "TERESÓPOLIS",
    "local": "R. ENG. LUDOLFO BOEHL",
    "viaturas": [
@@ -754,7 +754,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "981177",
@@ -768,7 +768,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "981204",
@@ -782,7 +782,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "981214",
@@ -796,6 +796,104 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "981279",
+   "data": "2026-12-25",
+   "hora": "15:30",
+   "tipo": "INCÊNDIO",
+   "bairro": "JARDIM CARVALHO",
+   "local": "RUA COMENDADOR EDUARDO SECCO",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "981287",
+   "data": "2026-12-25",
+   "hora": "16:01",
+   "tipo": "INCÊNDIO",
+   "bairro": "JARDIM LINDÓIA",
+   "local": "RUA JOAQUIM SILVEIRA",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "981293",
+   "data": "2026-12-25",
+   "hora": "16:14",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "CASCATA",
+   "local": "RUA CANUDOS",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "981302",
+   "data": "2026-12-25",
+   "hora": "16:42",
+   "tipo": "INCÊNDIO",
+   "bairro": "RIO BRANCO",
+   "local": "RUA CORONEL AURÉLIO BITENCOURT",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "981306",
+   "data": "2026-12-25",
+   "hora": "16:56",
+   "tipo": "INCÊNDIO",
+   "bairro": "VILA NOVA",
+   "local": "AV. BELÉM VELHO",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "981320",
+   "data": "2026-12-25",
+   "hora": "17:33",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "JARDIM CARVALHO",
+   "local": "RUA VLADIMIR HERZOG",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "981323",
+   "data": "2026-12-25",
+   "hora": "17:36",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "PETRÓPOLIS",
+   "local": "RUA CORONEL CORTE REAL",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
    "situacao": "em andamento"
   }
  ]
