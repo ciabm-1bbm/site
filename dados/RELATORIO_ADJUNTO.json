@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-25T03:01:14.155Z",
+ "geradoEm": "2026-12-25T06:47:54.300Z",
  "periodo": {
   "inicio": "2026-12-24",
   "fim": "2026-12-25"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 30,
- "totalEmAndamento": 13,
- "totalPendentes": 13,
+ "totalFinalizadas": 41,
+ "totalEmAndamento": 5,
+ "totalPendentes": 5,
  "ocorrencias": [
   {
    "oc": "980615",
@@ -226,15 +226,15 @@
    "oc": "980681",
    "data": "2026-12-24",
    "hora": "09:44",
-   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
    "bairro": "CENTRO",
-   "local": "PRAÇA PEREIRA PAROBE",
+   "local": "PEREIRA PAROBÉ",
    "viaturas": [
     "AR-1628"
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "980718",
@@ -312,7 +312,7 @@
    "oc": "980765",
    "data": "2026-12-24",
    "hora": "12:21",
-   "tipo": "AUXÍLIOS/APOIOS",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
    "bairro": "LAGEADO",
    "local": "ALAMEDA TRÊS",
    "viaturas": [
@@ -320,7 +320,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "980779",
@@ -334,7 +334,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "980782",
@@ -432,7 +432,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "980858",
@@ -516,7 +516,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "980953",
@@ -530,7 +530,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "980989",
@@ -558,7 +558,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "981000",
@@ -586,7 +586,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "981027",
@@ -606,15 +606,57 @@
    "oc": "981050",
    "data": "2026-12-24",
    "hora": "22:36",
-   "tipo": "SINISTRO DE TRÂNSITO",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
    "bairro": "TRISTEZA",
-   "local": "R LANDEL DE MOURA",
+   "local": "LANDEL DE MOURA",
    "viaturas": [
     "AR-1628"
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "981070",
+   "data": "2026-12-25",
+   "hora": "00:19",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "JARDIM BOTÂNICO",
+   "local": "ITABORAI",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "981083",
+   "data": "2026-12-25",
+   "hora": "01:42",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "JARDIM LINDÓIA",
+   "local": "ASSIS BRASIL",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "981092",
+   "data": "2026-12-25",
+   "hora": "02:28",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "TERESÓPOLIS",
+   "local": "ENG. LUDOLFO BOEHL",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
   }
  ]
 }
