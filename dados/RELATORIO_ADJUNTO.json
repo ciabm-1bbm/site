@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-26T15:07:52.950Z",
+ "geradoEm": "2026-12-26T16:51:07.114Z",
  "periodo": {
   "inicio": "2026-12-25",
   "fim": "2026-12-26"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
  "totalFinalizadas": 32,
- "totalEmAndamento": 16,
- "totalPendentes": 16,
+ "totalEmAndamento": 20,
+ "totalPendentes": 20,
  "ocorrencias": [
   {
    "oc": "981070",
@@ -609,7 +609,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "981554",
@@ -623,7 +623,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "981556",
@@ -637,7 +637,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "981564",
@@ -665,7 +665,21 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "981596",
+   "data": "2026-12-26",
+   "hora": "11:42",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "CIDADE BAIXA",
+   "local": "R. JOSÉ DO PATROCÍNIO",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "981601",
@@ -679,6 +693,48 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "981613",
+   "data": "2026-12-26",
+   "hora": "12:20",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "CORONEL APARÍCIO BORGES",
+   "local": "TRAVESSA SÃO JOÃO",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "981629",
+   "data": "2026-12-26",
+   "hora": "12:47",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "TRISTEZA",
+   "local": "RUA DOUTOR ARMANDO BARBEDO",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "981665",
+   "data": "2026-12-26",
+   "hora": "13:41",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "JARDIM BOTÂNICO",
+   "local": "RUA VERISSIMO ROSA",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
    "situacao": "em andamento"
   }
  ]
