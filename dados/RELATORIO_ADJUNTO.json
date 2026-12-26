@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-26T01:30:44.398Z",
+ "geradoEm": "2026-12-26T02:56:22.872Z",
  "periodo": {
   "inicio": "2026-12-24",
   "fim": "2026-12-25"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 62,
- "totalEmAndamento": 7,
- "totalPendentes": 7,
+ "totalFinalizadas": 66,
+ "totalEmAndamento": 5,
+ "totalPendentes": 5,
  "ocorrencias": [
   {
    "oc": "980615",
@@ -894,7 +894,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "981348",
@@ -928,7 +928,7 @@
    "oc": "981364",
    "data": "2026-12-25",
    "hora": "20:14",
-   "tipo": "SINISTRO DE TRÂNSITO",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
    "bairro": "LOMBA DO PINHEIRO",
    "local": "ESTRADA AFONSO LOURENÇO MARIANTE",
    "viaturas": [
@@ -936,7 +936,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "981366",
@@ -978,7 +978,35 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "981409",
+   "data": "2026-12-25",
+   "hora": "22:53",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "SANTA TEREZA",
+   "local": "RUA MARIANO DE MATOS",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "981412",
+   "data": "2026-12-25",
+   "hora": "23:13",
+   "tipo": "INCÊNDIO",
+   "bairro": "TERESÓPOLIS",
+   "local": "LUDOLFO BOEHL",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
   }
  ]
 }
