@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-27T19:02:13.677Z",
+ "geradoEm": "2026-12-27T23:09:21.800Z",
  "periodo": {
   "inicio": "2026-12-26",
   "fim": "2026-12-27"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 60,
- "totalEmAndamento": 16,
- "totalPendentes": 16,
+ "totalFinalizadas": 68,
+ "totalEmAndamento": 19,
+ "totalPendentes": 18,
  "ocorrencias": [
   {
    "oc": "981420",
@@ -839,7 +839,7 @@
    "oc": "982175",
    "data": "2026-12-27",
    "hora": "09:22",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
    "bairro": "SANTA TEREZA",
    "local": "R. RIO BRANCO",
    "viaturas": [
@@ -847,7 +847,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982192",
@@ -875,7 +875,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "982213",
@@ -889,7 +889,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982223",
@@ -1001,7 +1001,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "982279",
@@ -1015,7 +1015,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982284",
@@ -1029,7 +1029,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "982305",
@@ -1043,7 +1043,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "982308",
@@ -1057,7 +1057,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "982309",
@@ -1071,6 +1071,160 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "982311",
+   "data": "2026-12-27",
+   "hora": "15:43",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "JARDIM CARVALHO",
+   "local": "AV DA COLINA",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "982328",
+   "data": "2026-12-27",
+   "hora": "16:19",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "JARDIM ITU",
+   "local": "BALTAZAR DE OLIVEIRA GARCIA",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "982342",
+   "data": "2026-12-27",
+   "hora": "16:41",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "RIO BRANCO",
+   "local": "R. MIGUEL TOSTES",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "982348",
+   "data": "2026-12-27",
+   "hora": "17:00",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "CENTRO HISTÓRICO",
+   "local": "R. DOS ANDRADAS",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "982349",
+   "data": "2026-12-27",
+   "hora": "17:00",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "CENTRO HISTÓRICO",
+   "local": "ANDRADAS 597",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "982367",
+   "data": "2026-12-27",
+   "hora": "18:02",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "ESTRADA GERAL",
+   "local": "",
+   "viaturas": [
+    "ATP-1190"
+   ],
+   "obm": "Sem escala atual",
+   "pelotao": "Sem escala atual",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "982374",
+   "data": "2026-12-27",
+   "hora": "18:18",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "SARANDI",
+   "local": "R BENTO ROSA",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "982380",
+   "data": "2026-12-27",
+   "hora": "18:23",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "FARRAPOS",
+   "local": "RUA JOÃO MOREIRA MACIEL,",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "982399",
+   "data": "2026-12-27",
+   "hora": "19:08",
+   "tipo": "INCÊNDIO",
+   "bairro": "CIDADE BAIXA",
+   "local": "LOPO GONÇALVES",
+   "viaturas": [
+    "AT-1590"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "982400",
+   "data": "2026-12-27",
+   "hora": "19:10",
+   "tipo": "AUXÍLIOS/APOIOS",
+   "bairro": "VILA ASSUNÇÃO",
+   "local": "CARAJÁ",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "982402",
+   "data": "2026-12-27",
+   "hora": "19:18",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "PARTENON",
+   "local": "BENTO GONÇALVES",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
    "situacao": "em andamento"
   }
  ]
