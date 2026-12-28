@@ -553,6 +553,7 @@ footer{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:7p
   padding:3px 2px 4px;border-top:1px solid var(--linha);
   font-size:9px;letter-spacing:.5px;color:#7d8896;white-space:nowrap}
 footer .sep{opacity:.45}
+#rodape-credito{opacity:.7}
 /* Leitura velha fica âmbar: num painel de situação, dado parado precisa
    aparecer, senão o comando lê a escala de três horas atrás como se fosse a
    de agora. */
@@ -668,6 +669,8 @@ footer .velha{color:var(--ouro)}
   <div id="tooltip"></div>
 
   <footer>
+    <span id="rodape-credito">Sistema desenvolvido por Sd Medeiros · 1º BBM · <span id="rodape-ano">2026</span></span>
+    <span class="sep">|</span>
     <span id="rodape-fonte">Fonte: Sistema E-193 · CBMRS</span>
     <span class="sep">·</span>
     <span id="rodape-atualizacao">aguardando primeira leitura</span>
@@ -2432,6 +2435,9 @@ function partir(){
 }
 partir();
 
+</script>
+<script>
+(function(){var a=new Date().getFullYear(),e=document.getElementById('rodape-ano');if(e&&a>2026)e.textContent='2026–'+a;})();
 </script>
 </body>
 </html>
