@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-27T23:09:21.800Z",
+ "geradoEm": "2026-12-28T02:48:04.493Z",
  "periodo": {
   "inicio": "2026-12-26",
   "fim": "2026-12-27"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 68,
- "totalEmAndamento": 19,
- "totalPendentes": 18,
+ "totalFinalizadas": 84,
+ "totalEmAndamento": 13,
+ "totalPendentes": 12,
  "ocorrencias": [
   {
    "oc": "981420",
@@ -903,7 +903,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982227",
@@ -1001,7 +1001,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982279",
@@ -1071,7 +1071,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982311",
@@ -1085,7 +1085,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "982328",
@@ -1127,21 +1127,21 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982349",
    "data": "2026-12-27",
    "hora": "17:00",
    "tipo": "AÇÕES PREVENTIVAS",
-   "bairro": "CENTRO HISTÓRICO",
-   "local": "ANDRADAS 597",
+   "bairro": "CENTRO",
+   "local": "DOS ANDRADAS",
    "viaturas": [
     "ABT-0595"
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982367",
@@ -1183,13 +1183,13 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "982399",
    "data": "2026-12-27",
    "hora": "19:08",
-   "tipo": "INCÊNDIO",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
    "bairro": "CIDADE BAIXA",
    "local": "LOPO GONÇALVES",
    "viaturas": [
@@ -1197,13 +1197,13 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982400",
    "data": "2026-12-27",
    "hora": "19:10",
-   "tipo": "AUXÍLIOS/APOIOS",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
    "bairro": "VILA ASSUNÇÃO",
    "local": "CARAJÁ",
    "viaturas": [
@@ -1211,7 +1211,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "982402",
@@ -1225,7 +1225,148 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "982449",
+   "data": "2026-12-27",
+   "hora": "20:34",
+   "tipo": "INCÊNDIO",
+   "bairro": "SANTA TEREZA",
+   "local": "R. BANCO DA PROVÍNCIA",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "982451",
+   "data": "2026-12-27",
+   "hora": "20:36",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "VILA NOVA",
+   "local": "ESTRADA ARACAJU",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "982462",
+   "data": "2026-12-27",
+   "hora": "20:58",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "GLÓRIA",
+   "local": "NUNES",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "982463",
+   "data": "2026-12-27",
+   "hora": "20:58",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "TERESÓPOLIS",
+   "local": "TERESÓPOLIS",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "982464",
+   "data": "2026-12-27",
+   "hora": "21:01",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "IPANEMA",
+   "local": "R. LEME",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "982466",
+   "data": "2026-12-27",
+   "hora": "21:05",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "VILA ASSUNÇÃO",
+   "local": "AV. GUAÍBA",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "982470",
+   "data": "2026-12-27",
+   "hora": "21:20",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "SÃO JOSÉ",
+   "local": "R. VIDAL DE NEGREIROS",
+   "viaturas": [
+    "AR-1628",
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
    "situacao": "em andamento"
+  },
+  {
+   "oc": "982477",
+   "data": "2026-12-27",
+   "hora": "21:45",
+   "tipo": "INCÊNDIO",
+   "bairro": "MENINO DEUS",
+   "local": "GETÚLIO VARGAS",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "982498",
+   "data": "2026-12-27",
+   "hora": "22:55",
+   "tipo": "INCÊNDIO",
+   "bairro": "CIDADE BAIXA",
+   "local": "AV. VENANCIO AIRES",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "982499",
+   "data": "2026-12-27",
+   "hora": "22:55",
+   "tipo": "INCÊNDIO",
+   "bairro": "PRAIA DE BELAS",
+   "local": "AURELIANO DE FIGUEIREDO PINTO",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
   }
  ]
 }
