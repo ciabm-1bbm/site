@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-28T03:08:10.883Z",
+ "geradoEm": "2026-12-28T12:11:47.747Z",
  "periodo": {
   "inicio": "2026-12-27",
   "fim": "2026-12-28"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 33,
- "totalEmAndamento": 9,
- "totalPendentes": 8,
+ "totalFinalizadas": 44,
+ "totalEmAndamento": 3,
+ "totalPendentes": 3,
  "ocorrencias": [
   {
    "oc": "982126",
@@ -91,7 +91,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982201",
@@ -105,7 +105,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982213",
@@ -147,7 +147,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982230",
@@ -161,13 +161,13 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982238",
    "data": "2026-12-27",
    "hora": "12:27",
-   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
    "bairro": "VILA NOVA",
    "local": "R. CAP. AMARANTE XAVIER",
    "viaturas": [
@@ -175,7 +175,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982239",
@@ -287,7 +287,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982309",
@@ -374,20 +374,6 @@
    "situacao": "finalizada"
   },
   {
-   "oc": "982367",
-   "data": "2026-12-27",
-   "hora": "18:02",
-   "tipo": "SALVAMENTO/BUSCA/RESGATE",
-   "bairro": "ESTRADA GERAL",
-   "local": "",
-   "viaturas": [
-    "ATP-1190"
-   ],
-   "obm": "Sem escala atual",
-   "pelotao": "Sem escala atual",
-   "situacao": "em andamento"
-  },
-  {
    "oc": "982374",
    "data": "2026-12-27",
    "hora": "18:18",
@@ -455,7 +441,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982449",
@@ -554,7 +540,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982477",
@@ -597,6 +583,90 @@
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
    "situacao": "finalizada"
+  },
+  {
+   "oc": "982516",
+   "data": "2026-12-28",
+   "hora": "01:19",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "JARDIM CARVALHO",
+   "local": "CARLOS REVERBEL",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "982521",
+   "data": "2026-12-28",
+   "hora": "02:56",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "NONOAI",
+   "local": "COSTA LIMA",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "982529",
+   "data": "2026-12-28",
+   "hora": "06:23",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "MONT SERRAT",
+   "local": "R. CEL. BORDINI",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "982548",
+   "data": "2026-12-28",
+   "hora": "08:40",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "CASCATA",
+   "local": "AV. RENASCENÇA",
+   "viaturas": [
+    "AR-1628"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "982553",
+   "data": "2026-12-28",
+   "hora": "08:51",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "JARDIM CARVALHO",
+   "local": "AVENIDA: UIRAPURU",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "982558",
+   "data": "2026-12-28",
+   "hora": "09:07",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "NONOAI",
+   "local": "RUA CANGUSSU",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
   }
  ]
 }
