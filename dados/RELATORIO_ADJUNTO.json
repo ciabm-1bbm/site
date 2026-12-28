@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-28T21:28:03.980Z",
+ "geradoEm": "2026-12-28T22:53:28.791Z",
  "periodo": {
   "inicio": "2026-12-27",
   "fim": "2026-12-28"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 49,
- "totalEmAndamento": 15,
- "totalPendentes": 15,
+ "totalFinalizadas": 52,
+ "totalEmAndamento": 16,
+ "totalPendentes": 16,
  "ocorrencias": [
   {
    "oc": "982126",
@@ -806,7 +806,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "982736",
@@ -820,7 +820,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "982744",
@@ -848,7 +848,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
    "pelotao": "ASSUNÇÃO",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "982747",
@@ -890,7 +890,21 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "982781",
+   "data": "2026-12-28",
+   "hora": "17:38",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "PASSO DAS PEDRAS",
+   "local": "RUA: SEBASTIÃO BARRETO",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
   },
   {
    "oc": "982797",
@@ -904,6 +918,48 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "982802",
+   "data": "2026-12-28",
+   "hora": "18:34",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "LAGEADO",
+   "local": "BECO:  JOÃO PAULO COELHO",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "982809",
+   "data": "2026-12-28",
+   "hora": "19:05",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "PASSO DAS PEDRAS",
+   "local": "RUA TENENTE ARY TARRAGO",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "982827",
+   "data": "2026-12-28",
+   "hora": "19:44",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "TRISTEZA",
+   "local": "RUA DR PEREIRA NETO",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
    "situacao": "em andamento"
   }
  ]
