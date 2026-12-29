@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-29T18:46:27.711Z",
+ "geradoEm": "2026-12-29T21:28:08.144Z",
  "periodo": {
   "inicio": "2026-12-28",
   "fim": "2026-12-29"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 38,
- "totalEmAndamento": 16,
- "totalPendentes": 16,
+ "totalFinalizadas": 48,
+ "totalEmAndamento": 12,
+ "totalPendentes": 12,
  "ocorrencias": [
   {
    "oc": "982516",
@@ -512,7 +512,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "982933",
@@ -555,7 +555,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982954",
@@ -597,7 +597,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982967",
@@ -631,7 +631,7 @@
    "oc": "982990",
    "data": "2026-12-29",
    "hora": "10:57",
-   "tipo": "AUXÍLIOS/APOIOS",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
    "bairro": "VILA JOÃO PESSOA",
    "local": "QUATRO",
    "viaturas": [
@@ -639,7 +639,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982995",
@@ -681,7 +681,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "983048",
@@ -695,7 +695,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "983050",
@@ -709,7 +709,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "983051",
@@ -751,7 +751,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "983097",
@@ -765,7 +765,92 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "983107",
+   "data": "2026-12-29",
+   "hora": "15:46",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "PASSO DAS PEDRAS",
+   "local": "TENENTE ARY TARRAGO",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "983108",
+   "data": "2026-12-29",
+   "hora": "15:48",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "R. JOSÉ PINHEIRO CABRAL",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "983157",
+   "data": "2026-12-29",
+   "hora": "17:11",
+   "tipo": "INCÊNDIO",
+   "bairro": "CENTRO HISTÓRICO",
+   "local": "R. MAL. FLORIANO PEIXOTO",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "983165",
+   "data": "2026-12-29",
+   "hora": "17:23",
+   "tipo": "INCÊNDIO",
+   "bairro": "RUBEM BERTA",
+   "local": "ÉLVIO ANTÔNIO FILIPETTO",
+   "viaturas": [
+    "ABT-0597",
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
    "situacao": "em andamento"
+  },
+  {
+   "oc": "983170",
+   "data": "2026-12-29",
+   "hora": "17:36",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "LEO ANTÃO RIGON",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "983173",
+   "data": "2026-12-29",
+   "hora": "17:42",
+   "tipo": "AVERIGUAÇÃO/MANEJO DE INSETOS",
+   "bairro": "TERESÓPOLIS",
+   "local": "OCTÁVIO DE SOUZA",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
   }
  ]
 }
