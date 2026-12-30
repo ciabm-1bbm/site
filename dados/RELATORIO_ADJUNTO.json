@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-30T03:28:55.380Z",
+ "geradoEm": "2026-12-30T09:46:02.628Z",
  "periodo": {
   "inicio": "2026-12-29",
   "fim": "2026-12-30"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 28,
- "totalEmAndamento": 11,
- "totalPendentes": 11,
+ "totalFinalizadas": 29,
+ "totalEmAndamento": 12,
+ "totalPendentes": 12,
  "ocorrencias": [
   {
    "oc": "982888",
@@ -49,7 +49,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "982933",
@@ -556,6 +556,34 @@
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
    "situacao": "finalizada"
+  },
+  {
+   "oc": "983355",
+   "data": "2026-12-30",
+   "hora": "00:42",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "CAMAQUA",
+   "local": "CAMAQUA",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "983373",
+   "data": "2026-12-30",
+   "hora": "05:06",
+   "tipo": "INCÊNDIO",
+   "bairro": "SÃO GERALDO",
+   "local": "AV FARRAPOS",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
   }
  ]
 }
