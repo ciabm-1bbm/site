@@ -1,5 +1,5 @@
 {
- "lidaEm": "2026-12-31T18:36:47.615Z",
+ "lidaEm": "2026-12-31T19:13:48.825Z",
  "linhas": [
   {
    "end": "BECO H, Nº 110",
@@ -156,7 +156,7 @@
   {
    "end": "Rua Catuipe 675",
    "num": "675",
-   "bairro": "Bom Sucesso",
+   "bairro": "Bom Sucesso/Lomba do Pinheiro",
    "dia": "2026-12-30",
    "equipe": "",
    "situacao": "Pendente",
@@ -219,16 +219,14 @@
    "num": "485",
    "bairro": "Sarandi",
    "dia": "2026-12-30",
-   "equipe": "",
-   "situacao": "Pendente",
-   "cls": "retorno",
+   "equipe": "Bravo 03",
+   "situacao": "Atendida",
+   "cls": "resolvida",
    "prio": 3,
    "motivos": [
     "Fios ou poste"
    ],
-   "falta": [
-    "CEEE"
-   ]
+   "falta": []
   },
   {
    "end": "Rua Edison Antunes De Almeira 167",
@@ -236,7 +234,7 @@
    "bairro": "Lomba do Pinheiro",
    "dia": "2026-12-30",
    "equipe": "BRAVO 11",
-   "situacao": "Pendente",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 2,
    "motivos": [
@@ -385,11 +383,11 @@
    "falta": []
   },
   {
-   "end": "Rua Vivente Montegia 768 Casa 135",
+   "end": "Rua Vicente Montegia 768 Casa 135",
    "num": "768",
    "bairro": "Cavalhada",
    "dia": "2026-12-30",
-   "equipe": "",
+   "equipe": "Bravo 12",
    "situacao": "Pendente",
    "cls": "represada",
    "prio": 2,
@@ -403,9 +401,9 @@
    "num": "85",
    "bairro": "Passo da Areia",
    "dia": "2026-12-30",
-   "equipe": "",
-   "situacao": "Pendente",
-   "cls": "represada",
+   "equipe": "FT (1506)",
+   "situacao": "Atendida",
+   "cls": "resolvida",
    "prio": 2,
    "motivos": [
     "Sobre residência"
@@ -473,9 +471,9 @@
    "num": "734",
    "bairro": "Sao Joao",
    "dia": "2026-12-30",
-   "equipe": "",
-   "situacao": "Pendente",
-   "cls": "represada",
+   "equipe": "BRAVO 02",
+   "situacao": "Atendida",
+   "cls": "resolvida",
    "prio": 2,
    "motivos": [
     "Sobre residência"
@@ -779,9 +777,9 @@
    "num": "109",
    "bairro": "Cristal",
    "dia": "2026-12-31",
-   "equipe": "",
-   "situacao": "Pendente",
-   "cls": "represada",
+   "equipe": "Bravo 6",
+   "situacao": "Atendida",
+   "cls": "resolvida",
    "prio": 2,
    "motivos": [
     "Sobre residência"
@@ -912,9 +910,9 @@
    "num": "",
    "bairro": "Santa Rosa de Lima",
    "dia": "2026-12-31",
-   "equipe": "",
-   "situacao": "Pendente",
-   "cls": "represada",
+   "equipe": "FT 5ºBBM",
+   "situacao": "Atendida",
+   "cls": "resolvida",
    "prio": 5,
    "motivos": [
     "Risco de queda"
@@ -1034,7 +1032,7 @@
    "falta": []
   },
   {
-   "end": "R. Deusde Cardoso, 70",
+   "end": "R. Deus de Cardoso, 70",
    "num": "70",
    "bairro": "Vila Nova",
    "dia": "2026-12-30",
@@ -1071,6 +1069,7 @@
    "cls": "represada",
    "prio": 4,
    "motivos": [
+    "Risco de queda",
     "Na via"
    ],
    "falta": []
@@ -1083,17 +1082,19 @@
    "equipe": "",
    "situacao": "Pendente",
    "cls": "represada",
-   "prio": 9,
-   "motivos": [],
+   "prio": 5,
+   "motivos": [
+    "Risco de queda"
+   ],
    "falta": []
   }
  ],
  "repetidas": 3,
  "foraDoTipo": 1,
  "situacoes": {
-  "Vistoriada": 21,
-  "Atendida": 25,
-  "Pendente": 29,
+  "Vistoriada": 22,
+  "Atendida": 30,
+  "Pendente": 23,
   "Em atendimento": 3
  }
 }

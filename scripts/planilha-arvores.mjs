@@ -14,7 +14,7 @@ export function csv(t) {
     else if (x === '\n') { r.push(c.replace(/\r$/, '')); L.push(r); r = []; c = ''; } else c += x; }
   if (c || r.length) { r.push(c); L.push(r); } return L;
 }
-const MOT = [[/PESSOAS PRESAS|MORADORES PRESOS/, 'Pessoas presas: confirmar', 0], [/OBSTRUINDO PASSAGEM DE MORADOR/, 'Bloqueia moradores', 1], [/(SOBRE|CIMA)( A| DA| TRES)? ?(RESIDENCIA|CASA)|SOBRE RESID/, 'Sobre residência', 2], [/RISCO DE QUEDA/, 'Risco de queda', 5], [/NA VIA|VIA PUBLICA|SOBRE A VIA/, 'Na via', 4], [/FIOS|FIACAO|ENERGIZAD|POSTE/, 'Fios ou poste', 6]];
+const MOT = [[/PESSOAS PRESAS|MORADORES PRESOS/, 'Pessoas presas: confirmar', 0], [/OBSTRUINDO PASSAGEM DE MORADOR/, 'Bloqueia moradores', 1], [/(SOBRE|CIMA)( A| DA| TRES)? ?(RESIDENCIA|CASA)|SOBRE RESID/, 'Sobre residência', 2], [/RISCO DE QUEDA|RISCO PARA A? ?RESID|RAIZ EXPOSTA|ESCORADA/, 'Risco de queda', 5], [/NA VIA|VIA PUBLICA|SOBRE A VIA/, 'Na via', 4], [/FIOS|FIACAO|ENERGIZAD|POSTE/, 'Fios ou poste', 6]];
 const FAL = [[/CEEE|\bCEE\b|EQUATORIAL/, 'CEEE'], [/CESTO/, 'cesto'], [/DMLU|ESCAVADEIRA/, 'escavadeira (DMLU)'], [/ORDEM DE SERVICO/, 'ordem de serviço'], [/PARCIAL|PROSSEGUIR/, 'terminar o corte'], [/NAO FOI LOCALIZADO/, 'localizar a árvore'], [/SERA EFETUADO/, 'fazer o corte'], [/SOLO SECAR/, 'solo secar']];
 export function classifica(linhas) {
   const ini = linhas.findIndex(r => r.some(c => N(c) === 'ENDERECO')), M = new Map(); let rep = 0, fora = 0; const sit = {};
@@ -33,7 +33,7 @@ export function classifica(linhas) {
     // marcada atendida, mas a observação ainda fala em corte parcial ou em prosseguir
     const duvida = cls === 'resolvida' && /PARCIAL|PROSSEGUIR/.test(N(g(9))); if (duvida) cls = 'atendimento';
     const b = N(g(7) + ' / ' + g(8)), S = /VISTORIAD|VISTORAD/.test(N(g(8))) ? 'Vistoriada' : /EM ATENDIMENTO|EM ANDAMENTO/.test(b) ? 'Em atendimento' : /ATENDID|CORTE TOTAL/.test(b) ? 'Atendida' : 'Pendente'; sit[S] = (sit[S] || 0) + 1;
-    const mot = MOT.filter(m => m[0].test(tudo) && !(m[1] === 'Sobre residência' && /RISCO DE QUEDA SOBRE/.test(tudo)));
+    const mot = MOT.filter(m => m[0].test(tudo) && !(m[1] === 'Sobre residência' && /RISCO DE QUEDA SOBRE|RISCO PARA/.test(tudo)));
     let pr = Math.min(9, ...mot.map(m => m[2])); if (/ALTO/.test(N(g(10))) && pr > 3) pr = 3;
     const end = g(4).replace(/[\s,-]+$/, '').replace(/\s+/g, ' '), num = (end.match(/\d+/) || [''])[0];
     const dia = (g(6).match(/^(\d{2})\/(\d{2})\/(\d{4})$/) || []).slice(1).reverse().join('-');

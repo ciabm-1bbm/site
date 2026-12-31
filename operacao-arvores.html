@@ -48,7 +48,7 @@ header{flex-wrap:wrap;gap:8px 12px}.tit{flex:1 1 200px}.ir{order:5;flex:1 1 100%
 .kp{grid-template-columns:repeat(2,minmax(0,1fr))}.kp b{font-size:2.9rem}.kp span{font-size:1.15rem}.kp button{gap:0 .6rem;padding:.5rem .7rem}.kp button:first-child{grid-column:1/-1}
 main{display:block;flex:none}.pn{margin-bottom:12px}#oc{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}.r{white-space:normal}.fl button{min-height:44px}#at{max-height:70vh;overflow:auto}.a{height:auto;padding:.5rem 0}.v{margin-top:.6rem}}
 
-.kp{grid-template-columns:repeat(4,minmax(0,1fr))}.kp button{cursor:help;padding:.7rem 1.2rem}.kp b{font-size:4.6rem}.kp span{font-size:1.7rem}.kp small{font-size:1.05rem}
+.kp{grid-template-columns:repeat(3,1.25fr) repeat(4,1fr)}.kp button{cursor:help;padding:.6rem .8rem;gap:0 .7rem}.kp b{font-size:3.9rem}.kp span{font-size:1.35rem}.kp small{font-size:.98rem}
 main{display:flex}.pn{flex:1}#oc{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:14.4rem;gap:.8rem}
 h1{font-size:2rem;white-space:nowrap}
 .b{font-size:2.3rem;margin-top:.3rem}.r{font-size:1.3rem}.v .bc{font-size:1.6rem}.v p{font-size:1.25rem}.l1 b{font-size:1.35rem}
@@ -56,7 +56,7 @@ h1{font-size:2rem;white-space:nowrap}
 .ac{display:flex;gap:.6rem}.ac .ir,.ac button{font:600 1.05rem Inter,Arial,sans-serif;color:#fff;background:none;border:1px solid var(--laranja);border-radius:.5rem;padding:.6rem 1rem;cursor:pointer;text-decoration:none;white-space:nowrap}
 html.tv{font-size:min(.87vw,1.546vh)}html.tv .ac .ir,html.tv footer{display:none}html.tv .ac button{border-color:var(--linha);color:var(--fraco);font-size:.85rem;padding:.35rem .6rem}html.tv.quieto,html.tv.quieto *{cursor:none!important}html.tv.quieto .ac{visibility:hidden}
 @media(max-width:1000px),(max-aspect-ratio:1/1){html.tv{font-size:16px}h1{white-space:normal;font-size:1.45rem}.ac{order:5;flex:1 1 100%}.ac>*{flex:1;text-align:center;min-height:44px}}
-@media(max-width:1000px),(max-aspect-ratio:1/1){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.kp button:first-child{grid-column:auto}.kp button{padding:.5rem .7rem}.kp b{font-size:2.9rem}.kp span{font-size:1.1rem}main{display:block;flex:none}#oc{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}}
+@media(max-width:1000px),(max-aspect-ratio:1/1){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.kp button:first-child{grid-column:1/-1}.kp button{padding:.5rem .7rem}.kp b{font-size:2.9rem}.kp span{font-size:1.1rem}main{display:block;flex:none}#oc{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}}
 </style>
 </head>
 <body>
@@ -76,7 +76,7 @@ const NOSSAS=['ACORIANOS','TERESOPOLIS','ASSUNCAO','RESTINGA','BELEMNOVO','FLORE
 const nossa=u=>{const x=N(u).replace(/[^A-Z0-9]/g,'');return NOSSAS.some(n=>x.includes(n))||x.startsWith('1BBM')||x.startsWith('1OBBM')};
 const S={sem:['Sem equipe','--sem'],Desl:['Deslocando','--desl'],Cheg:['No local','--local'],Retor:['Retornando','--ret']};
 const arv=t=>N(t).includes('ARVORE'),hoje=()=>{const d=new Date();return d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate())};
-let oc=[],lido=0,TIP={},tipK=null,esc={},eqs=[],falha=false,pg=0;
+let oc=[],lido=0,base=null,rel=null,TIP={},tipK=null,esc={},eqs=[],falha=false,pg=0;
 const TF=/COMANDANTE DE GUARNIÇÃO|COV|OPERADOR|CONDUTOR|(CHEFE|AUXILIAR) DE LINHA( DIREITA| ESQUERDA)?|RESGATISTA|SOCORRISTA|MERGULHADOR|MOTORISTA DE DIA|MOTORISTA|\bND\b|\//g;
 function leEscala(j){const m={};for(const d of (Array.isArray(j)?j:j.dados||[])){const bruto=String(d.nome||'').toUpperCase(),nome=bruto.replace(/\d{7}/g,'').replace(TF,' ').replace(/\s+/g,' ').trim();if(!nome||/A CONFIRMAR/.test(nome)||!d.vtr)continue;const h=(String(d.horario||'').match(/\d{1,2}(?=:)/g)||[]).map(Number),a=new Date().getHours();if(h.length>1&&h[0]!==h[1]){const n=h[0]<h[1]?a>=h[0]&&a<h[1]:a>=h[0]||a<h[1];if(!n)continue}const k=K(String(d.vtr).replace(/\(.*\)/,''));(m[k]=m[k]||[]).push({nome,cmt:/COMANDANTE/.test(bruto+' '+(d.func||''))})}for(const k in m){const v=new Set();m[k]=m[k].sort((a,b)=>b.cmt-a.cmt).map(x=>x.nome).filter(n=>!v.has(n)&&v.add(n))}return m}
 const fixa=k=>eqs.find(e=>e.vtr&&K(e.vtr)===k);
@@ -89,23 +89,31 @@ const get=async u=>{const r=await fetch(u+(u.includes('?')?'&':'?')+'t='+Date.no
 async function ao(){try{const j=await get(RAW+'ao-vivo/dados/AODC_ATIVAS.json');lido=Date.parse(j.lido_em);falha=false;
  oc=(j.ocorrencias||[]).filter(o=>N(o.cidade)==='PORTO ALEGRE').map(o=>({id:o.id,hora:o.hora,data:o.data,arv:arv(o.tipo),bairro:o.bairro||'',rua:String(o.endereco||'').replace(/ 0$/,''),v:(o.viaturas||[]).filter(v=>!/COBOM/i.test(v.prefixo))}))}catch{falha=true}draw()}
 const maps=(e,b)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([e,b,'Porto Alegre, RS'].filter(Boolean).join(', '));
+async function totais(){if(!base)try{base=(await get(RAW+'main/dados/arvores_base.json')).encerradas}catch{}try{rel=await get(RAW+'ao-vivo-adjunto/dados/RELATORIO_ADJUNTO.json')}catch{}draw()}
+const fora=v=>!nossa(v.unidade)||!!fixa(K(v.prefixo));
 async function lento(){
  try{eqs=(await get(RAW+'main/dados/equipes_arvores.json')).equipes||[]}catch{}
  try{esc=leEscala(await get(ESCALA))}catch{try{esc=leEscala(await get(RAW+'main/dados/escalas/'+hoje()+'.json'))}catch{}}draw()}
 function draw(){
  const d=new Date(),at=lido?Math.round((Date.now()-lido)/6e4):null,velho=falha||at>5;$('data').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  $('st').className=velho&&(lido||falha)?'velho':'';$('st').textContent=!lido?(falha?'Sem conexão com os dados do E-193':'Carregando dados do E-193…'):(velho?'ATENÇÃO: dados desatualizados, ':'')+'E-193 lido às '+new Date(lido).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+(at>0?' (há '+at+' min)':'');
- const os=['sem','Desl','Cheg','Retor'],A=oc.filter(o=>o.arv).sort((a,b)=>os.indexOf(sit(a))-os.indexOf(sit(b))||(a.data+a.hora).localeCompare(b.data+b.hora)),n=s=>A.filter(o=>sit(o)===s).length,ap=A.filter(o=>o.v.some(v=>!nossa(v.unidade))).length;
+ const os=['sem','Desl','Cheg','Retor'],A=oc.filter(o=>o.arv).sort((a,b)=>os.indexOf(sit(a))-os.indexOf(sit(b))||(a.data+a.hora).localeCompare(b.data+b.hora)),n=s=>A.filter(o=>sit(o)===s).length,ap=A.filter(o=>o.v.some(fora)).length;
+ // encerradas: relatório do E-193 (ontem e hoje) somado à base do início da operação, sem repetir número
+ const viv=new Set(A.map(o=>String(o.id))),X=new Map(Object.entries(base||{}));(rel?.ocorrencias||[]).forEach(o=>{if(arv(o.tipo)&&o.data>=DESDE&&o.situacao!=='em andamento')X.set(String(o.oc),o.data)});viv.forEach(k=>X.delete(k));
+ const tem=rel&&base&&lido,H=hoje(),te=X.size,th=[...X.values()].filter(x=>x===H).length,dm=H.slice(8)+'/'+H.slice(5,7),hr=rel?new Date(rel.geradoEm).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'',fr=`<p><i>Fonte: relatório do E-193, gerado às ${hr}.</i></p>`;
  const f='<p><i>Fonte: E-193, ocorrências de árvore abertas em Porto Alegre.</i></p>';
- TIP={and:`<h3>${A.length} em andamento</h3><p>${n('sem')} sem equipe, ${n('Desl')} deslocando, ${n('Cheg')} no local e ${n('Retor')} retornando.</p><p><b>Entram:</b> viaturas do 1º BBM e de outros batalhões (${ap} com apoio de fora).</p><p><b>Não entram:</b> as já encerradas, as que não são de árvore e as que estão só na planilha.</p>`+f,
+ TIP={ev:`<h3>${te+A.length} no evento climático</h3><p>${te} já atendidas mais ${A.length} em andamento.</p><p><b>Entram:</b> ocorrências de árvore em Porto Alegre abertas no E-193 desde 30/12.</p><p><b>Não entram:</b> as que estão só na planilha do CIOSP e as que não são de árvore.</p>`+fr,
+ at:`<h3>${te} atendidas desde 30/12</h3><p>Ocorrências que o E-193 já encerrou, contando as que aguardam finalização.</p><p><b>Atenção:</b> encerrada não quer dizer árvore cortada. Algumas aguardam a CEEE ou retorno. Ver a Lista por Prioridade.</p>`+fr,
+ ho:`<h3>${th} atendidas hoje</h3><p>Chamados abertos em ${dm} e já encerrados. Chamado de ontem concluído hoje conta em ontem.</p>`+fr,
+ and:`<h3>${A.length} em andamento</h3><p>${n('sem')} sem equipe, ${n('Desl')} deslocando, ${n('Cheg')} no local e ${n('Retor')} retornando.</p><p><b>Entram:</b> viaturas do 1º BBM e de outros batalhões (${ap} com apoio de fora).</p><p><b>Não entram:</b> as já encerradas, as que não são de árvore e as que estão só na planilha.</p>`+f,
  sem:`<h3>${n('sem')} sem equipe</h3><p>Chamado aberto no E-193 sem viatura empenhada.</p><p><b>Não entram:</b> as pendentes da planilha, que ficam na Lista por Prioridade.</p>`+f,
  des:`<h3>${n('Desl')} deslocando</h3><p>Viatura empenhada que ainda não marcou chegada. Tempo muito longo pode ser falta de atualizar no E-193.</p>`+f,
  loc:`<h3>${n('Cheg')} no local</h3><p>Pelo menos uma viatura marcou chegada.</p>`+f};
- $('kp').innerHTML=[['and',A.length,'em andamento',ap+' com equipe de fora','--laranja'],['sem',n('sem'),'sem equipe','aguardando viatura','--sem'],['des',n('Desl'),'deslocando','a caminho do local','--desl'],['loc',n('Cheg'),'no local',n('Retor')?'+ '+n('Retor')+' retornando':'equipes trabalhando','--local']].map(x=>`<button type="button" data-t="${x[0]}" style="--c:var(${x[4]})"><b class="bc">${lido?x[1]:'–'}</b><span class="bc">${x[2]}</span><small>${lido?x[3]:''}</small></button>`).join('');
+ $('kp').innerHTML=[['ev',tem?te+A.length:'–','total do evento','árvores desde 30/12','--azul'],['at',tem?te:'–','atendidas','desde 30/12','--local'],['ho',tem?th:'–','atendidas hoje',dm+', até agora','--local'],['and',A.length,'em andamento',ap+' com equipe de fora','--laranja'],['sem',n('sem'),'sem equipe','aguardando viatura','--sem'],['des',n('Desl'),'deslocando','a caminho do local','--desl'],['loc',n('Cheg'),'no local',n('Retor')?'+ '+n('Retor')+' retornando':'equipes trabalhando','--local']].map(x=>`<button type="button" data-t="${x[0]}" style="--c:var(${x[4]})"><b class="bc">${lido?x[1]:'–'}</b><span class="bc">${x[2]}</span><small>${lido?x[3]:''}</small></button>`).join('');
  const cel=matchMedia('(max-width:1000px),(max-aspect-ratio:1/1)').matches,rem=parseFloat(getComputedStyle(document.documentElement).fontSize),q=cel?1e3:Math.max(1,Math.floor(($('oc').clientHeight+.8*rem)/(15.2*rem)))*3,tp=Math.max(1,Math.ceil(A.length/q)),i=pg%tp;$('pg').textContent=tp>1?`tela ${i+1} de ${tp}`:'';
  $('oc').innerHTML=A.slice(i*q,i*q+q).map(o=>{const s=sit(o),v=o.v[0],r=v?resp(gu(v.prefixo)):'';
  TIP['o'+o.id]=`<h3>${E(o.bairro)}</h3><p>${E(o.rua)}</p><p><b>Ocorrência ${E(o.id)}</b>, aberta às ${E(o.hora)}. ${S[s][0]}.</p>${o.v.map(v=>`<p><b>${E(v.prefixo)}</b> ${E(v.unidade)}, ${S[v.sit]?S[v.sit][0].toLowerCase():'empenhada'} desde ${E(v.hora||'?')}<br>${gu(v.prefixo).map(E).join(', ')||'Guarnição não informada'}</p>`).join('')}<p><i>Clique para abrir no Google Maps.</i></p>`;
- return `<a class="o" data-t="o${E(o.id)}" style="--c:var(${S[s][1]})" href="${E(maps(o.rua,o.bairro))}" target="_blank" rel="noopener"><div class="l1"><b>${S[s][0]}${v&&v.hora?' desde '+E(v.hora):''}</b><span>${s==='sem'?'espera '+ha(o.hora):ha(v&&v.hora)}</span></div><div class="b bc">${E(o.bairro)}</div><div class="r">${E(o.rua)}</div><div class="v">${o.v.length?o.v.slice(0,2).map(v=>`<div><span class="bc">${E(v.prefixo)}</span><i>${E(v.unidade)}</i>${nossa(v.unidade)?'':'<span class="ap">Apoio</span>'}</div>`).join('')+`<p>Resp.: ${E(r)||'guarnição não informada'}</p>`:'<div><span class="bc">Aguardando viatura</span></div>'}<div class="l1"><span>Oc. ${E(o.id)}</span><span>aberta às ${E(o.hora)}</span></div></div></a>`}).join('')||`<div class="vz">${lido?'Nenhuma ocorrência de árvore em andamento em Porto Alegre.':'Carregando…'}</div>`;
+ return `<a class="o" data-t="o${E(o.id)}" style="--c:var(${S[s][1]})" href="${E(maps(o.rua,o.bairro))}" target="_blank" rel="noopener"><div class="l1"><b>${S[s][0]}${v&&v.hora?' desde '+E(v.hora):''}</b><span>${s==='sem'?'espera '+ha(o.hora):ha(v&&v.hora)}</span></div><div class="b bc">${E(o.bairro)}</div><div class="r">${E(o.rua)}</div><div class="v">${o.v.length?o.v.slice(0,2).map(v=>`<div><span class="bc">${E(v.prefixo)}</span>${fixa(K(v.prefixo))?'':`<i>${E(v.unidade)}</i>`}${fora(v)?'<span class="ap">Apoio'+(fixa(K(v.prefixo))?' '+E(fixa(K(v.prefixo)).unidade):'')+'</span>':''}</div>`).join('')+`<p>Resp.: ${E(r)||'guarnição não informada'}</p>`:'<div><span class="bc">Aguardando viatura</span></div>'}<div class="l1"><span>Oc. ${E(o.id)}</span><span>aberta às ${E(o.hora)}</span></div></div></a>`}).join('')||`<div class="vz">${lido?'Nenhuma ocorrência de árvore em andamento em Porto Alegre.':'Carregando…'}</div>`;
 }
 const tip=$('tip'),fecha=()=>{tipK=null;tip.hidden=true};
 function abre(el){const k=el.dataset.t;if(!TIP[k])return;tipK=k;tip.innerHTML=TIP[k];tip.style.setProperty('--c',getComputedStyle(el).getPropertyValue('--c'));tip.hidden=false;const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';tip.style.top=(r.bottom+8+h<innerHeight?r.bottom+8:Math.max(12,r.top-h-8))+'px'}
@@ -118,7 +126,7 @@ const raiz=document.documentElement;let qt;const mexeu=()=>{raiz.classList.remov
 function modoTV(on,cheia){raiz.classList.toggle('tv',on);$('tv').textContent=on?'Sair do modo TV':'Modo TV';pg=0;fecha();if(cheia){if(on)raiz.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}mexeu();draw()}
 $('tv').onclick=()=>modoTV(!raiz.classList.contains('tv'),true);document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&raiz.classList.contains('tv'))modoTV(false)});addEventListener('pointermove',mexeu);if(/^#tv\b/.test(location.hash))modoTV(true);
 const rl=()=>{const d=new Date();$('hora').textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(P).join(':')};
-rl();setInterval(rl,1000);draw();ao();lento();setInterval(ao,10000);setInterval(lento,60000);setInterval(()=>{if(!tipK)pg++;draw()},10000);addEventListener('resize',draw);
+rl();setInterval(rl,1000);draw();ao();totais();lento();setInterval(totais,30000);setInterval(ao,10000);setInterval(lento,60000);setInterval(()=>{if(!tipK)pg++;draw()},10000);addEventListener('resize',draw);
 }
 </script>
 </body>
