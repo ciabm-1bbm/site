@@ -4,26 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<script>
-/* Link com chave (#k=...): abre só os painéis da Operação Árvores, sem login, até FIM.
-   Sem a chave, vale o login normal do site (auth.js). Aqui fica só o hash da chave. */
-(function(){
-  var H='c5ae21b8c9814dc3bd876b809a0854698a1235ee9b283ae602f197ced007e52f',FIM=Date.parse('2027-01-09T00:00:00-03:00'),C='arvores_acesso',R=document.documentElement,g=null;
-  function login(){var s=document.createElement('script');s.src='auth.js';s.onload=function(){if(window.CIA_USUARIO)mostra()};document.head.appendChild(s)}
-  function mostra(){R.style.display='';window.dispatchEvent(new Event('resize'))}
-  try{g=localStorage.getItem(C)}catch(e){}
-  if(Date.now()<FIM&&g===H)return;
-  R.style.display='none';
-  var k=(location.hash.match(/(?:#|&)k=([a-z0-9]+)/)||[])[1];
-  if(!k||Date.now()>=FIM||!window.crypto||!crypto.subtle)return login();
-  crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)).then(function(b){
-    var x=Array.from(new Uint8Array(b)).map(function(n){return n.toString(16).padStart(2,'0')}).join('');
-    if(x!==H)return login();
-    try{localStorage.setItem(C,H)}catch(e){}
-    var l=document.querySelector('.ir');if(l)l.href+='#k='+k;mostra();
-  },login);
-})();
-</script>
 <title>Lista por Prioridade (planilha atualizada pelo CIOSP)</title>
 <link rel="icon" href="images/brasao_1BBM_PARA_site.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
