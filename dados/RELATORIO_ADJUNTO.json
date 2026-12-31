@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-31T15:38:56.424Z",
+ "geradoEm": "2026-12-31T18:38:37.651Z",
  "periodo": {
   "inicio": "2026-12-30",
   "fim": "2026-12-31"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
  "totalFinalizadas": 63,
- "totalEmAndamento": 39,
- "totalPendentes": 39,
+ "totalEmAndamento": 53,
+ "totalPendentes": 52,
  "ocorrencias": [
   {
    "oc": "983355",
@@ -1239,7 +1239,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "984449",
@@ -1298,6 +1298,20 @@
    "situacao": "encerrada (aguardando finalização)"
   },
   {
+   "oc": "984469",
+   "data": "2026-12-31",
+   "hora": "09:14",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "SARANDI",
+   "local": "R. LÍDIO PADILHA",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "em andamento"
+  },
+  {
    "oc": "984475",
    "data": "2026-12-31",
    "hora": "09:21",
@@ -1309,7 +1323,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "984477",
@@ -1407,7 +1421,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "984622",
@@ -1421,7 +1435,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "984633",
@@ -1435,7 +1449,189 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "984647",
+   "data": "2026-12-31",
+   "hora": "12:42",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "SÃO JOSÉ",
+   "local": "RUA SÃO GUILHERME",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "984653",
+   "data": "2026-12-31",
+   "hora": "12:51",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "PASSO DAS PEDRAS",
+   "local": "RUA 24 DE JUNHO",
+   "viaturas": [
+    "COBOM-DCCI"
+   ],
+   "obm": "1º BBM / COBOM-DCCI",
+   "pelotao": "COBOM-DCCI",
    "situacao": "em andamento"
+  },
+  {
+   "oc": "984666",
+   "data": "2026-12-31",
+   "hora": "13:13",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "SARANDI",
+   "local": "R. ENG. FREDERICO DAHNE",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "984667",
+   "data": "2026-12-31",
+   "hora": "13:15",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "VILA NOVA",
+   "local": "RUA AMAPÁ",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "984668",
+   "data": "2026-12-31",
+   "hora": "13:16",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "VILA ASSUNÇÃO",
+   "local": "DR CASTRO MENEZEZ",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "984682",
+   "data": "2026-12-31",
+   "hora": "13:41",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "SANTA ROSA DE LIMA",
+   "local": "",
+   "viaturas": [
+    "ATM-1680"
+   ],
+   "obm": "BENTO GONÇALVES",
+   "pelotao": "BENTO GONÇALVES",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "984683",
+   "data": "2026-12-31",
+   "hora": "13:43",
+   "tipo": "INCÊNDIO",
+   "bairro": "HUMAITÁ",
+   "local": "MARECHAL OZÓRIO",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "984693",
+   "data": "2026-12-31",
+   "hora": "13:58",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "CAVALHADA",
+   "local": "RUA EVANGELISTA FRANCISCO DA SILVA",
+   "viaturas": [
+    "COBOM-DCCI"
+   ],
+   "obm": "1º BBM / COBOM-DCCI",
+   "pelotao": "COBOM-DCCI",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "984716",
+   "data": "2026-12-31",
+   "hora": "14:30",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "R. GUAÍBA",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "984739",
+   "data": "2026-12-31",
+   "hora": "14:48",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "PASSO DAREIA",
+   "local": "ALAMEDA SANTO AMARO",
+   "viaturas": [
+    "ATP-1506"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "984742",
+   "data": "2026-12-31",
+   "hora": "14:52",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "CORONEL APARÍCIO BORGES",
+   "local": "RUA VALTER PEREIRA",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "984769",
+   "data": "2026-12-31",
+   "hora": "15:20",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "JARDIM BOTÂNICO",
+   "local": "RUA DONA INOCÊNCIA",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "984771",
+   "data": "2026-12-31",
+   "hora": "15:22",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "PASSO DA AREIA ",
+   "local": "ALAMEDA SANTO AMARO",
+   "viaturas": [
+    "ATP-1506"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
   }
  ]
 }
