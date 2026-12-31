@@ -1,13 +1,13 @@
 {
- "geradoEm": "2026-12-31T18:38:37.651Z",
+ "geradoEm": "2026-12-31T22:04:58.877Z",
  "periodo": {
   "inicio": "2026-12-30",
   "fim": "2026-12-31"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
  "totalFinalizadas": 63,
- "totalEmAndamento": 53,
- "totalPendentes": 52,
+ "totalEmAndamento": 69,
+ "totalPendentes": 67,
  "ocorrencias": [
   {
    "oc": "983355",
@@ -1309,7 +1309,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "984475",
@@ -1473,11 +1473,11 @@
    "bairro": "PASSO DAS PEDRAS",
    "local": "RUA 24 DE JUNHO",
    "viaturas": [
-    "COBOM-DCCI"
+    "ATP-0541"
    ],
-   "obm": "1º BBM / COBOM-DCCI",
-   "pelotao": "COBOM-DCCI",
-   "situacao": "em andamento"
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "984666",
@@ -1522,20 +1522,6 @@
    "situacao": "encerrada (aguardando finalização)"
   },
   {
-   "oc": "984682",
-   "data": "2026-12-31",
-   "hora": "13:41",
-   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "SANTA ROSA DE LIMA",
-   "local": "",
-   "viaturas": [
-    "ATM-1680"
-   ],
-   "obm": "BENTO GONÇALVES",
-   "pelotao": "BENTO GONÇALVES",
-   "situacao": "em andamento"
-  },
-  {
    "oc": "984683",
    "data": "2026-12-31",
    "hora": "13:43",
@@ -1575,7 +1561,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
    "pelotao": "BELÉM NOVO",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "984739",
@@ -1617,7 +1603,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
    "pelotao": "PARTENON",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "984771",
@@ -1632,6 +1618,245 @@
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
    "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "984790",
+   "data": "2026-12-31",
+   "hora": "15:52",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "SANTO ANTÔNIO",
+   "local": "RUA GUILHERME SCHELL 779",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "984792",
+   "data": "2026-12-31",
+   "hora": "15:55",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "SÃO GERALDO",
+   "local": "AVENIDA GUIDO MONDIM",
+   "viaturas": [
+    "ATP-1506",
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "984800",
+   "data": "2026-12-31",
+   "hora": "16:08",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "BELA VISTA",
+   "local": "AV. CEL LUCAS DE OLIVEIRA",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "984807",
+   "data": "2026-12-31",
+   "hora": "16:13",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "VILA NOVA",
+   "local": "RUA AMAPÁ",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "984827",
+   "data": "2026-12-31",
+   "hora": "16:44",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "CAVALHADA",
+   "local": "AVENIDA VICENTE MONTEGGIA",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "984842",
+   "data": "2026-12-31",
+   "hora": "17:02",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "LAMI",
+   "local": "AV. BEIRA RIO",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "984855",
+   "data": "2026-12-31",
+   "hora": "17:28",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "VILA NOVA",
+   "local": "",
+   "viaturas": [
+    "ATM-1681"
+   ],
+   "obm": "BENTO GONÇALVES",
+   "pelotao": "BENTO GONÇALVES",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "984861",
+   "data": "2026-12-31",
+   "hora": "17:31",
+   "tipo": "INCÊNDIO",
+   "bairro": "MORRO SANTANA",
+   "local": "AV. PROTÁSIO ALVES",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "984869",
+   "data": "2026-12-31",
+   "hora": "17:46",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "AV. DEPUTADO ADÃO PRETTO",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "984870",
+   "data": "2026-12-31",
+   "hora": "17:46",
+   "tipo": "AUXÍLIOS/APOIOS",
+   "bairro": "RESTINGA NOVA",
+   "local": "ESTRADA  CHÁCARA DO BANCO",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "984877",
+   "data": "2026-12-31",
+   "hora": "18:02",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "",
+   "viaturas": [
+    "ATP-0544"
+   ],
+   "obm": "ESTADO MAIOR",
+   "pelotao": "ESTADO MAIOR",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "984884",
+   "data": "2026-12-31",
+   "hora": "18:15",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "MARIO QUINTANA",
+   "local": "AVENIDA DELEGADO ELY CORRÊA PRADO",
+   "viaturas": [
+    "ATP-0541"
+   ],
+   "obm": "1º BBM / ESTADO MAIOR",
+   "pelotao": "ESTADO MAIOR",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "984885",
+   "data": "2026-12-31",
+   "hora": "18:17",
+   "tipo": "AÇÕES PREVENTIVAS",
+   "bairro": "MÁRIO QUINTANA",
+   "local": "RUA DEZENOVE DE FEVEREIRO",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "984886",
+   "data": "2026-12-31",
+   "hora": "18:17",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "VILA NOVA",
+   "local": "RUA JOSE KNINJIK",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "984890",
+   "data": "2026-12-31",
+   "hora": "18:27",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "PARTENON",
+   "local": "TRAVESSA B",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "984896",
+   "data": "2026-12-31",
+   "hora": "18:41",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "VILA NOVA",
+   "local": "RUA GIUSEPPE SALOMONI",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "984898",
+   "data": "2026-12-31",
+   "hora": "18:52",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "MONT SERRAT",
+   "local": "RUA TITO LÍVIO ZAMBECARI,",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "em andamento"
   }
  ]
 }
