@@ -1,5 +1,5 @@
 {
- "lidaEm": "2026-12-31T17:47:30.829Z",
+ "lidaEm": "2026-12-31T18:16:21.932Z",
  "linhas": [
   {
    "end": "BECO H, Nº 110",
@@ -7,6 +7,7 @@
    "bairro": "BELÉM VELHO",
    "dia": "",
    "equipe": "BRAVO 11",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 9,
    "motivos": [],
@@ -20,27 +21,31 @@
    "bairro": "CASCATA",
    "dia": "2026-12-27",
    "equipe": "BRAVO 07",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 9,
    "motivos": [],
    "falta": [
-    "ordem de serviço"
+    "solo secar"
    ]
   },
   {
-   "end": "Sao Benedito 768",
+   "end": "Rua Sao benedito 768",
    "num": "768",
-   "bairro": "Bom jesus",
+   "bairro": "Bom Jesus",
    "dia": "2026-12-30",
-   "equipe": "BRAVO 07",
-   "cls": "retorno",
+   "equipe": "Bravo 07",
+   "situacao": "Vistoriada",
+   "cls": "atendimento",
    "prio": 2,
    "motivos": [
-    "Sobre residência"
+    "Sobre residência",
+    "Fios ou poste"
    ],
    "falta": [
     "CEEE"
-   ]
+   ],
+   "conflito": true
   },
   {
    "end": "Arnaldo Balve 542",
@@ -48,6 +53,7 @@
    "bairro": "Jardim Itu",
    "dia": "2026-12-30",
    "equipe": "BRAVO 3",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 2,
    "motivos": [
@@ -61,6 +67,7 @@
    "bairro": "Cavalhada",
    "dia": "2026-12-30",
    "equipe": "FT (1506)",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 9,
    "motivos": [],
@@ -71,8 +78,9 @@
    "num": "180",
    "bairro": "Camaqua",
    "dia": "2026-12-30",
-   "equipe": "",
-   "cls": "represada",
+   "equipe": "BRAVO 6",
+   "situacao": "Atendida",
+   "cls": "resolvida",
    "prio": 9,
    "motivos": [],
    "falta": []
@@ -83,17 +91,19 @@
    "bairro": "Belem Velho",
    "dia": "2026-12-30",
    "equipe": "BRAVO 12",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 9,
    "motivos": [],
    "falta": []
   },
   {
-   "end": "Rua Dr Sarmento Barata 101",
-   "num": "101",
+   "end": "Rua Dr Sarmento Barata 191",
+   "num": "191",
    "bairro": "Belem Velho",
    "dia": "2026-12-30",
    "equipe": "BRAVO 12",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 9,
    "motivos": [],
@@ -105,6 +115,7 @@
    "bairro": "Lomba do Pinheiro",
    "dia": "2026-12-30",
    "equipe": "Bravo 11",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 2,
    "motivos": [
@@ -121,12 +132,12 @@
    "bairro": "Ponta Grossa",
    "dia": "2026-12-30",
    "equipe": "Bravo 10",
-   "cls": "retorno",
+   "situacao": "Atendida",
+   "conflito": true,
+   "cls": "atendimento",
    "prio": 3,
    "motivos": [],
-   "falta": [
-    "terminar o corte"
-   ]
+   "falta": []
   },
   {
    "end": "Av Ceara 1544",
@@ -134,6 +145,7 @@
    "bairro": "São João",
    "dia": "2026-12-30",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 2,
    "motivos": [
@@ -147,6 +159,7 @@
    "bairro": "Bom Sucesso",
    "dia": "2026-12-30",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 6,
    "motivos": [
@@ -160,6 +173,7 @@
    "bairro": "Cristal",
    "dia": "2026-12-30",
    "equipe": "FT (1506)",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 4,
    "motivos": [
@@ -176,6 +190,7 @@
    "bairro": "Belem Velho",
    "dia": "2026-12-30",
    "equipe": "Bravo 11",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 2,
    "motivos": [
@@ -191,6 +206,7 @@
    "bairro": "Vila Nova",
    "dia": "2026-12-30",
    "equipe": "Bravo 6",
+   "situacao": "Em atendimento",
    "cls": "atendimento",
    "prio": 2,
    "motivos": [
@@ -204,6 +220,7 @@
    "bairro": "Sarandi",
    "dia": "2026-12-30",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "retorno",
    "prio": 3,
    "motivos": [
@@ -219,6 +236,7 @@
    "bairro": "Lomba do Pinheiro",
    "dia": "2026-12-30",
    "equipe": "BRAVO 11",
+   "situacao": "Pendente",
    "cls": "retorno",
    "prio": 2,
    "motivos": [
@@ -235,6 +253,7 @@
    "bairro": "",
    "dia": "2026-12-30",
    "equipe": "Bravo 3",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 2,
    "motivos": [
@@ -251,6 +270,7 @@
    "bairro": "Cavalhada",
    "dia": "2026-12-30",
    "equipe": "FT1506",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 0,
    "motivos": [
@@ -268,6 +288,7 @@
    "bairro": "Camaqua",
    "dia": "2026-12-30",
    "equipe": "BRAVO 6",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 2,
    "motivos": [
@@ -282,6 +303,7 @@
    "bairro": "Passo da Areia",
    "dia": "2026-12-30",
    "equipe": "",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 4,
    "motivos": [
@@ -295,6 +317,7 @@
    "bairro": "Vila Nova",
    "dia": "2026-12-30",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 6,
    "motivos": [
@@ -308,14 +331,14 @@
    "bairro": "Partenom",
    "dia": "2026-12-30",
    "equipe": "Bravo 07",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 3,
    "motivos": [
     "Fios ou poste"
    ],
    "falta": [
-    "CEEE",
-    "terminar o corte"
+    "CEEE"
    ]
   },
   {
@@ -324,6 +347,7 @@
    "bairro": "Lomba do Pinheiro",
    "dia": "2026-12-30",
    "equipe": "Bravo 10",
+   "situacao": "Em atendimento",
    "cls": "atendimento",
    "prio": 2,
    "motivos": [
@@ -337,6 +361,7 @@
    "bairro": "Mario Quintana",
    "dia": "2026-12-30",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 2,
    "motivos": [
@@ -350,14 +375,14 @@
    "bairro": "Pedra Redonda",
    "dia": "2026-12-30",
    "equipe": "Bravo 6",
-   "cls": "retorno",
+   "situacao": "Atendida",
+   "conflito": true,
+   "cls": "atendimento",
    "prio": 2,
    "motivos": [
     "Sobre residência"
    ],
-   "falta": [
-    "terminar o corte"
-   ]
+   "falta": []
   },
   {
    "end": "Rua Vivente Montegia 768 Casa 135",
@@ -365,6 +390,7 @@
    "bairro": "Cavalhada",
    "dia": "2026-12-30",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 2,
    "motivos": [
@@ -378,6 +404,7 @@
    "bairro": "Passo da Areia",
    "dia": "2026-12-30",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 2,
    "motivos": [
@@ -391,6 +418,7 @@
    "bairro": "Cristal",
    "dia": "2026-12-30",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 5,
    "motivos": [
@@ -404,6 +432,7 @@
    "bairro": "Cidade Baixa",
    "dia": "2026-12-30",
    "equipe": "BRAVO 1",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 2,
    "motivos": [
@@ -417,6 +446,7 @@
    "bairro": "Bom Jesus",
    "dia": "2026-12-30",
    "equipe": "BRAVO 7",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 2,
    "motivos": [
@@ -430,6 +460,7 @@
    "bairro": "Sao Geraldo",
    "dia": "2026-12-30",
    "equipe": "Bravo 2",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 2,
    "motivos": [
@@ -443,6 +474,7 @@
    "bairro": "Sao Joao",
    "dia": "2026-12-30",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 2,
    "motivos": [
@@ -456,6 +488,7 @@
    "bairro": "Sarandi",
    "dia": "2026-12-30",
    "equipe": "Bravo 3",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 2,
    "motivos": [
@@ -471,6 +504,7 @@
    "bairro": "Ipanema",
    "dia": "2026-12-30",
    "equipe": "Bravo 10",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 2,
    "motivos": [
@@ -484,11 +518,10 @@
    "bairro": "Cristo Redentor",
    "dia": "2026-12-30",
    "equipe": "Bravo 3",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 3,
-   "motivos": [
-    "Fios ou poste"
-   ],
+   "motivos": [],
    "falta": [
     "CEEE"
    ]
@@ -499,6 +532,7 @@
    "bairro": "Cavalhada",
    "dia": "2026-12-30",
    "equipe": "Bravo 12",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 4,
    "motivos": [
@@ -512,6 +546,7 @@
    "bairro": "Camaquã",
    "dia": "2026-12-30",
    "equipe": "FT (1506)",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 4,
    "motivos": [
@@ -525,6 +560,7 @@
    "bairro": "Cavalhada",
    "dia": "2026-12-30",
    "equipe": "FT (1506)",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 4,
    "motivos": [
@@ -538,6 +574,7 @@
    "bairro": "Passo da Areia",
    "dia": "2026-12-30",
    "equipe": "Bravo 3",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 3,
    "motivos": [
@@ -551,6 +588,7 @@
    "bairro": "Vila Conceição",
    "dia": "2026-12-30",
    "equipe": "Bravo 6",
+   "situacao": "Atendida",
    "cls": "retorno",
    "prio": 2,
    "motivos": [
@@ -566,6 +604,7 @@
    "bairro": "SÃO GERALDO",
    "dia": "2026-12-30",
    "equipe": "BRAVO 2",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 9,
    "motivos": [],
@@ -577,6 +616,7 @@
    "bairro": "Cavalhada",
    "dia": "2026-12-30",
    "equipe": "FT (1506)",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 4,
    "motivos": [
@@ -590,6 +630,7 @@
    "bairro": "Belém Velho",
    "dia": "2026-12-30",
    "equipe": "Bravo 11",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 5,
    "motivos": [
@@ -605,6 +646,7 @@
    "bairro": "Cristal",
    "dia": "2026-12-30",
    "equipe": "BRAVO 6",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 2,
    "motivos": [
@@ -618,6 +660,7 @@
    "bairro": "Nonoai",
    "dia": "2026-12-30",
    "equipe": "BRAVO 12",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 5,
    "motivos": [
@@ -633,6 +676,7 @@
    "bairro": "Cavalhada",
    "dia": "2026-12-30",
    "equipe": "FT (1506)",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 4,
    "motivos": [
@@ -646,6 +690,7 @@
    "bairro": "Hípica",
    "dia": "2026-12-30",
    "equipe": "Bravo 10",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 4,
    "motivos": [
@@ -662,6 +707,7 @@
    "bairro": "Petrópolis",
    "dia": "2026-12-30",
    "equipe": "FT (1506)",
+   "situacao": "Atendida",
    "cls": "retorno",
    "prio": 4,
    "motivos": [
@@ -678,6 +724,7 @@
    "bairro": "Belém Velho",
    "dia": "2026-12-30",
    "equipe": "Bravo 11",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 4,
    "motivos": [
@@ -691,6 +738,7 @@
    "bairro": "Belém Velho",
    "dia": "2026-12-30",
    "equipe": "Bravo 11",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 4,
    "motivos": [
@@ -704,6 +752,7 @@
    "bairro": "Vila Nova",
    "dia": "2026-12-31",
    "equipe": "Bravo 6",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 3,
    "motivos": [
@@ -720,6 +769,7 @@
    "bairro": "Extrema",
    "dia": "2026-12-31",
    "equipe": "Bravo 11",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 2,
    "motivos": [
@@ -736,6 +786,7 @@
    "bairro": "Cristal",
    "dia": "2026-12-31",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 2,
    "motivos": [
@@ -749,6 +800,7 @@
    "bairro": "Cavalhada",
    "dia": "2026-12-31",
    "equipe": "FT 2ºBBM",
+   "situacao": "Em atendimento",
    "cls": "atendimento",
    "prio": 2,
    "motivos": [
@@ -763,6 +815,7 @@
    "bairro": "Costa e Silva",
    "dia": "2026-12-31",
    "equipe": "Bravo 3",
+   "situacao": "Atendida",
    "cls": "resolvida",
    "prio": 3,
    "motivos": [
@@ -777,6 +830,7 @@
    "bairro": "Vila Nova",
    "dia": "2026-12-31",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 4,
    "motivos": [
@@ -791,6 +845,7 @@
    "bairro": "Belém Novo",
    "dia": "2026-12-31",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 4,
    "motivos": [
@@ -804,6 +859,7 @@
    "bairro": "Vila Nova",
    "dia": "2026-12-31",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 1,
    "motivos": [
@@ -818,6 +874,7 @@
    "bairro": "Rubem Berta",
    "dia": "2026-12-31",
    "equipe": "Bravo 3",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 0,
    "motivos": [
@@ -834,6 +891,7 @@
    "bairro": "Cristo Redentor",
    "dia": "2026-12-31",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 4,
    "motivos": [
@@ -847,6 +905,7 @@
    "bairro": "AMBU",
    "dia": "2026-12-31",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 5,
    "motivos": [
@@ -860,6 +919,7 @@
    "bairro": "Santa Rosa de Lima",
    "dia": "2026-12-31",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 5,
    "motivos": [
@@ -873,6 +933,7 @@
    "bairro": "belem velho",
    "dia": "2026-12-31",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 2,
    "motivos": [
@@ -886,6 +947,7 @@
    "bairro": "Rio Branco",
    "dia": "2026-12-31",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 5,
    "motivos": [
@@ -899,6 +961,7 @@
    "bairro": "BELEM VELHO",
    "dia": "2026-12-31",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 3,
    "motivos": [
@@ -912,6 +975,7 @@
    "bairro": "Camaquã",
    "dia": "2026-12-30",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 2,
    "motivos": [
@@ -925,6 +989,7 @@
    "bairro": "Vila Ipiranga",
    "dia": "2026-12-30",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 2,
    "motivos": [
@@ -938,6 +1003,7 @@
    "bairro": "São João",
    "dia": "2026-12-30",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 2,
    "motivos": [
@@ -951,6 +1017,7 @@
    "bairro": "Sao Joao",
    "dia": "2026-12-31",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 2,
    "motivos": [
@@ -964,6 +1031,7 @@
    "bairro": "Jardim Itu",
    "dia": "2026-12-31",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 2,
    "motivos": [
@@ -977,6 +1045,7 @@
    "bairro": "Vila Nova",
    "dia": "2026-12-30",
    "equipe": "",
+   "situacao": "Pendente",
    "cls": "represada",
    "prio": 2,
    "motivos": [
@@ -986,5 +1055,11 @@
   }
  ],
  "repetidas": 4,
- "foraDoTipo": 1
+ "foraDoTipo": 1,
+ "situacoes": {
+  "Vistoriada": 19,
+  "Atendida": 27,
+  "Pendente": 27,
+  "Em atendimento": 3
+ }
 }
