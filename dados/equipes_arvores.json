@@ -1,7 +1,33 @@
 {
-  "obs": "Equipes de fora na Operação Árvores. Usado só enquanto a viatura não aparece na escala do E-193. O primeiro nome é o responsável.",
-  "equipes": [
-    { "vtr": "ATP-544", "unidade": "2º BBM", "militares": ["1º SGT CALEGARO", "1º SGT SCHIRMANN", "SD GIOVANA CALONIGO"] },
-    { "vtr": "", "nome": "Triunfo", "unidade": "2º BBM", "militares": ["SD GUSTAVO BARBOSA"], "caminho": true }
-  ]
+ "obs": "Equipes de fora na Operação Árvores. Usado só enquanto a viatura não aparece na escala do E-193. O primeiro nome é o responsável.",
+ "equipes": [
+  {
+   "vtr": "ATP-544",
+   "unidade": "2º BBM",
+   "militares": [
+    "1º SGT CALEGARO",
+    "1º SGT SCHIRMANN",
+    "SD GIOVANA CALONIGO"
+   ]
+  },
+  {
+   "vtr": "ATP-1514",
+   "unidade": "5º BBM",
+   "militares": [
+    "2º SGT TIAGO RIGHI",
+    "SD RITIELE PORTO",
+    "SD ROGER RIZZI",
+    "SD DAVERSON MONFRINI"
+   ]
+  },
+  {
+   "vtr": "",
+   "nome": "Triunfo",
+   "unidade": "2º BBM",
+   "militares": [
+    "SD GUSTAVO BARBOSA"
+   ],
+   "caminho": true
+  }
+ ]
 }
