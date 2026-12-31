@@ -4,7 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<script src="auth.js"></script>
+<script>
+/* Link com chave (#k=...): abre só os painéis da Operação Árvores, sem login, até FIM.
+   Sem a chave, vale o login normal do site (auth.js). Aqui fica só o hash da chave. */
+(function(){
+  var H='c5ae21b8c9814dc3bd876b809a0854698a1235ee9b283ae602f197ced007e52f',FIM=Date.parse('2027-01-09T00:00:00-03:00'),C='arvores_acesso',R=document.documentElement,g=null;
+  function login(){var s=document.createElement('script');s.src='auth.js';s.onload=function(){if(window.CIA_USUARIO)mostra()};document.head.appendChild(s)}
+  function mostra(){R.style.display='';window.dispatchEvent(new Event('resize'))}
+  try{g=localStorage.getItem(C)}catch(e){}
+  if(Date.now()<FIM&&g===H)return;
+  R.style.display='none';
+  var k=(location.hash.match(/(?:#|&)k=([a-z0-9]+)/)||[])[1];
+  if(!k||Date.now()>=FIM||!window.crypto||!crypto.subtle)return login();
+  crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)).then(function(b){
+    var x=Array.from(new Uint8Array(b)).map(function(n){return n.toString(16).padStart(2,'0')}).join('');
+    if(x!==H)return login();
+    try{localStorage.setItem(C,H)}catch(e){}
+    var l=document.querySelector('.ir');if(l)l.href+='#k='+k;mostra();
+  },login);
+})();
+</script>
 <title>Lista por Prioridade (planilha atualizada pelo CIOSP)</title>
 <link rel="icon" href="images/brasao_1BBM_PARA_site.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -138,7 +157,7 @@ addEventListener('scroll',fecha,true);document.addEventListener('keydown',e=>{if
 // Modo TV: tela cheia, letras maiores e sem botões; abrir com #tv no fim do link já entra nele
 const raiz=document.documentElement;let qt;const mexeu=()=>{raiz.classList.remove('quieto');clearTimeout(qt);if(raiz.classList.contains('tv'))qt=setTimeout(()=>raiz.classList.add('quieto'),4000)};
 function modoTV(on,cheia){raiz.classList.toggle('tv',on);$('tv').textContent=on?'Sair do modo TV':'Modo TV';pg=0;fecha();if(cheia){if(on)raiz.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}mexeu();draw()}
-$('tv').onclick=()=>modoTV(!raiz.classList.contains('tv'),true);document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&raiz.classList.contains('tv'))modoTV(false)});addEventListener('pointermove',mexeu);if(location.hash==='#tv')modoTV(true);
+$('tv').onclick=()=>modoTV(!raiz.classList.contains('tv'),true);document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&raiz.classList.contains('tv'))modoTV(false)});addEventListener('pointermove',mexeu);if(/^#tv\b/.test(location.hash))modoTV(true);
 const rl=()=>{const d=new Date();$('hora').textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(P).join(':')};
 rl();setInterval(rl,1000);planilha();ao();arquivo();setInterval(planilha,60000);setInterval(ao,10000);setInterval(arquivo,20000);setInterval(()=>{if(!tipK)pg++;draw()},12000);addEventListener('resize',draw);
 }
