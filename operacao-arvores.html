@@ -73,7 +73,7 @@ const RAW='https://raw.githubusercontent.com/ciabm-1bbm/site/',DESDE='2026-12-30
 const ESCALA='https://script.google.com/macros/s/AKfycbyJtHsY61b2wj8ZATEAZGoYeNx4-3G2GqDCds1RA8nF8JBHR2FVXRuEEzoq9MmyMONF/exec';
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),P=n=>String(n).padStart(2,'0');
 const N=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
-const K=v=>N(v).replace(/[^A-Z0-9]/g,'').replace(/^([A-Z]+)0*(\d+)$/,'$1$2');
+const K=v=>N(v).replace(/[^A-Z0-9]/g,'').replace(/^([A-Z]+)0*(\d+)$/,'$1$2').replace(/^ATM/,'ATP');
 const NOSSAS=['ACORIANOS','TERESOPOLIS','ASSUNCAO','RESTINGA','BELEMNOVO','FLORESTA','PASSODAREIA','PARTENON'];
 const nossa=u=>{const x=N(u).replace(/[^A-Z0-9]/g,'');return NOSSAS.some(n=>x.includes(n))||x.startsWith('1BBM')||x.startsWith('1OBBM')};
 const S={sem:['Sem equipe','--sem'],Desl:['Deslocando','--desl'],Cheg:['No local','--local'],Retor:['Retornando','--ret']};
