@@ -58,10 +58,12 @@ main{display:flex}.pn{flex:1}#ls{flex:1;min-height:0;display:grid;grid-template-
 .ac{display:flex;gap:.6rem}.ac .ir,.ac button{font:600 1.05rem Inter,Arial,sans-serif;color:#fff;background:none;border:1px solid var(--laranja);border-radius:.5rem;padding:.6rem 1rem;cursor:pointer;text-decoration:none;white-space:nowrap}
 html.tv{font-size:min(.93vw,1.654vh)}html.tv .ac .ir,html.tv footer{display:none}html.tv .ac button{border-color:var(--linha);color:var(--fraco);font-size:.85rem;padding:.35rem .6rem}html.tv.quieto,html.tv.quieto *{cursor:none!important}html.tv.quieto .ac{visibility:hidden}
 @media(max-width:1000px),(max-aspect-ratio:1/1){html.tv{font-size:16px}.ac{order:5;flex:1 1 100%}.ac>*{flex:1;text-align:center;min-height:44px}}
+html:not(.tv) .tit h1{font-size:1.7rem;letter-spacing:.04rem}.ac .ir,html:not(.tv) .ac button{padding:.55rem .75rem;font-size:.95rem}
+@media(max-width:1000px),(max-aspect-ratio:1/1){html:not(.tv) .tit h1{font-size:1.4rem}.ac{flex-wrap:wrap}.ac>*,.ac .ir,html:not(.tv) .ac button{flex:1 1 calc(50% - .6rem);padding:.7rem .4rem}}
 </style>
 </head>
 <body>
-<header><img src="images/brasao_1BBM_PARA_site.png" alt="1º BBM"><div class="tit"><h1><b>LISTA POR PRIORIDADE</b> (planilha atualizada pelo CIOSP)</h1><p id="st">Carregando a planilha…</p></div><div class="ac"><a class="ir" href="operacao-arvores.html">Painel de situação</a><button type="button" id="tv">Modo TV</button></div><div class="rel"><div id="hora" class="bc"></div><div id="data"></div></div></header>
+<header><img src="images/brasao_1BBM_PARA_site.png" alt="1º BBM"><div class="tit"><h1><b>LISTA POR PRIORIDADE</b> (planilha atualizada pelo CIOSP)</h1><p id="st">Carregando a planilha…</p></div><div class="ac"><a class="ir" href="operacao-arvores.html">Painel de situação</a><a class="ir" href="equipes-arvores.html">Equipes</a><button type="button" id="tv">Modo TV</button></div><div class="rel"><div id="hora" class="bc"></div><div id="data"></div></div></header>
 <section class="kp" id="kp"></section>
 <main><section class="pn" id="cx" style="--c:var(--sem)"><h2><b id="ta">Pendentes, da mais urgente para a menos urgente</b> <span id="pa"></span></h2><div id="ls"></div></section></main>
 <div id="tip" role="tooltip" hidden></div>
@@ -78,7 +80,7 @@ const nossa=u=>{const x=N(u).replace(/[^A-Z0-9]/g,'');return NOSSAS.some(n=>x.in
 const S={sem:['Sem equipe','--sem'],Desl:['Deslocando','--desl'],Cheg:['No local','--local'],Retor:['Retornando','--ret']};
 const arv=t=>N(t).includes('ARVORE'),hoje=()=>{const d=new Date();return d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate())};
 let oc=[],lido=0,rel=null,arq=null,plan=null,vista='auto',TIP={},tipK=null,esc={},eqs=[],falha=false,pg=0;
-const TF=/COMANDANTE DE GUARNIÇÃO|COV|OPERADOR|CONDUTOR|(CHEFE|AUXILIAR) DE LINHA( DIREITA| ESQUERDA)?|RESGATISTA|SOCORRISTA|MERGULHADOR|MOTORISTA DE DIA|MOTORISTA|\bND\b|\//g;
+const TF=/COMANDANTE DE (GUARNIÇÃO|SOCORRO)|\bALUNO\b|COV|OPERADOR|CONDUTOR|(CHEFE|AUXILIAR) DE LINHA( DIREITA| ESQUERDA)?|RESGATISTA|SOCORRISTA|MERGULHADOR|MOTORISTA DE DIA|MOTORISTA|\bND\b|\//g;
 function leEscala(j){const m={};for(const d of (Array.isArray(j)?j:j.dados||[])){const bruto=String(d.nome||'').toUpperCase(),nome=bruto.replace(/\d{7}/g,'').replace(TF,' ').replace(/\s+/g,' ').trim();if(!nome||/A CONFIRMAR/.test(nome)||!d.vtr)continue;const h=(String(d.horario||'').match(/\d{1,2}(?=:)/g)||[]).map(Number),a=new Date().getHours();if(h.length>1&&h[0]!==h[1]){const n=h[0]<h[1]?a>=h[0]&&a<h[1]:a>=h[0]||a<h[1];if(!n)continue}const k=K(String(d.vtr).replace(/\(.*\)/,''));(m[k]=m[k]||[]).push({nome,cmt:/COMANDANTE/.test(bruto+' '+(d.func||''))})}for(const k in m){const v=new Set();m[k]=m[k].sort((a,b)=>b.cmt-a.cmt).map(x=>x.nome).filter(n=>!v.has(n)&&v.add(n))}return m}
 const fixa=k=>eqs.find(e=>e.vtr&&K(e.vtr)===k);
 const gu=v=>{const k=K(v);return esc[k]||fixa(k)?.militares||[]};
