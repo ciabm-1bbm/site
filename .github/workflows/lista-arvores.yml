@@ -1,0 +1,32 @@
+name: Lista por Prioridade (planilha do CIOSP)
+
+# A cada 10 minutos lê a planilha do CIOSP e publica, no branch ao-vivo-arvores,
+# só endereço, dia, equipe, situação e motivos padronizados. Telefones, nomes e
+# observações não saem daqui (ver scripts/planilha-arvores.mjs).
+# O link da planilha fica no Secret PLANILHA_CSV, porque ela tem telefones de moradores.
+# Para sozinha em 01/01/2027 às 23:59 (Brasília). Para prolongar, mude FIM.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lista-arvores.yml', 'scripts/planilha-arvores.mjs']
+
+permissions:
+  contents: write
+concurrency:
+  group: lista-arvores
+  cancel-in-progress: false
+
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      FIM: '2027-01-02T02:59:00Z'
+      PLANILHA_CSV: ${{ secrets.PLANILHA_CSV }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Atualizar a lista
+        run: bash scripts/lista-arvores.sh

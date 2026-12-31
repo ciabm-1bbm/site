@@ -1,5 +1,5 @@
 {
- "lidaEm": "2026-12-31T18:16:21.932Z",
+ "lidaEm": "2026-12-31T18:36:47.615Z",
  "linhas": [
   {
    "end": "BECO H, Nº 110",
@@ -144,7 +144,7 @@
    "num": "1544",
    "bairro": "São João",
    "dia": "2026-12-30",
-   "equipe": "",
+   "equipe": "FT",
    "situacao": "Pendente",
    "cls": "represada",
    "prio": 2,
@@ -588,15 +588,13 @@
    "bairro": "Vila Conceição",
    "dia": "2026-12-30",
    "equipe": "Bravo 6",
-   "situacao": "Atendida",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 2,
    "motivos": [
     "Sobre residência"
    ],
-   "falta": [
-    "terminar o corte"
-   ]
+   "falta": []
   },
   {
    "end": "Av. Guido Mondim, 414",
@@ -707,16 +705,14 @@
    "bairro": "Petrópolis",
    "dia": "2026-12-30",
    "equipe": "FT (1506)",
-   "situacao": "Atendida",
+   "situacao": "Vistoriada",
    "cls": "retorno",
    "prio": 4,
    "motivos": [
     "Na via",
     "Fios ou poste"
    ],
-   "falta": [
-    "terminar o corte"
-   ]
+   "falta": []
   },
   {
    "end": "Rua Carlos Muttoni, 78",
@@ -776,9 +772,7 @@
     "Sobre residência",
     "Fios ou poste"
    ],
-   "falta": [
-    "fazer o corte"
-   ]
+   "falta": []
   },
   {
    "end": "Rua Aldo Silveiro Chaves, 109",
@@ -1052,14 +1046,54 @@
     "Sobre residência"
    ],
    "falta": []
+  },
+  {
+   "end": "Rua Guaiba, 568",
+   "num": "568",
+   "bairro": "Lomba do Pinheiro",
+   "dia": "2026-12-31",
+   "equipe": "",
+   "situacao": "Pendente",
+   "cls": "represada",
+   "prio": 2,
+   "motivos": [
+    "Sobre residência"
+   ],
+   "falta": []
+  },
+  {
+   "end": "Rua Andorinha, 121",
+   "num": "121",
+   "bairro": "Lomba do Pinheiro",
+   "dia": "2026-12-31",
+   "equipe": "",
+   "situacao": "Pendente",
+   "cls": "represada",
+   "prio": 4,
+   "motivos": [
+    "Na via"
+   ],
+   "falta": []
+  },
+  {
+   "end": "Rua Olímpio Tabajara, 292",
+   "num": "292",
+   "bairro": "Restinga",
+   "dia": "2026-12-31",
+   "equipe": "",
+   "situacao": "Pendente",
+   "cls": "represada",
+   "prio": 9,
+   "motivos": [],
+   "falta": []
   }
  ],
- "repetidas": 4,
+ "repetidas": 3,
  "foraDoTipo": 1,
  "situacoes": {
-  "Vistoriada": 19,
-  "Atendida": 27,
-  "Pendente": 27,
+  "Vistoriada": 21,
+  "Atendida": 25,
+  "Pendente": 29,
   "Em atendimento": 3
  }
 }
