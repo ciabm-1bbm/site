@@ -14,7 +14,7 @@ export function csv(t) {
     else if (x === '\n') { r.push(c.replace(/\r$/, '')); L.push(r); r = []; c = ''; } else c += x; }
   if (c || r.length) { r.push(c); L.push(r); } return L;
 }
-const MOT = [[/PESSOAS PRESAS|MORADORES PRESOS/, 'Pessoas presas: confirmar', 0], [/OBSTRUINDO PASSAGEM DE MORADOR/, 'Bloqueia moradores', 1], [/(SOBRE|CIMA)( A| DA| TRES)? ?(RESIDENCIA|CASA)|SOBRE RESID/, 'Sobre residência', 2], [/RISCO DE QUEDA|RISCO PARA A? ?RESID|RAIZ EXPOSTA|ESCORADA/, 'Risco de queda', 5], [/NA VIA|VIA PUBLICA|SOBRE A VIA/, 'Na via', 4], [/FIOS|FIACAO|ENERGIZAD|POSTE/, 'Fios ou poste', 6]];
+const MOT = [[/PESSOAS PRESAS|MORADORES PRESOS/, 'Pessoas presas: confirmar', 0], [/OBSTRUINDO PASSAGEM DE MORADOR|BLOQUE\w* O PORTAO/, 'Bloqueia moradores', 1], [/(SOBRE|CIMA)( A| DA| TRES)? ?(RESIDENCIA|CASA)|SOBRE RESID/, 'Sobre residência', 2], [/RISCO DE QUEDA|RISCO PARA A? ?RESID|RISCO A RESID|RAIZ EXPOSTA|ESCORADA/, 'Risco de queda', 5], [/SOBRE (O )?(VEICULO|CARRO|MURO|GALPAO)/, 'Sobre muro, carro ou galpão', 5], [/NA VIA|VIA PUBLICA|SOBRE A VIA/, 'Na via', 4], [/FIOS|FIACAO|ENERGIZAD|POSTE/, 'Fios ou poste', 6]];
 const FAL = [[/CEEE|\bCEE\b|EQUATORIAL/, 'CEEE'], [/CESTO/, 'cesto'], [/DMLU|ESCAVADEIRA/, 'escavadeira (DMLU)'], [/ORDEM DE SERVICO/, 'ordem de serviço'], [/PARCIAL|PROSSEGUIR/, 'terminar o corte'], [/NAO FOI LOCALIZADO/, 'localizar a árvore'], [/SERA EFETUADO/, 'fazer o corte'], [/SOLO SECAR/, 'solo secar']];
 export function classifica(linhas) {
   const ini = linhas.findIndex(r => r.some(c => N(c) === 'ENDERECO')), M = new Map(); let rep = 0, fora = 0; const sit = {};
@@ -39,8 +39,8 @@ export function classifica(linhas) {
     const dia = (g(6).match(/^(\d{2})\/(\d{2})\/(\d{4})$/) || []).slice(1).reverse().join('-');
     const eq = /AGUARDANDO|ATENDIDO/i.test(g(7)) ? '' : g(7).replace(/vis?i?tori?ad[ao]?( pelo| pela)?\s*/i, '');
     const o = { end, num, bairro: g(5), dia, equipe: eq, situacao: S, ...(duvida ? { conflito: true } : {}), cls, prio: pr, motivos: mot.map(m => m[1]), falta: cls === 'retorno' ? FAL.filter(f => f[0].test(s)).map(f => f[1]) : [] };
-    // mesmo endereço em duas linhas: fica a situação mais adiantada
-    const k = N(end).replace(/\b(RUA|R|AV|DR|CORONEL|CEL)\b/g, '').replace(/[^A-Z0-9]/g, ''), a = M.get(k), F = ['represada', 'retorno', 'atendimento', 'resolvida'];
+    // mesmo endereço e bairro em duas linhas: fica a situação mais adiantada
+    const k = N(end).replace(/\b(RUA|R|AV|DR|CORONEL|CEL)\b/g, '').replace(/[^A-Z0-9]/g, '') + '|' + N(g(5)).replace(/[^A-Z]/g, ''), a = M.get(k), F = ['represada', 'retorno', 'atendimento', 'resolvida'];
     if (a) { rep++; if ([a.cls, o.cls].sort().join() === 'resolvida,retorno') { const m = a.cls === 'retorno' ? a : o; m.cls = 'atendimento'; m.conflito = true; M.set(k, m); } else if (F.indexOf(o.cls) > F.indexOf(a.cls)) M.set(k, o); } else M.set(k, o);
   }
   return { linhas: [...M.values()], repetidas: rep, foraDoTipo: fora, situacoes: sit };
