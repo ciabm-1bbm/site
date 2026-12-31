@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="auth.js"></script>
+<title>Lista por Prioridade (planilha atualizada pelo CIOSP)</title>
+<link rel="icon" href="images/brasao_1BBM_PARA_site.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1120;--card:rgba(30,41,59,.82);--linha:rgba(255,255,255,.11);--txt:#e8eef7;--fraco:#a3b4ca;--laranja:#FF8C00;--desl:#EAB308;--local:#4ade80;--ret:#a3b4ca;--sem:#ff6b5e;--azul:#38BDF8}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{font-size:min(.8334vw,1.4815vh)}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% 40%,rgba(30,41,59,.6),rgba(11,17,32,.97) 70%),var(--bg);color:var(--txt);font-family:Inter,Arial,sans-serif;overflow:hidden;display:flex;flex-direction:column;padding:1.1rem 1.5rem .5rem;gap:.75rem}
+h1,h2,.bc{font-family:'Barlow Condensed',Arial,sans-serif;font-weight:700}
+header{display:flex;align-items:center;gap:1.25rem;padding-bottom:.5rem;border-bottom:2px solid var(--linha)}
+header img{height:3.6rem}.tit{flex:1}h1{font-size:2.25rem;letter-spacing:.09rem;line-height:1.05}h1 b{color:var(--laranja)}
+.tit p{color:var(--fraco);font-size:1rem;margin-top:.2rem}.tit p.velho{color:var(--sem);font-weight:700}
+.ir{color:#fff;font-weight:600;font-size:1.05rem;border:1px solid var(--laranja);border-radius:.5rem;padding:.6rem 1rem;text-decoration:none;white-space:nowrap}.rel{text-align:right}#hora{font-size:3.1rem;line-height:1;font-variant-numeric:tabular-nums}#data{color:var(--fraco);font-size:.95rem}
+.kp{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.6rem}
+.kp button{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 20%,var(--card)),var(--card) 65%);border:1px solid var(--linha);border-left:.35rem solid var(--c);border-radius:.6rem;padding:.5rem .7rem .55rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 .7rem;align-items:center}
+.kp button{font:inherit;color:inherit;text-align:left;cursor:help}.kp b{font-size:3.5rem;line-height:.95;color:var(--c);font-variant-numeric:tabular-nums;grid-row:1/3}.kp span{font-size:1.3rem;line-height:1.1;align-self:end}.kp small{font-size:.95rem;color:var(--fraco);align-self:start}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 34rem 25rem;gap:.75rem}
+.pn{background:var(--card);border:1px solid var(--linha);border-left:.35rem solid var(--c);border-radius:.6rem;padding:.6rem .9rem .8rem;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+h2{font-size:1.6rem;letter-spacing:.06rem;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--linha);padding-bottom:.35rem;margin-bottom:.65rem}h2 span{font:600 1rem Inter,Arial,sans-serif;letter-spacing:0;color:var(--fraco)}
+#oc{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:11.3rem;gap:.7rem;align-content:start;overflow:hidden}
+.o{background:linear-gradient(110deg,color-mix(in srgb,var(--c) 15%,rgba(255,255,255,.03)),rgba(255,255,255,.02));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-left:.4rem solid var(--c);border-radius:.6rem;padding:.65rem .85rem;display:flex;flex-direction:column;color:inherit;text-decoration:none;overflow:hidden}
+.l1{display:flex;justify-content:space-between;gap:.6rem;font-size:1rem;color:var(--fraco)}.l1 b{color:var(--c);font-size:1.25rem;letter-spacing:.03rem;white-space:nowrap}
+.b{font-size:1.8rem;line-height:1.05;margin-top:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r{font-size:1.1rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v{margin-top:auto;border-top:1px solid var(--linha);padding-top:.45rem}.v div{display:flex;gap:.5rem;align-items:baseline;line-height:1.25;white-space:nowrap;overflow:hidden}
+.v .bc{font-size:1.45rem}.v i,.e i{font-style:normal;color:var(--fraco);font-size:1rem;overflow:hidden;text-overflow:ellipsis}.v p{font-size:1.12rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap{background:color-mix(in srgb,var(--azul) 24%,transparent);color:#bfe8ff;border-radius:.3rem;padding:0 .4rem;font-size:.9rem;font-weight:700}
+#at{flex:1;min-height:0;overflow:hidden}.a{display:grid;grid-template-columns:4.6rem minmax(0,1fr) auto;gap:0 .7rem;height:3.5rem;align-content:center;align-items:baseline;border-bottom:1px solid var(--linha);font-size:1rem}.a .bc{font-size:1.3rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.a i{font-style:normal;color:var(--fraco);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;grid-column:2/-1;font-size:.98rem}.a small{color:var(--fraco);font-size:.95rem}.a em{text-transform:uppercase;font-style:normal;font-weight:600;white-space:nowrap}
+.fl{display:flex;gap:.5rem;margin-bottom:.4rem}.fl button{flex:1 1 auto;font:600 .92rem Inter,Arial,sans-serif;white-space:nowrap;color:var(--txt);background:rgba(255,255,255,.06);border:1px solid var(--linha);border-radius:.4rem;padding:.4rem .3rem;cursor:pointer}.fl button[aria-pressed=true]{background:#1f7a45;border-color:#4ade80;color:#fff}
+#eq{flex:1;min-height:0;overflow:hidden}
+.e{padding:.55rem 0;border-bottom:1px solid var(--linha);display:grid;grid-template-columns:1fr auto;gap:0 .8rem;align-items:baseline}.e .bc{font-size:1.6rem}.e{color:inherit;text-decoration:none}.e em{font-style:normal;font-weight:700;color:var(--c);font-size:1.05rem}.e p{grid-column:1/-1;font-size:1.08rem;line-height:1.3}.e p b{font-weight:700}
+.vz{color:var(--fraco);font-size:1.3rem;padding:1.5rem .3rem}
+#tip{position:fixed;z-index:9;max-width:min(30rem,calc(100vw - 24px));background:#0a101c;border:1px solid #5b7190;border-top:.3rem solid var(--c,var(--laranja));border-radius:.6rem;padding:.8rem 1rem;font-size:1.05rem;line-height:1.45;box-shadow:0 .8rem 2.6rem rgba(0,0,0,.7);pointer-events:none}
+#tip h3{font:700 1.4rem 'Barlow Condensed',Arial,sans-serif;margin-bottom:.3rem}#tip p{margin-top:.35rem}#tip p b{color:#fff}#tip i{font-style:normal;color:var(--fraco)}
+.a:hover,.o:hover,.e:hover{background-color:rgba(255,255,255,.07)}.a{color:inherit;text-decoration:none}.a .q{color:var(--c);grid-column:2/-1;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr{justify-self:start;border-radius:.3rem;padding:0 .4rem;font-size:.95rem;font-weight:700;background:color-mix(in srgb,var(--c) 28%,transparent)}
+footer{color:var(--fraco);font-size:.85rem;text-align:center}
+a:focus-visible,button:focus-visible{outline:3px solid var(--azul)}
+@media(max-width:1000px),(max-aspect-ratio:1/1){html{font-size:15px}html,body{height:auto}body{overflow:auto;padding:12px 14px}
+header{flex-wrap:wrap;gap:8px 12px}.tit{flex:1 1 200px}.ir{order:5;flex:1 1 100%;text-align:center;min-height:44px}header img{height:46px}h1{font-size:1.45rem}.rel{width:100%;display:flex;justify-content:space-between;align-items:baseline}#hora{font-size:2rem}
+.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.kp b{font-size:2.9rem}.kp span{font-size:1.15rem}.kp button{gap:0 .6rem;padding:.5rem .7rem}.kp button:first-child{grid-column:1/-1}
+main{display:block;flex:none}.pn{margin-bottom:12px}#oc{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}.r{white-space:normal}.fl button{min-height:44px}#at{max-height:70vh;overflow:auto}.a{height:auto;padding:.5rem 0}.v{margin-top:.6rem}}
+
+.kp span{font-size:1.15rem}.kp{grid-template-columns:repeat(8,minmax(0,1fr))}.kp button{cursor:pointer}.kp button[aria-pressed=true]{outline:3px solid #fff}
+main{display:flex}.pn{flex:1}#ls{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:.5rem .9rem;overflow:hidden}
+.u{display:grid;grid-template-columns:3.4rem minmax(0,1fr) auto;gap:0 .9rem;align-items:center;height:5.4rem;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 17%,transparent),rgba(255,255,255,.025));border:1px solid var(--linha);border-left:.4rem solid var(--c);border-radius:.5rem;padding:.3rem .8rem;color:inherit;text-decoration:none}
+.u:hover{border-color:var(--c)}.u .n{font-size:2.1rem;text-align:center;color:var(--c)}.u .en{font-size:1.65rem;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.u .en small{font:600 1.05rem Inter,Arial,sans-serif;color:var(--fraco);text-transform:uppercase}
+.u .mo{font-size:1.1rem;color:var(--c);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.u .si{text-align:right;font-size:1.05rem;font-weight:600;max-width:15rem;line-height:1.3}.u .si small{display:block;font-size:.95rem;font-weight:400;color:var(--fraco)}
+@media(max-width:1000px),(max-aspect-ratio:1/1){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.kp button:first-child{grid-column:auto}main{display:block;flex:none}#ls{display:block}.u{height:auto;margin-bottom:8px;grid-template-columns:2.4rem minmax(0,1fr);padding:.6rem .7rem}.u .en,.u .mo{white-space:normal}.u .en small{display:block}.u .si{grid-column:2;text-align:left;max-width:none;margin-top:.2rem}}
+
+.ac{display:flex;gap:.6rem}.ac .ir,.ac button{font:600 1.05rem Inter,Arial,sans-serif;color:#fff;background:none;border:1px solid var(--laranja);border-radius:.5rem;padding:.6rem 1rem;cursor:pointer;text-decoration:none;white-space:nowrap}
+html.tv{font-size:min(.93vw,1.654vh)}html.tv .ac .ir,html.tv footer{display:none}html.tv .ac button{border-color:var(--linha);color:var(--fraco);font-size:.85rem;padding:.35rem .6rem}html.tv.quieto,html.tv.quieto *{cursor:none!important}html.tv.quieto .ac{visibility:hidden}
+@media(max-width:1000px),(max-aspect-ratio:1/1){html.tv{font-size:16px}.ac{order:5;flex:1 1 100%}.ac>*{flex:1;text-align:center;min-height:44px}}
+</style>
+</head>
+<body>
+<header><img src="images/brasao_1BBM_PARA_site.png" alt="1º BBM"><div class="tit"><h1><b>LISTA POR PRIORIDADE</b> (planilha atualizada pelo CIOSP)</h1><p id="st">Carregando a planilha…</p></div><div class="ac"><a class="ir" href="operacao-arvores.html">Painel de situação</a><button type="button" id="tv">Modo TV</button></div><div class="rel"><div id="hora" class="bc"></div><div id="data"></div></div></header>
+<section class="kp" id="kp"></section>
+<main><section class="pn" id="cx" style="--c:var(--sem)"><h2><b id="ta">Pendentes, da mais urgente para a menos urgente</b> <span id="pa"></span></h2><div id="ls"></div></section></main>
+<div id="tip" role="tooltip" hidden></div>
+<footer>Sistema desenvolvido por Sd Medeiros · 1º BBM | Fonte: planilha “OC pendentes”, preenchida pelo CIOSP. E-193 só para conferência</footer>
+<script>
+{
+const RAW='https://raw.githubusercontent.com/ciabm-1bbm/site/',DESDE='2026-12-30';
+const ESCALA='https://script.google.com/macros/s/AKfycbyJtHsY61b2wj8ZATEAZGoYeNx4-3G2GqDCds1RA8nF8JBHR2FVXRuEEzoq9MmyMONF/exec';
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),P=n=>String(n).padStart(2,'0');
+const N=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+const K=v=>N(v).replace(/[^A-Z0-9]/g,'').replace(/^([A-Z]+)0*(\d+)$/,'$1$2');
+const NOSSAS=['ACORIANOS','TERESOPOLIS','ASSUNCAO','RESTINGA','BELEMNOVO','FLORESTA','PASSODAREIA','PARTENON'];
+const nossa=u=>{const x=N(u).replace(/[^A-Z0-9]/g,'');return NOSSAS.some(n=>x.includes(n))||x.startsWith('1BBM')||x.startsWith('1OBBM')};
+const S={sem:['Sem equipe','--sem'],Desl:['Deslocando','--desl'],Cheg:['No local','--local'],Retor:['Retornando','--ret']};
+const arv=t=>N(t).includes('ARVORE'),hoje=()=>{const d=new Date();return d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate())};
+let oc=[],lido=0,rel=null,arq=null,plan=null,vista='auto',TIP={},tipK=null,esc={},eqs=[],falha=false,pg=0;
+const TF=/COMANDANTE DE GUARNIÇÃO|COV|OPERADOR|CONDUTOR|(CHEFE|AUXILIAR) DE LINHA( DIREITA| ESQUERDA)?|RESGATISTA|SOCORRISTA|MERGULHADOR|MOTORISTA DE DIA|MOTORISTA|\bND\b|\//g;
+function leEscala(j){const m={};for(const d of (Array.isArray(j)?j:j.dados||[])){const bruto=String(d.nome||'').toUpperCase(),nome=bruto.replace(/\d{7}/g,'').replace(TF,' ').replace(/\s+/g,' ').trim();if(!nome||/A CONFIRMAR/.test(nome)||!d.vtr)continue;const h=(String(d.horario||'').match(/\d{1,2}(?=:)/g)||[]).map(Number),a=new Date().getHours();if(h.length>1&&h[0]!==h[1]){const n=h[0]<h[1]?a>=h[0]&&a<h[1]:a>=h[0]||a<h[1];if(!n)continue}const k=K(String(d.vtr).replace(/\(.*\)/,''));(m[k]=m[k]||[]).push({nome,cmt:/COMANDANTE/.test(bruto+' '+(d.func||''))})}for(const k in m){const v=new Set();m[k]=m[k].sort((a,b)=>b.cmt-a.cmt).map(x=>x.nome).filter(n=>!v.has(n)&&v.add(n))}return m}
+const fixa=k=>eqs.find(e=>e.vtr&&K(e.vtr)===k);
+const gu=v=>{const k=K(v);return esc[k]||fixa(k)?.militares||[]};
+// Responsável: o sargento da guarnição; sem sargento, o comandante (primeiro da lista).
+const resp=g=>g.find(n=>/\bSGT\b/.test(n))||g[0]||'';
+const ha=(h)=>{if(!/^\d{1,2}:\d{2}$/.test(h||''))return '';const[a,b]=h.split(':').map(Number),d=new Date();let m=d.getHours()*60+d.getMinutes()-a*60-b;if(m<-5)m+=1440;m=Math.max(0,m);return m<60?m+' min':Math.floor(m/60)+'h'+P(m%60)};
+const sit=o=>!o.v.length?'sem':o.v.some(v=>v.sit==='Cheg')?'Cheg':o.v.some(v=>v.sit==='Desl')?'Desl':'Retor';
+const get=async u=>{const r=await fetch(u+(u.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return r.json()};
+async function ao(){try{const j=await get(RAW+'ao-vivo/dados/AODC_ATIVAS.json');lido=Date.parse(j.lido_em);falha=false;
+ oc=(j.ocorrencias||[]).filter(o=>N(o.cidade)==='PORTO ALEGRE').map(o=>({id:o.id,hora:o.hora,data:o.data,arv:arv(o.tipo),bairro:o.bairro||'',rua:String(o.endereco||'').replace(/ 0$/,''),v:(o.viaturas||[]).filter(v=>!/COBOM/i.test(v.prefixo))}))}catch{falha=true}draw()}
+async function planilha(){for(const b of ['ao-vivo-arvores','main'])try{const j=await get(RAW+b+'/dados/arvores_planilha.json');if(!plan||Date.parse(j.lidaEm)>Date.parse(plan.lidaEm))plan=j}catch{}draw()}
+// Endereços: compara o nome da rua, tolerando erro de digitação; se os dois têm número, precisam bater
+const rua=t=>{const x=N(t).replace(/[^A-Z0-9 ]/g,' ').replace(/\b(RUA|R|AV|AVENIDA|AL|ALAMEDA|DR|DOUTOR|CORONEL|CEL|ENGENHEIRO|ENG|DE|DA|DO|DAS|DOS)\b/g,' ').replace(/\b(ESTRADA|ESTR)\b/g,'ESTRADA');const m=x.match(/^\D+/);return{n:(m?m[0]:x).replace(/ /g,''),num:(x.match(/\d+/)||[''])[0]}};
+const lev=(a,b)=>{let l=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const m=[i];for(let j=1;j<=b.length;j++)m[j]=Math.min(l[j]+1,m[j-1]+1,l[j-1]+(a[i-1]!==b[j-1]));l=m}return l[b.length]};
+const mesma=(a,b)=>{const x=rua(a),y=rua(b);if(!x.n||!y.n||x.num&&y.num&&x.num!==y.num)return false;const k=Math.min(x.n.length,y.n.length);return x.n===y.n||k>6&&(lev(x.n,y.n)<=Math.max(1,Math.floor(k*.17))||k>9&&(x.n.startsWith(y.n)||y.n.startsWith(x.n)))};
+const maps=(e,b)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([e,b,'Porto Alegre, RS'].filter(Boolean).join(', '));
+async function arquivo(){try{arq=await get(RAW+'ao-vivo-arvores/dados/ARVORES_OPERACAO.json')}catch{}
+ try{rel=await get(RAW+'ao-vivo-adjunto/dados/RELATORIO_ADJUNTO.json')}catch{}draw()}
+async function lento(){
+ try{eqs=(await get(RAW+'main/dados/equipes_arvores.json')).equipes||[]}catch{}
+ try{esc=leEscala(await get(ESCALA))}catch{try{esc=leEscala(await get(RAW+'main/dados/escalas/'+hoje()+'.json'))}catch{}}draw()}
+let sel='pend';
+const NV={0:['Pessoas presas','--sem'],1:['Bloqueia moradores','--sem'],2:['Sobre residência','--laranja'],3:['Alto risco','--laranja'],4:['Na via','--desl'],5:['Risco de queda','--desl'],6:['Fios ou poste','--azul'],9:['Sem detalhe','--ret']};
+function draw(){
+ const d=new Date();$('data').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ if(!plan)return;
+ const at=lido?Math.round((Date.now()-lido)/6e4):null,hp=new Date(plan.lidaEm).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),pv=Date.now()-Date.parse(plan.lidaEm)>108e5,di=x=>x.slice(8)+'/'+x.slice(5,7);
+ $('st').className=pv||falha||at>5?'velho':'';$('st').textContent='Planilha do CIOSP, preenchida à mão, copiada em '+hp+(pv?' (mais de 3 h, conferir)':'')+(lido?' · E-193 lido às '+new Date(lido).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+(at>5?' (desatualizado)':''):' · sem dados do E-193');
+ const A=oc.filter(o=>o.arv),viv=new Set(A.map(o=>String(o.id))),X=new Map();(arq?.ocorrencias||[]).forEach(o=>o.situacao==='atendida'&&X.set(String(o.oc),o));(rel?.ocorrencias||[]).forEach(o=>{const k=String(o.oc);if(arv(o.tipo)&&o.data>=DESDE&&o.situacao!=='em andamento'&&!X.has(k))X.set(k,o)});
+ const F=[...X.values()].filter(o=>!viv.has(String(o.oc)));
+ const T=plan.linhas.map(o=>{const v=A.find(x=>mesma(o.end,x.rua)),w=F.find(x=>mesma(o.end,x.local));return{...o,v,w,s:v&&o.cls!=='resolvida'?'and':o.cls==='resolvida'?'res':o.cls==='retorno'?'ret':o.cls==='atendimento'||w?'conf':'rep'}});
+ const ord=(a,b)=>a.prio-b.prio||'rep conf ret'.indexOf(a.s)-'rep conf ret'.indexOf(b.s)||(a.dia||'9').localeCompare(b.dia||'9'),pend=T.filter(o=>['rep','ret','conf'].includes(o.s)).sort(ord);
+ const G={pend:['pendentes','Pendentes, da mais urgente para a menos urgente',pend,'--sem','Represadas, aguardando retorno e a conferir, sem equipe no local agora.'],
+ grave:['pessoas em risco','Pessoas presas ou sem conseguir sair',pend.filter(o=>o.prio<=1),'--sem','A planilha cita pessoas presas ou passagem de moradores bloqueada. Confirmar por telefone.'],
+ casa:['sobre residência','Árvore sobre residência',pend.filter(o=>o.motivos.includes('Sobre residência')),'--laranja','Árvore já caída sobre casa. Risco de queda fica de fora.'],
+ rep:['represadas','Represadas, sem equipe',pend.filter(o=>o.s==='rep'),'--sem','Pendentes, sem equipe, e que não achei no E-193.'],
+ ret:['aguardando retorno','Aguardando retorno',pend.filter(o=>o.s==='ret'),'--desl','Já visitadas ou com apoio pedido, mas sem terminar.'],
+ ceee:['dependem da CEEE','Dependem da CEEE',pend.filter(o=>o.falta.includes('CEEE')),'--azul','Não cortar antes da confirmação do desligamento.'],
+ conf:['a conferir','Planilha e E-193 não batem',pend.filter(o=>o.s==='conf'),'--desl','A planilha diz pendente ou em atendimento, mas o E-193 mostra ida à mesma rua já encerrada, ou não mostra equipe.'],
+ and:['em andamento','Em andamento agora',T.filter(o=>o.s==='and').sort(ord),'--local','Endereços da planilha que estão em andamento no E-193 agora.']};
+ TIP={};for(const k in G)TIP[k]=`<h3>${G[k][2].length} ${G[k][0]}</h3><p>${G[k][4]}</p><p>Uma ocorrência pode entrar em mais de um número.</p><p><i>Fonte: planilha “OC pendentes”, preenchida à mão pelo CIOSP, lida em ${hp}. O E-193 só serve para conferir, pelo nome da rua. ${T.filter(o=>o.s==='res').length} já resolvidas não entram. Clique para filtrar.</i></p>`;
+ $('kp').innerHTML=Object.keys(G).map(k=>`<button type="button" data-t="${k}" data-k="${k}" aria-pressed="${sel===k}" style="--c:var(${G[k][3]})"><b class="bc">${G[k][2].length}</b><span class="bc">${G[k][0]}</span></button>`).join('');
+ const cel=matchMedia('(max-width:1000px),(max-aspect-ratio:1/1)').matches,rem=parseFloat(getComputedStyle(document.documentElement).fontSize),L=G[sel][2],ln=Math.max(1,Math.floor(($('ls').clientHeight+.5*rem)/(5.9*rem))),q=cel?1e4:ln*2,tp=Math.max(1,Math.ceil(L.length/q)),i0=pg%tp;
+ $('ls').style.gridTemplateRows=cel?'':`repeat(${ln},5.4rem)`;$('ta').textContent=G[sel][1];$('cx').style.setProperty('--c','var('+G[sel][3]+')');$('pa').textContent=tp>1?`tela ${i0+1} de ${tp}`:'';
+ $('ls').innerHTML=L.slice(i0*q,i0*q+q).map((o,i)=>{const k='u'+(i0*q+i),z=o.v?['Em andamento',o.v.v.map(v=>v.prefixo).join(', ')||'sem viatura']:o.s==='rep'?['Sem equipe',o.dia?'desde '+di(o.dia):'']:o.s==='ret'?[o.falta.length?'Falta '+o.falta.join(', '):'Aguarda retorno',o.equipe]:['Conferir',o.w?(o.w.viaturas||[]).join(', ')+' em '+di(o.w.data):o.equipe];
+ TIP[k]=`<h3>${E(o.end)}</h3><p>${E(o.bairro||'Bairro não informado')}</p><p><b>${E(o.motivos.join(', ')||'Sem detalhe na planilha')}</b></p>${o.falta.length?`<p>Falta: ${E(o.falta.join(', '))}</p>`:''}<p>${o.dia?'Chamado de '+di(o.dia):'Sem data'}${o.equipe?', visitada por '+E(o.equipe):', sem equipe na planilha'}</p>${o.v?`<p><b>E-193:</b> ocorrência ${E(o.v.id)} em andamento</p>`:o.w?`<p><b>E-193:</b> ocorrência ${E(o.w.oc)}, ${E((o.w.viaturas||[]).join(', '))}, chamado de ${di(o.w.data)} às ${E(o.w.hora)}, já encerrada</p>`:'<p>Não encontrada no E-193.</p>'}<p><i>Clique para abrir no Google Maps.</i></p>`;
+ return `<a class="u" data-t="${k}" style="--c:var(${NV[o.prio][1]})" href="${E(maps(o.end,o.bairro))}" target="_blank" rel="noopener"><span class="n bc">${i0*q+i+1}</span><div><div class="en bc">${E(o.end)} <small>${E(o.bairro)}</small></div><div class="mo">${E(o.motivos.join(' · ')||'Sem detalhe na planilha')}</div></div><div class="si">${E(z[0])}<small>${E(z[1]||'')}</small></div></a>`}).join('')||'<div class="vz">Nenhuma nesta lista.</div>';
+}
+$('kp').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){sel=b.dataset.k;pg=0;draw()}});
+const tip=$('tip'),fecha=()=>{tipK=null;tip.hidden=true};
+function abre(el){const k=el.dataset.t;if(!TIP[k])return;tipK=k;tip.innerHTML=TIP[k];tip.style.setProperty('--c',getComputedStyle(el).getPropertyValue('--c'));tip.hidden=false;const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';tip.style.top=(r.bottom+8+h<innerHeight?r.bottom+8:Math.max(12,r.top-h-8))+'px'}
+document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const t=e.target.closest('[data-t]');if(!t)fecha();else if(t.dataset.t!==tipK)abre(t)});
+document.addEventListener('focusin',e=>{const t=e.target.closest('[data-t]');if(t&&t.matches(':focus-visible'))abre(t)});
+document.addEventListener('click',e=>{const t=e.target.closest('#kp [data-t]');if(t){tipK===t.dataset.t&&!matchMedia('(hover:hover)').matches?fecha():abre(t)}else fecha()});
+addEventListener('scroll',fecha,true);document.addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
+// Modo TV: tela cheia, letras maiores e sem botões; abrir com #tv no fim do link já entra nele
+const raiz=document.documentElement;let qt;const mexeu=()=>{raiz.classList.remove('quieto');clearTimeout(qt);if(raiz.classList.contains('tv'))qt=setTimeout(()=>raiz.classList.add('quieto'),4000)};
+function modoTV(on,cheia){raiz.classList.toggle('tv',on);$('tv').textContent=on?'Sair do modo TV':'Modo TV';pg=0;fecha();if(cheia){if(on)raiz.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}mexeu();draw()}
+$('tv').onclick=()=>modoTV(!raiz.classList.contains('tv'),true);document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&raiz.classList.contains('tv'))modoTV(false)});addEventListener('pointermove',mexeu);if(location.hash==='#tv')modoTV(true);
+const rl=()=>{const d=new Date();$('hora').textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(P).join(':')};
+rl();setInterval(rl,1000);planilha();ao();arquivo();setInterval(planilha,60000);setInterval(ao,10000);setInterval(arquivo,20000);setInterval(()=>{if(!tipK)pg++;draw()},12000);addEventListener('resize',draw);
+}
+</script>
+</body>
+</html>
