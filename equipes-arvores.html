@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Equipes no Terreno · Operação Árvores</title>
+<title>Equipes no Terreno · Operação Evento Climático</title>
 <link rel="icon" href="images/brasao_1BBM_PARA_site.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
@@ -69,7 +69,7 @@ html:not(.tv) .tit h1{font-size:1.7rem;letter-spacing:.04rem}.ac .ir,html:not(.t
 </style>
 </head>
 <body>
-<header><img src="images/brasao_1BBM_PARA_site.png" alt="1º BBM"><div class="tit"><h1>EQUIPES NO TERRENO · <b>OPERAÇÃO ÁRVORES RÉVEILLON</b> - POA</h1><p id="st">Carregando dados do E-193…</p></div><div class="ac"><a class="ir" href="operacao-arvores.html">Situação</a><a class="ir" href="planilha-arvores.html">Lista por Prioridade</a><button type="button" id="tv">Modo TV</button></div><div class="rel"><div id="hora" class="bc"></div><div id="data"></div></div></header>
+<header><img src="images/brasao_1BBM_PARA_site.png" alt="1º BBM"><div class="tit"><h1>EQUIPES NO TERRENO · <b>OPERAÇÃO EVENTO CLIMÁTICO EM POA</b> - 30DEZ</h1><p id="st">Carregando dados do E-193…</p></div><div class="ac"><a class="ir" href="operacao-arvores.html">Situação</a><a class="ir" href="planilha-arvores.html">Lista por Prioridade</a><button type="button" id="tv">Modo TV</button></div><div class="rel"><div id="hora" class="bc"></div><div id="data"></div></div></header>
 <section class="kp" id="kp"></section>
 <section class="fx" id="fx"></section>
 <main><section class="pn n1" style="--c:var(--laranja)"><h2>1º BBM <span id="p1"></span></h2><div class="gr" id="g1"></div></section><section class="pn n2" style="--c:var(--azul)"><h2>Apoio <span id="p2"></span></h2><div class="gr" id="g2"></div></section></main>
@@ -89,6 +89,8 @@ const arv=t=>N(t).includes('ARVORE'),hoje=()=>{const d=new Date();return d.getFu
 let escG={},oc=[],lido=0,TIP={},tipK=null,esc={},eqs=[],postos=[],falha=false,pg=0;
 const TF=/APOIO SOLO|COMANDANTE DE (GUARNIÇÃO|SOCORRO)|\bALUNO\b|COV|OPERADOR|CONDUTOR|(CHEFE|AUXILIAR) DE LINHA( DIREITA| ESQUERDA)?|RESGATISTA|SOCORRISTA|MERGULHADOR|MOTORISTA DE DIA|MOTORISTA|\bND\b|\//g;
 function leEscala(j){const m={};for(const d of (Array.isArray(j)?j:j.dados||[])){const bruto=String(d.nome||'').toUpperCase(),nome=bruto.replace(/\d{7}/g,'').replace(TF,' ').replace(/\s+/g,' ').trim();if(!nome||/A CONFIRMAR/.test(nome)||!d.vtr)continue;const h=(String(d.horario||'').match(/\d{1,2}(?=:)/g)||[]).map(Number),a=new Date().getHours();if(h.length>1&&h[0]!==h[1]){const n=h[0]<h[1]?a>=h[0]&&a<h[1]:a>=h[0]||a<h[1];if(!n)continue}const k=K(String(d.vtr).replace(/\(.*\)/,''));(m[k]=m[k]||[]).push({id:(bruto.match(/\d{7}/)||[nome])[0],un:String(d.obm||'').split('/').pop().trim(),meu:/^1º BBM/.test(d.obm||''),nome,cmt:/COMANDANTE/.test(bruto+' '+(d.func||''))})}const G={};for(const k in m){G[k]={vtr:Object.keys(m).length&&k,un:m[k][0].un,meu:m[k][0].meu,ids:[...new Set(m[k].map(x=>x.id))]};const v=new Set();m[k]=m[k].sort((a,b)=>b.cmt-a.cmt).map(x=>x.nome).filter(n=>!v.has(n)&&v.add(n))}escG=G;return m}
+// Bento Gonçalves é pelotão do 5º BBM: mostra o batalhão, como nos outros apoios
+const bat=u=>/BENTO GON/.test(N(u))?'5º BBM':'';
 const fixa=k=>eqs.find(e=>e.vtr&&K(e.vtr)===k);
 const gu=v=>{const k=K(v);return esc[k]||fixa(k)?.militares||[]};
 // Responsável: o sargento da guarnição; sem sargento, o comandante (primeiro da lista).
@@ -114,7 +116,7 @@ function draw(){
  emp.forEach((e,k)=>{if(!ja.has(k)&&nossa(e.v.unidade)&&!fixa(k)&&(k.startsWith('ABT')||e.o.arv)){ja.add(k);T.push({k,meu:1,vtr:e.v.prefixo,un:e.v.unidade,mil:[],ids:[],...e})}});
  // apoio: equipes informadas pelo posto de comando e viatura de fora empenhada em Porto Alegre
  eqs.filter(e=>e.vtr).forEach(e=>{const k=K(e.vtr);ja.add(k);const m=esc[k]||e.militares||[];T.push({k,vtr:pe(k).v?.prefixo||e.vtr,un:e.unidade,at:e.atuando,mil:m,ids:escG[k]?.ids||m,...pe(k)})});
- emp.forEach((e,k)=>{if(!ja.has(k)&&!nossa(e.v.unidade)&&!/^1º BBM/.test(e.v.unidade)&&e.o.arv){ja.add(k);T.push({k,vtr:e.v.prefixo,un:e.v.unidade,mil:esc[k]||[],ids:escG[k]?.ids||[],...e})}});
+ emp.forEach((e,k)=>{if(!ja.has(k)&&!nossa(e.v.unidade)&&!/^1º BBM/.test(e.v.unidade)&&e.o.arv){ja.add(k);T.push({k,vtr:e.v.prefixo,un:bat(e.v.unidade)||e.v.unidade,mil:esc[k]||[],ids:escG[k]?.ids||[],...e})}});
  const or={Cheg:0,Desl:1,Retor:2},ord=(a,b)=>(a.o?or[a.v.sit]??0:3)-(b.o?or[b.v.sit]??0:3)||a.vtr.localeCompare(b.vtr),N1=T.filter(t=>t.meu).sort(ord),N2=T.filter(t=>!t.meu).sort(ord),
  gente=l=>new Set(l.flatMap(t=>t.ids)).size,semE=l=>l.filter(t=>!t.ids.length).length,at_=T.filter(t=>t.o||t.at),inf=T.filter(t=>t.at&&!t.o),cam=eqs.filter(e=>!e.vtr),ok=lido&&Object.keys(escG).length;
  // efetivo do 1º BBM por pelotão neste turno; quem está em duas viaturas fica no pelotão do ABT

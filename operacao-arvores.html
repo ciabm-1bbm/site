@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Operação Árvores Réveillon · POA</title>
+<title>Operação Evento Climático em POA - 30DEZ</title>
 <link rel="icon" href="images/brasao_1BBM_PARA_site.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
@@ -62,7 +62,7 @@ html:not(.tv) .tit h1{font-size:1.7rem;letter-spacing:.04rem}.ac .ir,html:not(.t
 </style>
 </head>
 <body>
-<header><img src="images/brasao_1BBM_PARA_site.png" alt="1º BBM"><div class="tit"><h1>PAINEL DE SITUAÇÃO · <b>OPERAÇÃO ÁRVORES RÉVEILLON</b> - POA</h1><p id="st">Carregando dados do E-193…</p></div><div class="ac"><a class="ir" href="planilha-arvores.html">Lista por Prioridade</a><a class="ir" href="equipes-arvores.html">Equipes</a><button type="button" id="tv">Modo TV</button></div><div class="rel"><div id="hora" class="bc"></div><div id="data"></div></div></header>
+<header><img src="images/brasao_1BBM_PARA_site.png" alt="1º BBM"><div class="tit"><h1>PAINEL DE SITUAÇÃO · <b>OPERAÇÃO EVENTO CLIMÁTICO EM POA</b> - 30DEZ</h1><p id="st">Carregando dados do E-193…</p></div><div class="ac"><a class="ir" href="planilha-arvores.html">Lista por Prioridade</a><a class="ir" href="equipes-arvores.html">Equipes</a><button type="button" id="tv">Modo TV</button></div><div class="rel"><div id="hora" class="bc"></div><div id="data"></div></div></header>
 <section class="kp" id="kp"></section>
 <main><section class="pn" style="--c:var(--laranja)"><h2>Ocorrências em andamento <span id="pg"></span></h2><div id="oc"></div></section></main>
 <div id="tip" role="tooltip" hidden></div>
@@ -81,6 +81,8 @@ const arv=t=>N(t).includes('ARVORE'),hoje=()=>{const d=new Date();return d.getFu
 let oc=[],lido=0,base=null,rel=null,TIP={},tipK=null,esc={},eqs=[],falha=false,pg=0;
 const TF=/APOIO SOLO|COMANDANTE DE (GUARNIÇÃO|SOCORRO)|\bALUNO\b|COV|OPERADOR|CONDUTOR|(CHEFE|AUXILIAR) DE LINHA( DIREITA| ESQUERDA)?|RESGATISTA|SOCORRISTA|MERGULHADOR|MOTORISTA DE DIA|MOTORISTA|\bND\b|\//g;
 function leEscala(j){const m={};for(const d of (Array.isArray(j)?j:j.dados||[])){const bruto=String(d.nome||'').toUpperCase(),nome=bruto.replace(/\d{7}/g,'').replace(TF,' ').replace(/\s+/g,' ').trim();if(!nome||/A CONFIRMAR/.test(nome)||!d.vtr)continue;const h=(String(d.horario||'').match(/\d{1,2}(?=:)/g)||[]).map(Number),a=new Date().getHours();if(h.length>1&&h[0]!==h[1]){const n=h[0]<h[1]?a>=h[0]&&a<h[1]:a>=h[0]||a<h[1];if(!n)continue}const k=K(String(d.vtr).replace(/\(.*\)/,''));(m[k]=m[k]||[]).push({nome,cmt:/COMANDANTE/.test(bruto+' '+(d.func||''))})}for(const k in m){const v=new Set();m[k]=m[k].sort((a,b)=>b.cmt-a.cmt).map(x=>x.nome).filter(n=>!v.has(n)&&v.add(n))}return m}
+// Bento Gonçalves é pelotão do 5º BBM: mostra o batalhão, como nos outros apoios
+const bat=u=>/BENTO GON/.test(N(u))?'5º BBM':'';
 const fixa=k=>eqs.find(e=>e.vtr&&K(e.vtr)===k);
 const gu=v=>{const k=K(v);return esc[k]||fixa(k)?.militares||[]};
 // Responsável: o sargento da guarnição; sem sargento, o comandante (primeiro da lista).
@@ -115,7 +117,7 @@ function draw(){
  const cel=matchMedia('(max-width:1000px),(max-aspect-ratio:1/1)').matches,rem=parseFloat(getComputedStyle(document.documentElement).fontSize),q=cel?1e3:Math.max(1,Math.floor(($('oc').clientHeight+.8*rem)/(15.2*rem)))*3,tp=Math.max(1,Math.ceil(A.length/q)),i=pg%tp;$('pg').textContent=tp>1?`tela ${i+1} de ${tp}`:'';
  $('oc').innerHTML=A.slice(i*q,i*q+q).map(o=>{const s=sit(o),v=o.v[0],r=v?resp(gu(v.prefixo)):'';
  TIP['o'+o.id]=`<h3>${E(o.bairro)}</h3><p>${E(o.rua)}</p><p><b>Ocorrência ${E(o.id)}</b>, aberta às ${E(o.hora)}. ${S[s][0]}.</p>${o.v.map(v=>`<p><b>${E(v.prefixo)}</b> ${E(v.unidade)}, ${S[v.sit]?S[v.sit][0].toLowerCase():'empenhada'} desde ${E(v.hora||'?')}<br>${gu(v.prefixo).map(E).join(', ')||'Guarnição não informada'}</p>`).join('')}<p><i>Clique para abrir no Google Maps.</i></p>`;
- return `<a class="o" data-t="o${E(o.id)}" style="--c:var(${S[s][1]})" href="${E(maps(o.rua,o.bairro))}" target="_blank" rel="noopener"><div class="l1"><b>${S[s][0]}${v&&v.hora?' desde '+E(v.hora):''}</b><span>${s==='sem'?'espera '+ha(o.hora):ha(v&&v.hora)}</span></div><div class="b bc">${E(o.bairro)}</div><div class="r">${E(o.rua)}</div><div class="v">${o.v.length?o.v.slice(0,2).map(v=>`<div><span class="bc">${E(v.prefixo)}</span>${fixa(K(v.prefixo))?'':`<i>${E(v.unidade)}</i>`}${fora(v)?'<span class="ap">Apoio'+(fixa(K(v.prefixo))?' '+E(fixa(K(v.prefixo)).unidade):'')+'</span>':''}</div>`).join('')+`<p>Resp.: ${E(r)||'guarnição não informada'}</p>`:'<div><span class="bc">Aguardando viatura</span></div>'}<div class="l1"><span>Oc. ${E(o.id)}</span><span>aberta às ${E(o.hora)}</span></div></div></a>`}).join('')||`<div class="vz">${lido?'Nenhuma ocorrência de árvore em andamento em Porto Alegre.':'Carregando…'}</div>`;
+ return `<a class="o" data-t="o${E(o.id)}" style="--c:var(${S[s][1]})" href="${E(maps(o.rua,o.bairro))}" target="_blank" rel="noopener"><div class="l1"><b>${S[s][0]}${v&&v.hora?' desde '+E(v.hora):''}</b><span>${s==='sem'?'espera '+ha(o.hora):ha(v&&v.hora)}</span></div><div class="b bc">${E(o.bairro)}</div><div class="r">${E(o.rua)}</div><div class="v">${o.v.length?o.v.slice(0,2).map(v=>`<div><span class="bc">${E(v.prefixo)}</span>${fixa(K(v.prefixo))||bat(v.unidade)?'':`<i>${E(v.unidade)}</i>`}${fora(v)?'<span class="ap">Apoio'+(fixa(K(v.prefixo))||bat(v.unidade)?' '+E(fixa(K(v.prefixo))?.unidade||bat(v.unidade)):'')+'</span>':''}</div>`).join('')+`<p>Resp.: ${E(r)||'guarnição não informada'}</p>`:'<div><span class="bc">Aguardando viatura</span></div>'}<div class="l1"><span>Oc. ${E(o.id)}</span><span>aberta às ${E(o.hora)}</span></div></div></a>`}).join('')||`<div class="vz">${lido?'Nenhuma ocorrência de árvore em andamento em Porto Alegre.':'Carregando…'}</div>`;
 }
 const tip=$('tip'),fecha=()=>{tipK=null;tip.hidden=true};
 function abre(el){const k=el.dataset.t;if(!TIP[k])return;tipK=k;tip.innerHTML=TIP[k];tip.style.setProperty('--c',getComputedStyle(el).getPropertyValue('--c'));tip.hidden=false;const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';tip.style.top=(r.bottom+8+h<innerHeight?r.bottom+8:Math.max(12,r.top-h-8))+'px'}
