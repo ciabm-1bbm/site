@@ -12,6 +12,7 @@ while [ "$(date +%s)" -lt "$FIM_S" ] && [ "$(date +%s)" -lt "$LIMITE" ]; do
     cp "$S.json" dados/arvores_planilha.json; git add dados
     git commit -q --amend -m "Lista do CIOSP: $(TZ=America/Sao_Paulo date '+%d/%m %H:%M')" 2>/dev/null || git commit -q -m "Lista do CIOSP: $(TZ=America/Sao_Paulo date '+%d/%m %H:%M')"
     git -C "$RAIZ" fetch -q "$S" ao-vivo-arvores && git -C "$RAIZ" push -q -f origin FETCH_HEAD:refs/heads/ao-vivo-arvores || echo "::warning::Não consegui gravar"
+    if [ "$(node -p "Object.keys(JSON.parse(require('fs').readFileSync('$S.json')).situacoes).join()")" = "Atendida" ]; then echo "Todas atendidas na planilha."; break; fi
   else echo "::warning::Planilha não lida. Fica a última cópia."; fi
   sleep "${INTERVALO:-600}"
 done
