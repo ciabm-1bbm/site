@@ -4,6 +4,7 @@
  * Texto livre, nomes e telefones de moradores NÃO saem daqui.
  * Uso: node planilha-arvores.mjs <entrada .json (API) ou .csv> <saída.json>
  */
+import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 const N = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
 export function csv(t) {
@@ -47,6 +48,11 @@ export function classifica(linhas) {
 }
 if (process.argv[1]?.endsWith('planilha-arvores.mjs')) {
   const t = await fs.readFile(process.argv[2], 'utf8'), v = process.argv[2].endsWith('.csv') ? csv(t) : JSON.parse(t).values;
-  const r = classifica(v); await fs.writeFile(process.argv[3], JSON.stringify({ lidaEm: new Date().toISOString(), ...r }, null, 1));
+  const r = classifica(v), agora = new Date().toISOString();
+  // hora da última modificação: quando o conteúdo da planilha muda entre uma leitura e outra
+  let ant = {}; try { ant = JSON.parse(await fs.readFile(process.argv[4], 'utf8')); } catch {}
+  const versao = createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 16);
+  const modificadaEm = ant.versao === versao ? ant.modificadaEm : ant.versao ? agora : process.env.MOD_INICIAL || agora;
+  await fs.writeFile(process.argv[3], JSON.stringify({ lidaEm: agora, modificadaEm, versao, ...r }, null, 1));
   const c = {}; r.linhas.forEach(x => c[x.cls] = (c[x.cls] || 0) + 1); console.log(c, 'repetidas', r.repetidas, 'fora', r.foraDoTipo);
 }
