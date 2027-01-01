@@ -78,7 +78,7 @@ const NOSSAS=['ACORIANOS','TERESOPOLIS','ASSUNCAO','RESTINGA','BELEMNOVO','FLORE
 const nossa=u=>{const x=N(u).replace(/[^A-Z0-9]/g,'');return NOSSAS.some(n=>x.includes(n))||x.startsWith('1BBM')||x.startsWith('1OBBM')};
 const S={sem:['Sem equipe','--sem'],Desl:['Deslocando','--desl'],Cheg:['No local','--local'],Retor:['Retornando','--ret']};
 const arv=t=>N(t).includes('ARVORE'),hoje=()=>{const d=new Date();return d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate())};
-let fts=[],oc=[],lido=0,base=null,rel=null,TIP={},tipK=null,esc={},eqs=[],falha=false,pg=0;
+let fts=[],ign=[],oc=[],lido=0,base=null,rel=null,TIP={},tipK=null,esc={},eqs=[],falha=false,pg=0;
 const TF=/APOIO SOLO|COMANDANTE DE (GUARNIÇÃO|SOCORRO)|\bALUNO\b|COV|OPERADOR|CONDUTOR|(CHEFE|AUXILIAR) DE LINHA( DIREITA| ESQUERDA)?|RESGATISTA|SOCORRISTA|MERGULHADOR|MOTORISTA DE DIA|MOTORISTA|\bND\b|\//g;
 function leEscala(j){const m={};for(const d of (Array.isArray(j)?j:j.dados||[])){const bruto=String(d.nome||'').toUpperCase(),nome=bruto.replace(/\d{7}/g,'').replace(TF,' ').replace(/\s+/g,' ').trim();if(!nome||/A CONFIRMAR/.test(nome)||!d.vtr)continue;const h=(String(d.horario||'').match(/\d{1,2}(?=:)/g)||[]).map(Number),a=new Date().getHours();if(h.length>1&&h[0]!==h[1]){const n=h[0]<h[1]?a>=h[0]&&a<h[1]:a>=h[0]||a<h[1];if(!n)continue}const k=K(String(d.vtr).replace(/\(.*\)/,''));(m[k]=m[k]||[]).push({nome,cmt:/COMANDANTE/.test(bruto+' '+(d.func||''))})}for(const k in m){const v=new Set();m[k]=m[k].sort((a,b)=>b.cmt-a.cmt).map(x=>x.nome).filter(n=>!v.has(n)&&v.add(n))}return m}
 // Bento Gonçalves é pelotão do 5º BBM: mostra o batalhão, como nos outros apoios
@@ -98,9 +98,11 @@ const maps=(e,b)=>'https://www.google.com/maps/search/?api=1&query='+encodeURICo
 async function totais(){if(!base)try{base=(await get(RAW+'main/dados/arvores_base.json')).encerradas}catch{}try{rel=await get(RAW+'ao-vivo-adjunto/dados/RELATORIO_ADJUNTO.json')}catch{}draw()}
 const fora=v=>!nossa(v.unidade)||!!fixa(K(v.prefixo));
 async function lento(){
- try{const q=await get(RAW+'main/dados/equipes_arvores.json');eqs=q.equipes||[];fts=q.ft||[]}catch{}
+ try{const q=await get(RAW+'main/dados/equipes_arvores.json');eqs=q.equipes||[];fts=q.ft||[];ign=q.ignorar||[]}catch{}
  try{esc=leEscala(await get(ESCALA))}catch{try{esc=leEscala(await get(RAW+'main/dados/escalas/'+hoje()+'.json'))}catch{}}draw()}
 function draw(){
+ // viatura que já saiu mas não foi baixada daquela ocorrência no E-193
+ for(const o of oc)o.v=o.v.filter(v=>!ign.some(x=>String(x.oc)===String(o.id)&&K(x.vtr)===K(v.prefixo)));
  const d=new Date(),at=lido?Math.round((Date.now()-lido)/6e4):null,velho=falha||at>5;$('data').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  $('st').className=velho&&(lido||falha)?'velho':'';$('st').textContent=!lido?(falha?'Sem conexão com os dados do E-193':'Carregando dados do E-193…'):(velho?'ATENÇÃO: dados desatualizados, ':'')+'E-193 lido às '+new Date(lido).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+(at>0?' (há '+at+' min)':'');
  const os=['sem','Desl','Cheg','Retor'],A=oc.filter(o=>o.arv).sort((a,b)=>os.indexOf(sit(a))-os.indexOf(sit(b))||(a.data+a.hora).localeCompare(b.data+b.hora)),n=s=>A.filter(o=>sit(o)===s).length,ap=A.filter(o=>o.v.some(fora)).length;

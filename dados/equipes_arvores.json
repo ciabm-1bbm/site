@@ -1,8 +1,14 @@
 {
- "obs": "Apoio de fora: preencher equipes só enquanto a viatura não aparece na escala do E-193. ft: viaturas da Força Tarefa do 1º BBM; os nomes vêm da escala do E-193.",
+ "obs": "Apoio de fora: preencher equipes só enquanto a viatura não aparece na escala do E-193. ft: viaturas da Força Tarefa do 1º BBM; os nomes vêm da escala do E-193. ignorar: viatura que já saiu mas segue presa na ocorrência do E-193; vale só para aquela ocorrência.",
  "ft": [
   "ATP-1506"
  ],
  "equipes": [],
- "postos": []
+ "postos": [],
+ "ignorar": [
+  {
+   "vtr": "ATP-0544",
+   "oc": "985105"
+  }
+ ]
 }
