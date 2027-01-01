@@ -1,13 +1,13 @@
 {
- "geradoEm": "2027-01-01T11:42:04.539Z",
+ "geradoEm": "2027-01-01T18:50:18.170Z",
  "periodo": {
   "inicio": "2026-12-31",
   "fim": "2027-01-01"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 71,
- "totalEmAndamento": 12,
- "totalPendentes": 12,
+ "totalFinalizadas": 78,
+ "totalEmAndamento": 28,
+ "totalPendentes": 28,
  "ocorrencias": [
   {
    "oc": "984333",
@@ -266,14 +266,14 @@
    "data": "2026-12-31",
    "hora": "08:56",
    "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "CAMPO NOVO",
-   "local": "ESTR. COSTA GAMA",
+   "bairro": "BELÉM VELHO",
+   "local": "COSTA GAMA",
    "viaturas": [
     "ABT-0598"
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "984459",
@@ -932,7 +932,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "984954",
@@ -1122,14 +1122,14 @@
    "data": "2027-01-01",
    "hora": "07:38",
    "tipo": "INCÊNDIO",
-   "bairro": "LAGEADO",
-   "local": "ESTR. DAS QUIRINAS, 33 - LAGEADO",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "DAS QUIRINAS",
    "viaturas": [
     "ABT-0598"
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
   },
   {
    "oc": "985101",
@@ -1153,11 +1153,12 @@
    "bairro": "CRISTO REDENTOR",
    "local": "RUA OURO PRETO",
    "viaturas": [
-    "ATP-1506"
+    "ATP-1506",
+    "ATP-0544"
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "985106",
@@ -1171,6 +1172,330 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "985111",
+   "data": "2027-01-01",
+   "hora": "08:47",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "SÃO GERALDO",
+   "local": "AV. MARANHÃO",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "985135",
+   "data": "2027-01-01",
+   "hora": "09:05",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "HÍPICA",
+   "local": "RUA ALVARO PEDRO DA ROSA",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "985151",
+   "data": "2027-01-01",
+   "hora": "09:16",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "LOMBA DO PINHEIRO",
+   "local": "RUA DA COMUNIDADE",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "985159",
+   "data": "2027-01-01",
+   "hora": "09:20",
+   "tipo": "OCORRÊNCIA NÃO ATENDIDA",
+   "bairro": "CENTRO",
+   "local": "VOLUNTÁRIOS DA PÁTRIA",
+   "viaturas": [
+    "COBOM-DCCI"
+   ],
+   "obm": "1º BBM / COBOM-DCCI",
+   "pelotao": "COBOM-DCCI",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "985164",
+   "data": "2027-01-01",
+   "hora": "09:28",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "BOA VISTA",
+   "local": "AV. FRANCISCO PETUCO",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "985199",
+   "data": "2027-01-01",
+   "hora": "10:02",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "VILA NOVA",
+   "local": "AV JOAO SALOMONI",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "985216",
+   "data": "2027-01-01",
+   "hora": "10:20",
+   "tipo": "INCÊNDIO",
+   "bairro": "RESTINGA",
+   "local": "ESTR. JOÃO ANTÔNIO DA SILVEIRA",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "985229",
+   "data": "2027-01-01",
+   "hora": "10:32",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "CAVALHADA",
+   "local": "AV. VICENTE MONTEGGIA",
+   "viaturas": [
+    "ABT-0594"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "985263",
+   "data": "2027-01-01",
+   "hora": "11:01",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "CAMPO NOVO",
+   "local": "ESTRADA GEDEON LEITE",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "985278",
+   "data": "2027-01-01",
+   "hora": "11:09",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "SÃO JOÃO",
+   "local": "R. PEDRO AMÉRICO",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "985291",
+   "data": "2027-01-01",
+   "hora": "11:21",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "PARTENON",
+   "local": "R. DR. BRENO DIAS DE CASTRO",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "985311",
+   "data": "2027-01-01",
+   "hora": "11:59",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "CRISTAL",
+   "local": "RUA DIOMARIO MOOJEN",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "985323",
+   "data": "2027-01-01",
+   "hora": "12:46",
+   "tipo": "ATENDIMENTO PRÉ-HOSPITALAR",
+   "bairro": "HIGIENÓPOLIS",
+   "local": "RUA DOM PEDRO II",
+   "viaturas": [
+    "AR-0455"
+   ],
+   "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
+   "pelotao": "TERESÓPOLIS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "985343",
+   "data": "2027-01-01",
+   "hora": "13:45",
+   "tipo": "INCÊNDIO",
+   "bairro": "IPANEMA",
+   "local": "AV. JUCA BATISTA",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "985348",
+   "data": "2027-01-01",
+   "hora": "14:02",
+   "tipo": "INCÊNDIO",
+   "bairro": "RUBEM BERTA",
+   "local": "ESTR. MARTIM FÉLIX BERTA",
+   "viaturas": [
+    "ABT-0600"
+   ],
+   "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
+   "pelotao": "PASSO D`AREIA",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "985357",
+   "data": "2027-01-01",
+   "hora": "14:15",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "BELÉM VELHO",
+   "local": "R. GIÁCOMO MUTONI",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "985361",
+   "data": "2027-01-01",
+   "hora": "14:26",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "BELÉM NOVO",
+   "local": "ESTR. FRANCISCA DE OLIVEIRA VIEIRA",
+   "viaturas": [
+    "ABT-0599"
+   ],
+   "obm": "1º BBM / 1ª CIA / 5º PEL / BELÉM NOVO",
+   "pelotao": "BELÉM NOVO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "985366",
+   "data": "2027-01-01",
+   "hora": "14:37",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "VILA NOVA",
+   "local": "RUA ALBERTO BALESTRIN",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "985374",
+   "data": "2027-01-01",
+   "hora": "14:49",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "BOM JESUS",
+   "local": "R. SÃO BENEDITO",
+   "viaturas": [
+    "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 3º PEL / PARTENON",
+   "pelotao": "PARTENON",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "985383",
+   "data": "2027-01-01",
+   "hora": "15:04",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "JARDIM FLORESTA",
+   "local": "R. MONTE ALEGRE",
+   "viaturas": [
+    "ATP-1506",
+    "ATP-0544"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "985391",
+   "data": "2027-01-01",
+   "hora": "15:18",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "BELÉM VELHO",
+   "local": "R. HONDURAS",
+   "viaturas": [
+    "ABT-0598"
+   ],
+   "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
+   "pelotao": "RESTINGA",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "985395",
+   "data": "2027-01-01",
+   "hora": "15:24",
+   "tipo": "INCÊNDIO",
+   "bairro": "AUXILIADORA",
+   "local": "R. CAMPOS SALES",
+   "viaturas": [
+    "ABT-0595"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "985404",
+   "data": "2027-01-01",
+   "hora": "15:42",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "PETRÓPOLIS",
+   "local": "R. DÁRIO PEDERNEIRAS",
+   "viaturas": [
+    "ATP-1506",
+    "ATP-0544"
+   ],
+   "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
+   "pelotao": "AÇORIANOS",
    "situacao": "em andamento"
   }
  ]
