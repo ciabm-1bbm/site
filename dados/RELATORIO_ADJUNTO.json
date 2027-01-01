@@ -1,13 +1,13 @@
 {
- "geradoEm": "2027-01-01T03:03:00.155Z",
+ "geradoEm": "2027-01-01T03:46:11.124Z",
  "periodo": {
   "inicio": "2026-12-31",
   "fim": "2027-01-01"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 40,
- "totalEmAndamento": 32,
- "totalPendentes": 32,
+ "totalFinalizadas": 43,
+ "totalEmAndamento": 30,
+ "totalPendentes": 30,
  "ocorrencias": [
   {
    "oc": "984333",
@@ -427,7 +427,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "984633",
@@ -567,7 +567,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "984742",
@@ -602,14 +602,14 @@
    "data": "2026-12-31",
    "hora": "15:22",
    "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
-   "bairro": "PASSO DA AREIA ",
+   "bairro": "PASSO DA AREIA",
    "local": "ALAMEDA SANTO AMARO",
    "viaturas": [
     "ATP-1506"
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "984790",
@@ -1014,6 +1014,20 @@
    "viaturas": [
     "ABT-0597",
     "ABT-1363"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "985015",
+   "data": "2027-01-01",
+   "hora": "00:11",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
+   "bairro": "PETRÓPOLIS",
+   "local": "R. FERREIRA VIANA",
+   "viaturas": [
+    "ABT-0597"
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
