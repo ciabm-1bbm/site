@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Equipes no Terreno · Operação Evento Climático</title>
+<title>Guarnições no Terreno · Operação Evento Climático</title>
 <link rel="icon" href="images/brasao_1BBM_PARA_site.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
@@ -69,12 +69,12 @@ html:not(.tv) .tit h1{font-size:1.7rem;letter-spacing:.04rem}.ac .ir,html:not(.t
 </style>
 </head>
 <body>
-<header><img src="images/brasao_1BBM_PARA_site.png" alt="1º BBM"><div class="tit"><h1>EQUIPES NO TERRENO · <b>OPERAÇÃO EVENTO CLIMÁTICO EM POA</b> - 30DEZ</h1><p id="st">Carregando dados do E-193…</p></div><div class="ac"><a class="ir" href="operacao-arvores.html">Situação</a><a class="ir" href="planilha-arvores.html">Lista por Prioridade</a><button type="button" id="tv">Modo TV</button></div><div class="rel"><div id="hora" class="bc"></div><div id="data"></div></div></header>
+<header><img src="images/brasao_1BBM_PARA_site.png" alt="1º BBM"><div class="tit"><h1>GUARNIÇÕES NO TERRENO · <b>OPERAÇÃO EVENTO CLIMÁTICO EM POA</b> - 30DEZ</h1><p id="st">Carregando dados do E-193…</p></div><div class="ac"><a class="ir" href="operacao-arvores.html">Situação</a><a class="ir" href="planilha-arvores.html">Lista por Prioridade</a><button type="button" id="tv">Modo TV</button></div><div class="rel"><div id="hora" class="bc"></div><div id="data"></div></div></header>
 <section class="kp" id="kp"></section>
 <section class="fx" id="fx"></section>
 <main><section class="pn n1" style="--c:var(--laranja)"><h2>1º BBM <span id="p1"></span></h2><div class="gr" id="g1"></div></section><section class="pn n2" style="--c:var(--azul)"><h2>Apoio <span id="p2"></span></h2><div class="gr" id="g2"></div></section></main>
 <div id="tip" role="tooltip" hidden></div>
-<footer>Sistema desenvolvido por Sd Medeiros · 1º BBM | Fontes: escala e ocorrências do E-193 e codificações das equipes de apoio</footer>
+<footer>Sistema desenvolvido por Sd Medeiros · 1º BBM | Fontes: escala e ocorrências do E-193 e codificações das guarnições de apoio</footer>
 <script>
 {
 const RAW='https://raw.githubusercontent.com/ciabm-1bbm/site/',DESDE='2026-12-30';
@@ -126,7 +126,7 @@ function draw(){
  Object.keys(escG).sort((a,b)=>b.startsWith('ABT')-a.startsWith('ABT')).forEach(k=>{const g=escG[k];if(g.meu)g.ids.forEach(i=>dono.has(i)||dono.set(i,ch(g.un)))});
  const QP=PELS.map(x=>[x,[...dono.values()].filter(v=>v===ch(x)).length]),tp_=QP.reduce((a,x)=>a+x[1],0),ps=postos.reduce((a,x)=>a+x[1],0),bbm=tp_+ps,apo=gente(N2),tot=bbm+apo,outros=[...dono.values()].filter(v=>!PELS.some(x=>ch(x)===v)).length;
  $('fx').innerHTML=ok?QP.map(x=>`<div style="--c:var(--laranja)"><b class="bc">${x[1]}</b>${E(x[0])}</div>`).join('')+postos.map(x=>`<div style="--c:var(--desl)"><b class="bc">${x[1]}</b>${E(x[0])}</div>`).join('')+`<div style="--c:var(--azul)"><b class="bc">${apo}</b>Apoio</div>`:'';
- const f='<p><i>Fontes: escala do turno e ocorrências do E-193, mais as codificações das equipes de apoio.</i></p>',inc=l=>semE(l)?`<p><b>Falta somar:</b> ${l.filter(t=>!t.ids.length).map(t=>E(t.vtr)).join(', ')}, sem a guarnição informada.</p>`:'';
+ const f='<p><i>Fontes: escala do turno e ocorrências do E-193, mais as codificações das guarnições de apoio.</i></p>',inc=l=>semE(l)?`<p><b>Falta somar:</b> ${l.filter(t=>!t.ids.length).map(t=>E(t.vtr)).join(', ')}, sem a guarnição informada.</p>`:'';
  TIP={to:`<h3>${tot} na Operação</h3><p>${tp_} nos pelotões, ${ps} nos postos fixos e ${apo} de apoio.</p><p><b>Postos:</b> ${postos.map(x=>E(x[0])).join(', ')}.</p><p><b>Não entra:</b> o COBOM.</p>`+inc(T)+f,
  gu:`<h3>${T.length} guarnições no terreno</h3><p>${N1.length} do 1º BBM e ${N2.length} de fora. Cada viatura conta como uma guarnição.</p><p><b>Entram:</b> os ABTs de serviço neste turno, outra viatura do 1º BBM empenhada em árvore e as viaturas de apoio.</p><p><b>Não entram:</b> ambulância, autoescada e outras, a não ser que estejam empenhadas em árvore.${cam.length?' Também não entra quem ainda está a caminho: '+cam.map(e=>E(e.nome)).join(', ')+'.':''}</p>`+f,
  ga:`<h3>${at_.length} guarnições atuando</h3><p>Viaturas empenhadas em ocorrência no E-193 agora, deslocando, no local ou retornando.</p>${inf.length?`<p><b>Mais ${inf.length} informadas pelo posto de comando</b>, ainda sem empenho no E-193: ${inf.map(t=>E(t.vtr)+' '+E(t.un)).join(', ')}.</p>`:''}`+f,
@@ -135,7 +135,7 @@ function draw(){
  ap:`<h3>${apo} militares de apoio</h3><p>${N2.length} viaturas de fora. ${N2.filter(t=>t.o).length} empenhadas no E-193${inf.length?' e '+inf.length+' informadas pelo posto de comando':''}.</p>${DM.length?`<p><b>Desmobilizadas, fora da soma:</b> ${DM.map(t=>E(t.vtr)+' '+E(t.un)).join(', ')}, ${new Set(DM.flatMap(t=>t.ids)).size} militares retornando ao BBM de origem.</p>`:''}`+inc(N2)+f};
  $('kp').innerHTML=[['to',tot,'total na Operação',semE(T)?'+ '+semE(T)+(semE(T)>1?' guarnições':' guarnição')+' sem nomes':'militares','--laranja'],['bb',bbm,'1º BBM',tp_+' nos pelotões + '+ps+' nos postos','--desl'],['ap',apo,'de apoio',DM.length?(N2.length?N2.length+' atuais, ':'')+DM.length+' FR2 desmobilizada'+(DM.length>1?'s':''):N2.length+' viaturas de fora','--azul'],['gu',T.length,'guarnições no terreno',N1.length+' nossas, '+N2.length+' de fora','--laranja'],['ga',at_.length,'guarnições atuando',inf.length?at_.length-inf.length+' pelo E-193, '+inf.length+' informadas':'empenhadas agora','--local'],['ma',gente(at_),'militares atuando',semE(at_)?'+ '+semE(at_)+(semE(at_)>1?' guarnições':' guarnição')+' sem nomes':'empenhados agora','--local']].map(x=>`<button type="button" data-t="${x[0]}" style="--c:var(${x[4]})"><b class="bc">${ok?x[1]:'–'}</b><span class="bc">${x[2]}</span><small>${ok?x[3]:''}</small></button>`).join('');
  const cel=matchMedia('(max-width:1000px),(max-aspect-ratio:1/1)').matches,rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
- const card=t=>{const c=t.o?S[t.v.sit]||S.Cheg:t.dm?['FR2 Desmobilizada','--azul']:t.at?['Atuando','--local']:t.meu?['Disponível','--ret']:['Sem empenho no E-193','--azul'],R=resp(t.mil),m=t.mil.length?`<b>${E(R)}</b>`+t.mil.filter(x=>x!==R).map(x=>', '+E(x)).join(''):'Guarnição não informada',k='v'+t.k;
+ const card=t=>{const c=t.o?S[t.v.sit]||S.Cheg:t.dm?['FR2 Desmobilizada','--azul']:t.at?['Atuando','--local']:t.meu?['QAP em Quartel','--ret']:['Sem empenho no E-193','--azul'],R=resp(t.mil),m=t.mil.length?`<b>${E(R)}</b>`+t.mil.filter(x=>x!==R).map(x=>', '+E(x)).join(''):'Guarnição não informada',k='v'+t.k;
  TIP[k]=`<h3>${E(t.vtr)}, ${E(t.un)}</h3><p>${c[0]}${t.o&&t.v.hora?' desde '+E(t.v.hora):''}</p><p>${t.mil.map(E).join('<br>')||'Guarnição não informada'}</p>${t.o?`<p>${E(t.o.rua)}, ${E(t.o.bairro)}<br>${E(t.o.tipo)}, ocorrência ${E(t.o.id)}</p><p><i>Clique para abrir no Google Maps.</i></p>`:''}`;
  const g=t.o?'a':'div';return `<${g} class="o" data-t="${k}" style="--c:var(${c[1]})"${t.o?` href="${E(maps(t.o.rua,t.o.bairro))}" target="_blank" rel="noopener"`:''}><div class="l1"><b>${c[0]}${t.o&&t.v.hora?' desde '+E(t.v.hora):''}</b><span>${t.ids.length?t.ids.length+' militares':''}</span></div><div class="vt bc">${E(t.vtr)} <i>${E(t.un)}</i></div><div class="mi">${m}</div>${t.o?`<div class="on"><b>${E(t.o.bairro)}${t.o.arv?'':' · '+E(t.o.tipo)}</b>${E(t.o.rua)}</div>`:t.dm?'<div class="on">Retornando ao BBM de Origem</div>':t.at?'<div class="on">Local não informado no E-193</div>':''}</${g}>`};
  const poe=(g,p,l,c,h=13.4)=>{const q=cel?1e3:Math.max(1,Math.floor(($(g).clientHeight+.8*rem)/(h*rem)))*c,tp=Math.max(1,Math.ceil(l.length/q)),i=pg%tp;$(p).textContent=[ok?(l.some(t=>!t.dm)||!l.length?gente(l.filter(t=>!t.dm))+' militares nas viaturas':l.length+' desmobilizada'+(l.length>1?'s':'')):'',tp>1?`tela ${i+1} de ${tp}`:''].filter(Boolean).join(' · ');$(g).innerHTML=l.slice(i*q,i*q+q).map(card).join('')||`<div class="vz">${ok?'Nenhuma viatura agora.':'Carregando…'}</div>`};
