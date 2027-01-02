@@ -1,13 +1,13 @@
 {
- "geradoEm": "2027-01-02T03:23:27.597Z",
+ "geradoEm": "2027-01-02T08:13:47.105Z",
  "periodo": {
   "inicio": "2027-01-01",
   "fim": "2027-01-02"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 37,
- "totalEmAndamento": 21,
- "totalPendentes": 21,
+ "totalFinalizadas": 43,
+ "totalEmAndamento": 16,
+ "totalPendentes": 16,
  "ocorrencias": [
   {
    "oc": "985015",
@@ -274,7 +274,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "985263",
@@ -493,7 +493,7 @@
    "oc": "985411",
    "data": "2027-01-01",
    "hora": "15:54",
-   "tipo": "AÇÕES PREVENTIVAS",
+   "tipo": "SALVAMENTO/BUSCA/RESGATE",
    "bairro": "SANTA TEREZA",
    "local": "R. FIRMINO MARTINS DA SILVA",
    "viaturas": [
@@ -501,7 +501,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "985415",
@@ -656,7 +656,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 1º PEL / AÇORIANOS",
    "pelotao": "AÇORIANOS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "985528",
@@ -712,7 +712,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "985572",
@@ -726,7 +726,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "985576",
@@ -768,7 +768,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "985588",
@@ -810,7 +810,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "985614",
@@ -824,7 +824,21 @@
    ],
    "obm": "1º BBM / 1ª CIA / 2º PEL / TERESÓPOLIS",
    "pelotao": "TERESÓPOLIS",
-   "situacao": "em andamento"
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "985622",
+   "data": "2027-01-02",
+   "hora": "00:53",
+   "tipo": "INCÊNDIO",
+   "bairro": "TRISTEZA",
+   "local": "R. DR. MÁRIO TOTTA",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "encerrada (aguardando finalização)"
   }
  ]
 }
