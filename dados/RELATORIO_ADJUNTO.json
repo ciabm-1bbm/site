@@ -1,11 +1,11 @@
 {
- "geradoEm": "2027-01-02T15:41:09.954Z",
+ "geradoEm": "2027-01-02T17:23:19.155Z",
  "periodo": {
   "inicio": "2027-01-01",
   "fim": "2027-01-02"
  },
  "fonte": "E193 — Parametrizado Geral (finalizadas, BBM) + Ocorrências Pendentes (abertas não finalizadas, BBM) + /aodc/oc.php (em andamento, Porto Alegre)",
- "totalFinalizadas": 59,
+ "totalFinalizadas": 62,
  "totalEmAndamento": 7,
  "totalPendentes": 7,
  "ocorrencias": [
@@ -866,7 +866,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 2º PEL / PASSO D`AREIA",
    "pelotao": "PASSO D`AREIA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "985680",
@@ -908,7 +908,7 @@
    ],
    "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
    "pelotao": "FLORESTA",
-   "situacao": "encerrada (aguardando finalização)"
+   "situacao": "finalizada"
   },
   {
    "oc": "985739",
@@ -922,7 +922,7 @@
    ],
    "obm": "1º BBM / 1ª CIA / 4º PEL / RESTINGA",
    "pelotao": "RESTINGA",
-   "situacao": "em andamento"
+   "situacao": "encerrada (aguardando finalização)"
   },
   {
    "oc": "985744",
@@ -931,6 +931,48 @@
    "tipo": "SALVAMENTO/BUSCA/RESGATE",
    "bairro": "SÃO JOÃO",
    "local": "TV. JAGUARÃO, 60 - SÃO JOÃO",
+   "viaturas": [
+    "ABT-0597"
+   ],
+   "obm": "1º BBM / 2ª CIA / 1º PEL / FLORESTA",
+   "pelotao": "FLORESTA",
+   "situacao": "finalizada"
+  },
+  {
+   "oc": "985766",
+   "data": "2027-01-02",
+   "hora": "13:29",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "CRISTAL",
+   "local": "R. SÃO SEBASTIÃO DO CAÍ",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "encerrada (aguardando finalização)"
+  },
+  {
+   "oc": "985775",
+   "data": "2027-01-02",
+   "hora": "13:52",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "CAVALHADA",
+   "local": "R. DR. JOÃO E. F. DA COSTA",
+   "viaturas": [
+    "ABT-327"
+   ],
+   "obm": "1º BBM / 1ª CIA / 3º PEL / ASSUNÇÃO",
+   "pelotao": "ASSUNÇÃO",
+   "situacao": "em andamento"
+  },
+  {
+   "oc": "985781",
+   "data": "2027-01-02",
+   "hora": "14:03",
+   "tipo": "AVERIGUAÇÃO/CORTE DE ÁRVORE",
+   "bairro": "PASSO DAS PEDRAS",
+   "local": "AV. DOS INDUSTRIÁRIOS",
    "viaturas": [
     "ABT-0597"
    ],
